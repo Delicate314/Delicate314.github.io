@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>推理快了多少？先看怎么计时 · Delicate314</title>
+  <meta name="description" content="首个字等了多久，一秒能完成多少个请求？用一组简单的数字，把时延和吞吐量分开看。">
+  <meta property="og:title" content="推理快了多少？先看怎么计时 · Delicate314">
+  <meta property="og:description" content="首个字等了多久，一秒能完成多少个请求？用一组简单的数字，把时延和吞吐量分开看。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/inference-timing/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/train.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://delicate314.github.io/posts/inference-timing/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/site.css?v=512aba6138">
+  <script src="/assets/site.js?v=512aba6138" defer></script>
+</head>
+<body class="inner">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="搜索文章 (/)" aria-label="搜索文章" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress"></div>
+    <article class="reading wrap">
+      <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+      <h1>推理快了多少？先看怎么计时</h1>
+      <div class="meta"><time datetime="2026-12-21">2026.12.21</time><i></i>3 分钟阅读
+        <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      <img class="wide" src="/assets/train.webp" width="1200" height="600" alt="">
+      <div class="prose"><p>给推理服务做优化时，常常会同时拿到两类数据。一类以毫秒为单位，越低越好。另一类以每秒完成的请求数为单位，越高越好。把它们写进同一份报告之前，我会先想一想，读这份报告的人正在等什么。</p>
+<h2 id="一个请求里的三只表">一个请求里的三只表</h2>
+<p>假设从客户端看，发出请求是第 0 毫秒，第一个输出 Token 在第 200 毫秒抵达，第 11 个也是最后一个 Token 在第 700 毫秒抵达。</p>
+<ul>
+<li><strong>首 Token 时延（TTFT）</strong> 是 200 毫秒。它包含了这次观测范围内的排队、输入处理、模型计算和传输时间。</li>
+<li><strong>端到端时延</strong> 是 700 毫秒。它回答从发出请求到收到完整输出要等多久。</li>
+<li><strong>后续每个 Token 的平均间隔</strong> 是 (700 − 200) ÷ (11 − 1) = 50 毫秒。第一个 Token 已经到了，剩下的 10 个间隔才是分母。</li>
+</ul>
+<p>如果服务只在最后一次性返回整段文本，客户端就看不到中间的抵达时刻。要测首 Token 时延，需要先把流式返回和计时点对齐。</p>
+<h2 id="并发提高以后">并发提高以后</h2>
+<p>下面是两组<strong>假设数据</strong>。为了方便比较，设定每个请求都完成同样的工作量，而且所有请求都成功返回。表里记录的是在相同稳态时间窗内，每秒完成多少个请求。</p>
+<table>
+<thead>
+<tr>
+<th>同时在处理的请求数</th>
+<th style="text-align: right;">版本 A</th>
+<th style="text-align: right;">版本 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>16</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table>
+<p>固定在 8 并发时，B 的吞吐量是 A 的 12 ÷ 8 = 1.5 倍。如果允许两个版本各自选择表中吞吐最高的并发，结果就是 14 ÷ 8 = 1.75 倍。前者可以帮助决定要不要在现有配置上换版本，后者适合估算调整配置之后的服务容量。</p>
+<p>对于需要及时响应的应用，还要加一条条件。假如 16 并发时的尾部时延已经超过业务允许的上限，那一行的 14 就不能直接拿来做容量规划。</p>
+<h2 id="我会随结果一起留下什么">我会随结果一起留下什么</h2>
+<p>做多模态推理实验时，我会先固定输入样本、图片分辨率、权重精度、输出长度约束和设备，再扫一遍并发。每个点同时记下成功请求数、观测时长、失败数和时延分布。</p>
+<p>最后，从原始记录里各挑一个数字，写成两句话。</p>
+<blockquote>
+<p>在相同的 8 并发下，吞吐量从每秒 8 个请求提高到 12 个。允许分别选择并发时，两个版本在本轮测试中达到的最高吞吐量分别为每秒 8 和 14 个请求。</p>
+</blockquote>
+<p>这样等下次翻回记录，读到“快了多少”的时候，就知道该复现哪一行了。</p></div>
+      <div class="tags"><span># AI 系统</span><span># 性能分析</span><span># vLLM</span></div>
+      
+      <a class="also" href="/posts/gdn-sync/"><small>继续阅读</small><strong>GDN 算子里，谁在等谁？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+    </article></main>
+  <footer class="wrap">
+    <div>© 2026 Delicate314</div>
+    <a href="/feed.xml" title="订阅全部文章"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、标签或正文…" aria-label="搜索内容" maxlength="80" autofocus autocomplete="off">
+      <button aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-results" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>
