@@ -428,3 +428,9 @@ html[data-motion=off] { scroll-behavior: auto }
 }
 @keyframes glow { from { opacity: .24 } to { opacity: .8 } }
 
+
+.author-reply { padding: 12px 18px; background: var(--panel); border-left: 3px solid var(--accent); margin: 13px 0 3px; border-radius: 0 10px 10px 0 }
+#thread .author-reply strong { color: var(--accent) }
+.prose img { margin: 1.6em auto; border-radius: 12px }
+.formula.display { display: block; max-width: 100%; overflow: auto }
+.tex-error { color: #d96974; font-family: monospace }

@@ -37,6 +37,15 @@
     });
     body.textContent = item.body;
     comment.append(name, time, body);
+    if (item.reply) {
+      const reply = document.createElement("div");
+      reply.className = "author-reply";
+      const author = document.createElement("strong"), text = document.createElement("p");
+      author.textContent = "作者回复";
+      text.textContent = item.reply;
+      reply.append(author, text);
+      comment.append(reply);
+    }
     return comment;
   }
 
