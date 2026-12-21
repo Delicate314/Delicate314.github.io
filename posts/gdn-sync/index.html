@@ -17,8 +17,9 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=512aba6138">
-  <script src="/assets/site.js?v=512aba6138" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=13fda27bad">
+  <script src="/assets/site.js?v=13fda27bad" defer></script>
+  <script defer src="/assets/comments.js?v=13fda27bad"></script>
 </head>
 <body class="inner">
   
@@ -41,6 +42,7 @@
       <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
       <h1>GDN 算子里，谁在等谁？</h1>
       <div class="meta"><time datetime="2026-12-21">2026.12.21</time><i></i>3 分钟阅读
+        <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
         <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
       <img class="wide" src="/assets/chip.webp" width="1200" height="600" alt="">
       <div class="prose"><p>做 Gated DeltaNet（GDN）推理优化时，我经常在时间线上找一段空白。一个计算单元停下来了，它需要的那块数据，究竟有没有算完？</p>
@@ -76,6 +78,24 @@
 <p>画一张依赖图只需要几分钟。下次遇到时间线上的空白，我还是会先画那几条箭头。</p></div>
       <div class="tags"><span># 昇腾</span><span># 线性注意力</span><span># GDN</span><span># Megakernel</span></div>
       
+    <section class="comments" id="comments" data-post="gdn-sync" data-url="https://124.221.220.86/api/comments/gdn-sync">
+      <div class="thread-head">
+        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <noscript>请开启 JavaScript 查看和提交评论。</noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="分享你的想法…"></textarea></label>
+        <p>昵称和留言经作者审核后公开。请勿填写联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+    </section>
       <a class="also" href="/posts/first-page/"><small>继续阅读</small><strong>把第一篇日志留给这片夜空 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
     </article></main>
   <footer class="wrap">

@@ -186,7 +186,16 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 #progress { height: 3px; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--accent); position: fixed; z-index: 7; inset: 0 0 auto }
 .reading h1 { margin: 26px 0 18px; font-size: clamp(30px,3vw,43px) }
 .subtle { width: fit-content; gap: 7px; font-size: 14px; color: var(--dim); transition: color .2s }
-#copy { margin-left: auto; padding: 5px 0 }
+.jump-comments { margin-left: auto; padding: 6px 10px }
+#copy { padding: 5px 0 }
+@media (max-width: 420px) {
+  .reading .meta { flex-wrap: wrap }
+  .reading .meta .subtle { font-size: 12px; gap: 3px }
+  .jump-comments { padding: 6px 3px }
+}
+@media (max-width: 355px) {
+  .reading .meta .subtle .icon { display: none }
+}
 .wide { margin: 28px 0 36px; border-radius: 16px; width: 100% }
 .prose { color: var(--copy); font-size: 17px; line-height: 2; letter-spacing: .012em }
 .prose p,.prose li,.prose ul { margin: 1.1em 0 }
@@ -228,7 +237,7 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 .key span::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--one); border-radius: 2px; margin-right: 6px }
 .key span:nth-child(2)::before { background: var(--two) }
 .key span:last-child::before { background: var(--three) }
-/* Private preview */
+/* Moderated comments */
 .comments { padding: 32px 0; border-top: 1px solid var(--border) }
 .comments label { display: block; margin-top: 18px; font-size: 15px }
 .comments input,.comments textarea { display: block; padding: 12px 16px; background: var(--panel); border-radius: 10px; border: 1px solid var(--border); margin-top: 6px; resize: vertical; width: 100%; font-size: 16px }
@@ -237,7 +246,26 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 #thread article { padding: 16px 0; border-bottom: 1px solid var(--border) }
 #thread strong { color: var(--fg); margin-right: 14px }
 #thread article p { color: var(--copy); white-space: pre-wrap; font-size: 16px; margin: 6px 0 }
-#feedback { color: var(--accent); margin-top: 12px }
+#feedback { color: var(--accent); font-size: 14px }
+.comments .field-extra { display: none }
+.comments { scroll-margin-top: 14px }
+.thread-head,.submit-row { display: flex; align-items: center; gap: 14px }
+.thread-head { justify-content: space-between }
+.thread-head h2 { margin: 0 }
+#comment-total,#length { color: var(--dim); font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums }
+#length { float: right }
+#reply { margin-top: 22px; padding: clamp(16px,3vw,26px); border: 1px solid var(--border); background: var(--panel); border-radius: 16px }
+#reply label:nth-child(2) { margin-top: 0 }
+#reply input,#reply textarea { background: var(--bg); border-color: var(--border) }
+#reply textarea { min-height: 126px }
+#reply .btn { flex: none }
+#reply .btn .icon { width: 16px }
+#reply p { font-size: 13px }
+#thread article time { font-size: 12px }
+@media (max-width: 560px) {
+  .submit-row { align-items: flex-start; flex-direction: column; gap: 0 }
+  #feedback:not(:empty) { margin-top: 14px }
+}
 /* Viewports */
 @media (min-width: 1350px) {
   .painting { width: 100% }
