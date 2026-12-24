@@ -13,7 +13,7 @@
     const light = root.dataset.theme === "light";
     const btn = $("#theme");
     btn.setAttribute("aria-label", btn.title = light ? "切换到深色" : "切换到浅色");
-    $("meta[name=theme-color]").content = light && !$(".hero") ? "#f3f8ff" : "#061124";
+    $("meta[name=theme-color]").content = light && !$(".hero,.profile-mast") ? "#f3f8ff" : "#061124";
   }
   $("#theme").onclick = () => {
     remember("theme",root.dataset.theme === "light" ? "dark" : "light");
@@ -149,16 +149,21 @@
   if (!$("#sky")) return;
   const canvas = $("#sky"), ctx = canvas.getContext("2d");
   const motion = $("#motion"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const paint = $(".painting");
+  const paint = canvas.parentElement, beacon = canvas.dataset.scene === "beacon";
   let raf = 0, visible = true, last = 0, elapsed = 0, width, height;
   let active = root.dataset.motion ? root.dataset.motion === "on" : !reduced.matches;
   if (!ctx) { motion.hidden = true; return; }
   let seed = 314;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const make = (n,fn) => Array.from({length:n},(_,i) => fn(i));
-  const stars = make(104, () => [random(),random()*.36,random()*6.28,random()*2+1]);
-  const fireflies = make(28, () => [.64+random()*.35,.77+random()*.15,random()*6.28,1+random()*1.6]);
-  const ripples = make(70, () => {
+  const stars = make(104, () => [random(),random()*(beacon ? .26 : .36),random()*6.28,random()*2+1]);
+  const fireflies = beacon
+    ? make(19, i => [(i%2 ? .46 : .76)+random()*.17,.82+random()*.11,random()*6.28,1+random()*1.5])
+    : make(28, () => [.64+random()*.35,.77+random()*.15,random()*6.28,1+random()*1.6]);
+  const ripples = beacon ? make(50, i => {
+    if (i%2) return [.773+random()*.04,.655+random()*.18,random()*6.28,random()*8+2];
+    return [.45+random()*.18,.66+random()*.085,random()*6.28,random()*10+2];
+  }) : make(70, () => {
     const y = .676+random()*.15;
     return [.502+random()*(.192-(y-.676)*.54),y,random()*6.28,random()*12+3];
   });
@@ -174,6 +179,21 @@
   new ResizeObserver(size).observe(paint);
   size();
 
+  function lighthouse(t) {
+    const x = width*.7935, y = height*.323, radius = height*.105;
+    const pulse = Math.pow((1+Math.cos(t*.95))*.5,4);
+    const halo = ctx.createRadialGradient(x,y,0,x,y,radius);
+    halo.addColorStop(0,"#fffcce");
+    halo.addColorStop(.29,"#ffb53d80");
+    halo.addColorStop(1,"#ffb53d00");
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    ctx.globalAlpha = .22+pulse*.72;
+    ctx.fillStyle = halo;
+    ctx.fillRect(x-radius,y-radius,2*radius,2*radius);
+    ctx.restore();
+  }
+
   function frame(ts) {
     raf = requestAnimationFrame(frame);
     if (ts - last < 32) return;
@@ -181,6 +201,7 @@
     last = ts;
     const t = elapsed / 1000;
     ctx.clearRect(0,0,width,height);
+    if (beacon) lighthouse(t);
     ctx.fillStyle = "#fff5eb";
     for (const [x,y,p,s] of stars) {
       const k = (1+Math.sin(t*s*.78+p))*.5;
@@ -196,7 +217,7 @@
     const flight = (t+1.1)%9.3;
     if (flight < 1.75) {
       const i = flight/1.75;
-      const x = (.65-i*.19)*width,y = (.065+i*.28)*height;
+      const x = ((beacon ? .725 : .65)-i*.19)*width,y = (.065+i*.28)*height;
       ctx.globalAlpha = Math.sin(i*Math.PI)*.94;
       const light = ctx.createLinearGradient(x,y,x+width*.075,y-height*.11);
       light.addColorStop(0,"#ffede2");
@@ -205,9 +226,9 @@
       ctx.fillStyle = light;
       ctx.beginPath();ctx.moveTo(x,y+2);ctx.lineTo(x+width*.075,y-height*.11);ctx.lineTo(x,y);ctx.fill();
     }
-    ctx.fillStyle = "#bef3ff";
     for (const [x,y,p,s] of ripples) {
       const k = Math.max(0,Math.cos(t*(1+s*.06)+p));
+      ctx.fillStyle = beacon && x>.75 ? "#ffe1a1" : "#bef3ff";
       ctx.globalAlpha = k*k*.6;
       ctx.fillRect(x*width+Math.sin(p+t)*5,y*height,s*k,1.2);
     }

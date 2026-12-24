@@ -417,7 +417,137 @@ html[data-motion=off] { scroll-behavior: auto }
   html:not([data-motion=on]) { scroll-behavior: auto }
   html:not([data-motion=on]) *,html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after { transition-duration: 0s !important; animation: none !important }
 }
+/* The about page looks across the lake from the lighthouse shore. */
+@media screen {
+  .profile {
+    position: relative; isolation: isolate;
+    --haze: #086ce227; --starlight: #73baff; --shore-height: max(270px,33.333vw);
+    --mast-height: clamp(465px,35.13vw,820px);
+    background: var(--bg);
+  }
+  [data-theme=light] .profile { --haze: #70baf334; --starlight: #417fbc }
+  .profile .bar { position: absolute; inset: 0 0 auto; color: white; border: none; --accent: #80cbff }
+  .profile .resume { width: auto; max-width: none }
+  .profile .resume > section { width: min(var(--size),930px); margin-inline: auto }
+  .profile-mast {
+    position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center;
+    min-height: var(--mast-height); padding: calc(var(--bar) + 36px) 0 70px;
+    color: white; background: #021338; --accent: #85cfff;
+    --copy: #e0eafb; --dim: #b4c9e7;
+  }
+  .beacon-sky { position: absolute; inset: 0; pointer-events: none; z-index: -1 }
+  .beacon-sky .painting {
+    width: max(100%,1324px); height: 100%; aspect-ratio: 2115 / 743;
+    inset: auto auto 0 50%; transform: translateX(-50%); background: none; mask-image: none;
+  }
+  .beacon-sky img { width: 100%; height: 100% }
+  .beacon-sky #sky { mask-image: linear-gradient(transparent 50px,#000 95px) }
+  .beacon-sky::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(#020b238c,transparent 23%),
+                radial-gradient(ellipse 47% 42% at 29% 61%,#020d2ac4,#020e2a82 45%,transparent 79%),
+                linear-gradient(0deg,#061124,transparent 10%);
+  }
+  .profile .page-lead { padding: 0; border: none; width: min(var(--size),1040px); margin-inline: auto; text-shadow: 0 2px 12px #0006 }
+  .profile .page-lead h1 { font-size: clamp(42px,3.8vw,64px); margin: 14px 0 }
+  .profile .page-lead h1 small { font-size: .46em; margin-left: 10px }
+  .profile .skills { margin-top: 23px; color: #daecff }
+  .profile .skills span {
+    border: 1px solid #b8ddff30; background: #3368ab38; border-radius: 7px;
+    backdrop-filter: blur(6px); padding: 4px 10px;
+  }
+  .profile-controls {
+    position: absolute; inset: auto 0 22px; margin-inline: auto; width: var(--size);
+    display: flex; gap: 10px; justify-content: flex-end; align-items: center;
+  }
+  .profile #print,.profile #motion {
+    position: static; border: 1px solid #b5dcff4f; color: #eff7ff;
+    background: #031530a8; backdrop-filter: blur(8px);
+  }
+  .profile #print { height: 35px; padding: 0 13px; border-radius: 20px; font-size: 13px }
+  .profile-controls :is(#print,#motion):hover { background: #153b68; border-color: #91c9ff }
+  .lake-sky {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1;
+    mask-image: linear-gradient(transparent var(--mast-height),#000 calc(var(--mast-height) + 130px));
+    background: radial-gradient(ellipse 38% 560px at 0 14%,var(--haze),transparent),
+                radial-gradient(ellipse 32% 830px at 103% 31%,var(--haze),transparent),
+                radial-gradient(ellipse 37% 810px at -3% 57%,var(--haze),transparent),
+                radial-gradient(ellipse 35% 660px at 101% 78%,var(--haze),transparent);
+  }
+  .lake-sky::before,.beacon-sky::before {
+    content: ""; position: absolute; inset: 0; color: var(--starlight); opacity: .53;
+    background-image: radial-gradient(1px at 24px 29px,currentColor 50%,transparent),
+                      radial-gradient(1.6px at 83px 146px,currentColor 50%,transparent),
+                      radial-gradient(1px at 159px 72px,currentColor 50%,transparent),
+                      radial-gradient(1.2px at 39px 214px,currentColor 50%,transparent);
+    background-size: 107px 139px,231px 249px,283px 202px,181px 311px;
+  }
+  .lake-sky::before { mask-image: linear-gradient(90deg,black,transparent 22%,transparent 78%,black) }
+  .constellation { position: absolute; width: clamp(56px,calc(46vw - 455px),205px); color: var(--starlight); opacity: .54 }
+  .constellation polyline { stroke: currentColor; stroke-width: .85; opacity: .49; fill: none }
+  .constellation use { animation: glow 4s ease-in-out infinite alternate }
+  .constellation use:nth-child(2n) { animation-delay: -3s }
+  .constellation use:nth-child(3n) { animation-delay: -6s }
+  .constellation:nth-of-type(2) { left: 2%; top: calc(var(--mast-height) + 125px) }
+  .constellation:nth-of-type(3) { right: 1.4%; top: 32% }
+  .constellation:nth-of-type(4) { left: 1.5%; top: 55% }
+  .constellation:nth-of-type(5) { right: 1.7%; top: 75% }
+  .lake-sky .shore {
+    position: absolute; bottom: 0; width: 100%; height: var(--shore-height); object-fit: cover;
+    mask-image: linear-gradient(transparent,#000 70%); z-index: -1;
+  }
+  [data-theme=light] .lake-sky::after {
+    content: ""; position: absolute; inset: auto 0 0; height: var(--shore-height); z-index: -2;
+    background: linear-gradient(transparent 52%,#b8dfff 61%,#4d98ee 72%,#0f49a0 84%);
+  }
+  [data-theme=light] .lake-sky .shore { mask-image: linear-gradient(transparent 57%,#0002 63%,#000b 74%,#000 82%) }
+  .profile footer { margin-top: max(112px,9.5vw); border: none; color: #dce9ff; text-shadow: 0 1px 5px #010c22 }
+  [data-theme=light] .profile footer { margin-top: max(112px,11.5vw) }
+  .profile footer a:hover { color: #93ddff }
+  .profile .backtop { border-color: #bddeff61; background: #0316328a }
+}
+@media screen and (min-width: 374px) {
+  .profile .page-lead p span { display: block; text-wrap: balance }
+}
+@media screen and (min-width: 2335px) {
+  .beacon-sky .painting { width: 2335px; mask-image: linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent) }
+}
+@media screen and (max-width: 1100px) {
+  .profile .page-lead p { font-size: 16px; max-width: 60% }
+  .profile .skills { max-width: 60%; gap: 7px }
+  .profile .skills span { font-size: 12px; padding-inline: 8px }
+  .constellation { opacity: .35; width: 5.5vw; margin-inline: -1% }
+}
+@media screen and (max-width: 960px) {
+  .beacon-sky .painting { width: 1260px; height: auto; left: 67%; transform: translateX(-67%); mask-image: linear-gradient(transparent,#000 10%) }
+  .profile .skills { max-width: 360px }
+  .constellation { display: none }
+}
+@media screen and (max-width: 760px) {
+  .profile-mast { min-height: 0; padding: calc(var(--bar) + 27px) 0 clamp(236px,73vw,348px) }
+  .profile .page-lead h1 { font-size: clamp(32px,9vw,43px); margin: 12px 0 }
+  .profile .page-lead h1 small { font-size: .49em; margin-left: 4px }
+  .profile .page-lead p { font-size: 15px; line-height: 1.8; max-width: 100%; text-wrap: pretty }
+  .profile .skills { gap: 7px; margin-top: 16px; max-width: 100% }
+  .profile .skills span { font-size: 12px; padding: 3px 8px }
+  .beacon-sky { background: radial-gradient(ellipse at 83% 63%,#063369,transparent 60%),linear-gradient(#020e2a,#041942) }
+  .beacon-sky .painting {
+    width: clamp(709px,222vw,1050px); height: auto;
+    left: 84%; transform: translateX(-84%); mask-image: linear-gradient(transparent,#000 20%);
+  }
+  .beacon-sky #sky { mask-image: none }
+  .profile .beacon-sky::after { background: linear-gradient(0deg,#061124,transparent 5%) }
+  .profile-controls { inset: calc(var(--bar) + 21px) 0 auto; gap: 7px }
+  .profile #print { height: 32px; font-size: 12px; padding: 0 10px }
+  .lake-sky .shore { object-position: 15% bottom }
+  .profile footer { margin-top: 98px; padding: 24px 0 11px }
+  .lake-sky::before { mask-image: linear-gradient(90deg,black,transparent 7%,transparent 93%,black) }
+}
+@media screen and (max-width: 552px) {
+  .profile .skills { max-width: min(360px,100%) }
+}
 @media print {
+  .lake-sky,.beacon-sky,.profile-controls { display: none }
   @page { size: A4; margin: 8mm }
   :root, :root[data-theme=light] { color-scheme: light; --size: 100%; --fg: #121421; --accent: #174570; --copy: #292e38; --dim:#4e525e; --bg:white; --blue:#164d78; --border:#ddd; --panel-high:#f3f3f3 }
   * { animation: none !important; transition: none !important }
