@@ -178,8 +178,27 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 .entry h3 { font-size: 20px; letter-spacing: -.02em }
 .role { margin: 5px 0; color: var(--blue); font-size: 14px }
 .entry p,.resume li { color: var(--copy); line-height: 1.85 }
+.project { font: 600 16px/1.55 var(--mono); color: var(--accent) }
+.project span { display: flex; gap: 7px; align-items: center; margin-top: 6px; color: var(--dim); font: 400 13px/1.6 -apple-system,"PingFang SC",sans-serif }
+.project span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--tint); margin-left: 4px }
+.study p { margin-top: 10px }
+.related { display: flex; gap: 6px 22px; flex-wrap: wrap; margin-top: 12px }
+.related:empty { display: none }
+.related a { display: flex; align-items: center; gap: 7px; padding: 4px 0; font-size: 14px; color: var(--accent); overflow-wrap: anywhere }
+.related a:hover { text-decoration: underline; text-underline-offset: 4px }
+.related .i-right { transition: transform .25s }
+.related a:hover .i-right { transform: translateX(4px) }
+.community-intro { color: var(--copy); margin-bottom: 6px; text-wrap: balance }
+.contribution .project a { display: inline-flex; gap: 5px; align-items: center }
+.contribution .project a:hover { text-decoration: underline; text-underline-offset: 4px }
+.contribution .i-out { width: 1em; height: 1em; transition: transform .25s }
+.contribution a:hover .i-out { transform: translate(2px,-2px) }
+.contribution p { margin-top: 9px; overflow-wrap: anywhere }
+.contribution .checks { color: var(--dim); font-size: 14px }
 .resume ul { padding: 0; list-style: none }
 .resume li { display: flex; gap: 8px; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--border) }
+.resume li span { text-wrap: balance }
+.resume li small { display: block; font-size: 14px; color: var(--dim); margin-top: 2px }
 .resume li strong { color: var(--accent); white-space: nowrap; font-weight: 550 }
 /* Article */
 .reading { max-width: 770px; margin-top: 54px; overflow-wrap: anywhere }
@@ -331,8 +350,21 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
   .filters button { padding: 6px 11px }
   .page-lead { padding: 41px 0 30px }
   .page-lead p { font-size: 16px }
+  .resume .page-lead br { display: none }
+  .resume .page-lead p { text-wrap: pretty }
   .entry { display: block; padding: 17px 0 }
   .entry h3 { margin-top: 6px; font-size: 18px }
+  .project { display: flex; align-items: center; gap: 14px; font-size: 14px }
+  .contribution .project { flex-wrap: wrap; gap: 3px 12px; font-size: clamp(13px,4vw,14px) }
+  .contribution .project a { padding-block: 6px }
+  .community-intro { margin: 12px 0 2px; font-size: 15px }
+  .model-task p { margin-top: 8px }
+  .project span { margin: 0; font-size: 12px }
+  .study h3 { margin-top: 10px }
+  .study p { margin-top: 8px }
+  .related { gap: 1px 16px; margin-top: 8px }
+  .related a { padding-block: 8px }
+  .resume li small { font-size: 13px }
   .resume section { margin-top: 29px }
   .resume h2 { margin-bottom: 5px; font-size: 22px }
   .resume li,.entry p { font-size: 15px }
@@ -361,6 +393,11 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
   .badge { left: 12px; top: 12px }
   .intro p { font-size: clamp(13px,3.6vw,16px) }
 }
+@media (max-width: 420px) {
+  .prose table { font-size: 13px; letter-spacing: 0; font-variant-numeric: tabular-nums }
+  .prose th,.prose td { padding: 7px 5px; text-wrap: balance }
+  .prose th { word-break: keep-all; overflow-wrap: break-word }
+}
 @media (max-width: 374px) {
   .bar .brand { font-size: 18px }
   .bar .brand img { width: 29px }
@@ -381,22 +418,39 @@ html[data-motion=off] { scroll-behavior: auto }
   html:not([data-motion=on]) *,html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after { transition-duration: 0s !important; animation: none !important }
 }
 @media print {
-  @page { size: A4; margin: 12mm }
+  @page { size: A4; margin: 8mm }
   :root, :root[data-theme=light] { color-scheme: light; --size: 100%; --fg: #121421; --accent: #174570; --copy: #292e38; --dim:#4e525e; --bg:white; --blue:#164d78; --border:#ddd; --panel-high:#f3f3f3 }
   * { animation: none !important; transition: none !important }
   body,.inner { display: block; background: white; font-size: 10pt }
-  .bar,footer,#print,.comments,.subtle,.also,#progress,.eyebrow,.wide { display: none }
-  .entry { padding: 6pt 0; grid-template-columns: 112pt 1fr; break-inside: avoid }
-  .resume h2 { font-size: 14pt; margin-bottom: 2pt }
-  .resume section { margin-top: 10pt }
-  .resume h1 { font-size: 22pt; margin: 0 }
-  .resume h3 { font-size: 11pt }
-  .resume li,.entry p,.entry time,.role,.resume p { font-size: 9.5pt; line-height: 1.5 }
-  .resume li { padding: 4pt 0 }
-  .skills { margin-top: 5pt }
+  .skip,.bar,footer,#print,.comments,.subtle,.also,#progress,.eyebrow,.wide,.related { display: none }
+  .resume .page-lead br { display: none }
+  .resume p { letter-spacing: -.01em }
+  .entry { display: grid; grid-template-columns: 98pt 1fr; gap: 6px; padding: 1.8pt 0; break-inside: avoid }
+  .entry > div { line-height: 1.32 }
+  .entry time { padding-top: 0 }
+  .project { display: block; font-size: 10pt }
+  .project span { font-size: 9pt; margin-top: 0 }
+  .study p,.contribution p { margin: 0 }
+  .resume .entry h3:has(+ .role),.role { display: inline; line-height: 1.28 }
+  .role { margin-left: 6pt }
+  .community-intro { margin: 0 }
+  .contribution .i-out,.model-task .project span { display: none }
+  .contribution .project { font-size: 9pt }
+  .contribution .project span { font-size: 8.5pt; white-space: nowrap }
+  .contribution .project a { padding: 0 }
+  .contribution .checks { font-size: 8.5pt; color: var(--copy) }
+  .model-task p { margin: 0 }
+  .resume h2 { font-size: 11.5pt; line-height: 1.3; margin-bottom: 1pt; break-after: avoid }
+  .resume h2 .icon { width: 13pt; height: 13pt }
+  .resume section { margin-top: 4.5pt }
+  .resume h1 { font-size: 20pt; margin: 0 }
+  .resume h3 { font-size: 10pt; line-height: 1.3; margin-top: 0 }
+  .resume li,.entry p,.entry time,.role,.resume p { font-size: 9pt; line-height: 1.3 }
+  .resume li { padding: 1pt 0; break-inside: avoid }
+  .resume li small { display: inline; margin-left: 8pt; font-size: 8.5pt }
+  .skills { margin-top: 2pt }
   .skills span { font-size: 9pt; padding: 1pt 4pt }
-  .role { margin: 2pt 0 }
-  .page-lead { padding: 0 0 6pt }
+  .page-lead { padding: 0 0 3pt }
 }
 
 .archive { max-width: 1000px }

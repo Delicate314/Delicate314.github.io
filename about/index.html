@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#061124">
   <title>关于我 · Delicate314</title>
-  <meta name="description" content="西安交通大学软件工程硕士研究生，昇腾社区开发者。关注线性注意力、算子优化和大模型推理。">
+  <meta name="description" content="西安交通大学软件工程硕士生，昇腾社区开发者。我做 AI 基础设施（AI Infra）研究，关注大模型推理加速和算子优化。">
   <meta property="og:title" content="关于我 · Delicate314">
-  <meta property="og:description" content="西安交通大学软件工程硕士研究生，昇腾社区开发者。关注线性注意力、算子优化和大模型推理。">
+  <meta property="og:description" content="西安交通大学软件工程硕士生，昇腾社区开发者。我做 AI 基础设施（AI Infra）研究，关注大模型推理加速和算子优化。">
   <meta property="og:url" content="https://delicate314.github.io/about/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://delicate314.github.io/assets/night.webp">
@@ -17,8 +17,8 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=3edb26487c">
-  <script src="/assets/site.js?v=3edb26487c" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=71c46d2b08">
+  <script src="/assets/site.js?v=71c46d2b08" defer></script>
 </head>
 <body class="inner">
   
@@ -40,10 +40,75 @@
       <div class="page-lead">
         <div class="eyebrow"><svg class="icon i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2.5C4.5 12 19.5 12 19.5 18.5V21"/></svg> ABOUT ME</div>
         <h1>张辰菁 <small>Chenjing Zhang</small></h1>
-        <p>西安交通大学软件工程硕士研究生，昇腾社区开发者。关注线性注意力、算子优化和大模型推理。</p>
+        <p>西安交通大学软件工程硕士生，昇腾社区开发者。<br>我做 AI 基础设施（AI Infra）研究，关注大模型推理加速和算子优化。</p>
         <div class="skills"><span>C++</span><span>Python</span><span>Triton-Ascend</span><span>Ascend C</span><span>CATLASS</span><span>vLLM-Ascend</span></div>
         <button id="print" class="subtle"><svg class="icon i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm11-3h1"/></svg> 打印简历</button>
       </div>
+      <section id="research"><h2><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>近期研究</h2>
+          <div class="entry study" id="ascendla-mk">
+            <div class="project">AscendLA-MK<span>进行中</span></div>
+            <div>
+              <h3>把 GDN 的两次启动合成一次，会更快吗？</h3>
+              <p>我用 Triton-Ascend 为线性注意力 Gated DeltaNet（GDN）写了一个大内核（Megakernel），把两次投影之间的计算合起来，接入 vLLM-Ascend。</p>
+              <p>在昇腾 910B3 的一组连续测试中，短输入时一次启动更快，长输入时两次更快。我根据分块数和能并行推进的递推链数选方案，再测首个 Token 能早多久到达。</p>
+              <div class="related"><a href="/posts/gdn-sync/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>GDN 算子里，谁在等谁？</a></div>
+            </div>
+          </div>
+          <div class="entry study" id="ascendla-rsi">
+            <div class="project">AscendLA-RSI<span>进行中</span></div>
+            <div>
+              <h3>怎样让程序自己选出更快的推理方案？</h3>
+              <p>从一次融合到整张计算图，我用编译约束和实测反馈来选择算子融合方式、数据布局和卡间通信策略。写单个算子时，我也让大模型根据这些反馈逐轮改进 Triton 内核。</p>
+              <p>我在 Qwen、Mixtral 和 Phi 上测试了 7 种推理配置。一次双卡压测中，调高每批 Token 上限带来的吞吐量增长，超过了固定上限时的调优收益。</p>
+              <div class="related"><a href="/posts/inference-timing/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>推理快了多少？先看怎么计时</a></div>
+            </div>
+          </div></section>
+      
+      <section id="contributions" aria-labelledby="contributions-title">
+        <h2 id="contributions-title"><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>开源贡献</h2>
+        <p class="community-intro">这里选了 3 项 CANN 算子任务和 2 项 Model-Agent 任务，均已通过昇腾社区验收。</p>
+        
+      <div class="entry contribution">
+        <div class="project">
+          <a href="https://gitcode.com/cann/ops-sparse/merge_requests/802" target="_blank" rel="noopener noreferrer"
+             aria-label="在 GitCode 查看 CANN ops-sparse #802 的合入记录（新窗口）">ops-sparse #802 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <span>2026.12.14 合入主仓</span>
+        </div>
+        <div>
+          <h3>稀疏乘积归约与反向求导</h3>
+          <p>我在昇腾 950PR 上实现了 aclSparseScatterReduce_prod 及其一阶反向。用前缀积和后缀积算出其余元素的乘积，即使输入含零，也能直接求梯度。</p>
+          <p class="checks">前向支持 9 种数据类型，反向支持 4 种浮点类型。原生接口和 Torch 接口各通过 1000 组精度测试。</p>
+        </div>
+      </div>
+      <div class="entry contribution">
+        <div class="project">
+          <a href="https://gitcode.com/cann/ops-blas/merge_requests/1482" target="_blank" rel="noopener noreferrer"
+             aria-label="在 GitCode 查看 CANN ops-blas #1482 的合入记录（新窗口）">ops-blas #1482 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <span>2026.12.01 合入主仓</span>
+        </div>
+        <div>
+          <h3>批量矩阵乘法的实现与调优</h3>
+          <p>我在 Atlas A2/A3 上实现了 aclblasSgemmBatched（FP32）和 aclblasHgemmBatched（FP16）。根据矩阵形状、对齐和并行度选择计算路径，复用 L1 数据，必要时沿 K 维拆分计算（Split-K）。</p>
+          <p class="checks">这项任务的 1000 组精度用例和 200 组性能用例均达到验收要求。</p>
+        </div>
+      </div>
+      <div class="entry contribution">
+        <div class="project">
+          <a href="https://gitcode.com/cann/catlass/merge_requests/1009" target="_blank" rel="noopener noreferrer"
+             aria-label="在 GitCode 查看 CANN CATLASS #1009 的合入记录（新窗口）">CATLASS #1009 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <span>2026.09.20 合入主仓</span>
+        </div>
+        <div>
+          <h3>按索引选行的矩阵乘法</h3>
+          <p>我为昇腾 950 实现了 MatmulGatherScatter。一个内核就能按索引选行、做矩阵乘法，再把结果写回输出矩阵的对应行。其余行保持为零。</p>
+          <p class="checks">全局内存中无需为选出的行和乘法结果分配中间张量。随代码一并提交了运行样例和自动化测试。</p>
+        </div>
+      </div>
+        <div class="entry model-task">
+          <div class="project">Model-Agent<span>通过社区验收</span></div>
+          <p>完成赛道一的模型适配，以及赛道二在 800I 上的 YOLOv10 性能调优。</p>
+        </div>
+      </section>
       <section><h2><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>教育经历</h2>
           <div class="entry">
             <time>2025 — 至今</time>
@@ -60,11 +125,7 @@
           <div class="entry">
             <time>2026.07 — 至今</time>
             <div><h3>中科加禾（北京）科技有限公司</h3><div class="role">算子优化实习生</div><p>用 Triton 在昇腾 NPU 和海光 DCU 上优化推理算子，涉及稀疏注意力索引、TopK、状态压缩和分页索引打分。</p></div>
-          </div></section><section><h2><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>研究与项目</h2>
-          <div class="entry">
-            <time>2026.11 — 至今</time>
-            <div><h3>Gated DeltaNet Megakernel</h3><div class="role">昇腾 910B3 · vLLM-Ascend</div><p>为 GDN 的预填充阶段开发融合算子，通过块级通知减少等待。把实现接入 vLLM-Ascend，验证长序列下的状态误差和首 Token 时延。</p></div>
-          </div>
+          </div></section><section><h2><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>其他项目</h2>
           <div class="entry">
             <time>2026.11 — 2026.12</time>
             <div><h3>线性注意力前反向融合</h3><div class="role">昇腾 910B3 / 950PR · Triton-Ascend</div><p>实现 KDA 和 GDN 的前向与反向计算，支持定长和变长序列，在 950PR 上协同调度矩阵与向量计算单元。</p></div>
@@ -73,7 +134,7 @@
             <time>2026.11 — 2026.12</time>
             <div><h3>多模态模型推理优化</h3><div class="role">昇腾 910C · Ascend C / CATLASS</div><p>优化 JEV-35B-A3B 的视觉注意力和请求调度、LingBot-Video 的专家路由，以及 MiniMax-H3-Image 的图像解码与显存复用。</p></div>
           </div></section>
-      <section><h2><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>竞赛与荣誉</h2><ul><li><span>九坤大模型性能优化挑战赛</span><strong>决赛第四名</strong></li><li><span>昇腾 AI 创新大赛算子挑战赛第二届年度冠军赛 · 挑战性能命题</span><strong>银奖</strong></li><li><span>第二届石油和化工行业人工智能创新大赛 · 算子赛道</span><strong>一等奖</strong></li><li><span>鲲鹏创新大赛高性能计算全球挑战赛 S1</span><strong>铜奖</strong></li></ul></section>
+      <section id="awards"><h2><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>竞赛与荣誉</h2><ul><li><span>昇腾 Jev 开源决策模型适配与调优大赛<small>性能调优赛道 · JEV-35B-A3B</small></span><strong>一等奖</strong></li><li><span>昇腾模型推理性能优化大赛<small>长上下文多轮会话专题 · Qwen3.6-35B-A3B-w8a8</small></span><strong>亚军</strong></li><li><span>昇腾 Model-Agent 模型适配大赛<small>800I 模型调优赛道 · YOLOv10 组性能第 2 名</small></span><strong>二等奖</strong></li><li><span>九坤大模型性能优化挑战赛</span><strong>决赛第四名</strong></li><li><span>昇腾 AI 创新大赛算子挑战赛第二届年度冠军赛<small>挑战性能命题</small></span><strong>银奖</strong></li><li><span>第二届石油和化工行业人工智能创新大赛<small>算子赛道</small></span><strong>一等奖</strong></li><li><span>鲲鹏创新大赛高性能计算全球挑战赛 S1</span><strong>铜奖</strong></li></ul></section>
     </article></main>
   <footer class="wrap">
     <div>© 2026 Delicate314</div>
