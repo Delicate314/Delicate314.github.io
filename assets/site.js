@@ -85,17 +85,59 @@
       $("a",list)?.click();
     }
   };
-  dialog.onclick = e => {
-    const rect = dialog.getBoundingClientRect();
-    if (e.target === dialog && (e.clientX < rect.left || e.clientX > rect.right ||
-         e.clientY < rect.top || e.clientY > rect.bottom)) dialog.close();
-  };
+  const rss = $("#rss-panel");
+  if (rss && typeof rss.showModal === "function") {
+    const address = $("#rss-address"), copy = $("#rss-copy"), feedback = $("#rss-feedback");
+    let resetTimer, copyVersion = 0;
+    function resetCopy() {
+      copyVersion++;
+      clearTimeout(resetTimer);
+      copy.classList.remove("copied");
+      $("span",copy).textContent = "复制地址";
+      feedback.textContent = "";
+    }
+    // Keep the feed URL available to readers and the browser's Copy Link command.
+    $("#rss-open").onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      resetCopy();
+      rss.showModal();
+      rss.scrollTop = 0;
+    };
+    $("#rss-close").onclick = () => rss.close();
+    address.onclick = () => address.select();
+    copy.onclick = async () => {
+      resetCopy();
+      const attempt = copyVersion;
+      try {
+        await navigator.clipboard.writeText(address.value);
+      } catch {
+        if (!rss.open || attempt !== copyVersion) return;
+        address.focus();
+        address.select();
+        feedback.textContent = "浏览器未能自动复制。请手动复制上方选中的地址。";
+        return;
+      }
+      if (!rss.open || attempt !== copyVersion) return;
+      copy.classList.add("copied");
+      $("span",copy).textContent = "已复制";
+      resetTimer = setTimeout(resetCopy,2400);
+    };
+  }
+  for (const modal of $$("dialog")) {
+    modal.onclick = e => {
+      if (e.target !== modal) return;
+      const rect = modal.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right ||
+          e.clientY < rect.top || e.clientY > rect.bottom) modal.close();
+    };
+  }
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && nav.classList.contains("open")) {
       toggleNav(false);
       menu.focus();
     }
-    if (e.isComposing || e.target.matches("input,textarea,[contenteditable]")) return;
+    if (rss?.open || e.isComposing || e.target.matches("input,textarea,[contenteditable]")) return;
     if ((e.key === "/" && !e.metaKey && !e.ctrlKey) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
       e.preventDefault();
       openSearch();
