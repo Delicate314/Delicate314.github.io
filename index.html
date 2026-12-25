@@ -10,15 +10,15 @@
   <meta property="og:description" content="西安交通大学软件工程硕士生，昇腾社区开发者。我做 AI 基础设施（AI Infra）研究，关注大模型推理加速和算子优化。 技术博客与生活日志。">
   <meta property="og:url" content="https://delicate314.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://delicate314.github.io/assets/night.webp">
+  <meta property="og:image" content="https://delicate314.github.io/assets/sakura-breeze.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://delicate314.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="/assets/night.webp">
+  <link rel="preload" as="image" href="/assets/sakura-breeze.webp" fetchpriority="high">
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=05fd8ba15b">
-  <script src="/assets/site.js?v=05fd8ba15b" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=357a2dac7d">
+  <script src="/assets/site.js?v=357a2dac7d" defer></script>
 </head>
 <body class="home">
   
@@ -36,11 +36,11 @@
       </div>
     </header>
   <main id="main">
-    <section class="hero">
-      <div class="sky" role="img" aria-label="蓝色星空下，一个人和一只英国短毛蓝猫坐在山坡上，远处的灯光映在湖面。"><div class="painting"><canvas id="sky"></canvas></div></div>
+    <section class="hero" aria-label="博客封面">
+      <div class="sky"><img class="wallpaper" data-name="樱风入耳" data-key="sakura-breeze" src="/assets/sakura-breeze.webp" width="1672" height="941" alt="初音未来在海边扶着耳机，暮色中的樱花和蓝猫。" fetchpriority="high"><img class="wallpaper" data-name="雨夜和弦" data-key="rain-guitar" src="/assets/rain-guitar.webp" width="1672" height="941" alt="初音未来闭着眼弹电吉他，窗外的夜雨映出城市的灯光。" loading="lazy" hidden><img class="wallpaper" data-name="蓝调快门" data-key="shutter-blue" src="/assets/shutter-blue.webp" width="1672" height="941" alt="初音未来举起相机取景，身后是蓝调时刻的城市与电车。" loading="lazy" hidden><canvas id="sky" data-scene="sakura-breeze" aria-hidden="true"></canvas></div>
       <div class="wrap hero-content">
         <div class="intro">
-          <div class="eyebrow"><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg> HELLO, WORLD!</div>
+          <div class="eyebrow"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg> HELLO, WORLD!</div>
           <h1>你好，我是<span>张辰菁</span><b aria-hidden="true"></b></h1>
           <p>西安交通大学软件工程硕士生，昇腾社区开发者。<br>写推理加速和算子优化，也记些代码之外的事。</p>
           <div class="hero-actions">
@@ -48,8 +48,22 @@
             <a class="btn ghost" href="/about/"><svg class="icon i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2.5C4.5 12 19.5 12 19.5 18.5V21"/></svg> 关于我</a>
           </div>
         </div>
-        <button id="motion" class="icon-btn" aria-label="暂停动效" title="暂停动效"><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 5.8v12.4m8-12.4v12.4" stroke-width="3.2"/></svg><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button>
       </div>
+      <div class="cover-tools" role="group" aria-label="选择封面" hidden>
+        <div class="thumbnails"><button class="mini" aria-label="樱风入耳" aria-pressed="true" title="樱风入耳"><img src="/assets/sakura-breeze-mini.webp" width="240" height="135" alt=""></button><button class="mini" aria-label="雨夜和弦" aria-pressed="false" title="雨夜和弦"><img src="/assets/rain-guitar-mini.webp" width="240" height="135" alt=""></button><button class="mini" aria-label="蓝调快门" aria-pressed="false" title="蓝调快门"><img src="/assets/shutter-blue-mini.webp" width="240" height="135" alt=""></button></div>
+        <div class="scene-label">
+          <span id="scene-name" aria-live="polite">樱风入耳</span>
+          <button id="motion" title="暂停动效" aria-label="暂停动效"><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 5.8v12.4m8-12.4v12.4" stroke-width="3.2"/></svg><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button>
+          <button id="view-art" title="查看完整插画" aria-label="查看完整插画" aria-haspopup="dialog"><svg class="icon i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+        </div>
+      </div>
+      <dialog id="gallery-view" aria-label="封面原图">
+        <button class="icon-btn" aria-label="关闭插画" id="close-art"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        <div class="switcher">
+          <button data-step="-1" aria-label="上一张封面"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <button data-step="1" aria-label="下一张封面"><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </dialog>
     </section>
     <section id="posts" class="wrap latest" aria-labelledby="post-title">
       <div class="section-head">

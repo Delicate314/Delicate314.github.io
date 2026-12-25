@@ -137,7 +137,7 @@
       toggleNav(false);
       menu.focus();
     }
-    if (rss?.open || e.isComposing || e.target.matches("input,textarea,[contenteditable]")) return;
+    if (rss?.open || $("#gallery-view[open]") || e.isComposing || e.target.matches("input,textarea,[contenteditable]")) return;
     if ((e.key === "/" && !e.metaKey && !e.ctrlKey) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
       e.preventDefault();
       openSearch();
@@ -187,9 +187,77 @@
     };
   }
 
-  // Keep particles anchored to the painting, including its mobile crop.
-  if (!$("#sky")) return;
-  const canvas = $("#sky"), ctx = canvas.getContext("2d");
+  const canvas = $("#sky");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  // Still wallpapers change only on request. Load the other illustrations on demand.
+  const gallery = $("#gallery-view");
+  if (gallery) {
+    const hero = $(".hero"), pictures = $$(".wallpaper"), tools = $(".cover-tools");
+    const title = $("#scene-name"), thumbs = $(".thumbnails", tools);
+    const full = new Image();
+    gallery.prepend(full);
+    let current = 0, pending = 0, request = 0;
+    function view() {
+      full.src = pictures[current].src;
+      full.alt = pictures[current].alt;
+    }
+    async function choose(index) {
+      const id = ++request;
+      pending = index;
+      const next = pictures[pending];
+      next.loading = "eager";
+      if (next.complete && !next.naturalWidth) next.src = next.getAttribute("src");
+      try { await next.decode(); } catch {
+        if (id === request) {
+          pending = current;
+          title.textContent = "加载失败，请重试";
+        }
+        return;
+      }
+      if (id !== request) return;
+      pictures[current].hidden = true;
+      next.hidden = false;
+      current = pending;
+      title.textContent = next.dataset.name;
+      select(thumbs,thumbs.children[current]);
+      canvas.dataset.scene = next.dataset.key;
+      if (ctx) {
+        fitArt();
+        ctx.clearRect(0,0,hero.clientWidth,hero.clientHeight);
+      }
+      if (gallery.open) view();
+    }
+    const change = step => choose((pending + step + pictures.length) % pictures.length);
+    $$(".mini",thumbs).forEach((button,index) => { button.onclick = () => choose(index); });
+    for (const btn of $$("[data-step]",hero)) btn.onclick = () => change(+btn.dataset.step);
+    document.addEventListener("keydown", e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (e.altKey || e.metaKey || e.ctrlKey || e.isComposing || e.repeat ||
+          dialog.open || rss?.open || nav.classList.contains("open") ||
+          (!gallery.open && hero.getBoundingClientRect().bottom < innerHeight*.45)) return;
+      e.preventDefault();
+      change(e.key === "ArrowRight" ? 1 : -1);
+      if (thumbs.contains(document.activeElement)) thumbs.children[pending].focus({preventScroll:true});
+    });
+    let origin;
+    hero.addEventListener("touchstart", e => {
+      origin = e.touches.length === 1 && !e.target.closest("a, button") ? e.touches[0] : null;
+    },{passive:true});
+    hero.addEventListener("touchend", e => {
+      if (!origin) return;
+      const dx = e.changedTouches[0].clientX-origin.clientX;
+      const dy = e.changedTouches[0].clientY-origin.clientY;
+      origin = null;
+      if (Math.abs(dx) > Math.max(50,Math.abs(dy)*2)) change(dx < 0 ? 1 : -1);
+    },{passive:true});
+    $("#view-art").onclick = () => { view(); gallery.showModal(); };
+    $("#close-art").onclick = () => gallery.close();
+    tools.hidden = false;
+  }
+
+  // The sky is an independent layer. No transforms are applied to the stills.
   const motion = $("#motion"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const paint = canvas.parentElement, beacon = canvas.dataset.scene === "beacon";
   let raf = 0, visible = true, last = 0, elapsed = 0, width, height;
@@ -198,22 +266,39 @@
   let seed = 314;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const make = (n,fn) => Array.from({length:n},(_,i) => fn(i));
-  const stars = make(104, () => [random(),random()*(beacon ? .26 : .36),random()*6.28,random()*2+1]);
-  const fireflies = beacon
-    ? make(19, i => [(i%2 ? .46 : .76)+random()*.17,.82+random()*.11,random()*6.28,1+random()*1.5])
-    : make(28, () => [.64+random()*.35,.77+random()*.15,random()*6.28,1+random()*1.6]);
-  const ripples = beacon ? make(50, i => {
+  const stars = make(beacon ? 104 : 0, () => [random(),random()*.26,random()*6.28,random()*2+1]);
+  const fireflies = make(beacon ? 19 : 0, i => [(i%2 ? .46 : .76)+random()*.17,.82+random()*.11,random()*6.28,1+random()*1.5]);
+  const ripples = make(beacon ? 50 : 0, i => {
     if (i%2) return [.773+random()*.04,.655+random()*.18,random()*6.28,random()*8+2];
     return [.45+random()*.18,.66+random()*.085,random()*6.28,random()*10+2];
-  }) : make(70, () => {
-    const y = .676+random()*.15;
-    return [.502+random()*(.192-(y-.676)*.54),y,random()*6.28,random()*12+3];
   });
+  const specks = make(beacon ? 0 : 126, () => [random(),random(),random()*6.28,random()]);
+  const pointer = {x: 0, y: 0, targetX: 0, targetY: 0};
+  if (gallery) $(".hero").addEventListener("pointermove", e => {
+    pointer.targetX = e.clientX/innerWidth - .5;
+    pointer.targetY = e.clientY/innerHeight - .5;
+  },{passive:true});
 
+  // Map the sea and skylight to the actual crop used by object-fit: cover.
+  const art = {};
+  function fitArt() {
+    const image = $(".wallpaper:not([hidden])");
+    if (!image) return;
+    const w = image.naturalWidth || Number(image.getAttribute("width"));
+    const h = image.naturalHeight || Number(image.getAttribute("height"));
+    const scale = Math.max(image.clientWidth/w,image.clientHeight/h);
+    const [x,y] = getComputedStyle(image).objectPosition.split(" ").map(parseFloat);
+    art.w = w*scale;
+    art.h = h*scale;
+    art.left = (image.clientWidth-art.w)*x/100;
+    art.top = (image.clientHeight-art.h)*y/100;
+    art.portrait = image.clientHeight < height;
+  }
   function size() {
     width = paint.clientWidth;
     height = paint.clientHeight;
-    const dpr = Math.min(devicePixelRatio, 2);
+    if (gallery) fitArt();
+    const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(3600000 / Math.max(1,width*height)));
     canvas.width = Math.round(width*dpr);
     canvas.height = Math.round(height*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -236,6 +321,80 @@
     ctx.restore();
   }
 
+  function sunlight(t) {
+    ctx.fillStyle = "#fff3bf";
+    const sun = art.left + art.w*.513;
+    for (let i = 0; i < 36; i++) {
+      const [u,v,phase,d] = specks[i];
+      const glint = Math.max(0,Math.sin(t*(1.8+1.4*d)+phase));
+      const x = sun + art.w*((u-.5)*.029+.002*Math.sin(t+phase));
+      const y = art.top + art.h*(.628 + v*.051);
+      ctx.globalAlpha = glint*glint*.86;
+      ctx.fillRect(x,y,art.w*.008*glint,1.4);
+    }
+  }
+  function weather(t) {
+    const key = canvas.dataset.scene;
+    const isRain = key === "rain-guitar", isCity = key === "shutter-blue";
+    const count = (isRain ? 126 : isCity ? 48 : 42) * Math.min(1,.45+width/1700);
+    const wrap = (value,period) => ((value % period)+period) % period;
+    ctx.save();
+    pointer.x += .08*(pointer.targetX-pointer.x);
+    pointer.y += .08*(pointer.targetY-pointer.y);
+    if (!isRain && !isCity) sunlight(t);
+    // On the wide cover the rain follows the diagonal of the skylight.
+    if (isRain) {
+      ctx.beginPath();
+      if (art.portrait) {
+        ctx.moveTo(0,0); ctx.lineTo(.4*width,0); ctx.lineTo(0,.39*height);
+      } else {
+        ctx.moveTo(0,0); ctx.lineTo(art.left+.61*art.w,0);
+        ctx.lineTo(art.left+.505*art.w,art.top+.34*art.h); ctx.lineTo(0,art.top+.406*art.h);
+      }
+      ctx.clip();
+      ctx.lineWidth = 1.05;
+      ctx.strokeStyle = "#a4daff";
+    }
+    for (let i=0; i<count; i++) {
+      const [u,v,phase,d] = specks[i];
+      if (isRain) {
+        const y = wrap(v*height+t*(100+d*210),height*.46)-20;
+        const x = u*width*(art.portrait ? .47 : .6)-y*.14;
+        ctx.globalAlpha = .18+.36*d;
+        ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-1.9*d,y+13*d); ctx.stroke();
+      } else if (isCity) {
+        const glow = .5+.5*Math.sin(phase+t*(.54+d));
+        ctx.globalAlpha = .61*glow*glow;
+        ctx.fillStyle = i%3 ? "#76eeff" : "#ffbeaf";
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        const x = (art.portrait && i%2 ? 1-u*.15 : u*.4)*width;
+        const y = art.portrait ? (.4+.18*v)*height : art.top + (.565+.25*v)*art.h;
+        ctx.arc(x+Math.sin(t*.28+phase)*4,y,1+d*d*4,0,Math.PI*2);
+        ctx.fill();
+      } else {
+        const y = wrap(v*height+t*(15+d*18)+pointer.y*d*18,height+48)-24;
+        const x = wrap(u*width-t*(14+d*9)+23*Math.sin(t*.65+phase)+pointer.x*d*35,width+54)-27;
+        const fade = art.portrait ? 1 : Math.min(1,Math.max(0,(Math.abs(x/width-.766)-.175)*12));
+        if (!fade) continue;
+        const r = (3.6+d*d*9)*(width < 550 ? .76 : 1);
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate(Math.sin(t*.82+phase)*.93-.5);
+        ctx.scale(r,r*(.21+.78*Math.abs(Math.sin(phase+t*.85))));
+        ctx.globalAlpha = (.35+.6*d)*fade;
+        ctx.fillStyle = i%3 ? "#ffcadb" : "#fff3ee";
+        ctx.beginPath();
+        ctx.moveTo(-1,0); ctx.bezierCurveTo(-.25,-.85,.88,-.7,1,-.16);
+        ctx.lineTo(.74,0); ctx.lineTo(.98,.19); ctx.quadraticCurveTo(.4,1,-1,0);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
   function frame(ts) {
     raf = requestAnimationFrame(frame);
     if (ts - last < 32) return;
@@ -243,7 +402,11 @@
     last = ts;
     const t = elapsed / 1000;
     ctx.clearRect(0,0,width,height);
-    if (beacon) lighthouse(t);
+    if (!beacon) {
+      weather(t);
+      return;
+    }
+    lighthouse(t);
     ctx.fillStyle = "#fff5eb";
     for (const [x,y,p,s] of stars) {
       const k = (1+Math.sin(t*s*.78+p))*.5;
@@ -259,7 +422,7 @@
     const flight = (t+1.1)%9.3;
     if (flight < 1.75) {
       const i = flight/1.75;
-      const x = ((beacon ? .725 : .65)-i*.19)*width,y = (.065+i*.28)*height;
+      const x = (.725-i*.19)*width,y = (.065+i*.28)*height;
       ctx.globalAlpha = Math.sin(i*Math.PI)*.94;
       const light = ctx.createLinearGradient(x,y,x+width*.075,y-height*.11);
       light.addColorStop(0,"#ffede2");
@@ -270,7 +433,7 @@
     }
     for (const [x,y,p,s] of ripples) {
       const k = Math.max(0,Math.cos(t*(1+s*.06)+p));
-      ctx.fillStyle = beacon && x>.75 ? "#ffe1a1" : "#bef3ff";
+      ctx.fillStyle = x>.75 ? "#ffe1a1" : "#bef3ff";
       ctx.globalAlpha = k*k*.6;
       ctx.fillRect(x*width+Math.sin(p+t)*5,y*height,s*k,1.2);
     }
@@ -288,7 +451,7 @@
     cancelAnimationFrame(raf);
     root.dataset.motion = active ? "on" : "off";
     motion.setAttribute("aria-label", motion.title = active ? "暂停动效" : "开启动效");
-    if (active && visible && !document.hidden) {
+    if (active && visible && !document.hidden && !gallery?.open) {
       last = performance.now();
       raf = requestAnimationFrame(frame);
     }
@@ -298,6 +461,8 @@
   try { override = !!localStorage.getItem("314-motion"); } catch {}
   reduced.addEventListener("change", () => { if (!override) { active = !reduced.matches; sync(); } });
   document.addEventListener("visibilitychange",sync);
+  gallery?.addEventListener("toggle",sync);
+  gallery?.addEventListener("close",sync);
   motion.onclick = () => {
     override = true;
     active = !active;
