@@ -820,3 +820,75 @@ html[data-motion=off] { scroll-behavior: auto }
 .prose img { margin: 1.6em auto; border-radius: 12px }
 .formula.display { display: block; max-width: 100%; overflow: auto }
 .tex-error { color: #d96974; font-family: monospace }
+
+/* Local original-art comparison. */
+#gallery-view #sky { pointer-events:none; position:absolute; inset:0 }
+#gallery-view #art-motion { background:#041738a8 }
+#gallery-view #art-motion:hover { background:#1e456e }
+.wallpaper[data-key=miku-bay] { object-position:68% 14% }
+.sky:has(#sky[data-scene=sakura-breeze]) #sky,
+.sky:has(#sky[data-scene=miku-bay]) #sky { z-index:1 }
+.hero .cover-tools { gap:9px; padding:9px 10px }
+.hero .mini { width:60px; height:41px; border-radius:8px }
+@media (max-width:1080px) {
+  .hero .mini { width:52px; height:35px }
+}
+@media (max-width:760px),(max-aspect-ratio:1/1) {
+  .hero .sky .wallpaper[data-key=miku-bay] { object-position:78% top }
+  .hero .cover-tools { padding:8px; gap:9px }
+  .hero .thumbnails { gap:9px }
+  .hero .mini { width:clamp(40px,13vw,63px); height:clamp(30px,9vw,42px); border-radius:6px }
+  .hero .scene-label { gap:1px; padding-left:5px }
+  .hero .sky #sky[data-scene=sakura-breeze],
+  .hero .sky #sky[data-scene=miku-bay] { mask-image:linear-gradient(#000 48%,transparent 78%) }
+}
+@media (max-aspect-ratio: 4/5) {
+  .hero .sky .wallpaper[data-key=sakura-breeze],
+  .hero .sky .wallpaper[data-key=miku-bay] {
+    height:min(74%,128vw); object-position:72% top;
+    mask-image:linear-gradient(#000 83%,transparent 100%);
+  }
+}
+@media (max-width:370px) {
+  .hero .mini { width:12vw; height:8.6vw }
+  .hero .thumbnails { gap:7px }
+  .hero .cover-tools { gap:7px; padding:7px }
+}
+@media (max-height:555px) and (min-aspect-ratio:7/5) {
+  .hero .cover-tools { bottom:9px; padding:6px 8px }
+  .hero .mini { width:44px; height:29px }
+}
+
+/* The portrait shares the intrinsic crop of its cover on every screen. */
+.sakura-live { position:absolute; inset:0; pointer-events:none; display:block }
+#gallery-view .sakura-live { position:absolute; inset:0 }
+/* Use exactly one copy of the cover where the phone layout fades to blue. */
+.wallpaper:has(+ .sakura-live:not([hidden])), #gallery-view img:has(+ .sakura-live:not([hidden])) { opacity:0 }
+
+/* Keep the resting place clear at desktop and tablet cover ratios. */
+.hero .cover-tools:is([data-placement=fit],[data-placement=small]) {
+  gap:8px; padding:8px 9px;
+  width:clamp(276px,calc(var(--cat-edge) - var(--inset)),466px);
+  left:clamp(12px,calc(var(--cat-edge) - 276px),var(--inset));
+}
+.hero .cover-tools[data-placement=small] { max-width:368px }
+.hero .cover-tools:is([data-placement=small],[data-placement=below]) #scene-name { display:none }
+.hero .cover-tools:is([data-placement=fit],[data-placement=small]) .scene-label { flex:none }
+.hero .cover-tools:is([data-placement=fit],[data-placement=small]) .thumbnails {
+  flex:1; min-width:0; gap:8px;
+}
+.hero .cover-tools:is([data-placement=fit],[data-placement=small]) .mini {
+  flex:1; min-width:0; height:auto; min-height:30px; aspect-ratio:60/41;
+}
+.hero .cover-tools[data-placement=below] { bottom:7px; padding:6px 8px; border-radius:12px }
+.hero .cover-tools[data-placement=below] .mini { width:43px;height:30px }
+.hero .cover-tools[data-placement=below] :is(#view-art,#motion) { height:30px }
+@media (min-aspect-ratio:3/2) {
+  #gallery-view:has(#sky[data-scene=sakura-breeze]) .switcher { bottom:max(7px,env(safe-area-inset-bottom)) }
+}
+@media (max-aspect-ratio:4/5) {
+  .hero .sky .wallpaper[data-key=sakura-breeze] {
+    height:min(74%,120vw); mask-image:linear-gradient(#000 89%,transparent 100%);
+  }
+}
+
