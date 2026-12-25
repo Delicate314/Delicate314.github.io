@@ -659,6 +659,7 @@
     surface.height=941;
     surface.hidden=true;
     const pen=surface.getContext("2d");
+    if (!pen) return null;
     const {sin,cos,PI,pow,min,max,abs,exp,sqrt} = Math;
     const clamp = v => min(1,max(0,v));
     const mix = (a,b,k)=>a+(b-a)*k;
@@ -1441,6 +1442,7 @@
       for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])
         gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+      if(gl.getError()!==gl.NO_ERROR) return null;
       const pose=gl.getUniformLocation(program,"pose[0]");
       const uniform=name=>gl.getUniformLocation(program,name);
       const head=uniform("head"),thorax=uniform("thorax"),forearm=uniform("arm"),fabric=uniform("cloth");
@@ -1598,17 +1600,34 @@
     }
     return {surface,render,syncPosition};
   }
-  let portrait;
+  let portrait, coverReady=false;
   const original=gallery && $('.wallpaper[data-key="sakura-breeze"]');
   function syncPortrait() {
-    if (!original || canvas.dataset.scene!=="sakura-breeze" || (!active && !portrait) || !original.naturalWidth) {
+    if (!coverReady || canvas.dataset.scene!=="sakura-breeze" || (!active && !portrait)) {
       if (portrait) portrait.surface.hidden=true;
       return;
     }
     if (!portrait) portrait=createPortrait(original);
-    portrait.syncPosition();
+    portrait?.syncPosition();
   }
-  if (original) original.addEventListener("load",syncPortrait);
+
+  // A WebP header exposes the dimensions before the pixels are drawable.
+  // Keep the actual image visible until the complete cover has decoded.
+  async function prepareCover() {
+    if (!original.complete || !original.naturalWidth || !original.naturalHeight) return;
+    try {
+      if (original.decode) await original.decode();
+      coverReady=true;
+      syncPortrait();
+    } catch {
+      coverReady=false;
+      if (portrait) portrait.surface.hidden=true;
+    }
+  }
+  if (original) {
+    original.addEventListener("load",prepareCover);
+    if (original.complete) prepareCover();
+  }
 
 
 
