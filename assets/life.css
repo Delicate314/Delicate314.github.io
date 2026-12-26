@@ -135,11 +135,51 @@
 .moment-header p { color:var(--copy); font-size:16px; line-height:1.85; text-wrap:pretty; max-width:26em }
 .moment-header .note-label { color:var(--aqua) }
 .moment-header div>span { display:block; color:var(--dim); font-size:13px; margin-top:17px }
-.moment-strip { display:flex; justify-content:center; align-items:center; padding:8% 0 }
-.moment-strip img { width:36%; height:auto; padding:5px 5px 14px; border-radius:4px; background:#ecf4ff; aspect-ratio:.84; box-shadow:0 8px 19px #0003 }
-.moment-strip img:first-child { transform:rotate(-13deg) translateX(15%) }
-.moment-strip img:nth-child(2) { transform:rotate(2deg) translateY(-8%); position:relative; z-index:2 }
-.moment-strip img:last-child { transform:rotate(11deg) translateX(-15%) }
+.story-selection { min-width:0; text-align:center }
+.story-selection>small { display:block; margin-top:9px; font-size:13px; letter-spacing:.09em; color:var(--copy) }
+.moment-strip { display:flex; justify-content:center; align-items:center; gap:2.5%; padding:6% 0 }
+.story-print {
+  position:relative; display:block; width:30.8%; padding:clamp(3px,.42vw,6px); border-radius:5px;
+  background:#f1f5ff; color:#18365a; box-shadow:0 7px 20px #0004,inset 0 0 0 1px #ffffff9c;
+  transform:rotate(var(--tilt)) translateY(var(--lift,0)); touch-action:manipulation
+}
+.story-print:first-child { --tilt:-8deg }
+.story-print:nth-child(2) { --tilt:1deg; --lift:-7%; z-index:1 }
+.story-print:last-child { --tilt:7deg }
+.moment-strip img { width:100%; height:auto; aspect-ratio:1.02; object-position:50% 43%; border-radius:2px }
+.story-print:nth-child(2) img { object-position:45% 33% }
+.story-print span { display:flex; gap:4px; justify-content:center; align-items:center; font-size:14px; line-height:1.2; font-weight:600; padding:9px 0 4px }
+.story-print .icon { width:14px; height:14px }
+.story-print[aria-current] { background:#a1ebe7; box-shadow:0 6px 26px #04183e55,0 0 0 2px #4cc9bb }
+.story-print:focus-visible { z-index:2; outline:3px solid var(--accent); outline-offset:3px }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) .story-print { transition:transform .24s ease }
+  :root:not([data-motion=off]) .story-print:hover { transform:translateY(-10%) rotate(0); z-index:2 }
+}
+#stories { scroll-margin-top:24px }
+#stories:focus,.moment-page:focus { outline:none }
+.story-directory { margin-top:25px; line-height:2 }
+.story-directory summary { cursor:pointer }
+.story-directory a { display:block; color:var(--blue) }
+.story-box {
+  margin:24px auto 0; padding:clamp(15px,2vw,22px) clamp(15px,2vw,24px) 10px; border-left:3px solid var(--accent);
+  border-radius:0 18px 18px 0; background:linear-gradient(110deg,var(--paper),var(--panel))
+}
+.story-intro b { display:flex; align-items:center; gap:10px; font:550 13px/1.55 var(--mono); color:var(--aqua) }
+.story-intro i { width:3px; height:3px; background:currentColor; border-radius:50% }
+.story-intro h2 { font-size:clamp(21px,2vw,27px); line-height:1.45; margin:7px 0 8px; text-wrap:balance }
+.story-intro p { color:var(--copy); font-size:16px; max-width:39em; line-height:1.83; text-wrap:pretty }
+.story-tools,.story-tools a,.story-tools button,.story-tail,.story-tail a,.practice-path .guitar-history {
+  display:flex; align-items:center; gap:6px
+}
+.story-tools { flex-wrap:wrap; gap:0 23px; margin-top:6px }
+.story-tools a,.story-tools button,.story-tail a { min-height:43px; font-size:14px; color:var(--blue) }
+.story-tools .icon,.story-tail .icon { flex:none; width:16px; height:16px }
+.story-tools :is(a,button):hover,.story-tail a:hover { color:var(--aqua); text-decoration:underline; text-underline-offset:4px }
+.story-gap { display:inline-block; color:var(--dim); font-size:12px; font-weight:400; letter-spacing:0 }
+.story-gap::before { content:""; display:inline-block; vertical-align:middle; margin:0 11px 2px; width:21px; height:1px; background:var(--border) }
+.story-tail { margin:22px 0 0; padding:15px 0 0; border-top:1px solid var(--border); justify-content:space-between; flex-wrap:wrap }
+.story-tail a { font-size:15px }
 .moment-toolbar { margin:25px 0 36px; flex-wrap:wrap; gap:12px; justify-content:space-between; scroll-margin:20px }
 .moment-toolbar>div:last-child { gap:12px }
 #moment-count { font:13px/1.5 var(--mono); color:var(--dim) }
@@ -212,8 +252,12 @@
   .moment-year h2,.moment { scroll-margin-top:64px }
   .moment-header { grid-template-columns:minmax(0,1fr); gap:17px; border-radius:20px }
   .moment-header div>span { margin-top:10px }
-  .moment-strip { max-width:310px; margin:0 auto; width:90%; padding:10px 0 16px }
-  .moment-strip img { padding:4px 4px 10px; aspect-ratio:1 }
+  .moment-strip { max-width:340px; margin:3px auto 0; width:98%; padding:16px 0 10px }
+  .story-print span { font-size:13px; padding-top:7px }
+  .story-intro p { font-size:15px }
+  .story-selection>small { margin-top:12px }
+  .story-tools { gap:0 16px }
+  .story-tools a,.story-tools button { font-size:13px }
   .moment { display:block; padding:0 0 18px 23px }
   .moment::after { left:2px; top:17px }
   .moment::before { left:6px }
@@ -233,9 +277,16 @@
   .moment-body h3 { margin:6px 0 }
   .moment-body { padding:17px }
   .moment-header { padding:20px }
+  .story-selection>small { font-size:12px }
+  .story-gap::before { width:12px; margin-inline:7px }
+  .story-print span { gap:1px }
+  .story-print .icon { width:12px; height:12px }
 }
 @media print {
   .entry-crumb,.entry-more,.journal-tabs,.entry-address,.moment-index,.moment-toolbar,.moment-start,.date-pin svg,.moment-header .moment-strip { display:none!important }
+  .story-selection,.story-tools,.story-tail,.story-directory,.practice-path .guitar-history { display:none!important }
+  .story-box { break-inside:avoid; border-color:#174570; margin-top:4mm }
+  .story-intro b,.story-gap { color:#243e5d }
   .moment-columns,.moment-header { display:block }
   .moment-header { padding:0; border:0 }
   .moment::before,.moment::after { content:none }
@@ -297,6 +348,7 @@
 .practice-path .icon { width:16px; flex:none }
 .practice-path h2 { font-size:18px; line-height:1.5; margin:6px 0 0 }
 .practice-path a { font-size:15px; padding-block:5px; line-height:1.65; color:var(--copy) }
+.practice-path .guitar-history { color:var(--blue); width:fit-content; font-size:14px; min-height:38px; gap:4px }
 .practice-path time { display:block; font:500 13px/1.5 var(--mono); margin-bottom:6px; color:var(--accent) }
 @media(max-width:1040px){
   .practice-path { grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px }
@@ -378,4 +430,40 @@
   #music #cover-bicycle { max-width:none }
   #music .track-list li time { color:#244260 }
   #music::after { content:"Rudy Chaplin　 /　 delicate314.github.io/life/music/"; display:block; margin-top:8mm; font:9pt/1.5 var(--mono); color:#395673 }
+}
+
+.timeline-imprint { display:none }
+@media print {
+  @page daybook {
+    size:A4; margin:11mm 12mm 15mm;
+    @bottom-left { content:"delicate314.github.io/life/moments/"; color:#385570; font:9pt monospace }
+    @bottom-right { content:counter(page)" / "counter(pages); color:#385570; font:9pt monospace }
+  }
+  body:has(#moment-stream) { page:daybook }
+  .moment-page { margin:0 auto; padding:0; max-width:none; width:100% }
+  .moment-page .timeline-imprint {
+    display:flex; align-items:baseline; justify-content:space-between; gap:3mm; padding:0 0 2mm;
+    margin-bottom:4mm; border-bottom:1pt solid #c4d6e5; font:500 9pt/1.5 var(--mono)
+  }
+  .moment-page .timeline-imprint :is(a,span) { color:#315678 }
+  .moment-page .moment-header :is(.note-label,p),.moment-page .moment-header div>span,
+  .moment-page[data-story-active] .moment-header { display:none }
+  .moment-page .moment-header h1 { margin:0 0 2mm; font-size:19pt }
+  .moment-page .moment-header::after { content:attr(data-print-intro); color:#315678; font-size:10pt }
+  .moment-page .story-box { margin:0; padding:0 4mm; background:none; border-width:2pt }
+  .story-intro h2 { font-size:18pt; margin:1mm 0 }
+  .moment-page .story-intro p { font-size:11pt; max-width:48em; line-height:1.6 }
+  .moment-page .moment-columns { margin-top:5mm }
+  .moment-page .moment-year + .moment-year { margin-top:4mm }
+  .moment-page .moment-year ol { margin-top:1mm }
+  .moment-page .moment-year h2 { font-size:16pt }
+  .moment-page .moment-year h2 span { font-size:11pt }
+  .moment-page .moment-body h3 { font-size:13pt; line-height:1.42; margin:1mm 0 }
+  .moment-page .moment-body { padding:2mm }
+  .moment-page .moment-copy p { font-size:11pt; line-height:1.6 }
+  .moment-page .moment-more { color:#275778; font-size:10pt; min-height:0; margin-top:2mm; line-height:1.5 }
+  .moment-page .moment-more svg { width:10pt; height:10pt }
+  .moment-page .moment { padding:1.5mm 0 }
+  .moment-page .moment-by { font-size:9pt }
+  .moment-page .story-gap { font-size:9pt }
 }

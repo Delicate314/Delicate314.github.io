@@ -48,7 +48,7 @@
     addEventListener("pageshow",e=>{if(e.persisted)select(false);});
   }
 
-  function share(button) {
+  function share(button, address) {
     const label=$("span",button), initial=label.textContent;
     const input=document.createElement("input");
     input.hidden=true;
@@ -61,9 +61,9 @@
     button.hidden=false;
     button.onclick=async()=>{
       const seq=++attempt;
-      const url=new URL(location.pathname,location.origin);
+      const url=address?address():new URL(location.pathname,location.origin);
       if(button.dataset.shareNote)url.hash=button.dataset.shareNote;
-      else if(target() && /^(?:day-\d{8}|year-\d{4}|take-[a-z0-9-]+|bicycle|liner|cover-bicycle|liked-[a-z0-9-]+|film-[a-z0-9-]+)$/.test(target().id))url.hash=target().id;
+      else if(!address && target() && /^(?:take-[a-z0-9-]+|bicycle|liner|cover-bicycle|liked-[a-z0-9-]+|film-[a-z0-9-]+)$/.test(target().id))url.hash=target().id;
       clearTimeout(timer);
       input.hidden=true;
       try {
@@ -82,18 +82,48 @@
     };
     const reset=()=>{attempt++;input.hidden=true;clearTimeout(timer);label.textContent=initial;};
     addEventListener("hashchange",reset);
-    input.addEventListener("blur",reset);
+    addEventListener("popstate",reset);
+    // Hiding the input on blur moves the next button between touchstart and click.
+    document.addEventListener("click",e=>{
+      if(!input.hidden&&e.target!==input&&!button.contains(e.target))reset();
+    });
+    input.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){reset();button.focus({preventScroll:true});}
+    });
   }
 
   function historyOfDays(root) {
     const toolbar=$(".moment-toolbar",root), counter=$("#moment-count",root);
     const sources=all("[data-source-pick]",toolbar),order=$("#time-order",toolbar);
     const index=$(".moment-years",root), stream=$("#moment-stream",root);
-    const years=all(".moment-year",root).map(el=>({
-      el, mark:$("h2",el), link:$('a[href="#'+$("h2",el).id+'"]',index),
-      days:all(".moment",el), list:$("ol",el)
-    }));
+    const box=$(".story-box",root), storyMark=$("#stories",root), pageTitle=document.title;
+    const picks=all(".story-print",root), stories=new Map();
+    for(const intro of all("[data-story]",box)){
+      const key=intro.dataset.story;
+      stories.set(key,{key,intro,dates:new Set(intro.dataset.days.split(" ")),
+        chapters:JSON.parse(intro.dataset.chapters),tail:$('[data-end-story="'+key+'"]',root)});
+    }
+    const years=all(".moment-year",root).map(el=>{
+      const mark=$("h2",el), caption=$("span",mark);
+      return {el,mark,caption,title:caption.textContent,link:$('a[href="#'+mark.id+'"]',index),
+        days:all(".moment",el),list:$("ol",el)};
+    });
     const chronology=years.flatMap(year=>year.days);
+    let story=null, source="", oldest=false, reversed=false, current=null, shown=years;
+    const inStory=item=>!story||story.dates.has(item.id.slice(4));
+    const matches=item=>inStory(item)&&(!source||item.dataset.source.includes(source));
+    const references=all('.moment-more[href^="#day-"]',root).map(a=>[a,document.getElementById(a.hash.slice(1))]);
+    const address=(fragment="",group=story,from=source)=>{
+      // Share only the visible reading options. Drop unrelated URL parameters.
+      const u=new URL(location.pathname,location.origin);
+      if(group)u.searchParams.set("story",group.key);
+      if(from)u.searchParams.set("from",from);
+      if(oldest!==!!group)u.searchParams.set("order",oldest?"old":"new");
+      u.hash=fragment||(group?"stories":"");
+      return u;
+    };
+    share($("#link-entry"),()=>address(target()?.closest(".moment,.moment-year h2")?.id));
+    share($("#link-story"),()=>address());
     const jump=$("#jump-year",root);
     jump.parentElement.hidden=false;
     jump.addEventListener("change",()=>{
@@ -102,7 +132,16 @@
       if(location.hash===y.link.hash)y.mark.scrollIntoView({block:"start"});
       else location.hash=y.mark.id;
     });
-    let source="", oldest=false, reversed=false, current=null, shown=years;
+    const present=()=>{
+      box.hidden=!story;
+      for(const s of stories.values())s.intro.hidden=s.tail.hidden=s!==story;
+      for(const a of picks){
+        if(a.dataset.pickStory===story?.key)a.setAttribute("aria-current","true");
+        else a.removeAttribute("aria-current");
+      }
+      document.title=story ? $("h2",story.intro).textContent+" · "+pageTitle : pageTitle;
+      for(const y of years)y.caption.textContent=story?.chapters[y.mark.id.slice(5)]||y.title;
+    };
     const arrange=()=>{
       const sorted=items=>oldest ? items.slice().reverse() : items;
       if(oldest!==reversed){
@@ -114,7 +153,29 @@
       for(const b of sources)b.setAttribute("aria-pressed",String(b.dataset.sourcePick===source));
       order.setAttribute("aria-pressed",String(oldest));
       $("span",order).textContent=oldest ? "看最近的" : "从早到晚读";
-      for(const item of chronology)item.hidden=!!source && !item.dataset.source.includes(source);
+      let previous;
+      for(const item of sorted(chronology)){
+        item.hidden=!matches(item);
+        const gap=$(".story-gap",item);
+        if(!story||item.hidden){
+          gap?.remove();
+          continue;
+        }
+        const stamp=Date.parse($("time",item).dateTime);
+        if(previous!==undefined){
+          const tag=gap||document.createElement("small");
+          tag.className="story-gap";
+          tag.textContent=Math.abs(stamp-previous)/86400000+(oldest?" 天后":" 天前");
+          if(!gap)$(".moment-by",item).append(tag);
+        }else gap?.remove();
+        previous=stamp;
+      }
+      // A printed selection can only link internally to a day it contains.
+      for(const [a,day] of references){
+        if(!day)continue;
+        const view=inStory(day)?story:null, from=day.dataset.source.includes(source)?source:"";
+        a.setAttribute("href",day.hidden?address(day.id,view,from).href:"#"+day.id);
+      }
       for(const y of years)y.link.hidden=y.el.hidden=y.days.every(item=>item.hidden);
       shown=sorted(years).filter(y=>!y.el.hidden);
       jump.replaceChildren(...shown.map(y=>{
@@ -124,6 +185,12 @@
       current?.link.removeAttribute("aria-current");
       current=null;
       counter.textContent=chronology.filter(el=>!el.hidden).length+" 则";
+      if(story)root.dataset.storyActive=story.key;
+      else delete root.dataset.storyActive;
+      $(".timeline-imprint a",root).href=address().href;
+      $(".timeline-imprint span",root).textContent=
+        (source?sources.find(b=>b.dataset.sourcePick===source).textContent+" · ":"")+
+        counter.textContent+(oldest?" · 从早到晚":" · 从近到远");
       sync();
     };
     let frame=0;
@@ -135,7 +202,14 @@
         let here=shown[0];
         for(const year of shown)if(year.mark.getBoundingClientRect().top<=edge)here=year;
         const last=shown[shown.length-1];
-        if(last && last.el.getBoundingClientRect().bottom<=innerHeight+18)here=last;
+        const bottom=scrollY>0 && scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+        if(bottom&&last)here=last;
+        // The last two years can both fit above the footer, even at the scroll limit.
+        const mark=target(), chosen=mark?.closest(".moment-year");
+        if(chosen&&!chosen.hidden){
+          const y=mark.getBoundingClientRect().top;
+          if(y>=0&&y<(bottom?innerHeight:edge))here=shown.find(item=>item.el===chosen)||here;
+        }
         if(!here || here===current)return;
         current?.link.removeAttribute("aria-current");
         current=here;
@@ -150,38 +224,47 @@
         }
       });
     }
-    const record=(fragment="")=>{
-      const u=new URL(location.pathname,location.origin);
-      if(source)u.searchParams.set("from",source);
-      if(oldest)u.searchParams.set("order","old");
-      u.hash=fragment;
-      history.replaceState(null,"",u.href);
-    };
     const read=(align=false)=>{
       const params=new URLSearchParams(location.search);
+      story=stories.get(params.get("story"))||null;
       source=["q","w"].includes(params.get("from")) ? params.get("from") : "";
-      oldest=params.get("order")==="old";
+      const orderParam=params.get("order");
+      oldest=orderParam==="old"||(!!story&&orderParam!=="new");
       const wanted=target();
-      if(wanted&&source) {
-        const card=wanted.closest(".moment"), year=wanted.closest(".moment-year");
-        if((card&&!card.dataset.source.includes(source)) ||
-           (year&&!all(".moment",year).some(e=>e.dataset.source.includes(source)))){
-          source="";
-          record(wanted.id);
+      // A cross-reference may point outside the current story or source.
+      // Reveal the requested day first and keep every compatible option.
+      const card=wanted?.closest(".moment"), year=wanted?.closest(".moment-year");
+      if(year){
+        const anchors=card?[card]:all(".moment",year);
+        if(!anchors.some(matches)){
+          if(!anchors.some(inStory))story=null;
+          if(!anchors.some(matches))source="";
+          history.replaceState(history.state,"",address(wanted.id));
         }
       }
+      present();
       arrange();
-      if(align&&wanted?.closest(".moment-year"))wanted.scrollIntoView({behavior:"instant",block:"start"});
+      if(align&&(year||wanted===storyMark||wanted===root))wanted.scrollIntoView({behavior:"instant",block:"start"});
     };
     const apply=()=>{
-      record();
+      history.replaceState(history.state,"",address());
       arrange();
       if(toolbar.getBoundingClientRect().top<0)toolbar.scrollIntoView({behavior:reduced()?"instant":"smooth"});
     };
+    for(const a of all("[data-pick-story],[data-all-stories]",root)){
+      a.addEventListener("click",e=>{
+        if(e.defaultPrevented||e.button||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;
+        e.preventDefault();
+        if(a.href!==location.href)history.pushState(null,"",a.href);
+        read(true);
+        (story?storyMark:root).focus({preventScroll:true});
+      });
+    }
     for(const button of sources)button.onclick=()=>{source=button.dataset.sourcePick;apply();};
     order.onclick=()=>{oldest=!oldest;apply();};
     toolbar.hidden=false;
     read(true);
+    addEventListener("popstate",()=>read(true));
     addEventListener("hashchange",()=>read(true));
     addEventListener("pageshow",e=>{if(e.persisted)read();});
     addEventListener("scroll",sync,{passive:true});
@@ -189,7 +272,7 @@
   }
 
   if($(".journal-list"))catalogue($(".journal-list"));
-  if($("#link-entry"))share($("#link-entry"));
+  if($("#link-entry")&&!$("#moments"))share($("#link-entry"));
   for (const button of all("[data-share-note]"))share(button);
   if($("#moments"))historyOfDays($("#moments"));
 })();
