@@ -117,7 +117,7 @@
   function contactSheet() {
     const control = $("#pixel-step"), sheet = $("#film-strip");
     if (!control || !sheet) return;
-    const widths = [896,448,320,224,160,112,80,64,48,32,16];
+    const widths = [0,400,320,224,160,112,80,64,48,32,16];
     const items = $$(".film-still",sheet).map(still => {
       const image = $("img",still), canvas = $("canvas",still);
       return {image,canvas,c:canvas.getContext("2d",{alpha:false})};
@@ -134,14 +134,16 @@
         canvas.width = width;
         canvas.height = height;
         c.imageSmoothingQuality = "high";
-        c.drawImage(image,0,0,width,height);
+        const w=image.naturalWidth, h=image.naturalHeight;
+        const sw=Math.min(w,h*16/9), sh=Math.min(h,w*9/16);
+        c.drawImage(image,(w-sw)/2,(h-sh)/2,sw,sh,0,0,width,height);
       }
     }
     function update() {
       const step = +control.value, width = widths[step];
-      output.textContent = width+" × "+(width/16*9);
+      output.textContent = step ? width+" × "+(width/16*9) : "投稿封面";
       control.style.setProperty("--filled",100*step/(widths.length-1)+"%");
-      control.setAttribute("aria-valuetext",step ? output.textContent+" 像素" : "原图，"+output.textContent+" 像素");
+      control.setAttribute("aria-valuetext",step ? output.textContent+" 像素" : output.textContent);
       if (!painting) painting = requestAnimationFrame(repaint);
     }
     items.forEach(({image}) => image.addEventListener("load",update));

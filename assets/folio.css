@@ -579,7 +579,7 @@ html[data-motion=off] { scroll-behavior: auto }
 #gust { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
 #gust svg { position: absolute; top: 0; left: 0; height: auto; will-change: transform,opacity }
 .breeze {
-  position: absolute; bottom: 19px; right: 21px; gap: 8px;
+  position: relative; flex:none; width:fit-content; gap:8px;
   border-radius: 99px; min-height: 39px; padding: 5px 16px;
   font-size: 14px; font-weight: 550; line-height: 1;
   background: #061733b8; color: #fff; backdrop-filter: blur(13px); border: 1px solid #ffffff60;
@@ -593,8 +593,7 @@ html[data-motion=off] { scroll-behavior: auto }
   margin-top: 20px; font-size: 16px; line-height: 1.95; color: var(--copy);
 }
 .autumn figcaption span { max-width: 46em; text-wrap: balance }
-.autumn figcaption small,.film-fine { font-size: 13px; color: var(--dim); line-height: 1.8 }
-.autumn figcaption small { white-space: nowrap }
+.film-fine { font-size: 13px; color: var(--dim); line-height: 1.8 }
 .film-author {
   display: inline-flex; align-items: center; gap: 8px; min-height: 36px;
   font-size: 14px; color: var(--accent); text-underline-offset: 5px;
@@ -666,7 +665,7 @@ html[data-motion=off] { scroll-behavior: auto }
   .autumn figcaption { display: grid; gap: 6px; margin-top: 14px }
   .window-art { border-radius: 13px }
   .autumn figure { margin-top: 19px }
-  .breeze { right: 12px; bottom: 11px; gap: 6px; font-size: 13px; min-height: 34px; padding: 4px 12px }
+  .breeze { gap: 6px; font-size: 13px; min-height: 34px; padding: 4px 12px }
   .breeze .icon { width: 17px; height: 17px }
   .note-heading:has(.film-author) { gap: 4px 15px }
   .pixels { margin: 16px 0; column-gap: 13px; grid-template-columns: auto 1fr auto auto }
@@ -676,7 +675,7 @@ html[data-motion=off] { scroll-behavior: auto }
   .film h3 { font-size: 16px }
 }
 @media (max-width: 620px) {
-  .window-art img { aspect-ratio: 1.62; object-fit: cover; object-position: 78% 50% }
+  .window-art img { object-fit: cover }
   #film-strip { grid-template-columns: 1fr }
   .film-info { display: flex; margin-top: 11px; gap: 12px }
   .film h3 { font-size: 19px; margin: 4px 0 }
@@ -703,7 +702,7 @@ html[data-motion=off] { scroll-behavior: auto }
   display: flex; align-items: center; gap: 12px;
 }
 .route-heading,.track-head,.channel-line { justify-content: space-between }
-.route-heading .read-note { flex-shrink: 0; gap: 7px }
+.route-heading .read-note { flex-shrink:0; gap:7px; border-radius:18px; background:var(--bg); padding:3px 9px }
 .guitar h2 { margin-top: 12px; line-height: 1.4 }
 .guitar .note-deck { max-width: 54em }
 .guitar .note-deck span { white-space: nowrap }
@@ -862,7 +861,7 @@ html[data-motion=off] { scroll-behavior: auto }
   aspect-ratio:3/2; width:100%; object-fit:cover; background:var(--paper); border-radius:16px;
 }
 .essay figure img { box-shadow:0 15px 35px -15px #02112a80 }
-.essay figure::after,.sleeve-art::after {
+.sleeve-art::after {
   content:""; position:absolute; inset:0; border-radius:16px; box-shadow:inset 0 0 0 1px #ffffff24;
   pointer-events:none;
 }
@@ -1204,35 +1203,6 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 
 /* The screen has its own stationary art. Only the light above the water moves. */
 .reading:has(.cinema-still) h1 { text-wrap:balance }
-.cinema-still { position:relative; overflow:hidden; isolation:isolate; background:var(--paper) }
-.cinema-still img,.cinema-still .screen-light { width:100%; height:auto; display:block }
-.cinema-still .screen-light { position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen }
-.light-toggle { position:absolute; right:13px; bottom:13px; width:40px; height:40px; color:#f5faff; border:1px solid #cce3ff55; background:#06152ec2 }
-.light-toggle:hover { color:white; background:#16335e }
-.light-toggle:focus-visible { outline:2px solid #fcfcfc; outline-offset:3px }
-.cinema-still.still .i-pause,.cinema-still:not(.still) .i-play { display:none }
-.screen-light .in-beam g,.screen-light .screen-surf path { opacity:0 }
-@keyframes cinema-dust {
-  0% { opacity:0; transform:translate(-10px,20px) }
-  20% { opacity:.88 }
-  47% { opacity:.4; transform:translate(7px,-4px) }
-  80% { opacity:.8 }
-  100% { opacity:0; transform:translate(16px,-28px) }
-}
-@keyframes cinema-glint {
-  0%,100% { opacity:0; transform:translateX(-7px) }
-  22% { opacity:.65 }
-  46% { opacity:.16 }
-  72% { opacity:.86 }
-  95% { opacity:0; transform:translateX(9px) }
-}
-@media screen {
-  .cinema-still.can-play .in-beam g { animation:cinema-dust 7s ease-in-out infinite; animation-play-state:paused }
-  .cinema-still.can-play .screen-surf path { animation:cinema-glint 3.95s ease-in-out infinite; animation-play-state:paused }
-  .cinema-still .screen-light :is(.in-beam,.screen-surf) > :nth-child(2) { animation-delay:-2.75s; animation-direction:reverse }
-  .cinema-still .screen-light :is(.in-beam,.screen-surf) > :nth-child(3) { animation-delay:-4.7s; animation-duration:5.8s }
-  .cinema-still.lit .screen-light :is(.in-beam g,.screen-surf path) { animation-play-state:running }
-}
 .stubs { margin:40px 0 26px; padding-top:23px; border-top:1px solid var(--border) }
 .stubs p { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:550; color:var(--dim) }
 .stubs > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:15px }
@@ -1255,7 +1225,6 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 @media (max-width:660px) {
   .stubs > div { grid-template-columns:1fr; gap:12px }
   .half-ticket span { padding:14px 17px 16px; gap:3px }
-  .light-toggle { bottom:9px; right:9px }
 }
 @media print {
   .stubs,.cinema-still { display:none }
@@ -1314,7 +1283,7 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
   #likes .selection .catalog,#likes .selection small { font-size:8pt; line-height:1.3; min-height:0; margin:1pt 0 }
   #likes .selection p { font-size:9pt; line-height:1.47; text-wrap:wrap; margin:2pt 0 }
   #likes .like-foot,#likes .like-foot time { font-size:8pt; line-height:1.55; padding-top:2mm; margin-top:2mm }
-  #music .listening { gap:8mm; grid-template-columns:25% 1fr; margin-top:2.5mm }
+  #music .listening { gap:8mm; margin-top:2.5mm }
   #music .track-head { padding-bottom:1.5mm }
   #music .liked-by { min-height:0; font-size:9pt }
   #music .track-list li time { font-size:9pt }
@@ -1328,15 +1297,14 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
   #music .sleeve-face img { height:auto }
   #music #bicycle figcaption { margin:2mm 0 0; font-size:9pt }
   #music #bicycle figcaption h3,#music .track-head h3 { font-size:11pt }
-  #music .track-list li { padding:3pt 0; font-size:10pt; min-height:0 }
+  #music .track-list li { font-size:10pt; min-height:0 }
   #music .track-list :is(time,.credit) { font-size:9pt }
-  #music .channel-line { padding:1.7mm 3mm; margin-top:3mm; font-size:9pt }
+  #music .channel-line { font-size:9pt }
   #films #film-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin-top:3mm }
   #films .film-still { border-radius:2mm }
   #films .film-info,#films .film-info time { font-size:8pt; margin-top:1mm }
   #films .film h3 { font-size:10pt; margin:1mm 0 }
   #films .film p,#films .film-fine { line-height:1.55; font-size:9pt }
-  #films .film-fine { margin-top:2mm }
   #starry.star-note { display:grid; grid-template-columns:54% 1fr; grid-template-areas:"label scene" "heading scene" "copy scene" "links scene"; column-gap:5mm; align-items:center }
   #starry .note-label { grid-area:label }
   #starry h2 { grid-area:heading }
@@ -1346,7 +1314,7 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
   #films .film-info { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1mm }
   #films .film .film-info time { margin:0 }
   #films #film-strip .film-still { height:29mm; aspect-ratio:auto }
-  #starry .sky-study { width:100%; height:30mm; border-radius:2mm; box-shadow:none }
+  #starry .sky-study { width:100%; border-radius:2mm; box-shadow:none }
   #starry .star-window figcaption,#starry .source-links { margin-top:1mm; font-size:8.5pt }
 }
 
@@ -1414,3 +1382,166 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
   .book-blurb p { font-size:13px }
 }
 @media print { .travel-copy { display:none } }
+
+/* A dark surround keeps colour perception consistent in both themes. */
+#photo-view {
+  width:min(1240px,96vw); height:min(94vh,1120px); height:min(94dvh,1120px);
+  margin:auto; padding:0 12px; max-width:100vw; max-height:100dvh; overflow:hidden;
+  background:#040d1d; color:#edf5ff; border:1px solid #53678453; border-radius:18px;
+  overscroll-behavior:contain;
+}
+#photo-view::backdrop { background:#010614e8 }
+#photo-view[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto }
+.photo-head { display:flex; align-items:center; gap:6px; padding:6px 0 }
+.photo-head button {
+  width:44px; height:44px; border-radius:50%; color:#e2efff;
+  transition:background-color .2s;
+}
+.photo-head button:hover { background:#163350 }
+.photo-head button:focus-visible { outline:2px solid #7fcaff; outline-offset:-2px }
+#photo-size { margin-inline-start:auto; width:auto; gap:6px; font-size:13px; padding-inline:11px; border-radius:32px }
+#photo-size[hidden] ~ #close-photo { margin-inline-start:auto }
+#photo-stage { overflow:hidden }
+#photo-stage img { margin:auto }
+#photo-stage.magnifiable img { cursor:zoom-in }
+#photo-stage.native { display:flex; touch-action:auto; overflow:auto; overscroll-behavior:contain; scrollbar-color:#365777 #091732 }
+#photo-stage.native img { position:static; width:auto; height:auto; flex:none; cursor:zoom-out }
+#photo-stage.native:focus-visible { outline:1px solid #66aceb; outline-offset:2px }
+@media(max-width:355px) {
+  .photo-head { gap:1px }
+  #photo-size { padding-inline:5px }
+  #photo-size svg { display:none }
+}
+#photo-ordinal { padding-inline:6px; font:500 13px/1.4 var(--mono); letter-spacing:.08em; color:#bcdbff }
+#photo-stage { min-width:0; min-height:0; position:relative; display:grid; place-items:center; touch-action:pan-y pinch-zoom }
+#photo-stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; user-select:none }
+#photo-stage[aria-busy]::before { content:"正在载入照片…"; font-size:14px; color:#afc8ed }
+#photo-description { display:flex; justify-content:center; align-items:baseline; gap:4px 18px; text-align:center; padding:15px 10px 17px; color:#deebff; font-size:15px; line-height:1.7; max-height:22vh; overflow:auto }
+#photo-description span { white-space:nowrap; font-size:13px; letter-spacing:.06em; color:#97caff }
+@media(max-width:700px) {
+  #photo-view { width:100vw; height:100vh; height:100dvh; border:0; border-radius:0; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) }
+  .photo-head { padding-inline:8px }
+  #photo-description { display:block; padding:12px 18px 20px; font-size:14px; text-wrap:pretty }
+  #photo-description span { display:block; margin-bottom:4px }
+}
+@media(max-height:540px) {
+  #photo-view { height:100vh; height:100dvh }
+  .photo-head { padding-block:1px }
+  #photo-description { padding:4px 15px; font-size:13px }
+  #photo-description span { display:inline; margin-right:9px }
+  #photo-description p { display:inline }
+}
+@media (prefers-reduced-motion:reduce) { #photo-view[open] { animation:none } }
+:root[data-motion=off] #photo-view[open] { animation:none }
+@media print { #photo-view[open] { display:none!important } }
+
+/* Captions live outside the photographic area, even on small screens. */
+.photo-roll {
+  --gutter:12px;
+  display:grid; grid-template-columns:minmax(0,1fr); gap:16px var(--gutter);
+  color:var(--copy);
+}
+.print-frame { display:block; position:relative; width:100%; min-width:0; border-radius:14px; cursor:zoom-in; text-decoration:none }
+.emulsion { display:block; position:relative; border-radius:14px; overflow:hidden; isolation:isolate; background:var(--paper) }
+.emulsion::after { content:""; position:absolute; inset:0; border-radius:inherit; border:1px solid #91a5be33; pointer-events:none }
+.photo-roll .emulsion img {
+  display:block; width:100%; height:auto; aspect-ratio:auto; object-fit:cover; object-position:center;
+  margin:0; border-radius:0; box-shadow:none;
+}
+.imprint {
+  font-size:13px; line-height:1.45; display:flex; align-items:baseline; justify-content:space-between;
+  gap:2px 10px; margin:9px 1px 0; color:var(--dim); flex-wrap:wrap; text-wrap:pretty;
+}
+.imprint time { font:500 12px/1.45 var(--mono); color:var(--aqua); font-variant-numeric:tabular-nums }
+.enlarge-print {
+  position:absolute; right:9px; top:9px; display:grid; place-items:center; width:31px; height:31px;
+  border-radius:50%; border:1px solid #cadfff55; color:white; background:#0713249c;
+  transition:background-color .2s; font-size:14px;
+}
+.print-frame:is(:hover,:focus-visible) .enlarge-print { background:#125791 }
+.print-frame:is(:hover,:focus-visible) .imprint { color:var(--fg) }
+#night-train figure,#photo-view[open] { animation:none }
+.card:has([src*="/cinema.webp"]) img { transform:none }
+.roll-night-train,.roll-not-moon { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.roll-night-train .emulsion img { aspect-ratio:1.11; object-position:49% center }
+.roll-night-train .frame-snow img { object-position:60% center }
+.roll-not-moon .emulsion img { aspect-ratio:1.64 }
+.roll-not-moon :is(.frame-moon,.frame-plane) img { aspect-ratio:1.15; object-position:50% 40% }
+.roll-not-moon .frame-moon img { object-position:50% 28% }
+.roll-not-moon .imprint,.roll-night-train .imprint,.roll-first-chord .imprint { flex-direction:column; gap:3px }
+.roll-first-chord { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) }
+.roll-first-chord .frame-headphones { align-self:center }
+.roll-first-chord .frame-headphones img { aspect-ratio:1.24; object-position:46% 50% }
+.roll-first-chord .frame-guitar img { aspect-ratio:3/4; object-position:50% 22% }
+.roll-preface { max-width:470px; margin-inline:auto }
+.roll-ten-seconds { max-width:435px; margin-inline:auto }
+.roll-ten-seconds .emulsion { border:6px solid #fff; border-radius:9px }
+.bookmarks a[href="#preface"] img { object-position:50% 94% }
+.bookmarks a[href="#not-moon"] img { object-position:50% 17% }
+.bookmarks a[href="#night-train"] img { object-position:50% 42% }
+.bookmarks a[href="#ten-seconds"] img { object-position:50% 17% }
+.to-autumn img { object-position:60% 60% }
+.autumn .window-art { background:none; box-shadow:none; border-radius:0; overflow:visible }
+.roll-november { grid-template-columns:1fr 1.37fr 1fr; --gutter:clamp(10px,1.45vw,18px) }
+.roll-november .emulsion img { aspect-ratio:3/4 }
+.roll-november .frame-canopy img { aspect-ratio:1.0275 }
+.autumn figcaption { align-items:center; margin-top:22px }
+.autumn .breeze { min-height:42px; background:#092951; color:#f6fcff }
+.autumn .breeze:hover { background:#114373 }
+.walk { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,32%); gap:18px clamp(25px,4vw,62px); align-items:center; margin-top:18px }
+.walk .prose { margin-top:0 }
+.roll-films .frame-bridge img { aspect-ratio:1.42; object-position:48% 38% }
+.roll-cinema .emulsion { background:#070b15; border-radius:16px }
+.roll-cinema .imprint { justify-content:center; margin-top:12px }
+@media(max-width:960px) {
+  .roll-not-moon .emulsion { border-radius:10px }
+  .roll-not-moon .imprint,.roll-night-train .imprint { margin-top:7px; font-size:12px }
+  .walk .frame-bridge img { aspect-ratio:.92 }
+}
+@media(max-width:730px) {
+  .photo-roll { --gutter:10px; row-gap:12px }
+  .emulsion,.roll-cinema .emulsion { border-radius:11px }
+  .roll-night-train .emulsion img { aspect-ratio:1.22 }
+  .imprint { font-size:13px }
+  .imprint time { font-size:11px; letter-spacing:.01em }
+  .enlarge-print { top:7px; right:7px; width:27px; height:27px; font-size:13px }
+  .roll-november { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .roll-november .emulsion img { aspect-ratio:3/5 }
+  .roll-november .frame-canopy img { object-position:20% center }
+  .roll-november .imprint { flex-direction:column }
+  .autumn figcaption { gap:11px; margin-top:18px }
+  .walk { grid-template-columns:minmax(0,1fr); margin-top:16px }
+  .walk .frame-bridge img { aspect-ratio:1.94; object-position:center 32% }
+  .to-autumn img { object-position:62% 60% }
+}
+@media(max-width:420px) {
+  .roll-november { --gutter:6px }
+  .roll-november .emulsion { border-radius:8px }
+  .roll-november .imprint { font-size:12px }
+  .roll-november .imprint time { font-size:10px; letter-spacing:-.02em }
+  .roll-not-moon .emulsion img { aspect-ratio:1.32 }
+  .roll-not-moon :is(.frame-plane,.frame-moon) img { aspect-ratio:1 }
+}
+@media print {
+  .photo-roll { gap:2mm }
+  .photo-roll .emulsion { border-radius:1.5mm; box-shadow:none; border:0 }
+  .photo-roll .imprint,.photo-roll .imprint time { color:#445772; font-size:7pt; display:block; margin-top:1mm }
+  .photo-roll .imprint span { display:none }
+  .photo-roll .enlarge-print { display:none }
+  .roll-not-moon .imprint,#november .imprint { display:none }
+  #films .walk { grid-template-columns:1fr 24%; margin-top:1.5mm }
+  #films .walk .prose { font-size:9.5pt; margin:0; line-height:1.46 }
+  #films .walk .prose p+p { margin-top:.28em }
+  #films .walk .imprint { display:none }
+  #films .walk .frame-bridge img { aspect-ratio:1.47 }
+  #films .film-fine { margin-top:1mm }
+  #music .track-list li { padding:1.9pt 0; line-height:1.42 }
+  #music .channel-line { margin-top:1.4mm; padding:1mm 2mm }
+  #music .track-list li time { line-height:1.3 }
+  #music .listening { grid-template-columns:22% 1fr }
+  #starry .sky-study { height:27mm }
+  .signed .on-screen { display:none }
+  #november .photo-roll { grid-template-columns:1fr 1.37fr 1fr }
+  #november .emulsion img { aspect-ratio:3/4 }
+  #november .frame-canopy img { aspect-ratio:1.0275 }
+}

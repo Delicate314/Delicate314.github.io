@@ -212,12 +212,143 @@
       toggleNav(false);
       menu.focus();
     }
-    if (dialog.open || rss?.open || $("#gallery-view[open]") || e.isComposing || e.target.matches("input,textarea,[contenteditable]")) return;
+    if ($("dialog[open]") || e.isComposing || e.target.matches("input,textarea,[contenteditable]")) return;
     if ((e.key === "/" && !e.metaKey && !e.ctrlKey) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
       e.preventDefault();
       openSearch();
     }
   });
+
+  // Full photographs are requested only on demand. The links still work without JS.
+  const viewer = $("#photo-view");
+  if (viewer && typeof viewer.showModal === "function") {
+    const links = $$("a[data-roll]"), stage = $("#photo-stage");
+    const status = $("span",stage), ordinal = $("#photo-ordinal");
+    const desc = $("#photo-description"), steps = $$("[data-turn]",viewer);
+    let group = [], position = 0, origin, gesture;
+    const zoom = $("#photo-size");
+    let enlarged = false;
+    function sizing(expand=false,event=null) {
+      const img = $("img",stage);
+      const w=img?.naturalWidth || 0, h=img?.naturalHeight || 0;
+      const canZoom = w>stage.clientWidth || h>stage.clientHeight;
+      const rect = img?.getBoundingClientRect();
+      const scale = w && h && rect ? Math.min(rect.width/w,rect.height/h) : 0;
+      const [fx,fy] = (group[position]?.dataset.point || "0.5 0.5").split(" ").map(Number);
+      const x=scale && event ? .5+(event.clientX-rect.left-rect.width/2)/(w*scale) : fx;
+      const y=scale && event ? .5+(event.clientY-rect.top-rect.height/2)/(h*scale) : fy;
+      if (!canZoom && document.activeElement===zoom) $("#close-photo").focus({preventScroll:true});
+      enlarged = expand && canZoom && !!img && !img.hidden;
+      zoom.hidden = !canZoom || !img || img.hidden;
+      zoom.setAttribute("aria-pressed",String(enlarged));
+      $("span",zoom).textContent = enlarged ? "适应窗口" : "原尺寸";
+      stage.classList.toggle("native",enlarged);
+      stage.classList.toggle("magnifiable",!zoom.hidden);
+      stage.tabIndex = enlarged ? 0 : -1;
+      if (!img || !w) return;
+      // Cap enlargement of small paper fragments in the fitted view.
+      img.style.maxWidth = w+"px";
+      img.style.maxHeight = h+"px";
+      if (enlarged) {
+        stage.scrollLeft=x*w-stage.clientWidth/2;
+        stage.scrollTop=y*h-stage.clientHeight/2;
+        if (!event) stage.focus({preventScroll:true});
+      } else {
+        stage.scrollTop=stage.scrollLeft=0;
+      }
+    }
+    zoom.onclick = () => sizing(!enlarged);
+    stage.addEventListener("click", e => {
+      if (!zoom.hidden && e.target.tagName==="IMG" && !e.defaultPrevented) sizing(!enlarged,e);
+    });
+    if (window.ResizeObserver) new ResizeObserver(()=>{
+      if (viewer.open && !stage.hasAttribute("aria-busy")) sizing(enlarged);
+    }).observe(stage);
+    const fmt = i => String(i).padStart(2,"0");
+    function show(index) {
+      position = (index+group.length)%group.length;
+      const item = group[position], preview = $("img",item);
+      const number = fmt(position+1)+" / "+fmt(group.length);
+      ordinal.textContent = group.length>1 ? number : "PHOTO";
+      steps.forEach(button => button.hidden = group.length === 1);
+      $("span",desc).textContent = item.dataset.caption;
+      $("p",desc).textContent = preview.alt;
+      const full = new Image();
+      full.alt = preview.alt;
+      full.decoding = "async";
+      full.draggable = false;
+      status.hidden = true;
+      stage.setAttribute("aria-busy","true");
+      const done = () => {
+        if (!stage.contains(full)) return;
+        stage.removeAttribute("aria-busy");
+        sizing();
+      };
+      full.onerror = () => {
+        if (!stage.contains(full)) return;
+        if (full.src !== preview.src && preview.naturalWidth) {
+          full.src = preview.src;
+        } else {
+          full.hidden = true;
+          status.hidden = false;
+          done();
+        }
+      };
+      full.onload = done;
+      stage.replaceChildren(status,full);
+      sizing();
+      full.src = item.href;
+    }
+    links.forEach(link => {
+      link.setAttribute("aria-haspopup","dialog");
+      link.addEventListener("click", e => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        origin = link;
+        group = links.filter(a=>a.dataset.roll===link.dataset.roll);
+        show(group.indexOf(link));
+        viewer.showModal();
+      });
+    });
+    steps.forEach(b=>b.onclick=()=>show(position+Number(b.dataset.turn)));
+    $("#close-photo").onclick = () => viewer.close();
+    viewer.addEventListener("close", () => {
+      stage.replaceChildren(status);
+      stage.removeAttribute("aria-busy");
+      group = [];
+      gesture = null;
+      if (origin?.isConnected) origin.focus({preventScroll:true});
+    });
+    viewer.addEventListener("keydown", e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.isComposing) return;
+      if (enlarged && e.target===stage && (e.key==="Enter" || e.key===" ")) {
+        e.preventDefault();
+        sizing();
+        zoom.focus({preventScroll:true});
+        return;
+      }
+      if (group.length<2) return;
+      if (enlarged && e.target===stage) return;
+      const target = {ArrowLeft:position-1, ArrowRight:position+1, Home:0, End:group.length-1}[e.key];
+      if (typeof target === "number") {
+        e.preventDefault();
+        show(target);
+      }
+    });
+    stage.addEventListener("pointerdown", e => {
+      gesture = !enlarged && e.pointerType==="touch" && e.isPrimary && group.length>1 &&
+        (window.visualViewport?.scale ?? 1)<=1.01 ? [e.pointerId,e.clientX,e.clientY] : null;
+    });
+    stage.addEventListener("pointercancel", () => { gesture=null; });
+    stage.addEventListener("pointerup", e => {
+      const from=gesture;
+      gesture=null;
+      if (!from || from[0]!==e.pointerId) return;
+      const x=e.clientX-from[1], y=e.clientY-from[2];
+      if (Math.abs(x)>54 && Math.abs(x)>Math.abs(y)*1.5) show(position+(x<0?1:-1));
+    });
+  }
+
 
   function select(group, button) {
     for (const btn of $$("button",group)) btn.setAttribute("aria-pressed", String(btn === button));
