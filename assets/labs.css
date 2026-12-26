@@ -776,3 +776,151 @@ html[data-motion=off] .article-lab * { transition:none !important }
   .prose:has(.tide-lab) h2 { margin:1em 0 .4em }
   .prose:has(.tide-lab) :is(.code-wrap,pre) { margin:.45em 0 }
 }
+
+/* The records stay in place when the counts change. A lifted record marks each selection. */
+.crate-lab {
+  --wax:#ffa962; --well:#06162bcc;
+  background:
+    radial-gradient(ellipse 64% 49% at 89% 26%,#35477869,transparent),
+    radial-gradient(ellipse 86% 64% at 15% 16%,#21517dbb,transparent),#0a1d37;
+}
+#crate-scope,.crate-credit { color:var(--label); font-size:13px }
+.crate-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:15px 0 10px }
+.crate-box { padding:12px 14px 3px; border-radius:13px; background:var(--well); box-shadow:inset 0 0 0 1px #cfebff24 }
+.crate-head,.crate-slider,.crate-count { display:flex; align-items:center; gap:9px }
+.crate-head { justify-content:space-between; color:var(--label); font-size:13px }
+.crate-head b { color:#f3f9ff; letter-spacing:.09em }
+.crate-rows { display:grid; position:relative; grid-template-columns:repeat(3,minmax(0,1fr)); padding:0 0 11px; border-bottom:1px solid var(--line) }
+.crate-card { isolation:isolate; position:relative; display:flex; flex-direction:column; align-items:center; font-size:13px }
+.crate-art {
+  position:relative; width:min(84%,73px); aspect-ratio:1; margin:30px auto 13px; border-radius:3px;
+  box-shadow:0 7px 9px #0007;
+}
+.crate-art::before {
+  position:absolute; content:""; inset:auto -6px -6px; height:6px; background:linear-gradient(#f1c094,#905036);
+  box-shadow:0 4px 8px #0b0f1680; z-index:3;
+}
+.crate-art svg { position:relative; width:100%; height:100%; display:block; border-radius:3px 3px 0 0; box-shadow:inset 1px 0 0 #fff6 }
+.crate-art::after {
+  position:absolute; content:""; inset:0; border-radius:3px 3px 0 0;
+  background:linear-gradient(117deg,#fff3,transparent 60%,#00409716);
+  box-shadow:inset 1px 1px 1px #fff4,inset 3px 0 1px #030a3530;
+}
+.crate-art i {
+  position:absolute; inset:1% 3% 5%; border-radius:50%; transform:translateY(-2%);
+  background:radial-gradient(circle,#0b203d 3%,#ffe9c0 4% 7%,var(--wax) 7% 29%,#101426 30% 33%,transparent 34% 95%,#253457 96%),
+    conic-gradient(#12152a 10deg,#5f7da3 40deg,#12152a 75deg,#161525 140deg,#825248 170deg,#111528 196deg,#293650 248deg,#151e35 274deg,#33384b 311deg,#11172a 337deg);
+  box-shadow:0 0 0 1px #ffffff36;
+  transition:transform .35s cubic-bezier(.2,.74,.25,1);
+}
+.crate-art i::before {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:repeating-radial-gradient(circle,transparent 0 2px,#fff2 2.5px,#0002 3px);
+}
+.crate-card[data-keep=true] i { transform:translateY(-34%) rotate(-15deg) }
+.crate-card[data-keep=false] .crate-art svg { filter:saturate(.72) brightness(.85) }
+.crate-name { color:#d6e9ff }
+.crate-name b { font-family:var(--mono); color:white }
+.crate-card[data-singer="小满"] .crate-name { color:var(--cream) }
+.crate-plays { margin:1px 0 4px; color:var(--label) }
+.crate-plays b { font:600 18px/1.2 var(--mono); color:#fff }
+.crate-tag { padding:0 8px; border-radius:6px; background:#92b7db1f; color:#bfcee6; font-size:12px; line-height:21px }
+.crate-card[data-keep=true] .crate-tag { color:#9cf9e4; background:#11867740 }
+.crate-slider { font-size:13px; min-height:44px; gap:10px }
+.crate-slider :is(label,output) { white-space:nowrap; color:var(--cream) }
+.crate-slider input { flex:1; min-width:0 }
+.crate-slider output { min-width:36px; text-align:right }
+.crate-count { justify-content:center; gap:15px; color:var(--label); padding:2px 0 12px }
+.crate-count .lab-pills { max-width:300px }
+.crate-report { border-block:1px solid var(--line); padding:7px 0 }
+.crate-report>[role=row] { display:grid; grid-template-columns:1fr 1.5fr 1.5fr; align-items:center; gap:5px; min-height:31px }
+.crate-report [role=row]>* { text-align:center }
+.crate-report [role=row]>:first-child { text-align:left; color:var(--label) }
+.crate-report [role=columnheader] { font-size:13px; color:var(--label) }
+.crate-report b { font-weight:600; font-size:16px; line-height:1.35; color:#fbfcff }
+.crate-report [data-match=false] b:first-of-type { color:var(--cream) }
+.crate-report b:last-child { color:var(--accent-lab) }
+.crate-sum { display:grid; gap:4px; padding:13px 0 7px; color:#dce9fd; text-wrap:pretty }
+#crate-verdict { color:var(--cream); font-size:16px }
+.crate-credit { display:block; line-height:1.5 }
+@media(max-width:660px) {
+  .crate-box { padding:10px 9px 2px }
+  .crate-grid { gap:9px }
+  .crate-slider { gap:6px }
+  .crate-art { margin-top:24px }
+  .crate-count { gap:7px }
+}
+@media screen and (max-width:545px) {
+  .crate-grid { gap:8px; margin-block:10px 6px }
+  .crate-box { padding:9px 10px 2px }
+  .crate-head { font-size:12px; gap:3px; white-space:nowrap }
+  .crate-rows { display:flex; flex-direction:column; gap:0; padding-block:2px 4px }
+  .crate-card {
+    display:grid; grid-template-columns:40px auto 1fr; grid-template-rows:1fr 1fr;
+    padding:7px 0 3px; align-items:center; gap:1px 5px; font-size:12px; line-height:1.4;
+    min-height:58px; white-space:nowrap;
+  }
+  .crate-card + .crate-card { border-top:1px solid #8da9c622 }
+  .crate-art { grid-column:1; grid-row:1/3; width:34px; margin:5px auto 0 }
+  .crate-art::before { inset:auto -2px -3px; height:3px }
+  .crate-name { grid-column:2/4; align-self:end; font-size:13px }
+  .crate-plays { grid-column:2; margin:0; justify-self:start }
+  .crate-plays b { font-size:14px }
+  .crate-tag { grid-column:3; font-size:11px; line-height:17px; padding:0 4px; justify-self:start }
+  .crate-slider { display:grid; grid-template-columns:1fr auto; gap:0; padding-top:5px }
+  .crate-slider output { grid-area:1/2; min-width:0 }
+  .crate-slider input { grid-area:2/1/3/3; min-height:38px }
+  .crate-count { padding-bottom:7px }
+  .crate-count span,.crate-slider { font-size:13px }
+  .crate-report [role=columnheader] { font-size:12px }
+  .crate-report [role=row] { font-size:13px }
+  .crate-lab .lab-pills { gap:1px; padding-inline:2px }
+  .crate-lab .lab-pills button { font-size:12px }
+  .crate-report b { font-size:14px }
+  .crate-report>[role=row] { gap:2px; grid-template-columns:1fr 1.53fr 1.45fr }
+  .crate-sum { font-size:13px }
+}
+@media screen and (max-width:365px) {
+  .crate-box { padding-inline:6px }
+  .crate-card { grid-template-columns:34px auto 1fr; column-gap:3px }
+  .crate-art { width:30px }
+  .crate-tag { padding:0 2px }
+  .crate-slider { font-size:12px }
+}
+@media screen and (max-width:320px) {
+  .crate-grid { gap:5px }
+  .crate-head { font-size:11px }
+  .crate-box { padding-inline:5px }
+  .crate-card { grid-template-columns:30px auto 1fr }
+  .crate-art { width:26px }
+  .crate-name,.crate-plays b { font-size:12px }
+  .crate-tag { padding:0; background:none }
+  .crate-lab figcaption + .lab-pills { display:grid; grid-template-columns:1fr 1fr }
+}
+@media (max-width:351px) {
+  .crate-report [role=row] { font-size:12px }
+  .crate-report b { font-size:12px }
+  .crate-count, .crate-count span { gap:3px; font-size:12px }
+  .crate-count .lab-pills { padding-inline:2px }
+}
+@media (forced-colors:active) {
+  .crate-tag { border:1px solid CanvasText }
+  .crate-card[data-keep=true] .crate-tag { border-width:2px }
+  .crate-report b { color:CanvasText }
+}
+@media print {
+  .article-lab.crate-lab { margin:6pt 0; padding:7pt 10pt }
+  .crate-lab :is(.crate-art,.crate-tag,.crate-count,.crate-slider) { display:none !important }
+  .crate-grid { display:grid; grid-template-columns:1fr 1fr; gap:10pt; margin:5pt 0 }
+  .crate-box { border:1px solid #c1c9ce; padding:3pt 6pt }
+  .crate-lab .crate-rows { padding:0; border:0 }
+  .crate-lab .crate-card { display:flex; font-size:9pt }
+  .crate-lab .crate-head { font-size:9pt }
+  .crate-plays b { font-size:10pt }
+  .crate-plays { margin:0 }
+  .crate-report,.crate-sum { padding:4pt 0 }
+  .crate-sum,#crate-verdict,.crate-report [role=row] :is(b,span),.crate-lab figcaption strong { font-size:10pt }
+  .crate-report [role=row] { min-height:14pt }
+  .crate-lab :is(.crate-credit,#crate-scope) { font-size:8.5pt }
+  .crate-report { border-block-color:#c1c9ce }
+}

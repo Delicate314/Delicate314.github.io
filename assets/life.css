@@ -320,3 +320,62 @@
   .take-note summary { min-height:30px }
   .guitar .track-list li,.practice-path { break-inside:avoid }
 }
+
+/* A cover note and six recordings. The duration is the length of a take. */
+#cover-bicycle { max-width:411px }
+#cover-bicycle summary { min-height:48px; grid-template-columns:auto minmax(0,1fr) 20px; gap:12px; color:var(--aqua); font-size:14px }
+#cover-bicycle summary strong { font-size:21px; color:var(--fg) }
+#cover-bicycle summary .icon { justify-self:end }
+#bicycle .take-paper>p { font-size:15px; margin-top:0 }
+.take-note summary:focus-visible { outline:2px solid var(--aqua); outline-offset:2px }
+.take-note[open] { scroll-margin-bottom:12px }
+.take-pencil {
+  margin-top:14px; padding:2px 0 2px 15px; border-inline-start:2px solid color-mix(in srgb,var(--aqua) 68%,transparent)
+}
+.take-pencil h3 { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 10px; margin:0; font-size:15px; font-weight:600; line-height:1.6 }
+.take-pencil h3 small { font-size:12px; letter-spacing:.09em; color:var(--aqua); white-space:nowrap }
+.take-pencil p { font-size:14px; margin:5px 0 0; line-height:1.8 }
+.next-take { display:flex; align-items:center; justify-content:space-between; gap:6px; padding-top:7px; min-height:45px; margin-top:5px; border-top:1px solid var(--border); font-size:14px; font-weight:500; color:var(--aqua) }
+.next-take .icon { flex-shrink:0; width:17px; height:17px; transition:transform .2s }
+.next-take:hover .icon { transform:translateX(3px) }
+@media (max-width:400px){
+  .take-pencil { padding-left:11px; margin-top:12px }
+  .take-paper p { font-size:14px; line-height:1.8 }
+  #bicycle .take-paper>p { font-size:14px }
+}
+@media print {
+  #music #bicycle { display:flex; align-items:start; gap:8mm; margin-bottom:6mm; break-inside:avoid }
+  #music #bicycle figcaption { margin:0; flex:1 }
+  #music .album-art { width:38mm }
+  #music .take-note { break-inside:avoid }
+  #music details::details-content { display:block; content-visibility:visible }
+  #music .track-head { min-height:0; margin:0 0 1.5mm; padding:0 }
+  #music .take-paper { background:none; border:0; border-radius:0; padding:0; margin:0 }
+  #music .take-pencil { padding:0 0 0 3mm; border-left:1.5pt solid #5294ae; margin:2.8mm 0 .5mm }
+  #music .next-take { display:none!important }
+  .moment .date-pin time { font-size:0 }
+  .moment .date-pin time::before { content:attr(datetime); font:500 9pt/1.45 var(--mono); color:#243e5d }
+  .moment .date-pin { margin:2.5mm 0 0; min-height:0 }
+  .moment { gap:5mm }
+  .moment .moment-body { box-shadow:none }
+  #music { max-width:182mm; margin:5mm auto 0; padding:0 }
+  #music .disc-rim { display:none }
+  #music .listening { display:block; break-inside:auto; margin-top:6mm }
+  #music .track-list li { padding:3mm 0; break-inside:avoid }
+  #music .track-list li:nth-child(4) { break-before:page; padding-top:6mm }
+  #music .track-list li:nth-child(4)::before {
+    display:block; content:"GUITAR DIARY　 /　 琴边　 ·　 弹唱手记"; padding-bottom:5mm;
+    color:#204364; font:600 10pt/1.5 var(--mono); letter-spacing:.06em
+  }
+  #music .practice-path { gap:4mm; padding:5mm; margin-top:7mm; border:1px solid #bed4df; border-radius:3mm }
+  #music .practice-path a { font-size:10pt; line-height:1.45 }
+  #music .practice-path h2 { margin:0; font-size:12pt }
+  #music .practice-path time,#music .practice-path small { color:#225568 }
+  #music :is(.take-pencil h3,.take-note summary strong,.take-paper p,#bicycle .take-paper p) { font-size:11pt; line-height:1.6; color:#132436; margin:0 }
+  #music .take-pencil h3 small { font-size:9pt; color:#2e6579 }
+  #music .take-note summary { min-height:auto; padding:0; gap:2mm; margin-bottom:2mm }
+  #music #bicycle .credit { font-size:9pt }
+  #music #cover-bicycle { max-width:none }
+  #music .track-list li time { color:#244260 }
+  #music::after { content:"Rudy Chaplin　 /　 delicate314.github.io/life/music/"; display:block; margin-top:8mm; font:9pt/1.5 var(--mono); color:#395673 }
+}

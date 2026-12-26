@@ -22,13 +22,43 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=7a7bf2f7e7">
-  <link rel="stylesheet" href="/assets/folio.css?v=7a7bf2f7e7">
-  <script src="/assets/site.js?v=7a7bf2f7e7" defer></script>
-  <script src="/assets/reading.js?v=7a7bf2f7e7" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=7a7bf2f7e7"><script defer src="/assets/labs.js?v=7a7bf2f7e7"></script>  <script defer src="/assets/comments.js?v=7a7bf2f7e7"></script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=9a30a0a181">
+  <link rel="stylesheet" href="/assets/folio.css?v=9a30a0a181">
+  <script src="/assets/site.js?v=9a30a0a181" defer></script>
+  <script src="/assets/reading.js?v=9a30a0a181" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=9a30a0a181"><script defer src="/assets/labs.js?v=9a30a0a181"></script>  <script defer src="/assets/comments.js?v=9a30a0a181"></script>
 </head>
-<body class="inner" data-revision="7a7bf2f7e7" data-search-revision="99bf3f7a92">
+<body class="inner" data-revision="9a30a0a181" data-search-revision="9425786845">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -228,6 +258,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/two-crates/">
+          <img src="/assets/crates.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>两张单曲榜，能拼出年度歌手吗？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/error-pairs/">
           <img src="/assets/buoys.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>0.0117 大于 0.01，测试却通过了</strong>
@@ -237,12 +273,6 @@
         <a href="/posts/joined-days/">
           <img src="/assets/lamps.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>连听了 41 天，按月一算怎么只剩 27 天？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/tile-turn/">
-          <img src="/assets/panes.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>把分块竖起来，矩阵乘法怎么慢了三成？</strong>
             <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>

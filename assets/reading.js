@@ -1,5 +1,7 @@
-(() => {
+(async () => {
   "use strict";
+  // Restore permalink settings if the shared script needed a second request.
+  if (window.siteRecovery) await window.siteRecovery;
   const $ = (s, scope = document) => scope.querySelector(s);
   const $$ = (s, scope = document) => Array.from(scope.querySelectorAll(s));
   document.documentElement.dataset.reader = "ready";

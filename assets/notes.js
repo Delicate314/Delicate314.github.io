@@ -1,5 +1,7 @@
-(() => {
+(async () => {
   "use strict";
+  // Restore permalink settings if the shared script needed a second request.
+  if (window.siteRecovery) await window.siteRecovery;
   const $ = (s, scope = document) => scope.querySelector(s);
   const $$ = (s, scope = document) => Array.from(scope.querySelectorAll(s));
 
@@ -383,27 +385,54 @@
     });
     const notes = $$(".take-note",document);
     const current = () => notes.find(d => "#" + d.id === location.hash);
+    function showPaper(note) {
+      const box=note.getBoundingClientRect();
+      if (note.id==="cover-bicycle") {
+        const art=$(".album-art",book).getBoundingClientRect();
+        if (art.top<8 && box.bottom-art.top<=innerHeight-30) {
+          scrollBy({top:art.top-14,behavior:"instant"});
+          return;
+        }
+      }
+      if (box.top<8 || box.bottom>innerHeight-8) {
+        note.scrollIntoView({block:box.height>innerHeight-40?"start":"nearest",behavior:"instant"});
+      }
+    }
     function openNote() {
       const note = current();
       if (!note) return;
       for (const other of notes) other.open = other === note;
-      note.scrollIntoView({block:"nearest",behavior:"instant"});
+      if (note.id==="cover-bicycle") flip(false);
+      showPaper(note);
     }
     for (const note of notes) {
+      const next=$(".next-take",note);
+      next.hidden=false;
+      next.addEventListener("click",e=>{
+        if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.button!==0) return;
+        const target=notes.find(other=>"#"+other.id===next.hash);
+        if (!target) return;
+        e.preventDefault();
+        history.pushState(history.state,"",next.hash);
+        openNote();
+        $("summary",target).focus({preventScroll:true});
+      });
       note.addEventListener("toggle",()=>{
         const active = current();
         if (!note.open && active !== note) return;
         if (note.open) {
           for (const other of notes) if (other !== note) other.open = false;
+          showPaper(note);
           if (active === note) return;
         }
         const u = new URL(location.href);
         u.hash = note.open ? note.id : "";
-        history.replaceState(null,"",u.href);
+        history.replaceState(history.state,"",u.href);
       });
     }
     openNote();
     addEventListener("hashchange",openNote);
+    addEventListener("pageshow",e=>{ if (!e.persisted) requestAnimationFrame(openNote); });
   }
 
   wind();

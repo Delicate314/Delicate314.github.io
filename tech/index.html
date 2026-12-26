@@ -22,12 +22,42 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="/assets/miku-bay.webp" fetchpriority="high">
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=7a7bf2f7e7">
-  <link rel="stylesheet" href="/assets/folio.css?v=7a7bf2f7e7">
-  <script src="/assets/site.js?v=7a7bf2f7e7" defer></script>
-  <script src="/assets/scenes.js?v=7a7bf2f7e7" defer></script><script src="/assets/notes.js?v=7a7bf2f7e7" defer></script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=9a30a0a181">
+  <link rel="stylesheet" href="/assets/folio.css?v=9a30a0a181">
+  <script src="/assets/site.js?v=9a30a0a181" defer></script>
+  <script src="/assets/scenes.js?v=9a30a0a181" defer></script><script src="/assets/notes.js?v=9a30a0a181" defer></script>
 </head>
-<body class="inner illustrated" data-revision="7a7bf2f7e7" data-search-revision="99bf3f7a92">
+<body class="inner illustrated" data-revision="9a30a0a181" data-search-revision="9425786845">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -62,7 +92,7 @@
     </div>
     <section class="wrap archive" aria-label="技术博客文章列表">
       <div class="archive-head" id="entries">
-        <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>11</small></h2>
+        <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>12</small></h2>
         <div class="note-index" role="navigation" aria-label="技术博客专题"><a href="#lab"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>算子实验</a><a href="#two-machines"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>调试小记</a></div>
       </div>
       <div class="chosen-tag" hidden><span role="status"></span><a href="/tech/#entries">查看全部 <svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a></div>
@@ -194,6 +224,17 @@
         <path d="M38.5 28h1" stroke="#fff5da"/></g></svg>
           <span>误差上限</span>
         </a>
+        <a href="/posts/two-crates/#crate-demo" data-try="crate-demo" aria-label="单曲分箱，每箱选两首，看看歌手榜漏了谁">
+          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <g class="crate-spin"><circle cx="23" cy="18" r="12" stroke="#ace5f7" fill="#0d223b"/>
+        <circle cx="23" cy="18" r="4.8" stroke="none" fill="#ffca79"/>
+        <path d="M17 12q3-3 7-2" stroke="#d7ecfd" stroke-width="1.4"/></g>
+      <path d="M8 16h27v21H8z" fill="#124271" stroke="#adeaf5"/><path d="M9 29q5-7 13-2t12-4" stroke="#7fe4df"/>
+      <path d="M41 12h23v25H41z" fill="#442c40" stroke="#ffbf8e"/>
+      <circle cx="50" cy="20" r="4.6" stroke="none" fill="#ffcf80"/><path d="M42 32l8-4 6 4 7-9" stroke="#ffae7e"/></svg>
+          <span>单曲分箱</span>
+        </a>
         <a href="/posts/joined-days/#streak-demo" data-try="streak-demo" aria-label="连听天数，移动分界线，算出跨月连听的天数">
           <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -215,6 +256,18 @@
         </a></div>
       </div>
       <div class="cards">
+    <article class="card" data-type="tech" data-tags="[&quot;TopK&quot;, &quot;分组求和&quot;, &quot;昇腾&quot;, &quot;听歌年报&quot;]">
+      <a href="/posts/two-crates/">
+        <div class="cover"><img src="/assets/crates.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
+        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <div class="card-copy">
+          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读</div>
+          <h3>两张单曲榜，能拼出年度歌手吗？</h3>
+          <p>两箱唱片，各挑前两首。递到你手里的四张唱片一张没换，歌手第一名却换了人。把藏在箱底的两张翻出来，就知道差在哪儿了。</p>
+          <span class="read-link">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </article>
     <article class="card" data-type="tech" data-tags="[&quot;GDN&quot;, &quot;数值精度&quot;, &quot;PyTorch&quot;, &quot;昇腾&quot;]">
       <a href="/posts/error-pairs/">
         <div class="cover"><img src="/assets/buoys.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
@@ -431,7 +484,7 @@
             <h3>找出最大的 512 个数，索引也要算</h3>
             <p>每行分成两段，先排序，再把两段的候选项合并。除了选到的值，还要检查按索引取回来的值是否一致。基线的索引类型转换也计入总时间。</p>
             <div class="source-links">
-              
+              <a href="/posts/two-crates/"><svg class="icon i-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M12 18.5a6.5 6.5 0 0 0 6.5-6.5"/></svg> 读两箱唱片</a>
               <a href="https://github.com/ict-agent/klineage/pull/5" target="_blank" rel="noopener noreferrer">代码 #5 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
               <a href="https://github.com/ict-agent/klineage/blob/eb463b2976272a4922625321465154586d3c4fd1/experiment/ascend/optimization/topk/README.md" target="_blank" rel="noopener noreferrer">实验记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
             </div>
@@ -513,6 +566,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/two-crates/">
+          <img src="/assets/crates.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>两张单曲榜，能拼出年度歌手吗？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/error-pairs/">
           <img src="/assets/buoys.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>0.0117 大于 0.01，测试却通过了</strong>
@@ -522,12 +581,6 @@
         <a href="/posts/joined-days/">
           <img src="/assets/lamps.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>连听了 41 天，按月一算怎么只剩 27 天？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/tile-turn/">
-          <img src="/assets/panes.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>把分块竖起来，矩阵乘法怎么慢了三成？</strong>
             <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>

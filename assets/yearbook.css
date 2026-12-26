@@ -424,6 +424,12 @@ body.music-year::before { content:none; background:none }
 .five-spin { display:grid; grid-template-columns:minmax(0,1.22fr) minmax(0,1fr); align-items:center; gap:clamp(24px,7vw,100px); margin-top:clamp(45px,6vw,90px); padding:clamp(22px,3.8vw,55px); border-radius:22px;
   background:linear-gradient(117deg,#f8958f18,transparent 55%),var(--slate); border:1px solid var(--thin) }
 .five-spin .mix-label { color:var(--rose) }
+@media screen {
+  .spin-links { display:flex; gap:0 24px; flex-wrap:wrap; align-items:center; margin-top:9px }
+  .spin-links .mix-link { margin-top:0; max-width:100% }
+  .spin-links .pick-story { color:var(--rose) }
+  .spin-links .pick-story:hover { color:var(--gold) }
+}
 .five-spin ol { padding:0; margin:0; list-style:none; counter-reset:fives }
 .five-spin li { display:flex; gap:18px; align-items:center; min-height:45px; counter-increment:fives; color:var(--fg); font-weight:520; letter-spacing:.01em }
 .five-spin li+li { border-top:1px solid var(--thin) }

@@ -63,7 +63,7 @@
       const seq=++attempt;
       const url=new URL(location.pathname,location.origin);
       if(button.dataset.shareNote)url.hash=button.dataset.shareNote;
-      else if(target() && /^(?:day-\d{8}|year-\d{4}|take-[a-z0-9-]+|bicycle|liner|liked-[a-z0-9-]+|film-[a-z0-9-]+)$/.test(target().id))url.hash=target().id;
+      else if(target() && /^(?:day-\d{8}|year-\d{4}|take-[a-z0-9-]+|bicycle|liner|cover-bicycle|liked-[a-z0-9-]+|film-[a-z0-9-]+)$/.test(target().id))url.hash=target().id;
       clearTimeout(timer);
       input.hidden=true;
       try {

@@ -81,9 +81,9 @@ function addExperimentLink(root, fields, valid, restore, current) {
   const $ = (s, scope = document) => scope.querySelector(s);
   const $$ = (s, scope = document) => Array.from(scope.querySelectorAll(s));
   const root = document.documentElement;
-  addEventListener("pageshow",()=>requestAnimationFrame(()=>{
-    root.dataset.scrollReady="";
-  }),{once:true});
+  const scrollReady=()=>requestAnimationFrame(()=>{root.dataset.scrollReady="";});
+  if (document.readyState==="complete") scrollReady();
+  else addEventListener("pageshow",scrollReady,{once:true});
 
   function remember(name, value) {
     root.dataset[name] = value;

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>两张单曲榜，能拼出年度歌手吗？ · Delicate314</title>
+  <meta name="description" content="两箱唱片，各挑前两首。递到你手里的四张唱片一张没换，歌手第一名却换了人。把藏在箱底的两张翻出来，就知道差在哪儿了。">
+  <meta property="og:title" content="两张单曲榜，能拼出年度歌手吗？ · Delicate314">
+  <meta property="og:description" content="两箱唱片，各挑前两首。递到你手里的四张唱片一张没换，歌手第一名却换了人。把藏在箱底的两张翻出来，就知道差在哪儿了。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/two-crates/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/crates.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"两张单曲榜，能拼出年度歌手吗？ · Delicate314","description":"两箱唱片，各挑前两首。递到你手里的四张唱片一张没换，歌手第一名却换了人。把藏在箱底的两张翻出来，就知道差在哪儿了。","url":"https://delicate314.github.io/posts/two-crates/","image":"https://delicate314.github.io/assets/crates.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"两张单曲榜，能拼出年度歌手吗？","datePublished":"2026-12-26","keywords":["TopK","分组求和","昇腾","听歌年报"],"mainEntityOfPage":"https://delicate314.github.io/posts/two-crates/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/two-crates/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=9a30a0a181">
+  <link rel="stylesheet" href="/assets/folio.css?v=9a30a0a181">
+  <script src="/assets/site.js?v=9a30a0a181" defer></script>
+  <script src="/assets/reading.js?v=9a30a0a181" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=9a30a0a181"><script defer src="/assets/labs.js?v=9a30a0a181"></script>  <script defer src="/assets/comments.js?v=9a30a0a181"></script>
+</head>
+<body class="inner" data-revision="9a30a0a181" data-search-revision="9425786845">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>两张单曲榜，能拼出年度歌手吗？</h1>
+        <div class="meta"><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/crates.webp" alt="海边唱片店的窗台上摆着两箱黑胶，蓝猫伏在箱沿看一张露出一半的唱片，远处有一列亮灯的火车。" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E5%94%B1%E7%89%87%E5%BA%97%E9%87%8C%E6%9C%89%E4%B8%A4%E5%8F%AA%E7%AE%B1%E5%AD%90">唱片店里有两只箱子</a><a class="level-2" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8D%95%E6%9B%B2%E6%A6%9C%E5%8F%AF%E4%BB%A5%E6%94%BE%E5%BF%83%E5%9C%B0%E6%89%94%E6%8E%89%E4%B8%A4%E5%BC%A0">为什么单曲榜可以放心地扔掉两张</a><a class="level-2" href="#%E7%AC%AC%E4%B8%80%E5%90%8D%E5%AF%B9%E4%BA%86%E6%AC%A1%E6%95%B0%E4%B9%9F%E5%8F%AF%E8%83%BD%E4%B8%8D%E5%AF%B9">第一名对了，次数也可能不对</a><a class="level-2" href="#%E6%8A%8A%E5%B0%8F%E6%BB%A1%E7%9A%84%E4%B8%A4%E9%A6%96%E6%AD%8C%E6%94%BE%E5%88%B0%E4%B8%80%E8%B5%B7">把小满的两首歌放到一起</a><a class="level-2" href="#%E5%9B%9E%E5%88%B0%E9%82%A3%E4%B8%80%E8%A1%8C-4096-%E4%B8%AA%E6%95%B0">回到那一行 4,096 个数</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>把我的<a href="https://delicate314.github.io/life/2026/#songs" rel="noopener noreferrer">年度单曲前十</a>抄在纸上，数一数歌手的名字。陈绮贞出现三次，The Weeknd 也出现三次。</p>
+<p>再翻一页，<a href="https://delicate314.github.io/life/2026/#top-five" rel="noopener noreferrer">年度歌手是 Taylor Swift</a>，1,147 次。刚才那张纸上找不到她。她的歌里我听得最多的是《Cruel Summer》，25 次，离单曲榜第十名还差 23 次。</p>
+<p>这让我想起写 TopK 时做过的一件事。要从一长排数里挑出最大的几个，可以先把它们分成两段。每段只交一份短名单，剩下的全都丢掉。</p>
+<p>同样的办法拿来排歌手，究竟丢掉了什么？</p>
+<h2 id="唱片店里有两只箱子">唱片店里有两只箱子</h2>
+<p>一张唱片只记一首歌。字母是歌名，下面写着歌手和播放次数。每首歌只放进一只箱子。小满有两首，C 在甲箱，F 在乙箱。其余四位歌手各有一首。这里的名字和数字都是虚构的。</p>
+<p>每箱只拿前两首给你。拿到手的是 A、B、D、E，分别听了 10、8、9、7 次。要选出听得最多的两首歌，答案是 A 和 D。</p>
+<p>现在点一下「各 1 次」，把箱底的 C 和 F 都调成 1 次。留意取出的四张，再看歌手第一名。</p>
+
+    <figure class="article-lab crate-lab" id="crate-demo" aria-labelledby="crate-title">
+      <figcaption>
+        <strong id="crate-title"><svg class="icon i-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M12 18.5a6.5 6.5 0 0 0 6.5-6.5"/></svg> 小满的两张唱片</strong>
+        <span id="crate-scope">演示数据 · 每箱取 2 首</span>
+      </figcaption>
+      <div class="lab-pills" role="group" aria-label="换一个例子" hidden><button type="button" data-crate-case="0" aria-pressed="true">各 6 次</button><button type="button" data-crate-case="1" aria-pressed="false">各 1 次</button><button type="button" data-crate-case="2" aria-pressed="false">少算一首</button><button type="button" data-crate-case="3" aria-pressed="false">前二同箱</button></div>
+      <div class="crate-grid">
+        <div class="crate-box" role="group" aria-label="甲箱">
+          <div class="crate-head"><b>甲箱</b><span id="crate-picked-C">取出 A、B</span></div>
+          <div class="crate-rows">
+          <div class="crate-card" data-song="A" data-singer="南风" data-keep="true">
+            <div class="crate-art" aria-hidden="true">
+              <i></i><svg viewBox="0 0 60 60" fill="#81dbe2"><path d="M0 0h60v60H0z"/><path d="M0 47Q9 27 27 35T58 21Q53 57 31 52T0 59" fill="#2871ae"/><path d="M0 53Q10 40 27 45T60 33V60H0" fill="#203c7a"/></svg>
+            </div>
+            <span class="crate-name"><b>A</b> 南风</span>
+            <span class="crate-plays"><b>10</b> 次</span>
+            <span class="crate-tag">取出</span>
+          </div>
+          <div class="crate-card" data-song="B" data-singer="星野" data-keep="true">
+            <div class="crate-art" aria-hidden="true">
+              <i></i><svg viewBox="0 0 60 60" fill="#4662a3"><path d="M0 0h60v60H0z"/><path d="M33 9Q35 28 53 30Q35 32 33 50Q31 32 13 30Q31 28 33 9M13 7l1 5 6 1-6 1-1 5-1-5-5-1 5-1" fill="#ffe2af"/></svg>
+            </div>
+            <span class="crate-name"><b>B</b> 星野</span>
+            <span class="crate-plays"><b>8</b> 次</span>
+            <span class="crate-tag">取出</span>
+          </div>
+          <div class="crate-card" data-song="C" data-singer="小满" data-keep="false">
+            <div class="crate-art" aria-hidden="true">
+              <i></i><svg viewBox="0 0 60 60" fill="#ffcd86"><path d="M0 0h60v60H0z"/><circle cx="36" cy="29" r="15" fill="#fff3ba"/><path d="M0 39L19 27 50 60H0" fill="#bf6e5b"/><path d="M0 60L60 30V60" fill="#71476b"/></svg>
+            </div>
+            <span class="crate-name"><b>C</b> 小满</span>
+            <span class="crate-plays"><b>6</b> 次</span>
+            <span class="crate-tag">留箱</span>
+          </div></div>
+          <div class="crate-slider" hidden>
+            <label for="crate-C">小满 · C</label>
+            <input type="range" id="crate-C" min="1" max="12" step="1" value="6" aria-label="甲箱小满的单曲 C 播放次数">
+            <output for="crate-C">6 次</output>
+          </div>
+        </div>
+        <div class="crate-box" role="group" aria-label="乙箱">
+          <div class="crate-head"><b>乙箱</b><span id="crate-picked-F">取出 D、E</span></div>
+          <div class="crate-rows">
+          <div class="crate-card" data-song="D" data-singer="向晚" data-keep="true">
+            <div class="crate-art" aria-hidden="true">
+              <i></i><svg viewBox="0 0 60 60" fill="#644e89"><path d="M0 0h60v60H0z"/><circle cx="30" cy="30" r="17" fill="#ffced9"/><circle cx="39" cy="21" r="17" fill="#644e89"/><path d="M4 51h49m-38 4h24" stroke="#efa9c7" stroke-width="2"/></svg>
+            </div>
+            <span class="crate-name"><b>D</b> 向晚</span>
+            <span class="crate-plays"><b>9</b> 次</span>
+            <span class="crate-tag">取出</span>
+          </div>
+          <div class="crate-card" data-song="E" data-singer="千帆" data-keep="true">
+            <div class="crate-art" aria-hidden="true">
+              <i></i><svg viewBox="0 0 60 60" fill="#89bfeb"><path d="M0 0h60v60H0z"/><path d="M0 44h60v16H0" fill="#3864a4"/><path d="M29 7v30H11M33 16v21h12" fill="#fffbe4"/><path d="M9 40h40l-7 7H16" fill="#213c56"/></svg>
+            </div>
+            <span class="crate-name"><b>E</b> 千帆</span>
+            <span class="crate-plays"><b>7</b> 次</span>
+            <span class="crate-tag">取出</span>
+          </div>
+          <div class="crate-card" data-song="F" data-singer="小满" data-keep="false">
+            <div class="crate-art" aria-hidden="true">
+              <i></i><svg viewBox="0 0 60 60" fill="#ffbb77"><path d="M0 0h60v60H0z"/><circle cx="22" cy="26" r="15" fill="#fff1bd"/><path d="M0 32Q22 48 60 25V60H0" fill="#c96852"/><path d="M0 52Q17 37 60 42V60H0" fill="#71476b"/></svg>
+            </div>
+            <span class="crate-name"><b>F</b> 小满</span>
+            <span class="crate-plays"><b>6</b> 次</span>
+            <span class="crate-tag">留箱</span>
+          </div></div>
+          <div class="crate-slider" hidden>
+            <label for="crate-F">小满 · F</label>
+            <input type="range" id="crate-F" min="1" max="12" step="1" value="6" aria-label="乙箱小满的单曲 F 播放次数">
+            <output for="crate-F">6 次</output>
+          </div>
+        </div></div>
+      <div class="crate-count" hidden><span>每箱取几首？</span><div class="lab-pills" role="group" aria-label="每箱取几首" hidden><button type="button" data-take="1" aria-pressed="false">1 首</button><button type="button" data-take="2" aria-pressed="true">2 首</button><button type="button" data-take="3" aria-pressed="false">3 首</button></div></div>
+      <div class="crate-report" role="table" aria-label="从短名单和全部六首算出的结果">
+        <div role="row"><span role="columnheader">对照</span><span role="columnheader" id="crate-kept">只看取出的 4 首</span><span role="columnheader">看全部 6 首</span></div>
+        <div role="row" id="crate-songs" data-match="true"><span role="rowheader">单曲前二</span><b role="cell">A、D</b><b role="cell">A、D</b></div>
+        <div role="row" id="crate-artists" data-match="false"><span role="rowheader">歌手第一</span><b role="cell">南风 10 次</b><b role="cell">小满 12 次</b></div>
+      </div>
+      <div class="crate-sum" role="status" aria-atomic="true">
+        <b id="crate-verdict">单曲选对了，歌手换了人</b>
+        <span id="crate-note">小满的 C 和 F 都留在箱里。只看取出的唱片是 0 次，算全了是 6 + 6 = 12 次。</span>
+      </div>
+      <small class="crate-credit">同分时按字母排。歌手取自己所有单曲中最早的字母。</small>
+    </figure>
+
+<p>刚才小满的两首歌各有 6 次，合起来 12 次，比南风多 2 次。现在各有 1 次，合起来才 2 次。两次交到你手里的短名单连播放次数都一样。</p>
+<p>只看这四张，<strong>你没法知道自己拿到的是哪一次的结果</strong>。就算最后一步把四张排得再准，也找不回小满。</p>
+<h2 id="为什么单曲榜可以放心地扔掉两张">为什么单曲榜可以放心地扔掉两张</h2>
+<p>拿甲箱的第三名来说。光是甲箱里，就已经有两首排在它前面。把乙箱搬过来，这两首还在。第三名有可能再往后掉，挤不进前二。</p>
+<p>要取前 K 名，每箱保留前 K 名就够了。前提是每首歌的分数已经算完，箱内和箱外用同一把尺子。同分时，这里统一按 A 到 F 的顺序排。</p>
+<p>能不能再省一点，每箱只报一首？试一下「前二同箱」。C 听了 12 次，A 听了 10 次，全场前二恰好都在甲箱。只给甲箱一个位置，A 就会输给只听了 9 次的 D。</p>
+<h2 id="第一名对了次数也可能不对">第一名对了，次数也可能不对</h2>
+<p>把每箱保留数调回 2，C 调到 11 次，F 调到 6 次。C 一首就超过了南风。照着短名单给小满写上 11 次，名字是对的，箱底还压着 6 次。</p>
+<p>我把 C 和 F 各自从 1 调到 12，一共试了 144 种搭配。每箱的其他两首没动。单曲看前两名和顺序，歌手看第一名及其总次数。歌手同分时，按各自在六张唱片里最早的字母排。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">每箱留下</th>
+<th style="text-align: right;">单曲前二有误</th>
+<th style="text-align: right;">歌手第一选错</th>
+<th style="text-align: right;">人选对了，次数少了</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1 首</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr>
+<td style="text-align: right;">2 首</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td style="text-align: right;">3 首</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>表里的数是这家小店里遇到的次数。后两列互不重叠。现实中一首歌有多个署名、同一首歌有多个版本，年报怎么归并要看平台的统计口径。</p>
+<h2 id="把小满的两首歌放到一起">把小满的两首歌放到一起</h2>
+<p>如果要排的是歌手，我会先让两只箱子把<strong>每位歌手的小计</strong>都交出来。再把同一个人的次数加完，最后挑第一名。</p>
+<pre><code class="language-python">from collections import Counter
+
+left = [("南风", 10), ("星野", 8), ("小满", 6)]
+right = [("向晚", 9), ("千帆", 7), ("小满", 6)]
+
+def subtotal(songs):
+    plays = Counter()
+    for artist, count in songs:
+        plays[artist] += count
+    return plays
+
+all_plays = subtotal(left) + subtotal(right)
+assert all_plays.most_common(1) == [("小满", 12)]
+</code></pre>
+<p>还有种分箱办法。规定同一位歌手的所有歌都进同一只箱子。每箱先加好每个人的总次数，这时每箱只报一位冠军就够了。因为小满不会再从另一箱多出 6 次。</p>
+<h2 id="回到那一行-4096-个数">回到那一行 4,096 个数</h2>
+<p>我在 <a href="https://github.com/ict-agent/klineage/pull/5" rel="noopener noreferrer">KLineage 的 TopK 实验</a>里，给昇腾上的一组输入做过分段。64 行，每行 4,096 个数，各取最大的 512 个，同时保留原来的列下标。</p>
+<p><a href="https://github.com/ict-agent/klineage/blob/eb463b2976272a4922625321465154586d3c4fd1/experiment/ascend/optimization/topk/README.md#L32-L43" rel="noopener noreferrer">这组实验</a>把一行分成两段，每段 2,048 个数。<a href="https://github.com/ict-agent/klineage/blob/eb463b2976272a4922625321465154586d3c4fd1/experiment/ascend/optimization/topk/src/ours/topk-triton.py#L1768-L1790" rel="noopener noreferrer">段内排序</a>各交出 512 个候选，再从这 1,024 个候选里<a href="https://github.com/ict-agent/klineage/blob/eb463b2976272a4922625321465154586d3c4fd1/experiment/ascend/optimization/topk/src/ours/topk-triton.py#L515-L554" rel="noopener noreferrer">归并取出 512 个</a>。这里没有人会从另一段多拿几分。原输入里的 4,096 个数仍然都得读，省下的是最后归并时要处理的候选。</p>
+<p>唱片店里为了方便核对，同分也定了先后。<a href="https://github.com/ict-agent/klineage/blob/eb463b2976272a4922625321465154586d3c4fd1/experiment/ascend/optimization/topk/src/ours/topk-triton.py#L839-L844" rel="noopener noreferrer">公开实验的检查脚本</a>核对选中值，并按返回的下标回读原值。遇到相同的数，它没有要求取回和另一个实现完全相同的下标。</p>
+<p>下次还要把一张长榜单剪短，我会先看看剪刀下面那个名字。另一只箱子里，还会不会有它的分数？</p></div>
+      </div>
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=TopK#entries"># TopK</a><a href="/tech/?tag=%E5%88%86%E7%BB%84%E6%B1%82%E5%92%8C#entries"># 分组求和</a><a href="/tech/?tag=%E6%98%87%E8%85%BE#entries"># 昇腾</a><a href="/tech/?tag=%E5%90%AC%E6%AD%8C%E5%B9%B4%E6%8A%A5#entries"># 听歌年报</a></div><a class="read-note" href="/tech/#bench-topk"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 看这组 TopK 的三轮计时 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      
+        <div class="path-turn" role="navigation" aria-label="同主题阅读">
+          <div class="path-caption">
+            <a href="/#topic-sound"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>听歌与弹唱<span> · 主题目录</span></a>
+            <span>07 / 07</span>
+          </div>
+          <div class="path-neighbors">
+              <a class="turn-left" href="/posts/joined-days/">
+                <small><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一篇</small><strong>连听了 41 天，按月一算怎么只剩 27 天？</strong>
+              </a></div>
+        </div>
+      
+    <section class="comments" id="comments" data-post="two-crates" data-url="https://124.221.220.86/api/comments/two-crates">
+      <div class="thread-head">
+        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="分享你的想法…"></textarea></label>
+        <p>昵称和留言经作者审核后公开。请勿填写联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+    </section>
+      
+    </article></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/two-crates/">
+          <img src="/assets/crates.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>两张单曲榜，能拼出年度歌手吗？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/error-pairs/">
+          <img src="/assets/buoys.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>0.0117 大于 0.01，测试却通过了</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/joined-days/">
+          <img src="/assets/lamps.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>连听了 41 天，按月一算怎么只剩 27 天？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>
