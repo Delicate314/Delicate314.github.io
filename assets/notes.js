@@ -151,8 +151,225 @@
     $(".pixels").hidden = false;
     update();
   }
+  // An abstract count, never a song list. Paint the 37 × 26 evening a row at a time.
+  function shoreline(cols,rows) {
+    const sky = ("0e2159 142f79 174294 2253ae 3569c1 547dd6 768cdf 988ddd " +
+      "c797dc e097c8 fb9daa ffa37d ffb767 ffc575 ffe095 " +
+      "ffad82 977fbc 6d77bf 4c68b3 3459a4 24488e 193673 142961 101e47 0a173a 09122e").split(" ");
+    const cells = Array.from({length:cols*rows},(_,i)=>"#"+sky[Math.floor(i/cols)]);
+    const band = (x,y,n,color) => cells.fill("#"+color,y*cols+x,y*cols+x+n);
+    const lines = (color,spans) => spans.forEach(([x,y,n=1])=>band(x,y,n,color));
+
+    lines("abd8ff",[[3,4],[6,1],[14,3],[27,2],[34,5],[21,1],[10,6]]);
+    lines("ffddbc",[[22,5],[32,1],[1,7],[9,3]]);
+    lines("9e9be1",[[0,5,4],[2,6,5],[30,4,4],[28,5,9]]);
+    lines("efb6db",[[0,6,3],[3,7,6],[8,8,5],[12,9,3],[30,6,7],[26,7,7],[24,8,4]]);
+    lines("ffcdc9",[[0,7,5],[0,8,8],[5,9,6],[21,10,4],[33,7,4],[27,9,4]]);
+    lines("ffb49a",[[0,9,4],[2,10,10],[8,11,6],[22,11,8],[25,10,12],[32,9,5]]);
+    lines("ffd49a",[[11,12,15],[9,13,19],[10,14,13]]);
+    lines("fff8d6",[[15,10,3],[14,11,5],[14,12,5],[14,13,5],[15,14,3]]);
+    lines("9972a2",[[0,11,4],[1,12,6],[5,13,4],[8,14,4],[21,14,7],[26,13,8],[30,12,5],[32,11,5],[33,10,4]]);
+    lines("4e5695",[[0,11,2],[0,12,5],[0,13,7],[0,14,10],[25,14,12],[30,13,7],[32,12,5],[32,11,5],[33,10,4],[35,9,2]]);
+    lines("253d7b",[[0,13,3],[0,14,6],[0,15,7],[28,15,9],[31,14,6],[34,13,3]]);
+    lines("6269ad",[[7,15,5],[23,15,5],[0,16,4],[30,16,7]]);
+    lines("ffda91",[[2,14],[5,15],[32,15],[35,14],[12,15,3],[19,15,2],[14,16,4],[13,17,7],[16,18,2],[14,19,5],[17,21,2]]);
+    lines("fff3b8",[[15,16,2],[14,17,4],[15,18,2],[15,20,2],[14,22]]);
+    lines("ffa077",[[10,16,4],[18,16,4],[12,17],[14,18],[18,18,3],[11,19,3],[17,20,3],[13,21,2],[15,23,2]]);
+    lines("7c94d4",[[1,17,3],[8,18,4],[2,19,4],[7,20,2],[21,17,3],[21,19,4],[12,22],[1,21,5],[17,23,2]]);
+    lines("0c1e49",[[0,19,2],[0,20,3],[0,21,4],[0,22,8],[0,23,11],[33,20,4],[32,21,5],[30,22,7],[19,23,18]]);
+    lines("274381",[[0,23,7],[7,24,30]]);
+    lines("ffb184",[[20,23,5],[17,24,3],[8,24,3]]);
+
+    // Small back-lit cat, with a curled tail disappearing into the rail.
+    const fur = { b:"10204a", d:"091333", s:"253a70", h:"57699a", r:"ffb186" };
+    [".s....b.....",".hsbbbd.....",".hsbbbd.....",".ssbbbd.....",
+     "..sbbd......","..hbbbd.....",".rhbbbdd....",".hsbbbdd....",
+     ".ssbbddd..s.",".sbbdddd..d.",".bdddddd.bd.","..dddddddd.."]
+      .forEach((row,y)=>[...row].forEach((t,x)=>{if (fur[t]) band(23+x,12+y,1,fur[t]);}));
+    return cells;
+  }
+
+  // The sizes are counts, not play frequencies. Add scattered lights for any remainder.
+  function highlights(count,cols) {
+    const shapes = [
+      [".######...######.", "########.########", 17,17,17,15,15,13,11,9,7,5,3,1],
+      [".##.##.","###.###",7,7,5,3,1],
+      [".##.##.",7,7,5,3,1],
+      ["##.##",5,5,3,1],
+      ["##.##",5,3,1],
+      [".#.#.",5,3,1],
+      ["#.#",3,1],
+      ["#.#",1]
+    ];
+    const pixels = new Map();
+    const width = n => typeof n === "string" ? n.replaceAll(".","").length : n;
+    const mask = shapes.find(rows=>rows.reduce((n,row)=>n+width(row),0)<=count) || [];
+    mask.forEach((row,k)=>{
+      const line = typeof row === "number" ? "#".repeat(row) : row;
+      const y = 9-Math.floor(mask.length/2)+k;
+      for (let x=0;x<line.length;x++) if (line[x]==="#") {
+        const i = y*cols + 16-Math.floor(line.length/2)+x;
+        const glint = k===1 && x===Math.ceil(line.length*.21) && mask.length>5;
+        pixels.set(i,glint ? "#fff6db" : ["#ffd6b1","#ffaaa6","#ff8094","#ff668a","#ff5083"][Math.floor(5*k/mask.length)]);
+      }
+    });
+    // A coprime stride keeps extra pinpricks distinct, even when the counts change.
+    for (let i=4*cols+22;pixels.size<count;i=(i+151)%(cols*26)) {
+      if (!pixels.has(i)) pixels.set(i,"#ffe6ad");
+    }
+    return pixels;
+  }
+
+  function favorites() {
+    const section = $("#likes"), canvas = $("#sunset"), ctx = canvas?.getContext("2d",{alpha:false});
+    if (!section || !ctx) return;
+    const controls = $(".pick-artist",section), buttons = $$("button",controls);
+    const panels = buttons.map(btn=>document.getElementById(btn.getAttribute("aria-controls")));
+    const cols=37, rows=26, total=cols*rows;
+    if (!panels.length || panels.some(p=>!p || !(Number(p.dataset.count)>0 && Number(p.dataset.count)<=total)) ||
+        Number(panels[0].dataset.count)!==total) return;
+    const base = shoreline(cols,rows);
+    const dusk = canvas.getAttribute("aria-label");
+    const cache=document.createElement("canvas");
+    const background=cache.getContext("2d",{alpha:false});
+    if (!background) return;
+    let raf=0, active=-1;
+    const edge=(index,steps,span)=>Math.round(index*span/steps);
+    function tile(c,i,color) {
+      const x=i%cols, y=Math.floor(i/cols);
+      const left=edge(x,cols,canvas.width), top=edge(y,rows,canvas.height);
+      c.fillStyle=color;
+      c.fillRect(left,top,edge(x+1,cols,canvas.width)-left,edge(y+1,rows,canvas.height)-top);
+    }
+    // Snap each divider to one physical pixel so the mosaic stays even on small screens.
+    function fit() {
+      const width=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio||1));
+      if (!width || width===cache.width && cache.height===Math.round(width*rows/cols)) return;
+      cache.width=canvas.width=width;
+      cache.height=canvas.height=Math.round(width*rows/cols);
+      base.forEach((color,i)=>tile(background,i,color));
+      if (active>=0) paint(active,false);
+    }
+    function paint(i,animate) {
+      cancelAnimationFrame(raf);
+      const n=Number(panels[i].dataset.count);
+      const lit=highlights(i===0 ? 0 : n,cols);
+      canvas.setAttribute("aria-label",i===0 ? dusk : buttons[i].textContent+"，"+total+" 格中亮起 "+n+" 格。");
+      const start=performance.now();
+      function show(now) {
+        const t=animate&&motion() ? Math.min(1,Math.max(0,(now-start)/460)) : 1;
+        ctx.drawImage(cache,0,0);
+        ctx.fillStyle="rgba(4,13,55,"+(i ? .55 : .55*(1-t))+")";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        let k=0;
+        for (const [at,color] of lit) {
+          ctx.globalAlpha=Math.max(0,Math.min(1,(t*1.45-(k++/n)*.95)*2));
+          tile(ctx,at,color);
+        }
+        ctx.globalAlpha=1;
+        ctx.fillStyle="rgba(7,21,64,.27)";
+        for (let j=1;j<cols;j++) ctx.fillRect(edge(j,cols,canvas.width),0,1,canvas.height);
+        for (let j=1;j<rows;j++) ctx.fillRect(0,edge(j,rows,canvas.height),canvas.width,1);
+        if (t<1) raf=requestAnimationFrame(show);
+      }
+      show(start);
+    }
+    function choose(i,direct=false) {
+      if (i===active) return;
+      active=i;
+      buttons.forEach((button,j)=>{
+        button.setAttribute("aria-pressed",String(i===j));
+        panels[j].hidden=i!==j;
+      });
+      paint(i,direct);
+    }
+    function jump() {
+      const target=location.hash.slice(1);
+      if (target==="likes") { choose(0); return; }
+      const idx=panels.findIndex(p=>p.id===target);
+      if (idx<0) return;
+      choose(idx);
+      $(".likescape",section).scrollIntoView({block:"start",behavior:"instant"});
+    }
+    buttons.forEach((button,i)=>{
+      button.onclick = ()=>{
+        choose(i,true);
+        history.replaceState(history.state,"",i ? "#"+panels[i].id : "#likes");
+      };
+      button.onkeydown=e=>{
+        if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+        const n=buttons.length;
+        const j={ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[e.key];
+        if (typeof j!=="number") return;
+        e.preventDefault();
+        buttons[j].focus({preventScroll:true});
+        buttons[j].click();
+      };
+    });
+    controls.hidden=false;
+    $("figure",section).hidden=false;
+    section.classList.add("enhanced");
+    fit();
+    choose(Math.max(0,panels.findIndex(p=>p.id===location.hash.slice(1))));
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(canvas);
+    else addEventListener("resize",fit);
+    addEventListener("hashchange",jump);
+    addEventListener("pageshow",e=>{if (!e.persisted) jump();});
+  }
+
+  function album() {
+    const button = $("#flip-sleeve"), book = $("#bicycle"), liner = $("#liner");
+    const copy = $("#channel-copy"), artist = $("#channel-name"), status = $(".channel-status");
+    if (!book) return;
+    function flip(back) {
+      book.classList.toggle("flipped",back);
+      button.setAttribute("aria-expanded",String(back));
+      button.setAttribute("aria-label",back ? "翻回《单车》封面" : "翻到《单车》封底，阅读封面故事");
+      $("span span",button).textContent = back ? "翻回封面" : "翻到背面";
+      liner.setAttribute("aria-hidden",String(!back));
+      $(".sleeve-face",book).setAttribute("aria-hidden",String(back));
+    }
+    button.hidden = false;
+    button.onclick = () => flip(!book.classList.contains("flipped"));
+    if (location.hash === "#bicycle" || location.hash === "#liner") flip(location.hash === "#liner");
+    addEventListener("hashchange",() => {
+      if (location.hash === "#bicycle" || location.hash === "#liner") flip(location.hash === "#liner");
+    });
+    let timer, attempt = 0;
+    copy.hidden = false;
+    copy.onclick = async () => {
+      const seq = ++attempt;
+      clearTimeout(timer);
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(artist.textContent);
+        if (seq !== attempt) return;
+        copy.classList.add("copied");
+        $("span",copy).textContent = "已复制";
+        status.textContent = "已复制视频号名称";
+      } catch {
+        if (seq !== attempt) return;
+        const selection = getSelection();
+        const r = document.createRange();
+        r.selectNodeContents(artist);
+        selection.removeAllRanges();
+        selection.addRange(r);
+        copy.classList.remove("copied");
+        $("span",copy).textContent = "已选中";
+        status.textContent = "请手动复制已选中的名称";
+      }
+      timer = setTimeout(() => {
+        copy.classList.remove("copied");
+        $("span",copy).textContent = "复制名称";
+        status.textContent = "";
+      },2600);
+    };
+  }
+
   wind();
   contactSheet();
+  album();
+  favorites();
 
   const sky = $("#star-study"), ctx = sky?.getContext("2d");
   if (!ctx) return;

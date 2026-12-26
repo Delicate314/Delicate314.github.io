@@ -674,3 +674,209 @@ html[data-motion=off] { scroll-behavior: auto }
   .film-still { box-shadow: none }
   .film-info,.film p,.film-fine,.autumn figcaption,.notebook .prose { color: #222 }
 }
+
+/* The sleeve is a visual liner note. Music stays on the artist's channel. */
+.route-heading,.track-head,.channel-line,.channel-line > div,.listening figcaption h3 {
+  display: flex; align-items: center; gap: 12px;
+}
+.route-heading,.track-head,.channel-line { justify-content: space-between }
+.route-heading .read-note { flex-shrink: 0; gap: 7px }
+.guitar h2 { margin-top: 12px; line-height: 1.4 }
+.guitar .note-deck { max-width: 54em }
+.guitar .note-deck span { white-space: nowrap }
+.listening {
+  margin: clamp(26px,3vw,44px) 0 26px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);
+  gap: 30px clamp(40px,6vw,95px); align-items: center;
+}
+#bicycle { margin: 0; scroll-margin-top: 165px }
+.album-art { width: 100%; max-width: 411px; position: relative; isolation: isolate }
+.sleeve,.disc,#flip-sleeve { width: 77%; aspect-ratio: 1 }
+.disc {
+  position: absolute; inset: 4% 1% auto auto; width: 71%; border-radius: 50%;
+  border: 1px solid #7198cb66; box-shadow: 4px 10px 20px #0004, inset 0 0 0 4px #070e21;
+  background:
+    radial-gradient(circle,transparent 0 54%,#7193ad48 54.3%,transparent 55% 65%,#90a6bc38 65.4%,transparent 66%),
+    repeating-radial-gradient(circle,#070d1870 0 1px,transparent 1.4px 3px),
+    conic-gradient(from -14deg,#091028 2%,#141e34 10%,#446080 15%,#9dbcdc 18%,#263d60 21%,#080d21 26%,#142335 36%,#445879 42%,#101731 46%,#080f1f 52%,#030c22 63%,#55728b 70%,#1b2645 76%,#0a1024 84%,#2e3f5d 93%,#091028 100%);
+  transition: transform .86s cubic-bezier(.21,.69,.27,1);
+}
+.disc i { position: absolute; inset: 34%; border-radius: inherit; background: radial-gradient(circle,#05142e 6%,#ffd196 7%,#f49268 69%,#f2cd86) }
+.sleeve { position: relative; perspective: 1100px }
+.sleeve-face,.sleeve-back {
+  transition: transform .78s cubic-bezier(.23,.63,.22,1);
+  position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 5px;
+  overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 2px 8px 23px #020a2259; background: var(--panel);
+}
+.sleeve-face img { width: 100%; height: 100% }
+.sleeve-face::after,.sleeve-back::after {
+  position: absolute; inset: 0; content: ""; pointer-events: none;
+  background: linear-gradient(90deg,#fff3 1px,#121d3f45 2px,transparent 5px,#fff4 6px,transparent 9px,transparent 99%,#ffffff30);
+  border-radius: inherit; border: 1px solid #cce3ff40;
+}
+.sleeve-back {
+  transform: rotateY(-180deg); color: #093163; display: flex;
+  justify-content: center; flex-direction: column; gap: 6%; padding: 7% 9% 19%;
+  background: radial-gradient(ellipse 95% 100% at 12% 9%,#fff6e3,transparent),linear-gradient(155deg,#fddeb7,#f9e3c8 47%,#bdd8e8);
+  font-size: clamp(13px,1.23vw,16px); line-height: 1.85;
+}
+.sleeve-back > span { font: 640 12px/1.4 var(--mono); letter-spacing: .08em; color: #254580 }
+.sleeve-back .icon { width: 17px; height: 17px; vertical-align: -.32em }
+.sleeve-back p { text-wrap: pretty }
+#flip-sleeve {
+  display: flex; position: absolute; inset: 0 auto 0 0; border-radius: 6px; justify-content: flex-start;
+  align-items: flex-end; background: transparent; padding: 0 0 3% 3%; z-index: 1;
+}
+#flip-sleeve > span {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 11px; font-size: 12px;
+  color: #fff; background: #011332ba; border-radius: 20px; backdrop-filter: blur(9px); border: 1px solid #e1efff47;
+}
+#flip-sleeve:hover > span { background: #0d3164 }
+#bicycle.flipped .sleeve-face { transform: rotateY(180deg) }
+#bicycle.flipped .sleeve-back { transform: none }
+#bicycle.flipped .disc { transform: rotate(94deg) }
+@media (hover:hover) { #bicycle:not(.flipped) .album-art:hover .disc { transform: translateX(3%) rotate(28deg) } }
+.listening figcaption { margin-top: 20px }
+.listening h3 { font-size: 21px; line-height: 1.5 }
+.listening h3 small { color: var(--aqua); font-size: 14px; font-weight: 530 }
+.listening figcaption p { margin-top: 5px; color: var(--copy); font-size: 14px }
+.listening .credit { display: block; font-size: 12px; color: var(--dim); margin-top: 4px }
+.track-head { padding-bottom: 18px }
+.track-head span { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums }
+.track-list ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border) }
+.track-list li {
+  display: grid; align-items: center; grid-template-columns: 2.3em minmax(0,1fr) minmax(5.5em,31%) max-content; gap: 7px;
+  padding: 8px 0; border-bottom: 1px solid var(--border); font-weight: 550; scroll-margin-top: 38svh;
+}
+.liked-by {
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content; min-height: 37px;
+  color: var(--dim); font-weight: 450; font-size: 14px;
+}
+.liked-by .icon { width: 14px; height: 14px }
+.liked-by:hover,.liked-by:focus-visible { color: var(--accent) }
+.liked-by:hover .icon,.liked-by:focus-visible .icon { fill: currentColor }
+.track-list li time { font: 14px/1.5 var(--mono); color: var(--dim) }
+.track-no { color: var(--aqua); font: 13px/1.4 var(--mono) }
+.track-list li:target { background: linear-gradient(90deg,transparent,var(--tint) 19%,transparent); border-color: var(--aqua) }
+.channel-line {
+  position: relative; gap: 10px; color: var(--copy); font-size: 14px;
+  border-radius: 14px; border: 1px solid var(--border); padding: 14px 18px 14px 21px; background: var(--paper);
+}
+.channel-line > div { align-items: baseline; line-height: 1.9; text-wrap: pretty }
+.channel-line > div .icon { color: var(--aqua); align-self: flex-start; margin-top: 5px }
+#channel-name { user-select: all; color: var(--fg); font: 640 15px/1.6 var(--mono) }
+#channel-copy {
+  flex: none; gap: 7px; color: var(--accent); background: var(--tint);
+  min-width: 108px; min-height: 38px; border-radius: 10px; font-size: 13px;
+}
+#channel-copy:hover { color: var(--aqua) }
+#channel-copy .i-check,#channel-copy.copied .i-copy { display: none }
+#channel-copy.copied .i-check { display: inline }
+.channel-status { position: absolute; right: 4px; top: calc(100% + 5px); font-size: 12px; color: var(--dim) }
+@media (max-width: 920px) and (min-width:761px) {
+  .sleeve-back { padding: 5% 8% 18%; gap: 5%; line-height: 1.65 }
+  .track-list li { padding-block: 7px }
+}
+@media (max-width:760px) {
+  .listening { grid-template-columns: minmax(0,1fr); gap: 25px; margin-top: 25px }
+  .guitar .note-deck { text-wrap: pretty }
+  .album-art { width: min(100%,413px); margin-inline: auto }
+  #bicycle { scroll-margin-top: 40px }
+  .listening figcaption { width: min(100%,413px); margin: 16px auto 0 }
+  .listening h3 { font-size: 19px }
+  .track-list li { padding-block: 6px; font-size: 15px; grid-template-columns: 1.6em auto minmax(5em,29%) max-content }
+  .liked-by { font-size: 13px; gap: 5px }
+  .track-head { padding-bottom: 12px }
+  .sleeve-back { font-size: clamp(13px,4.1vw,16px) }
+  .channel-line { padding: 15px; font-size: 14px; flex-wrap: wrap }
+  .channel-line > div { gap: 8px }
+  #channel-copy { margin-left: 24px; min-width: 95px; min-height: 36px }
+  .note-index { gap: 0 18px }
+}
+@media (max-width:470px) {
+  .note-index { gap: 0 13px }
+  .note-index a { gap: 4px; font-size: 13px }
+  .route-heading .read-note { font-size: 13px; gap: 5px }
+}
+@media (max-width:389px) {
+  .note-index a .icon { display: none }
+  .sleeve-back { line-height: 1.7; padding: 5% 8% 20%; gap: 5% }
+}
+@media (max-width:350px) {
+  .route-heading h2 .icon { display: none }
+  .track-head span { font-size: 12px }
+  .track-list li { gap: 3px }
+  .track-list li time { font-size: 13px }
+  #flip-sleeve > span { min-height: 29px; padding: 3px 9px }
+}
+@media print {
+  .disc,#flip-sleeve,.sleeve-back,#channel-copy,.route-heading .read-note { display:none }
+  #bicycle.flipped .sleeve-face { transform: none }
+  .listening { grid-template-columns: 35% 1fr; break-inside: avoid }
+}
+
+/* Liked recordings. All liner notes remain readable without scripting. */
+.route-heading .i-heart { width: 17px; height: 17px }
+.likes h2 { margin-top: 12px }
+.likes .note-deck { max-width: 54em }
+.likescape { margin: 32px 0 21px; scroll-margin-top: 32px }
+.enhanced .likescape {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(25px,4.5vw,64px); align-items: center;
+}
+#sunset {
+  display: block; width: 100%; height: auto; aspect-ratio: 37/26;
+  border-radius: 14px; box-shadow: 0 8px 28px -10px #02082277;
+}
+.likescape figcaption,.like-foot { color: var(--dim); font-size: 13px; line-height: 1.85; text-wrap: pretty }
+.likescape figcaption { margin-top: 13px; display: flex; align-items: baseline; gap: 12px }
+.likescape figcaption span,.like-foot time { font: 500 13px/1.5 var(--mono); color: var(--dim); white-space: nowrap }
+.likescape figcaption span { color: var(--aqua) }
+.like-foot time { margin-right: 8px }
+.pick-artist {
+  display: grid; grid-template-columns: repeat(5,auto); gap: 9px 7px; padding-bottom: 23px;
+  border-bottom: 1px solid var(--border);
+}
+.pick-artist button {
+  font-size: 14px; font-weight: 520; color: var(--copy); min-height: 38px; white-space: nowrap;
+  padding: 6px 5px; border: 1px solid var(--border); border-radius: 22px;
+  transition: color .2s,background-color .2s,border-color .2s;
+}
+.pick-artist button[aria-pressed=false]:hover { color: var(--accent); border-color: var(--accent) }
+.pick-artist [aria-pressed=true] { background-color: var(--accent); color: var(--ink); border-color: var(--accent) }
+.selection { scroll-margin-top: 25px; margin-top: 19px }
+.selection h3 { display: flex; align-items: center; gap: 13px; font-size: 21px }
+.selection small { font: 570 14px/1.4 var(--mono); white-space: nowrap; color: var(--copy) }
+.selection .icon.i-heart { width: 15px; height: 15px; vertical-align: -.18em; color: #ff819b; fill: currentColor; margin-right: 5px }
+[data-theme=light] .selection .icon.i-heart { color: #cf3662 }
+.selection p { margin: 11px 0 6px; line-height: 1.95; font-size: 16px; color: var(--copy); text-wrap: pretty }
+.selection .read-note { width: fit-content; display: inline-flex; min-height: 38px; font-size: 14px }
+.likes:not(.enhanced) .selection { max-width: 43em }
+.enhanced .liner-notes { min-height: 202px; display: flow-root }
+@media (max-width:1000px) {
+  .enhanced .likescape { grid-template-columns: 1fr 1.06fr; gap: 3vw }
+  .pick-artist { padding-bottom: 16px; gap: 7px 5px }
+  .pick-artist button { padding: 5px 4px; font-size: 13px }
+  .selection p { font-size: 15px; line-height: 1.85 }
+}
+@media (max-width:760px) {
+  .enhanced .likescape { grid-template-columns: minmax(0,1fr); margin-top: 23px; gap: 20px }
+  .likescape figure { width: min(100%,480px); justify-self: center }
+  .likescape figcaption { margin-top: 9px }
+  .selection h3 { font-size: 19px }
+  .selection { margin-top: 16px }
+  .enhanced .liner-notes { min-height: 0 }
+  .like-foot { font-size: 12px }
+}
+@media (max-width:410px) {
+  .pick-artist button { padding: 5px 2px }
+  .likescape figcaption { font-size: 12px; gap: 9px }
+}
+@media (max-width:340px) {
+  .pick-artist { gap: 7px 3px }
+  .pick-artist button { font-size: 12px; min-height: 36px }
+}
+@media print {
+  .likes .pick-artist,.likes figure { display:none }
+  .enhanced .likescape,.selection[hidden] { display:block !important }
+  .selection { break-inside: avoid }
+}

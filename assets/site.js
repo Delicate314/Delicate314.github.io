@@ -85,7 +85,7 @@
     if (!words.length || !results.length) {
       const suggestions = node("div");
       suggestions.className = "suggestions";
-      for (const tag of ["GDN","推理","CANN","木吉他","像素","星空"]) {
+      for (const tag of ["GDN","推理","CANN","红心","吉他","像素","星空"]) {
         const btn = node("button",tag);
         btn.type = "button";
         btn.onclick = () => { input.value = tag; input.focus(); renderResults(); };
