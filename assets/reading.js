@@ -19,6 +19,70 @@
   }
 
 
+  // Product gradients in one scatter bucket, with a second bucket left untouched.
+  const product = $("#product-demo");
+  if (product) {
+    const cells = $$(".tube-cell",product);
+    const sliders = cells.map(cell=>$("input",cell));
+    const include = $("#use-self",product), upstream = $("#product-upstream",product);
+    const presets = $$("[data-factors]",product);
+    const num = value => String(value).replace("-","−");
+    const array = values => "["+values.map(num).join(", ")+"]";
+    function update() {
+      const x = sliders.map(s=>Number(s.value)), g = Number(upstream.value);
+      const left = [], right = [], dx = [];
+      let forward = include.checked ? 5 : 1;
+      for (const v of x) {
+        left.push(forward);
+        forward *= v;
+      }
+      let suffix = 1;
+      for (let i=x.length-1;i>=0;i--) {
+        right[i] = suffix;
+        dx[i] = g * left[i] * suffix;
+        suffix *= x[i];
+      }
+      const original = include.checked ? suffix*g : 0;
+      presets.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.factors === x.join(","))));
+      cells.forEach((cell,i)=>{
+        const meter = sliders[i], pair = $$(".exclude b",cell);
+        meter.style.setProperty("--filled",((x[i]+3)*100/6)+"%");
+        $(".bulb b",cell).textContent = num(x[i]);
+        pair[0].textContent = num(left[i]);
+        pair[1].textContent = num(right[i]);
+        $(".grad-value b",cell).textContent = num(dx[i]);
+        cell.dataset.lit = dx[i] ? "1" : "0";
+      });
+      $("#product-settings").textContent = "原值 5 "+(include.checked ? "参与" : "不参与")+"，上游梯度为 "+num(g)+"。";
+      $("#product-out").textContent = array([forward,7]);
+      $("#product-gs").textContent = array(dx);
+      $("#product-gp").textContent = array([original,g]);
+      let note;
+      const zeros = x.filter(v=>v===0).length;
+      if (!g) note = "上游传回 0，所有梯度都乘上了 0。前向输出不受影响。";
+      else if (zeros>1) note = "去掉任何一项，剩下的因子里都还有 0。三个输入的梯度同时归零。";
+      else {
+        const k = zeros ? x.indexOf(0) : 1, which = "abc"[k];
+        note = (zeros ? "三个输入里，只有 "+which+" 的梯度非零" : "拿中间的 b 来看")+
+          "。左积 "+num(left[k])+" × 右积 "+num(right[k])+" × 上游梯度 "+num(g)+" = "+num(dx[k])+"。";
+      }
+      $("#product-reading").textContent = note;
+    }
+    function setFactors(values) {
+      sliders.forEach((s,i)=>{s.value=values[i];});
+      update();
+    }
+    presets.forEach(btn=>{btn.onclick=()=>setFactors(btn.dataset.factors.split(","));});
+    $("#product-reset",product).onclick = ()=>{
+      include.checked=false;
+      upstream.value="1";
+      setFactors([2,0,3]);
+    };
+    product.addEventListener("input",update);
+    update();
+    $$("[hidden]",product).forEach(el=>{el.hidden=false;});
+  }
+
   // The first token is already present when subsequent generation starts.
   const pace = $("#pace");
   if (pace) {

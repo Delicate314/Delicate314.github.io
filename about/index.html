@@ -21,12 +21,12 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="/assets/shutter-blue.webp" fetchpriority="high">
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=fe45995a4d">
-  <link rel="stylesheet" href="/assets/folio.css?v=fe45995a4d">
-  <script src="/assets/site.js?v=fe45995a4d" defer></script>
-  <script src="/assets/scenes.js?v=fe45995a4d" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=fee84daa06">
+  <link rel="stylesheet" href="/assets/folio.css?v=fee84daa06">
+  <script src="/assets/site.js?v=fee84daa06" defer></script>
+  <script src="/assets/scenes.js?v=fee84daa06" defer></script>
 </head>
-<body class="inner profile illustrated" data-revision="fe45995a4d">
+<body class="inner profile illustrated" data-revision="fee84daa06">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -126,6 +126,7 @@
           <h3>稀疏乘积归约与反向求导</h3>
           <p>我在昇腾 950PR 上实现了 aclSparseScatterReduce_prod 及一阶反向。用前缀积和后缀积求梯度，输入含零时也无需做除法。</p>
           <p class="checks">前向支持 9 种数据类型，反向支持 4 种浮点类型。原生接口和 Torch 接口各通过 1000 组精度测试。</p>
+          <a class="read-note paper-link" href="/posts/zero-product/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> 乘积是 0，梯度怎么会是 6？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
       </div>
       <div class="entry contribution" id="ops-blas-1482">
@@ -138,6 +139,7 @@
           <h3>批量矩阵乘法的实现与调优</h3>
           <p>我在 Atlas A2/A3 上实现了 aclblasSgemmBatched（FP32）和 aclblasHgemmBatched（FP16）。根据矩阵形状、对齐和并行度选择计算路径，复用 L1 数据，必要时沿 K 维拆分计算（Split-K）。</p>
           <p class="checks">这项任务的 1000 组精度用例和 200 组性能用例均达到验收要求。</p>
+          
         </div>
       </div>
       <div class="entry contribution" id="catlass-1009">
@@ -150,6 +152,7 @@
           <h3>按索引选行的矩阵乘法</h3>
           <p>我在昇腾 950 上实现了 MatmulGatherScatter，把按索引选行、矩阵乘法和写回融合到一个内核中，输出矩阵其余行保持为零。</p>
           <p class="checks">全局内存中无需为选出的行和乘法结果分配中间张量。随代码一并提交了运行样例和自动化测试。</p>
+          
         </div>
       </div>
         <div class="entry model-task" id="model-agent">
@@ -209,6 +212,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/zero-product/">
+          <img src="/assets/tubes.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>乘积是 0，梯度怎么会是 6？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/gdn-sync/">
           <img src="/assets/chip.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>GDN 算子里，谁在等谁？</strong>
@@ -219,12 +228,6 @@
           <img src="/assets/desk.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>把第一篇日志留给这片夜空</strong>
             <small>生活日志 · <time datetime="2026-12-21">2026.12.21</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/inference-timing/">
-          <img src="/assets/train.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>推理快了多少？先看怎么计时</strong>
-            <small>技术博客 · <time datetime="2026-12-21">2026.12.21</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>

@@ -36,6 +36,29 @@ footer a { min-height: 36px }
 
 /* Home. The circuit and the lake are deliberately part of the links. */
 .latest { min-height: 0; padding-top: clamp(44px,7svh,84px) }
+/* For four visible posts use a feature followed by three. Two and five start with a pair. */
+.latest .lead-link { display:none }
+@supports selector(:nth-child(1 of .card)) and selector(&) {
+  @media (min-width:901px) {
+    .latest .cards { grid-template-columns:repeat(6,minmax(0,1fr)) }
+    .latest .card { grid-column:span 2 }
+    .latest .cards:has(> :nth-child(3n+2 of .card:not([hidden])):nth-last-child(1 of .card:not([hidden])))
+      > :nth-child(-n+2 of .card:not([hidden])) { grid-column:span 3 }
+    .latest .cards:has(> :nth-child(3n+1 of .card:not([hidden])):nth-last-child(1 of .card:not([hidden])))
+      > :nth-child(1 of .card:not([hidden])) {
+      grid-column:1/-1;
+      & a { display:grid; grid-template-columns:52% minmax(0,1fr) }
+      & .cover { margin:-1px 0 -1px -1px; border-radius:16px 0 0 16px; aspect-ratio:auto }
+      & .card-copy { align-self:center; padding:clamp(24px,3vw,54px) }
+      & h3 { font-size:clamp(23px,2vw,32px) }
+      & p { font-size:16px; text-wrap:pretty }
+      & .lead-link {
+        display:flex; color:var(--accent); align-items:center; gap:7px; margin-top:17px;
+        font-size:14px; font-weight:540; letter-spacing:.02em;
+      }
+    }
+  }
+}
 .routes { margin-top: clamp(44px,5.1vw,78px) }
 .route-grid {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
@@ -1063,4 +1086,115 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
   .sidenotes .liner-notes { padding:0 }
   .static-cover { width:22mm }
   .body-copy,.essay-text .when,.selection p,.selection h3 small,.selection .catalog { color:#222 }
+}
+
+/* An article about product reduction. Each column reads from input to gradient. */
+.product-study {
+  --wire:#ffbd7b; --shade:#1a3156; --label:#b5cbea; --light:#9efaf0; --glass:#102440;
+  color:#f3f7ff; background:radial-gradient(ellipse at 50% 12%,#183864,transparent 73%),#0b1e39;
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:0; margin:32px 0; border-radius:19px; padding:24px 28px; color-scheme:dark;
+  box-shadow:inset 0 0 0 1px #83bcfc3b,0 15px 42px -24px #030b244f; scroll-margin-top:74px;
+}
+.product-study :is(figcaption,figcaption strong,.factor-picks,.factor-settings,.factor-settings label,.exclude) {
+  display:flex; align-items:center;
+}
+.product-study :is(figcaption,.factor-settings) { justify-content:space-between; gap:10px; flex-wrap:wrap }
+.product-study figcaption strong { color:#f3f7ff; font-size:17px; gap:8px }
+.product-study figcaption .icon { color:var(--light) }
+#product-reset { min-height:36px; font-size:14px; color:var(--label); gap:6px }
+#product-reset:hover { color:white }
+.factor-picks { margin:12px 0 8px; gap:4px; padding:4px; background:#05152e9e; border-radius:12px }
+.factor-picks button { color:var(--label); flex:1; min-height:37px; border-radius:9px; font-size:14px; transition:background-color .2s }
+.factor-picks button:hover { color:white }
+.factor-picks [aria-pressed=true] { background:#224374; box-shadow:inset 0 0 0 1px #5683b74d; color:white }
+.tubes,.product-results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; text-align:center }
+.tubes { margin:22px 0 17px }
+.tube-cell { min-width:0 }
+.bulb {
+  width:100%; position:relative; display:flex; align-items:center; justify-content:center; gap:5px;
+  border-radius:15px; min-height:92px; padding:10px; border:1px solid #526d9070; overflow:hidden;
+  background:radial-gradient(ellipse at center,#ff883016,transparent 68%),
+             radial-gradient(#78719442 1px,transparent 1px) center/7px 7px,#081426;
+  box-shadow:inset 0 4px 10px #030913d6,0 1px 1px #acdfff25;
+}
+.bulb::before {
+  content:""; position:absolute; inset:0; background:linear-gradient(133deg,transparent 20%,#fff1 21%,#fff0 42%,#fff1 90%,transparent);
+}
+.bulb span { position:absolute; left:13px; top:7px; font:italic 18px/1.4 Georgia,serif; color:var(--label) }
+.bulb b { font:500 49px/1.2 var(--mono); letter-spacing:-.09em; padding-right:.05em; color:#ffd6a1;
+  text-shadow:0 0 3px #ff8b39,0 0 10px #ff8b39cf,0 0 24px #ff7f1e96 }
+.tube-cell input[type=range] {
+  display:block; cursor:pointer; width:94%; min-height:40px; margin:2px auto; accent-color:var(--wire);
+}
+.tube-cell input[type=range]::-webkit-slider-runnable-track {
+  background:linear-gradient(90deg,var(--wire) var(--filled),#44638b var(--filled)); height:4px; border-radius:4px;
+}
+.tube-cell input[type=range]::-webkit-slider-thumb { margin-top:-6px }
+.tube-cell:focus-within .bulb { border-color:#ffbe79 }
+.exclude { color:var(--label); gap:8px; justify-content:center; font-size:13px; margin:4px 0 8px; font-variant-numeric:tabular-nums }
+.exclude b { color:#fff; font-weight:540 }
+.exclude i { font-style:normal }
+.grad-value { display:flex; justify-content:center; align-items:center; gap:8px; min-height:44px; color:var(--label); border-radius:10px; background:#04102363 }
+.grad-value b { color:#e1edff; font:550 22px/1.4 var(--mono) }
+.tube-cell[data-lit="1"] .grad-value { color:var(--light); background:#117b803b; box-shadow:inset 0 0 0 1px #4ecdc566 }
+.tube-cell[data-lit="1"] .grad-value b { color:inherit }
+.factor-settings { padding:6px 0 16px; border-bottom:1px solid #aacdec33; color:#dce9ff }
+.factor-settings label { gap:8px; min-height:40px; cursor:pointer }
+.factor-settings input { width:18px; height:18px; margin:0; accent-color:var(--light); cursor:pointer }
+.factor-settings select { font:500 15px/1.2 var(--mono); background:#112947; color:white; border-radius:8px; padding:6px 10px; cursor:pointer; border:1px solid #9bcffa66; min-height:35px }
+.factor-settings select:focus-visible { outline:3px solid #79baff; outline-offset:3px }
+#product-settings { display:none }
+.product-results { padding:18px 0 13px; font-size:13px; gap:4px; color:var(--label) }
+.product-results b { display:block; font:580 17px/1.65 var(--mono); color:#fff; margin-top:5px; white-space:nowrap }
+#product-gs { color:var(--light) }
+.prose #product-reading { margin:0; color:#d8e8ff; background:#05152e88; border-radius:10px; padding:11px 15px; line-height:1.8; text-wrap:pretty }
+.paper-link { margin-top:7px; width:fit-content }
+@media (max-width:640px) {
+  .product-study { padding:16px; border-radius:16px; font-size:14px; margin:25px 0 }
+  .tubes { gap:9px; margin:16px 0 12px }
+  .bulb { min-height:77px; border-radius:10px }
+  .bulb b { font-size:39px }
+  .bulb span { left:8px; top:4px; font-size:15px }
+  .exclude { gap:4px; font-size:12px }
+  .exclude b { display:block; font-size:14px }
+  .grad-value { font-size:13px; gap:5px; flex-direction:column; padding:6px 0 }
+  .grad-value b { font-size:20px }
+  .factor-settings { padding:1px 0 12px; gap:5px 8px }
+  .factor-settings label { gap:5px }
+  .factor-settings select { padding:5px 6px }
+  .product-results { grid-template-columns:1fr 1.5fr 1fr; font-size:12px; padding:14px 0 }
+  .product-results b { font-size:clamp(11px,3.4vw,16px); letter-spacing:-.05em }
+  .prose #product-reading { padding:10px 12px }
+}
+@media (max-width:389px) {
+  .product-study { padding:13px 11px }
+  .product-study figcaption strong { font-size:16px }
+  .tubes { gap:6px }
+  .factor-settings label,.factor-picks button { font-size:13px }
+  .factor-settings input { width:16px; height:16px }
+  .factor-settings select { padding:5px 3px }
+  .product-results b { font-size:11px }
+}
+@media (max-width:335px) {
+  .factor-settings label { font-size:12px }
+  .factor-settings select { font-size:14px }
+  .product-results { grid-template-columns:1fr; text-align:left }
+  .product-results div { display:flex; align-items:center; justify-content:space-between }
+  .product-results b { margin:0; font-size:14px }
+}
+@media print {
+  .product-study { break-inside:avoid; box-shadow:none; border:1px solid #aaa }
+  .product-study,.product-study *,#product-reading { color:#222 !important; background:none !important; box-shadow:none !important; text-shadow:none !important }
+  .product-study :is(button,input,.factor-picks,.factor-settings),.profile .paper-link,.product-study .bulb::before { display:none !important }
+  .product-study .bulb { min-height:58px; color-scheme:light; border-radius:7px }
+  .product-study .bulb b { font-size:28pt; color:#111 !important; position:relative; -webkit-text-fill-color:#111 }
+  .product-study .tubes { margin:14px 0 0 }
+  .product-study .grad-value { min-height:28px }
+  .product-study .product-results { padding:8px 0 }
+  .product-study .exclude { margin:10px 0 4px }
+  .prose:has(.product-study) .code-wrap { break-inside:avoid }
+  .prose:has(.product-study) pre { font-size:10pt; white-space:pre-wrap; overflow-wrap:anywhere; overflow:visible }
+  .prose:has(.product-study) h2 { break-after:avoid }
+  .prose #product-settings { display:block; margin:8px 0 0; text-align:center }
 }

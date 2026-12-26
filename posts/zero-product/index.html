@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>乘积是 0，梯度怎么会是 6？ · Delicate314</title>
+  <meta name="description" content="把 2、0、3 乘起来，再把 3 换成 0。结果没变，梯度却变了。拧一拧三只辉光管，看看前缀积和后缀积怎么帮忙。">
+  <meta property="og:title" content="乘积是 0，梯度怎么会是 6？ · Delicate314">
+  <meta property="og:description" content="把 2、0、3 乘起来，再把 3 换成 0。结果没变，梯度却变了。拧一拧三只辉光管，看看前缀积和后缀积怎么帮忙。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/zero-product/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/tubes.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"乘积是 0，梯度怎么会是 6？ · Delicate314","description":"把 2、0、3 乘起来，再把 3 换成 0。结果没变，梯度却变了。拧一拧三只辉光管，看看前缀积和后缀积怎么帮忙。","url":"https://delicate314.github.io/posts/zero-product/","image":"https://delicate314.github.io/assets/tubes.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"乘积是 0，梯度怎么会是 6？","datePublished":"2026-12-26","keywords":["昇腾","CANN","反向传播","稀疏算子"],"mainEntityOfPage":"https://delicate314.github.io/posts/zero-product/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/zero-product/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/site.css?v=fee84daa06">
+  <link rel="stylesheet" href="/assets/folio.css?v=fee84daa06">
+  <script src="/assets/site.js?v=fee84daa06" defer></script>
+  <script src="/assets/reading.js?v=fee84daa06" defer></script>
+  <script defer src="/assets/comments.js?v=fee84daa06"></script>
+</head>
+<body class="inner" data-revision="fee84daa06">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>乘积是 0，梯度怎么会是 6？</h1>
+        <div class="meta"><time datetime="2026-12-26">2026.12.26</time><i></i>9 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/tubes.webp" alt="窗边的三只辉光管依次亮着 2、0、3，蓝猫趴在一旁。" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E5%85%88%E5%8F%AA%E5%8A%A8%E4%B8%80%E4%B8%AA%E6%95%B0">先只动一个数</a><a class="level-2" href="#%E5%85%88%E5%88%86%E7%BB%84%E5%86%8D%E7%9B%B8%E4%B9%98">先分组，再相乘</a><a class="level-2" href="#%E4%BB%8E%E5%B7%A6%E5%BE%80%E5%8F%B3%E8%B5%B0%E5%88%B0%E5%AE%83%E4%B9%8B%E5%89%8D%E5%81%9C%E4%B8%8B">从左往右，走到它之前停下</a><a class="level-2" href="#%E7%B4%A2%E5%BC%95%E6%89%93%E4%B9%B1%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E">索引打乱了怎么办？</a><a class="level-2" href="#%E7%94%A8-pytorch-%E6%A0%B8%E5%AF%B9%E4%B8%80%E4%B8%8B">用 PyTorch 核对一下</a><a class="level-2" href="#%E5%9B%9E%E5%88%B0%E6%98%87%E8%85%BE%E4%B8%8A%E7%9A%84%E5%AE%9E%E7%8E%B0">回到昇腾上的实现</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>看封面上的三只管子。把 2、0、3 乘起来，结果是 0。现在只能拧动其中一个数，拧哪一个，能让结果变成 6？</p>
+<p>把中间的 0 拧到 1 就行了。换成左边那只试试，哪怕把 2 拧到一万，只要中间那个 0 还在，结果照旧。</p>
+<p>我在昇腾 950PR 上做乘积归约的反向计算，碰到的一个问题就藏在这三个数里。只要程序里出现一行“总乘积除以当前输入”，恰好最该有答案的那个位置，就变成了 <code>0 / 0</code>。</p>
+<h2 id="先只动一个数">先只动一个数</h2>
+<p>把三个输入从左到右叫作 a、b、c。固定左右两边，中间的 b 每增加一点，乘积增加多少？</p>
+<p><code>2 × (b + Δb) × 3 − 2 × b × 3 = 6 × Δb</code></p>
+<p>所以乘积对 b 的偏导是 6。即使 b 正好等于 0，斜率仍然是 6。用同样的办法分别看 a 和 c，它们的偏导都是 0。</p>
+<p>再把 c 也拧到 0。现在无论单独改变哪个数，都还剩下一个 0，三个偏导一起归零。<strong>两次的前向结果完全一样，看一眼输出，分不出它们的梯度。</strong></p>
+<h2 id="先分组再相乘">先分组，再相乘</h2>
+<p>实际算子叫 <code>aclSparseScatterReduce_prod</code>。名字很长，先看一个只用到两个输出位置的例子。</p>
+<ul>
+<li><code>self = [5, 7]</code> 是两个位置原有的值。</li>
+<li><code>src = [2, 0, 3]</code> 是要送过去的三个数。</li>
+<li><code>index = [0, 0, 0]</code> 把它们全送到位置 0。位置 1 没收到任何数。</li>
+</ul>
+<p>打开 <code>include_self</code>，原来的 5 也参与相乘，中间那个数的偏导就从 6 变成了 30。关掉它，5 在这次计算里就不起作用。右边的 7 没有被任何索引选中，两种情况下都原样留下。</p>
+<p>下面先把两个输出加起来作为损失。这样，每个输出增加 1，损失就增加 1，这就是上游传回来的梯度。试着先选“两个零”，再把最右边的数拖到 −3。中间那只管子下方会出现什么？</p>
+
+    <figure id="product-demo" class="product-study" aria-labelledby="product-caption">
+      <figcaption id="product-caption">
+        <strong><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 乘积与梯度</strong>
+        <button type="button" id="product-reset" class="subtle" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg> 还原</button>
+      </figcaption>
+      <div class="factor-picks" role="group" aria-label="输入示例" hidden><button type="button" data-factors="2,1,3" aria-pressed="false">没有零</button><button type="button" data-factors="2,0,3" aria-pressed="true">一个零</button><button type="button" data-factors="2,0,0" aria-pressed="false">两个零</button></div>
+      <div class="tubes">
+          <div class="tube-cell" data-lit="0">
+            <label for="factor-a" class="bulb">
+              <span>a</span><b>2</b>
+            </label>
+            <input type="range" aria-label="因子 a" id="factor-a" min="-3" max="3"
+                   step="1" value="2" hidden>
+            <div class="exclude"><span>左积 <b>1</b></span><i>×</i><span>右积 <b>0</b></span></div>
+            <div class="grad-value">梯度 <b>0</b></div>
+          </div>
+          <div class="tube-cell" data-lit="1">
+            <label for="factor-b" class="bulb">
+              <span>b</span><b>0</b>
+            </label>
+            <input type="range" aria-label="因子 b" id="factor-b" min="-3" max="3"
+                   step="1" value="0" hidden>
+            <div class="exclude"><span>左积 <b>2</b></span><i>×</i><span>右积 <b>3</b></span></div>
+            <div class="grad-value">梯度 <b>6</b></div>
+          </div>
+          <div class="tube-cell" data-lit="0">
+            <label for="factor-c" class="bulb">
+              <span>c</span><b>3</b>
+            </label>
+            <input type="range" aria-label="因子 c" id="factor-c" min="-3" max="3"
+                   step="1" value="3" hidden>
+            <div class="exclude"><span>左积 <b>0</b></span><i>×</i><span>右积 <b>1</b></span></div>
+            <div class="grad-value">梯度 <b>0</b></div>
+          </div></div>
+      <div class="factor-settings" hidden>
+        <label><input type="checkbox" id="use-self"> 让原值 5 参与</label>
+        <label>上游梯度 <select id="product-upstream">
+          <option value="1">1</option><option value="-2">−2</option><option value="0">0</option>
+        </select></label>
+      </div>
+      <p id="product-settings">原值 5 不参与，上游梯度为 1。</p>
+      <div class="product-results">
+        <div><span>输出</span><b id="product-out">[0, 7]</b></div>
+        <div><span>src 的梯度</span><b id="product-gs">[0, 6, 0]</b></div>
+        <div><span>self 的梯度</span><b id="product-gp">[0, 1]</b></div>
+      </div>
+      <p id="product-reading" role="status" aria-live="polite" aria-atomic="true">只剩 b 的梯度非零。把它自己留在外面，左边的 2 乘右边的 3，得到 6。</p>
+    </figure>
+
+<p>沿用默认设置，把输入从 <code>[2, 0, 0]</code> 调到 <code>[2, 0, −3]</code>，输出依然是 <code>[0, 7]</code>，中间那个 0 的梯度却从 0 变成了 −6。换句话说，再把这个 0 往上拧一格，乘积反而会往下掉 6。</p>
+<h2 id="从左往右走到它之前停下">从左往右，走到它之前停下</h2>
+<p>求某个输入的梯度，要乘上同组中除它以外的所有因子。每次都把其余项重乘一遍，一组有 n 个数，工作量就随 n 的平方增长。</p>
+<p>可以先记下每个位置左边的积，叫作前缀积。右边的积叫作后缀积，回程时边走边算。还是这三个数，暂时不让 5 参与。</p>
+<table>
+<thead>
+<tr>
+<th>算哪一项</th>
+<th style="text-align: right;">左边的积</th>
+<th style="text-align: right;">右边的积</th>
+<th style="text-align: right;">两边相乘</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a = 2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0 × 3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>b = 0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>c = 3</td>
+<td style="text-align: right;">2 × 0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>空的一边填 1。先从左往右走，每到一个位置，<strong>先记下手里的积，再乘入眼前的数</strong>。走到 b 时手里还只有 2，正好把那个 0 留在了外面。</p>
+<p>然后从右往左走。走到 b 时手里只有 3，取出刚记下的 2，乘起来就得到了 6。最后乘上从输出传回来的梯度。假如上游传来 −2，这里就应该得到 −12。每个数只要走访两次，工作量就随 n 线性增长。</p>
+<h2 id="索引打乱了怎么办">索引打乱了怎么办？</h2>
+<p>把一个 4 插到中间，让它去另一个位置。现在 <code>src = [2, 4, 0, 3]</code>，<code>index = [0, 1, 0, 0]</code>。两个位置的数交错在一起。走到 0 的时候，左边明明有 2 和 4，为什么只记 2？</p>
+<p>因为 4 去了位置 1。给每个输出位置各留一个累乘器，按索引取用，走过 4 时只更新它自己的那一份。下面是一段可以单独运行的 Python。为方便对照，它只处理一维、合法索引且各输入长度相符的情形。</p>
+<pre><code class="language-python">def product_grad(src, index, prior, upstream, include_self=False):
+    n = len(prior)
+    left = list(prior) if include_self else [1] * n
+    prefix = []
+    for x, k in zip(src, index):
+        prefix.append(left[k])
+        left[k] *= x
+
+    right = [1] * n
+    grad = [0] * len(src)
+    for i in range(len(src) - 1, -1, -1):
+        k = index[i]
+        grad[i] = upstream[k] * prefix[i] * right[k]
+        right[k] *= src[i]
+    return grad
+
+
+assert product_grad([2, 4, 0, 3], [0, 1, 0, 0],
+                    [5, 7], [1, 1]) == [0, 1, 6, 0]
+</code></pre>
+<p>这段只算 <code>src</code> 的梯度。对 <code>self</code>，若某个位置没收到输入，原值原样通过，梯度也原样传回。收到输入时就看开关。关着，原值的梯度为 0。开着，把同组所有 <code>src</code> 的积乘以上游梯度就行，反向走完时这个积正好在 <code>right</code> 里。</p>
+<h2 id="用-pytorch-核对一下">用 PyTorch 核对一下</h2>
+<p>回到开头的例子，可以直接在 CPU 上算一遍。把 <code>include_self</code> 改成 <code>True</code> 再运行一次，留意第二行输出中间的那个数。</p>
+<pre><code class="language-python">import torch
+
+x = torch.tensor([2., 0., 3.], requires_grad=True)
+s = torch.tensor([5., 7.], requires_grad=True)
+idx = torch.tensor([0, 0, 0])
+out = s.scatter_reduce(0, idx, x, "prod", include_self=False)
+out.sum().backward()
+print(out.tolist())     # [0.0, 7.0]
+print(x.grad.tolist())  # [0.0, 6.0, 0.0]
+print(s.grad.tolist())  # [0.0, 1.0]
+</code></pre>
+<p>写这篇文章时，我把演示里能调出来的情况都试了一遍。三个数各有 7 种取值，原值参不参与有 2 种选择，上游梯度有 3 档，一共 <code>7³ × 2 × 3 = 2,058</code> 种组合。网页上的输出、<code>src</code> 和 <code>self</code> 的梯度，都和 PyTorch 2.8 在 CPU 上用双精度算出的结果一致。</p>
+<h2 id="回到昇腾上的实现">回到昇腾上的实现</h2>
+<p>例子里只有两个输出位置。换成很长的向量，每个位置一份累乘器，片上空间就未必够用。我在<a href="https://gitcode.com/cann/ops-sparse/merge_requests/802" rel="noopener noreferrer">合入 CANN 的实现</a>里，按输出位置数、归约长度、可并行的切片数等条件选择路径。小规模时，累乘器可以放在片上，两趟扫描在一个内核里完成。归约很长、独立切片又少时，可以把同一条长序列分段，再把段外的积带进来。</p>
+<p>分段之后，段内对了还不够。我会把两个零分放在不同段，先让它们去同一个输出位置，再让它们去不同位置。前一种情况，两个零各自的梯度都该是 0。后一种，只要各自组里的其他因子和上游梯度都非零，两个零都可以有非零梯度。</p>
+<p>不做除法，解决了除零这件事。实际浮点累乘还会遇到舍入、上溢和下溢，分段也可能改变乘法次序。上面的整数小例子适合检查索引和求导逻辑，设备精度还得另外测。</p>
+<p>如果只留一个回归用例，我会先留 <code>[2, 0, 3]</code>。它只用了三个数，就能让“结果反正是零，梯度也都填零吧”这个想法当场露馅。</p>
+<p><a href="https://gitcode.com/cann/ops-sparse/blob/7a7a6081be1093e27093ed010bc45bc73cf0171d/sparse/scatter_reduce_prod/arch35/scatter_reduce_prod_bwd_helpers.h" rel="noopener noreferrer">查看前缀积与后缀积的实现</a> · <a href="https://docs.pytorch.org/docs/2.10/generated/torch.Tensor.scatter_reduce_.html" rel="noopener noreferrer">对照 PyTorch 的 scatter_reduce_ 语义</a></p></div>
+      </div>
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=%E6%98%87%E8%85%BE#entries"># 昇腾</a><a href="/tech/?tag=CANN#entries"># CANN</a><a href="/tech/?tag=%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD#entries"># 反向传播</a><a href="/tech/?tag=%E7%A8%80%E7%96%8F%E7%AE%97%E5%AD%90#entries"># 稀疏算子</a></div><a class="read-note" href="/about/#ops-sparse-802"><svg class="icon i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3v12m0 0v1m3 2c5 0 9-2 9-8"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/></svg> 回到我的开源记录 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      
+    <section class="comments" id="comments" data-post="zero-product" data-url="https://124.221.220.86/api/comments/zero-product">
+      <div class="thread-head">
+        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="分享你的想法…"></textarea></label>
+        <p>昵称和留言经作者审核后公开。请勿填写联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+    </section>
+      <a class="also" href="/posts/gdn-sync/"><small>继续阅读</small><strong>GDN 算子里，谁在等谁？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+    </article></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/zero-product/">
+          <img src="/assets/tubes.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>乘积是 0，梯度怎么会是 6？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/gdn-sync/">
+          <img src="/assets/chip.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>GDN 算子里，谁在等谁？</strong>
+            <small>技术博客 · <time datetime="2026-12-21">2026.12.21</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/first-page/">
+          <img src="/assets/desk.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>把第一篇日志留给这片夜空</strong>
+            <small>生活日志 · <time datetime="2026-12-21">2026.12.21</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>
