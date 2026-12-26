@@ -19,6 +19,36 @@
   }
 
 
+  // The illustration is complete by itself. Only run its light when seen.
+  function cinema(figure) {
+    const toggle = $(".light-toggle",figure);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = !("IntersectionObserver" in window), paused = false;
+    function refresh() {
+      const motion = document.documentElement.dataset.motion;
+      const enabled = motion === "on" || (!motion && !reduce.matches);
+      toggle.hidden = !enabled;
+      figure.classList.toggle("can-play",enabled);
+      toggle.title = paused ? "继续光影" : "暂停光影";
+      toggle.setAttribute("aria-label",toggle.title);
+      figure.classList.toggle("still",paused);
+      figure.classList.toggle("lit",Boolean(enabled && !paused && !document.hidden && inView));
+    }
+    toggle.addEventListener("click", () => { paused = !paused; refresh(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(entries=>{
+        inView = entries[entries.length - 1].isIntersecting;
+        refresh();
+      }).observe(figure);
+    }
+    new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:["data-motion"]});
+    reduce.addEventListener?.("change",refresh);
+    document.addEventListener("visibilitychange",refresh);
+    refresh();
+  }
+  const screen = $(".cinema-still");
+  if (screen) cinema(screen);
+
   // Product gradients in one scatter bucket, with a second bucket left untouched.
   const product = $("#product-demo");
   if (product) {

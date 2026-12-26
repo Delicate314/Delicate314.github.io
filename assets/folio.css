@@ -838,7 +838,7 @@ html[data-motion=off] { scroll-behavior: auto }
   .listening { grid-template-columns: 35% 1fr; break-inside: avoid }
 }
 
-/* Four illustrated leaves. Without JS they read as consecutive short essays. */
+/* Illustrated leaves. Without JS they read as consecutive short essays. */
 .essays .note-deck { max-width: 52em }
 .essay-controls,.signed,.bookmarks a span,.shelf-line,.selection h3,.catalog { display:flex; align-items:center }
 .essay-controls { gap:14px; color:var(--dim); font:500 14px/1.4 var(--mono); white-space:nowrap }
@@ -866,9 +866,11 @@ html[data-motion=off] { scroll-behavior: auto }
   content:""; position:absolute; inset:0; border-radius:16px; box-shadow:inset 0 0 0 1px #ffffff24;
   pointer-events:none;
 }
-.bookmarks { grid-area:tabs; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px }
+.bookmarks { grid-area:tabs; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px 14px }
+.bookmarks a[aria-current] small { font-weight:700 }
+.bookmarks a[aria-current] span::after { content:""; width:5px; height:5px; border-radius:100%; background:currentColor }
 .bookmarks a { display:block; color:var(--dim); border-radius:9px; font-size:14px }
-.bookmarks img { border-radius:9px; opacity:.74; transition:opacity .24s; outline-offset:3px }
+.bookmarks img { border-radius:9px; aspect-ratio:2.2; opacity:.76; transition:opacity .24s; outline-offset:3px }
 .bookmarks a span { gap:8px; margin-top:9px; justify-content:center }
 .bookmarks a small { font:500 12px/1.4 var(--mono) }
 .bookmarks a[aria-current],.bookmarks a:hover { color:var(--aqua) }
@@ -909,8 +911,9 @@ html[data-motion=off] { scroll-behavior: auto }
   .essays:not(.bound) .essay { grid-template-areas:"art" "text" }
   .essays .note-heading { gap:8px }
   .journal-spread { margin-top:23px }
-  .bookmarks { gap:12px }
-  .bookmarks img { aspect-ratio:1.8; border-radius:7px; outline-offset:2px }
+  .bookmarks { gap:12px 15px }
+  .bookmarks img { aspect-ratio:2.35; border-radius:7px; outline-offset:2px }
+  .bookmarks a span { line-height:1.4 }
   .bookmarks a span { margin-top:6px; gap:6px; font-size:13px }
   .essay-controls { gap:10px; font-size:13px }
   .essay-controls button { width:38px; height:38px }
@@ -1198,3 +1201,216 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
   .prose:has(.product-study) h2 { break-after:avoid }
   .prose #product-settings { display:block; margin:8px 0 0; text-align:center }
 }
+
+/* The screen has its own stationary art. Only the light above the water moves. */
+.reading:has(.cinema-still) h1 { text-wrap:balance }
+.cinema-still { position:relative; overflow:hidden; isolation:isolate; background:var(--paper) }
+.cinema-still img,.cinema-still .screen-light { width:100%; height:auto; display:block }
+.cinema-still .screen-light { position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen }
+.light-toggle { position:absolute; right:13px; bottom:13px; width:40px; height:40px; color:#f5faff; border:1px solid #cce3ff55; background:#06152ec2 }
+.light-toggle:hover { color:white; background:#16335e }
+.light-toggle:focus-visible { outline:2px solid #fcfcfc; outline-offset:3px }
+.cinema-still.still .i-pause,.cinema-still:not(.still) .i-play { display:none }
+.screen-light .in-beam g,.screen-light .screen-surf path { opacity:0 }
+@keyframes cinema-dust {
+  0% { opacity:0; transform:translate(-10px,20px) }
+  20% { opacity:.88 }
+  47% { opacity:.4; transform:translate(7px,-4px) }
+  80% { opacity:.8 }
+  100% { opacity:0; transform:translate(16px,-28px) }
+}
+@keyframes cinema-glint {
+  0%,100% { opacity:0; transform:translateX(-7px) }
+  22% { opacity:.65 }
+  46% { opacity:.16 }
+  72% { opacity:.86 }
+  95% { opacity:0; transform:translateX(9px) }
+}
+@media screen {
+  .cinema-still.can-play .in-beam g { animation:cinema-dust 7s ease-in-out infinite; animation-play-state:paused }
+  .cinema-still.can-play .screen-surf path { animation:cinema-glint 3.95s ease-in-out infinite; animation-play-state:paused }
+  .cinema-still .screen-light :is(.in-beam,.screen-surf) > :nth-child(2) { animation-delay:-2.75s; animation-direction:reverse }
+  .cinema-still .screen-light :is(.in-beam,.screen-surf) > :nth-child(3) { animation-delay:-4.7s; animation-duration:5.8s }
+  .cinema-still.lit .screen-light :is(.in-beam g,.screen-surf path) { animation-play-state:running }
+}
+.stubs { margin:40px 0 26px; padding-top:23px; border-top:1px solid var(--border) }
+.stubs p { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:550; color:var(--dim) }
+.stubs > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:15px }
+.half-ticket {
+  --cut:clamp(50px,5vw,62px); --paper-tone:#b5dafe;
+  display:grid; grid-template-columns:1fr var(--cut); position:relative; overflow:hidden;
+  color:#143458; background:linear-gradient(110deg,#ffffff61,#ffffff00),var(--paper-tone); border-radius:8px;
+  mask:radial-gradient(circle 8px at calc(100% - var(--cut)) 0,transparent 94%,black 100%) top/100% 51% no-repeat,
+       radial-gradient(circle 8px at calc(100% - var(--cut)) 100%,transparent 94%,black 100%) bottom/100% 51% no-repeat;
+}
+.half-ticket:nth-child(2) { --paper-tone:#ffc9ab; color:#592b27 }
+.half-ticket span { display:grid; padding:17px 18px 19px; gap:6px }
+.half-ticket small { font:550 12px/1.6 var(--mono); letter-spacing:.09em }
+.half-ticket strong { font-weight:630; font-size:clamp(16px,1.55vw,19px); line-height:1.42 }
+.half-ticket i { display:grid; place-items:center; border-left:1.5px dashed #152e4959 }
+.half-ticket .icon { width:24px; height:24px; transition:transform .24s }
+.half-ticket:focus-visible { outline:none }
+.half-ticket:focus-visible span { outline:3px solid currentColor; outline-offset:-5px; border-radius:10px }
+.half-ticket:is(:hover,:focus-visible) .icon { transform:translateX(4px) }
+@media (max-width:660px) {
+  .stubs > div { grid-template-columns:1fr; gap:12px }
+  .half-ticket span { padding:14px 17px 16px; gap:3px }
+  .light-toggle { bottom:9px; right:9px }
+}
+@media print {
+  .stubs,.cinema-still { display:none }
+  .reading:has(.cinema-still) .prose { font-size:11.5pt; line-height:1.78 }
+  .reading:has(.cinema-still) .prose p { margin:.72em 0 }
+  .reading:has(.cinema-still) .prose h2 { margin:1em 0 .5em; font-size:1.25em }
+}
+
+/* Print the complete notebook independently of which thumbnails are selected. */
+@media print {
+  body.inner { min-height:0 }
+  .chapter-life .page-lead h1 { margin:0 0 3pt; font-size:21pt }
+  .chapter-life .page-lead p { font-size:10pt; line-height:1.6 }
+  .chapter-life + .archive { margin:4mm auto 0 }
+  .chapter-life + .archive .archive-head { margin:0 0 3mm }
+  .chapter-life + .archive .archive-head h2 { font-size:13pt }
+  .chapter-life + .archive :is(.badge,.read-link) { display:none }
+  .chapter-life + .archive .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4mm }
+  .chapter-life + .archive .card { display:block; box-shadow:none; break-inside:avoid; border:none; background:none }
+  .chapter-life + .archive .card[hidden] { display:none }
+  .chapter-life + .archive .card a { display:block }
+  .chapter-life + .archive .cover { height:32mm; width:100%; margin:0; border-radius:2mm }
+  .chapter-life + .archive .card-copy { padding:2mm 0 0; display:block }
+  .chapter-life + .archive .card h3 { font-size:11pt; margin:3pt 0; text-wrap:wrap }
+  .chapter-life + .archive .card :is(p,.meta) { font-size:9pt; line-height:1.5; color:#253950 }
+  .chapter-life ~ .notebook { width:100%; max-width:none; margin:6mm 0 0; padding:4mm 0 0; border-color:#315270 }
+  .chapter-life ~ .notebook :is(.note-label,.note-heading,h2,.note-deck,.prose) { break-after:avoid }
+  .chapter-life ~ .notebook .note-label { color:#335a7c; font-size:8pt }
+  .chapter-life ~ .notebook .note-heading { margin:3pt 0 0 }
+  .chapter-life ~ .notebook h2 { font-size:16pt; margin:3pt 0; color:#0d2545 }
+  .chapter-life ~ .notebook :is(.prose,.note-deck) { max-width:none; font-size:10pt; line-height:1.6; margin-top:4pt }
+  .chapter-life ~ .notebook .prose p { text-wrap:wrap }
+  .essays .journal-spread { margin:4mm 0 0 }
+  .essays .journal-spread .essay { display:grid !important; grid-template-columns:30% 1fr; grid-template-areas:"art text"; gap:5mm; margin:4mm 0 0; align-items:start; break-inside:avoid }
+  .essays .journal-spread .essay figure { float:none; width:auto; margin:1mm 0 0 }
+  .essay figure img { box-shadow:none; border-radius:2.5mm }
+  .essay .essay-text .when { font-size:8.5pt; color:#34587e }
+  .essay-text h3 { font-size:12pt; margin:2pt 0 4pt }
+  .essay .body-copy { font-size:10pt; line-height:1.55; text-wrap:wrap }
+  .essay .body-copy p+p { margin-top:3pt }
+  .essays .signed { margin-top:4mm; padding-top:3mm; font-size:9pt; break-before:avoid }
+  .essays .signed a { display:none }
+  .chapter-life ~ :is(#november,#music,#films,#starry) { break-inside:avoid }
+  .chapter-life ~ #november { display:flow-root }
+  #november .window-art { border-radius:2mm; box-shadow:none }
+  #november figure { margin:3mm 0 0; display:grid; grid-template-columns:55% 1fr; gap:4mm; align-items:center }
+  #november figcaption { display:block; font-size:10pt; line-height:1.65; margin:0; padding:0; text-shadow:none; background:none }
+  #november figcaption small { display:block; margin-top:4mm }
+  #likes .likescape,#likes .sidenotes { margin:0; padding:0; width:100%; max-width:none }
+  #likes .liner-notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.8mm 4mm; padding:0; margin-top:3mm }
+  #likes .selection,#likes .selection[hidden] { display:flow-root !important; position:static; margin:0; break-inside:avoid }
+  #likes #liked-all { grid-column:1/-1 }
+  #likes .record-head { display:block; margin:0; padding:0 }
+  #likes .selection .static-cover { width:17mm; margin:1mm 3mm 1mm 0; box-shadow:none }
+  #likes .selection h3 { font-size:10pt; gap:3pt }
+  #likes .selection .catalog,#likes .selection small { font-size:8pt; line-height:1.3; min-height:0; margin:1pt 0 }
+  #likes .selection p { font-size:9pt; line-height:1.47; text-wrap:wrap; margin:2pt 0 }
+  #likes .like-foot,#likes .like-foot time { font-size:8pt; line-height:1.55; padding-top:2mm; margin-top:2mm }
+  #music .listening { gap:8mm; grid-template-columns:25% 1fr; margin-top:2.5mm }
+  #music .track-head { padding-bottom:1.5mm }
+  #music .liked-by { min-height:0; font-size:9pt }
+  #music .track-list li time { font-size:9pt }
+  #music .track-list .track-no { font-size:9pt }
+  .chapter-life ~ :is(#music,#films,#starry) { margin-top:3mm; padding-top:2mm }
+  #starry .source-links a { min-height:0; font-size:9pt }
+  #starry .sky-study canvas { display:none }
+  #starry .star-window span { display:none }
+  #music .album-art,#music .sleeve,#music .sleeve-face { position:static; width:100%; height:auto; transform:none; perspective:none; box-shadow:none; backface-visibility:visible }
+  #music .sleeve-face::after { display:none }
+  #music .sleeve-face img { height:auto }
+  #music #bicycle figcaption { margin:2mm 0 0; font-size:9pt }
+  #music #bicycle figcaption h3,#music .track-head h3 { font-size:11pt }
+  #music .track-list li { padding:3pt 0; font-size:10pt; min-height:0 }
+  #music .track-list :is(time,.credit) { font-size:9pt }
+  #music .channel-line { padding:1.7mm 3mm; margin-top:3mm; font-size:9pt }
+  #films #film-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin-top:3mm }
+  #films .film-still { border-radius:2mm }
+  #films .film-info,#films .film-info time { font-size:8pt; margin-top:1mm }
+  #films .film h3 { font-size:10pt; margin:1mm 0 }
+  #films .film p,#films .film-fine { line-height:1.55; font-size:9pt }
+  #films .film-fine { margin-top:2mm }
+  #starry.star-note { display:grid; grid-template-columns:54% 1fr; grid-template-areas:"label scene" "heading scene" "copy scene" "links scene"; column-gap:5mm; align-items:center }
+  #starry .note-label { grid-area:label }
+  #starry h2 { grid-area:heading }
+  #starry .note-deck { grid-area:copy; font-size:9pt; margin:0 }
+  #starry .source-links { grid-area:links; gap:3mm }
+  #starry .star-window { grid-area:scene; margin:0 }
+  #films .film-info { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1mm }
+  #films .film .film-info time { margin:0 }
+  #films #film-strip .film-still { height:29mm; aspect-ratio:auto }
+  #starry .sky-study { width:100%; height:30mm; border-radius:2mm; box-shadow:none }
+  #starry .star-window figcaption,#starry .source-links { margin-top:1mm; font-size:8.5pt }
+}
+
+/* Only the small jacket image is loaded when the journal is opened. */
+.travel-copy {
+  --blueprint:#0b2549; --trace:#a6deff32;
+  margin:36px 0 10px; padding:24px clamp(25px,4.3vw,56px);
+  display:grid; align-items:center; grid-template-columns:125px minmax(0,1fr) 144px;
+  column-gap:clamp(32px,4vw,63px); scroll-margin-top:50px;
+  color:#f5faff; background:radial-gradient(ellipse 55% 150% at 18% 0%,#24518177,transparent),linear-gradient(103deg,#061834,var(--blueprint));
+  border:1px solid var(--trace); border-radius:18px; isolation:isolate;
+}
+.binding {
+  position:relative; margin-right:6px; border-radius:3px 6px 5px 2px;
+  transform:perspective(720px) rotateY(-10deg) rotateZ(-4deg);
+  box-shadow:2px 1px #162b4e,4px 2px #fff5da,5px 2px #a3a899,7px 3px #f2eedc,
+     9px 3px #192a4c,12px 14px 28px -4px #0009; transition:transform .42s ease;
+}
+.binding img { border-radius:inherit; width:100% }
+.binding::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(90deg,#eff4ff24,transparent 3%,#020a30b3 4%,#acdff629 5%,transparent 8%);
+  box-shadow:inset 0 0 0 1px #ace0ff36; pointer-events:none;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .travel-copy:hover .binding { transform:perspective(720px) rotateY(-4deg) translateY(-4px) }
+}
+.book-blurb { max-width:28em }
+.book-kicker { display:flex; gap:11px; align-items:center; color:#a6defd; font:520 13px/1.45 var(--mono); letter-spacing:.08em }
+.book-kicker i { width:28px; height:1px; background:currentColor; opacity:.6 }
+.book-blurb h3 { font-size:clamp(24px,2.24vw,30px); margin:10px 0 8px; color:#ffefd1; letter-spacing:.04em }
+.book-blurb p { font-size:15px; line-height:1.9; color:#dfebfd; text-wrap:pretty }
+.book-access { display:grid; gap:3px; text-align:center; align-items:center }
+.book-access a { display:flex; min-height:42px; align-items:center; justify-content:center; gap:7px; border-radius:10px; font-size:14px; font-weight:550 }
+.book-access .open-book { background:#def1ff; color:#0e3664 }
+.open-book .i-out { width:1em; height:1em }
+.open-book:hover { background:white }
+.keep-book { color:#dbefff }
+.keep-book:hover { background:#7bc4ff1c }
+.book-access small { color:#adc7dc; font:500 12px/1.5 var(--mono) }
+@media (max-width:815px) {
+  .travel-copy { grid-template-columns:110px minmax(0,1fr); gap:14px 33px; padding:26px 31px }
+  .binding { grid-row:1/3 }
+  .book-blurb { max-width:none }
+  .book-access { display:flex; gap:6px 12px; flex-wrap:wrap }
+  .book-access a { padding-inline:13px }
+}
+@media (max-width:620px) {
+  .travel-copy { padding:23px; grid-template-columns:minmax(73px,26%) minmax(0,1fr); gap:22px; margin-top:24px }
+  .book-blurb h3 { font-size:21px; letter-spacing:0; margin:6px 0 7px }
+  .book-blurb p { font-size:14px; line-height:1.75 }
+  .book-kicker { font-size:12px; gap:7px; letter-spacing:.025em }
+  .book-kicker i { width:16px }
+  .binding { grid-row:1 }
+  .book-access { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:10px }
+  .book-access small { grid-column:1/-1 }
+  .book-access a { padding-inline:4px }
+  .keep-book { border:1px solid #b5d5ee59 }
+}
+@media (max-width:370px) {
+  .travel-copy { grid-template-columns:67px 1fr; gap:16px 18px; padding:18px 15px }
+  .book-kicker i { width:10px }
+  .book-access a { font-size:13px }
+  .book-blurb h3 { font-size:19px }
+  .book-blurb p { font-size:13px }
+}
+@media print { .travel-copy { display:none } }
