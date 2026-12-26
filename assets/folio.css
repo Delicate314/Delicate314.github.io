@@ -2019,3 +2019,38 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 @media (max-height:430px) and (max-width:415px) {
   #search-scope small { display:none }
 }
+
+/* A doorway to the listening report. Its assets and controls stay on the separate spread. */
+.listen-in {
+  position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center;
+  min-height:clamp(190px,17vw,244px); padding:24px clamp(24px,4vw,55px); border-radius:21px;
+  margin:26px 0 32px; background:#071e4e; color:#fff; box-shadow:0 10px 32px -20px var(--shadow);
+}
+.listen-in img,.listen-in::after { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+.listen-in img { object-fit:cover; object-position:82% 56%; inset:auto 0 auto auto; width:79% }
+.listen-in::after {
+  content:""; background:linear-gradient(90deg,#071e4e 22%,#071e4ed9 34%,transparent 61%);
+  box-shadow:inset 0 0 0 1px #a7dcff40; border-radius:inherit
+}
+.listen-in small { color:#b8dfff; letter-spacing:.1em; font-size:13px }
+.listen-in strong { display:block; font-size:clamp(24px,2.5vw,39px); line-height:1.4; margin:8px 0; color:#ffe4b5 }
+.listen-in > span span { font-size:14px; color:#e0ebff }
+.listen-in .icon { transition:transform .25s }
+.listen-in:hover .icon { transform:translateX(6px) }
+.route-heading .i-record { width:17px; height:17px }
+@media(max-width:800px) {
+  .listen-in img { width:100%; object-position:91% 52% }
+  .listen-in::after { background:linear-gradient(90deg,#021338f5,#02133880 48%,transparent 72%) }
+  .listen-in > span span { font-size:13px }
+}
+@media(max-width:540px) {
+  .note-index:has(a[href="#essays"]) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:100%; gap:2px 7px }
+  .note-index:has(a[href="#essays"]) a { justify-content:center; padding:0; min-height:36px; border-bottom:1px solid var(--border) }
+  .listen-in { align-items:end; width:100%; min-width:0; aspect-ratio:1.45; padding:19px; margin:18px 0 24px; min-height:202px; border-radius:15px }
+  .listen-in img { height:92%; top:0; object-position:100% center }
+  .listen-in::after { background:linear-gradient(0deg,#031641,#031641db 15%,transparent 75%),linear-gradient(70deg,#04153691,transparent 65%) }
+  .listen-in strong { margin:4px 0 }
+  .listen-in small { font-size:11px }
+  .listen-in > span span { font-size:12px }
+}
+@media print { .listen-in { display:none } }
