@@ -442,6 +442,11 @@ function addExperimentLink(root, fields, valid, restore, current) {
     function show(index) {
       position = (index+group.length)%group.length;
       const item = group[position], preview = $("img",item);
+      if(item.dataset.roll==="album"){
+        // The album follows the lightbox, so its focused thumbnail is never hidden on close.
+        origin=item;
+        viewer.dispatchEvent(new CustomEvent("album-photo",{detail:item}));
+      }
       const number = fmt(position+1)+" / "+fmt(group.length);
       ordinal.textContent = group.length>1 ? number : "PHOTO";
       steps.forEach(button => button.hidden = group.length === 1);
