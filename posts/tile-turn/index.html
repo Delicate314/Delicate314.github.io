@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>把分块竖起来，矩阵乘法怎么慢了三成？ · Delicate314</title>
+  <meta name="description" content="横着八格，竖着也是八格。两种分块算出的输入搬运量都是 1.5 GiB，设备耗时却差了 130 多微秒。我把这笔账拆到 B 矩阵的一行里。">
+  <meta property="og:title" content="把分块竖起来，矩阵乘法怎么慢了三成？ · Delicate314">
+  <meta property="og:description" content="横着八格，竖着也是八格。两种分块算出的输入搬运量都是 1.5 GiB，设备耗时却差了 130 多微秒。我把这笔账拆到 B 矩阵的一行里。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/tile-turn/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/panes.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"把分块竖起来，矩阵乘法怎么慢了三成？ · Delicate314","description":"横着八格，竖着也是八格。两种分块算出的输入搬运量都是 1.5 GiB，设备耗时却差了 130 多微秒。我把这笔账拆到 B 矩阵的一行里。","url":"https://delicate314.github.io/posts/tile-turn/","image":"https://delicate314.github.io/assets/panes.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"把分块竖起来，矩阵乘法怎么慢了三成？","datePublished":"2026-12-26","keywords":["GEMM","昇腾","矩阵乘法","Ascend C","KLineage"],"mainEntityOfPage":"https://delicate314.github.io/posts/tile-turn/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/tile-turn/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/site.css?v=d82ffd0791">
+  <link rel="stylesheet" href="/assets/folio.css?v=d82ffd0791">
+  <script src="/assets/site.js?v=d82ffd0791" defer></script>
+  <script src="/assets/reading.js?v=d82ffd0791" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=d82ffd0791"><script defer src="/assets/labs.js?v=d82ffd0791"></script>  <script defer src="/assets/comments.js?v=d82ffd0791"></script>
+</head>
+<body class="inner" data-revision="d82ffd0791">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>把分块竖起来，矩阵乘法怎么慢了三成？</h1>
+        <div class="meta"><time datetime="2026-12-26">2026.12.26</time><i></i>5 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/panes.webp" alt="海边工坊的桌上，横放的蓝色玻璃窗和竖放的橘色玻璃窗各有八格。蓝猫伸爪去够窗下的光。" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E6%A8%AA%E7%AB%96%E4%B8%A4%E6%89%87%E7%AA%97">横竖两扇窗</a><a class="level-2" href="#%E8%AF%95%E7%9D%80%E6%B2%BF%E4%B8%80%E8%A1%8C%E8%B5%B0%E4%B8%80%E9%81%8D">试着沿一行走一遍</a><a class="level-2" href="#%E5%9C%A8%E7%AC%AC-192-%E5%88%97%E5%81%9C%E4%B8%80%E4%B8%8B">在第 192 列停一下</a><a class="level-2" href="#%E8%BF%99%E4%B8%89%E6%88%90%E8%AF%A5%E8%AE%B0%E5%9C%A8%E5%93%AA%E5%84%BF">这三成该记在哪儿</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>把封面上那扇蓝色的窗拆开，八块玻璃刚好够拼出旁边那扇橘色的窗。</p>
+<p>我给 KLineage 写矩阵乘法样例时，也试过把一块横着的长方形竖起来。原先每块算 <strong>128 行、256 列</strong>，改成 <strong>256 行、128 列</strong>。每块都是 32,768 个结果，连读进来的数据量我也算过，恰好相等。</p>
+<p>再看计时，横着用 <strong>424.2 μs</strong>，竖着的两次记录分别是 <strong>555.5 μs</strong> 和 <strong>560.0 μs</strong>。</p>
+<p>多出来的一百多微秒，光数格子可看不出来。</p>
+<h2 id="横竖两扇窗">横竖两扇窗</h2>
+<p>这次要算的是 <code>C = A × B</code>。三张矩阵都是 4,096 行、4,096 列，按行存放。我们只改变把结果 C 切成小块的方式，A 和 B 都留在原处。</p>
+<p>先挑出 C 的左上角。要算它的前 128 行、前 256 列，就得取 A 的前 128 行和 B 的前 256 列。每个结果都要把 4,096 对数相乘再加起来。沿着这个方向，也就是 K 轴，我一次取 256 对，分 16 步算完。</p>
+<p>输入用 BF16，每个数占 2 字节。先看其中一步送进片上一级缓存（L1）的两块数据。</p>
+<ul>
+<li>A 取 128 行，每行 256 个数，占 64 KiB。</li>
+<li>B 取 256 行，每行 256 个数，占 128 KiB。</li>
+</ul>
+<p>竖起来以后，A 要多取 128 行，B 每行少取 128 个数。刚好一边多了 64 KiB，另一边少了 64 KiB。</p>
+<h2 id="试着沿一行走一遍">试着沿一行走一遍</h2>
+<p>下面每格代表 C 里 64 × 64 个结果。先把两扇窗来回切换，看 A 和 B 各占多少。再选「整次乘法」，看看总数有没有变。</p>
+
+    <figure class="article-lab tile-lab" id="tile-demo" aria-labelledby="tile-title">
+      <figcaption>
+        <strong id="tile-title"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg> 八格玻璃，两种拼法</strong>
+        <button type="button" class="lab-reset" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg> 还原</button>
+      </figcaption>
+      <div class="tile-windows" role="group" aria-label="选择输出块的形状，行数乘列数">
+        <div class="tile-window" data-lit="true">
+          <svg viewBox="0 0 144 112" aria-hidden="true">
+            <defs>
+              <linearGradient id="pane-128" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="var(--pane-shadow)"/>
+                <stop offset=".56" stop-color="var(--pane-color)"/>
+                <stop offset="1" stop-color="var(--pane-light)"/>
+              </linearGradient>
+            </defs>
+            <rect x="19" y="29" width="106" height="54" rx="3"
+                 fill="#081727" stroke="#ddb782" stroke-width="1.6"/>
+            <g fill="url(#pane-128)" stroke="var(--pane-light)" stroke-opacity=".48"
+               stroke-width=".8"><rect x="21" y="31" width="24" height="24" rx="1.5" fill-opacity="1.00"/><rect x="47" y="31" width="24" height="24" rx="1.5" fill-opacity="0.88"/><rect x="73" y="31" width="24" height="24" rx="1.5" fill-opacity="0.79"/><rect x="99" y="31" width="24" height="24" rx="1.5" fill-opacity="0.93"/><rect x="21" y="57" width="24" height="24" rx="1.5" fill-opacity="0.93"/><rect x="47" y="57" width="24" height="24" rx="1.5" fill-opacity="1.00"/><rect x="73" y="57" width="24" height="24" rx="1.5" fill-opacity="0.88"/><rect x="99" y="57" width="24" height="24" rx="1.5" fill-opacity="0.79"/></g>
+            <path class="tile-spark" d="M0-11Q1-1 11 0Q1 1 0 11Q-1 1-11 0Q-1-1 0-11Z"
+                  transform="translate(46 30)" fill="#fff8d5"/>
+          </svg>
+          <span>横窗<b>128 × 256</b></span>
+          <small>424.2 μs</small>
+          <button type="button" data-tile="128" hidden aria-pressed="true"
+                  aria-label="横窗，128 行 256 列，设备耗时 424.2 微秒"></button>
+        </div>
+        <div class="tile-window" data-lit="false">
+          <svg viewBox="0 0 144 112" aria-hidden="true">
+            <defs>
+              <linearGradient id="pane-256" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="var(--pane-shadow)"/>
+                <stop offset=".56" stop-color="var(--pane-color)"/>
+                <stop offset="1" stop-color="var(--pane-light)"/>
+              </linearGradient>
+            </defs>
+            <rect x="45" y="3" width="54" height="106" rx="3"
+                 fill="#081727" stroke="#ddb782" stroke-width="1.6"/>
+            <g fill="url(#pane-256)" stroke="var(--pane-light)" stroke-opacity=".48"
+               stroke-width=".8"><rect x="47" y="5" width="24" height="24" rx="1.5" fill-opacity="1.00"/><rect x="73" y="5" width="24" height="24" rx="1.5" fill-opacity="0.88"/><rect x="47" y="31" width="24" height="24" rx="1.5" fill-opacity="0.93"/><rect x="73" y="31" width="24" height="24" rx="1.5" fill-opacity="1.00"/><rect x="47" y="57" width="24" height="24" rx="1.5" fill-opacity="0.79"/><rect x="73" y="57" width="24" height="24" rx="1.5" fill-opacity="0.93"/><rect x="47" y="83" width="24" height="24" rx="1.5" fill-opacity="0.88"/><rect x="73" y="83" width="24" height="24" rx="1.5" fill-opacity="0.79"/></g>
+            <path class="tile-spark" d="M0-11Q1-1 11 0Q1 1 0 11Q-1 1-11 0Q-1-1 0-11Z"
+                  transform="translate(72 4)" fill="#fff8d5"/>
+          </svg>
+          <span>竖窗<b>256 × 128</b></span>
+          <small>555.5 / 560.0 μs</small>
+          <button type="button" data-tile="256" hidden aria-pressed="false"
+                  aria-label="竖窗，256 行 128 列，设备耗时 555.5 / 560.0 微秒"></button>
+        </div></div>
+      <small class="tile-source">整次乘法的设备耗时 · 910B1 · 4,096³</small>
+      <div class="lab-pills" role="group" aria-label="输入量的统计范围" hidden><button type="button" data-ledger="0" aria-pressed="true">一步</button><button type="button" data-ledger="1" aria-pressed="false">一个输出块</button><button type="button" data-ledger="2" aria-pressed="false">整次乘法</button></div>
+      <div class="tile-amount">
+        <span id="tile-scope">一步送入 L1</span><b id="tile-sum">192 KiB</b>
+      </div>
+      <div class="tile-meter" aria-hidden="true"><i></i></div>
+      <div class="tile-parts">
+        <span id="tile-a">A · 64 KiB</span><span id="tile-b">B · 128 KiB</span>
+      </div>
+      <div class="tile-slice">
+        <div class="tile-row">
+          <label for="tile-column">B 列下标 <b id="tile-at">192</b></label>
+          <span id="tile-width">连续 512 字节</span>
+        </div>
+        <div class="tile-strip" aria-hidden="true"><i></i></div>
+        <div class="tile-ends" aria-hidden="true"><span>0</span><span>4,095</span></div>
+        <div hidden><input type="range" id="tile-column" min="0" max="4095" step="1" value="192"
+          aria-describedby="tile-offset"></div>
+      </div>
+      <div class="lab-voice" role="status" aria-atomic="true">
+        <b id="tile-choice">横窗 · 64 KiB + 128 KiB = 192 KiB</b>
+        <p id="tile-offset">B 的第 0 到 255 列，连续 512 字节。前两行这段的起始偏移分别是 0 和 8,192 字节，相隔 8,192 字节。</p>
+      </div>
+    </figure>
+
+<p>两种摆法分别把 C 切成 32 × 16 块和 16 × 32 块，都是 512 块。每一步 192 KiB，乘 16 步，再乘 512 块，得到 <strong>1.5 GiB</strong>。</p>
+<p>整张 A 和整张 B 加起来才 64 MiB，为什么能读出这么多？试着从 C 的左上角向右挪一块。下一块还要用到刚才那几行 A，所以又记了一笔。这里按每个输出块的需要累加，只算 A 和 B 送进 L1 的数据。缓存可以接住一部分重复读取，实际访问外部显存的字节数得另测。</p>
+<h2 id="在第-192-列停一下">在第 192 列停一下</h2>
+<p>行和列都从 0 开始编号。挑出 B 的第 0 行，把手指放在下标 192 上。</p>
+<p>横窗要的是第 0 到 255 列，连着 <strong>512 字节</strong>。换成竖窗，包含同一个数的那一段缩到了第 128 到 255 列，只有 <strong>256 字节</strong>。再往下移一行，两种方案都要从各自的起点向后跨 8,192 字节。</p>
+<p>在内核的 <code>LoadL1</code> 里能找到这三个数的来历。B 的这一块有多少行，由 <code>kAct</code> 决定。每行要几个数，看 <code>nAct</code>。源矩阵两行开头隔多远，看完整的列数 <code>tiling.n</code>。这里一次 <code>DataCopy</code> 就描述了整块 B，不能把 256 行直接当成 256 次调用。</p>
+<h2 id="这三成该记在哪儿">这三成该记在哪儿</h2>
+<p>以横窗为基准，两次竖窗的耗时分别多了约 31% 和 32%。我会先查 B 的行段变短带来的影响。可这次交换还改变了 A 的行数，以及相邻输出块复用数据的机会。只凭这两行计时，分不出每件事各占多少。</p>
+<p>再做一次对照，我会先固定每次搬运的总字节数，单独测几组不同的连续段长度。然后回到完整乘法里，看看搬运多花的时间有多少能与计算重叠。</p>
+<p>现在翻这份表，我会在「一共读多少」旁边，多写一列「每次能连着读多长」。</p>
+<p>这组数来自我在昇腾 910B1、CANN 9.1.0 上的公开调优记录。输入和输出为 BF16，累加用 FP32。用 <code>msprof op</code> 预热 3 次，取随后 10 次设备端 Task Duration 的中位数。这里比较的是同一个样例的两种分块，技术页另有它与 <code>torch.matmul</code> 的六轮对照。</p>
+<p><a href="https://github.com/ict-agent/klineage/pull/1" rel="noopener noreferrer">合入记录</a> · <a href="https://github.com/ict-agent/klineage/blob/2520b986bacc8efa9fcc7a5e5a35b9ae2d171f25/experiment/ascend/optimization/gemm/README.md#L63-L72" rel="noopener noreferrer">分块与耗时</a> · <a href="https://github.com/ict-agent/klineage/blob/2520b986bacc8efa9fcc7a5e5a35b9ae2d171f25/experiment/ascend/optimization/gemm/src/ours/op_kernel/our_matmul_kernel.h#L198-L228" rel="noopener noreferrer">内核里的两次搬运</a> · <a href="https://github.com/ict-agent/klineage/blob/2520b986bacc8efa9fcc7a5e5a35b9ae2d171f25/experiment/ascend/optimization/gemm/README.md#L17-L45" rel="noopener noreferrer">计时方法和六轮对照</a></p></div>
+      </div>
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=GEMM#entries"># GEMM</a><a href="/tech/?tag=%E6%98%87%E8%85%BE#entries"># 昇腾</a><a href="/tech/?tag=%E7%9F%A9%E9%98%B5%E4%B9%98%E6%B3%95#entries"># 矩阵乘法</a><a href="/tech/?tag=Ascend%20C#entries"># Ascend C</a><a href="/tech/?tag=KLineage#entries"># KLineage</a></div><a class="read-note" href="/tech/#bench-gemm"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 再看六轮矩阵乘法计时 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      
+        <div class="path-turn" role="navigation" aria-label="同主题阅读">
+          <div class="path-caption">
+            <a href="/#topic-ops"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>算子边界<span> · 主题目录</span></a>
+            <span>02 / 05</span>
+          </div>
+          <div class="path-neighbors">
+              <a class="turn-left" href="/posts/column-stride/">
+                <small><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一篇</small><strong>lda 填了合法的值，矩阵怎么还会乘错？</strong>
+              </a>
+              <a class="turn-right" href="/posts/untouched-rows/">
+                <small><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>接着读</small><strong>只算三行，为什么还要验另外两行？</strong>
+              </a></div>
+        </div>
+      
+    <section class="comments" id="comments" data-post="tile-turn" data-url="https://124.221.220.86/api/comments/tile-turn">
+      <div class="thread-head">
+        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="分享你的想法…"></textarea></label>
+        <p>昵称和留言经作者审核后公开。请勿填写联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+    </section>
+      
+    </article></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/tile-turn/">
+          <img src="/assets/panes.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>把分块竖起来，矩阵乘法怎么慢了三成？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/star-loop/">
+          <img src="/assets/lantern.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>星空走了一千像素，怎么还差八十？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/paper-planes/">
+          <img src="/assets/glider.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>一次多猜几个 Token，会更快吗？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

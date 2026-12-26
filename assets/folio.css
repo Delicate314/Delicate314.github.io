@@ -1637,6 +1637,28 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
   .demo-links svg,.demo-links svg *[stroke] { stroke:LinkText }
   .demo-links svg *[fill]:not([fill=none]) { fill:LinkText }
 }
+/* Ten distinct examples fit one desktop row, two rows of five, or 3 + 3 + 4. */
+.demo-links:has(> a:nth-child(10)) { grid-template-columns:repeat(10,minmax(0,1fr)) }
+.demo-links [data-try="tile-demo"] svg { color:#83d4ff }
+@media(max-width:1110px) {
+  .demo-links:has(> a:nth-child(10)) a { padding-inline:1px; font-size:13px }
+}
+@media(max-width:829px) {
+  .demo-links:has(> a:nth-child(10)) { grid-template-columns:repeat(5,minmax(0,1fr)); row-gap:4px }
+  .demo-links:has(> a:nth-child(10)) a { min-height:64px; padding-block:5px }
+  .demo-links:has(> a:nth-child(10)) a:nth-child(n+2)::before { display:block }
+  .demo-links:has(> a:nth-child(10)) a:nth-child(6)::before { display:none }
+}
+@media(max-width:438px) {
+  .demo-links:has(> a:nth-child(10)) { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .demo-links:has(> a:nth-child(10)) a { grid-column:span 4 }
+  .demo-links:has(> a:nth-child(10)) a:nth-child(n+7) { grid-column:span 3 }
+  .demo-links:has(> a:nth-child(10)) a:nth-child(6)::before { display:block }
+  .demo-links:has(> a:nth-child(10)) a:is(:nth-child(4),:nth-child(7))::before { display:none }
+}
+@media(max-width:350px) {
+  .demo-links:has(> a:nth-child(10)) a { font-size:12px }
+}
 @media print { .quick-start { display:none } }
 /* Live, unit-labelled examples. The default diagrams also read without scripts. */
 #sync-demo,#pace { scroll-margin-top:max(2rem,8vh) }
