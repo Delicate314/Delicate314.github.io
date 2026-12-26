@@ -21,50 +21,121 @@
   const stage = chapter || $(".hero");
   let plate = chapter && $(".wallpaper", chapter);
 
-  // Keep the current image until a newly requested scene has fully decoded.
+  // A tap presents the already loaded thumbnail. Only the last requested full
+  // image may replace it. A slow or unsupported decode must not gate the UI.
   const gallery = $("#gallery-view");
+  let previewing = false;
   if (gallery) {
-    const hero = $(".hero"), pictures = $$(".wallpaper"), tools = $(".cover-tools");
+    const hero = $(".hero"), pictures = $$(".wallpaper", hero), tools = $(".cover-tools");
     const title = $("#scene-name"), thumbs = $(".thumbnails", tools);
+    const buttons = $$(".mini", thumbs);
     const full = new Image();
+    const preview = new Image();
+    const status = document.createElement("span");
+    status.className = "cover-feedback";
+    status.setAttribute("role","status");
+    status.setAttribute("aria-live","polite");
+    status.hidden = true;
+    tools.append(status);
+    preview.className = "wallpaper scene-preview";
+    preview.width = 240;
+    preview.height = 135;
+    const retry = document.createElement("button");
+    retry.id = "retry-art";
+    retry.type = "button";
+    retry.textContent = "重试加载高清图";
+    retry.hidden = true;
+    $(".switcher",gallery).append(retry);
+    preview.hidden = true;
+    canvas.before(preview);
     gallery.prepend(full);
-    let current = 0, pending = 0, request = 0;
-    function view() {
-      full.src = pictures[current].src;
-      full.alt = pictures[current].alt;
+    let visibleImage = pictures[0], pending = 0;
+    let cancelPending = () => {};
+    retry.onclick = () => {
+      $("#close-art").focus({preventScroll:true});
+      choose(pending);
+    };
+    function feedback() {
+      const failed = buttons[pending].dataset.fetch === "failed";
+      retry.hidden = !gallery.open || !failed;
+      status.hidden = !status.textContent || !retry.hidden;
     }
-    async function choose(index) {
-      const id = ++request;
-      pending = index;
-      const next = pictures[pending];
-      next.loading = "eager";
-      if (next.complete && !next.naturalWidth) next.src = next.getAttribute("src");
-      try { await next.decode(); } catch {
-        if (id === request) {
-          pending = current;
-          title.textContent = "加载失败，请重试";
-        }
-        return;
-      }
-      if (id !== request) return;
-      pictures[current].hidden = true;
-      next.hidden = false;
-      current = pending;
-      title.textContent = next.dataset.name;
-      select(thumbs,thumbs.children[current]);
-      canvas.dataset.scene = next.dataset.key;
-      if (ctx) {
-        fitArt();
-        ctx.clearRect(0,0,width,height);
-      }
+    const ready = image => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0;
+    function view() {
+      full.src = visibleImage.src;
+      full.alt = visibleImage.alt;
+    }
+    function display(image, isSmall) {
+      if (!isSmall && visibleImage === image && !previewing) return;
+      visibleImage.hidden = true;
+      visibleImage = image;
+      previewing = isSmall;
+      image.hidden = false;
+      canvas.dataset.scene = image.dataset.key;
       if (gallery.open) view();
-      if (ctx) {
-        setChapter(next.dataset.key === "sakura-breeze" ? null : next);
-        sync();
+      if (!ctx) return;
+      fitArt();
+      ctx.clearRect(0,0,width,height);
+      setChapter(isSmall || image.dataset.key === "sakura-breeze" ? null : image);
+      sync();
+    }
+    function choose(index) {
+      const button = buttons[index], next = pictures[index], small = $("img",button);
+      if (index === pending && button.dataset.fetch === "loading") return;
+      cancelPending();
+      pending = index;
+      select(thumbs,button);
+      title.textContent = next.dataset.name;
+      let timer;
+      const report = (state, message) => {
+        if (state) button.dataset.fetch = state;
+        else delete button.dataset.fetch;
+        button.setAttribute("aria-busy", String(state === "loading" || state === "slow"));
+        button.setAttribute("aria-label",next.dataset.name + (state === "failed" ? "，重试加载" : ""));
+        status.textContent = message;
+        feedback();
+      };
+      const presentSmall = () => {
+        if (!ready(small) || (visibleImage === preview && preview.dataset.key === next.dataset.key)) return;
+        preview.dataset.key = next.dataset.key;
+        preview.src = small.currentSrc || small.src;
+        preview.alt = next.alt;
+        display(preview,true);
+      };
+      function done() {
+        if (!ready(next)) return failed();
+        cancelPending();
+        display(next,false);
       }
+      function failed() {
+        clearTimeout(timer);
+        next.removeEventListener("load",done);
+        next.removeEventListener("error",failed);
+        report("failed","高清图加载失败 · 再点缩略图重试");
+      }
+      cancelPending = () => {
+        clearTimeout(timer);
+        small.removeEventListener("load",presentSmall);
+        next.removeEventListener("load",done);
+        next.removeEventListener("error",failed);
+        report("","");
+        cancelPending = () => {};
+      };
+      if (ready(next)) return done();
+      report("loading","正在加载高清图…");
+      if (ready(small)) presentSmall();
+      else small.addEventListener("load",presentSmall,{once:true});
+      next.addEventListener("load",done);
+      next.addEventListener("error",failed);
+      timer = setTimeout(() => report("slow","高清图加载较慢 · 仍在等待"),8000);
+      next.fetchPriority = "high";
+      next.loading = "eager";
+      // Explicitly assign the URL on demand. Some mobile engines defer a
+      // hidden lazy image even after a change to the loading attribute.
+      if (!next.hasAttribute("src") || next.complete) next.src = next.dataset.full || next.src;
     }
     const change = step => choose((pending + step + pictures.length) % pictures.length);
-    $$(".mini",thumbs).forEach((button,index) => { button.onclick = () => choose(index); });
+    buttons.forEach((button,index) => { button.onclick = () => choose(index); });
     for (const btn of $$("[data-step]",hero)) btn.onclick = () => change(+btn.dataset.step);
     document.addEventListener("keydown", e => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -88,7 +159,9 @@
     },{passive:true});
     $("#view-art").onclick = () => {
       view();
+      $(".switcher",gallery).append(status);
       gallery.showModal();
+      feedback();
       if (!ctx) return;
       full.after(canvas);
       size();
@@ -96,6 +169,8 @@
     };
     $("#close-art").onclick = () => gallery.close();
     gallery.addEventListener("close", () => {
+      tools.append(status);
+      feedback();
       if (!ctx) return;
       paint.append(canvas);
       size();
@@ -104,7 +179,7 @@
     tools.hidden = false;
     const deepLink = new URLSearchParams(location.search).get("cover");
     const index = pictures.findIndex(img => img.dataset.key === (deepLink === "bay" ? "miku-bay" : deepLink));
-    if (index > 0) choose(index);
+    if (index > 0) Promise.resolve().then(() => choose(index));
   }
 
   // The weather canvas and the portrait share the same frame clock.
@@ -2120,7 +2195,7 @@
   let portrait, coverReady=false;
   const original=gallery && $('.wallpaper[data-key="sakura-breeze"]');
   function syncPortrait() {
-    if (!coverReady || canvas.dataset.scene!=="sakura-breeze" ||
+    if (previewing || !coverReady || canvas.dataset.scene!=="sakura-breeze" ||
         ((!active || (!visible && !gallery?.open) || document.hidden) && !portrait)) {
       if (portrait) portrait.surface.hidden=true;
       return;
@@ -2220,7 +2295,7 @@
     for (const b of [motion, $("#art-motion")]) {
       if (b) b.setAttribute("aria-label", b.title = active ? "暂停动效" : "开启动效");
     }
-    if (active && (visible || gallery?.open) && !document.hidden && !dialog.open && !rss?.open && (!plate || chapterReady)) {
+    if (!previewing && active && (visible || gallery?.open) && !document.hidden && !dialog.open && !rss?.open && (!plate || chapterReady)) {
       last = performance.now();
       raf = requestAnimationFrame(frame);
     }
