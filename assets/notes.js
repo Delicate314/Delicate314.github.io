@@ -20,9 +20,12 @@
       $("#equation").textContent = "用时占比 "+share+"% × 算子耗时降幅 "+(100*saved).toFixed(2)+"%";
     }
     portion.oninput = compare;
-    estimate.hidden = false;
+    portion.hidden = false;
+    $("#try-portion").hidden = false;
+    let resetLink;
     const choose = i => {
       if (i < 0) i = 0;
+      if (resetLink) resetLink();
       selected = i;
       compare();
       picks.forEach((a,j) => {
@@ -55,6 +58,10 @@
       });
     });
     choose(picks.findIndex(a => a.hash === location.hash));
+    if (typeof addExperimentLink==="function") resetLink=addExperimentLink(estimate,2,
+      ([i,s])=>i>=0 && i<panels.length && s>=0 && s<=100,
+      ([i,s])=>{ portion.value=s; choose(i); },
+      ()=>[selected,+portion.value]);
     addEventListener("hashchange",fromLink);
     addEventListener("pageshow",e => { if (!e.persisted) fromLink(); });
     return;

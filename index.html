@@ -21,12 +21,12 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="/assets/sakura-breeze.webp" fetchpriority="high">
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=4762fc7aac">
-  <link rel="stylesheet" href="/assets/folio.css?v=4762fc7aac">
-  <script src="/assets/site.js?v=4762fc7aac" defer></script>
-  <script src="/assets/scenes.js?v=4762fc7aac" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=eab4732460">
+  <link rel="stylesheet" href="/assets/folio.css?v=eab4732460">
+  <script src="/assets/site.js?v=eab4732460" defer></script>
+  <script src="/assets/scenes.js?v=eab4732460" defer></script>
 </head>
-<body class="home" data-revision="4762fc7aac">
+<body class="home" data-revision="eab4732460">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -82,6 +82,18 @@
         </div>
       </div>
       <div class="cards">
+    <article class="card" data-type="tech" data-tags="[&quot;推理加速&quot;, &quot;vLLM&quot;, &quot;MTP&quot;, &quot;性能分析&quot;, &quot;GPU&quot;]">
+      <a href="/posts/paper-planes/">
+        <div class="cover"><img src="/assets/glider.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
+        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <div class="card-copy">
+          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读</div>
+          <h3>一次多猜几个 Token，会更快吗？</h3>
+          <p>一个人用的时候，一轮猜 3 个最快。换成 256 个请求一起跑，关掉预测都比猜 3 个快。再给首个 Token 限个时，答案又变了。</p>
+          <span class="lead-link">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </article>
     <article class="card" data-type="life" data-tags="[&quot;随笔&quot;, &quot;听歌&quot;, &quot;Taylor Swift&quot;, &quot;电影&quot;]">
       <a href="/posts/heard-myself/">
         <div class="cover"><img src="/assets/cinema.webp?v=9247d78654" width="1200" height="600" alt="" loading="lazy" decoding="async">
@@ -260,6 +272,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/paper-planes/">
+          <img src="/assets/glider.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>一次多猜几个 Token，会更快吗？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/heard-myself/">
           <img src="/assets/cinema.webp?v=9247d78654" width="76" height="44" loading="lazy" alt="">
           <span><strong>电影院这么响，我怎么还能听见自己？</strong>
@@ -272,15 +290,10 @@
             <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
-        <a href="/posts/untouched-rows/">
-          <img src="/assets/mailroom.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>只算三行，为什么还要验另外两行？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
       </div>
     </div>
   </dialog>
+  
   
   <dialog id="searchbox" aria-label="站内搜索">
     <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>一次多猜几个 Token，会更快吗？ · Delicate314</title>
+  <meta name="description" content="一个人用的时候，一轮猜 3 个最快。换成 256 个请求一起跑，关掉预测都比猜 3 个快。再给首个 Token 限个时，答案又变了。">
+  <meta property="og:title" content="一次多猜几个 Token，会更快吗？ · Delicate314">
+  <meta property="og:description" content="一个人用的时候，一轮猜 3 个最快。换成 256 个请求一起跑，关掉预测都比猜 3 个快。再给首个 Token 限个时，答案又变了。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/paper-planes/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/glider.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"一次多猜几个 Token，会更快吗？ · Delicate314","description":"一个人用的时候，一轮猜 3 个最快。换成 256 个请求一起跑，关掉预测都比猜 3 个快。再给首个 Token 限个时，答案又变了。","url":"https://delicate314.github.io/posts/paper-planes/","image":"https://delicate314.github.io/assets/glider.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"一次多猜几个 Token，会更快吗？","datePublished":"2026-12-26","keywords":["推理加速","vLLM","MTP","性能分析","GPU"],"mainEntityOfPage":"https://delicate314.github.io/posts/paper-planes/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/paper-planes/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/site.css?v=eab4732460">
+  <link rel="stylesheet" href="/assets/folio.css?v=eab4732460">
+  <script src="/assets/site.js?v=eab4732460" defer></script>
+  <script src="/assets/reading.js?v=eab4732460" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=eab4732460"><script defer src="/assets/labs.js?v=eab4732460"></script>  <script defer src="/assets/comments.js?v=eab4732460"></script>
+</head>
+<body class="inner" data-revision="eab4732460">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>一次多猜几个 Token，会更快吗？</h1>
+        <div class="meta"><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/glider.webp" alt="蓝猫伏在海边的栏杆上，望着几架飞入暮色的纸飞机。" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E4%B8%80%E8%BD%AE%E8%83%BD%E8%B5%B0%E5%A4%9A%E8%BF%9C%E4%B8%80%E8%BD%AE%E8%A6%81%E8%8A%B1%E5%A4%9A%E4%B9%85">一轮能走多远，一轮要花多久</a><a class="level-2" href="#%E5%90%8C%E4%B8%80%E4%B8%AA-k%E6%8D%A2%E4%B8%80%E6%89%B9%E8%AF%B7%E6%B1%82">同一个 k，换一批请求</a><a class="level-2" href="#%E9%A6%96%E4%B8%AA-token-%E8%83%BD%E7%AD%89%E5%A4%9A%E4%B9%85">首个 Token 能等多久</a><a class="level-3" href="#p95-%E6%80%8E%E4%B9%88%E6%AF%94%E5%B9%B3%E5%9D%87%E8%BF%98%E5%B0%8F">P95 怎么比平均还小</a><a class="level-2" href="#%E6%88%91%E4%BC%9A%E6%8A%8A%E5%93%AA%E5%87%A0%E8%A1%8C%E7%95%99%E4%B8%8B%E6%9D%A5">我会把哪几行留下来</a><a class="level-2" href="#%E5%AE%9E%E9%AA%8C%E8%AE%B0%E5%BD%95">实验记录</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>只看单请求这一行，我会选 3。</p>
+<p>同一张卡，同一个模型，每次都输出 512 个 Token。让模型每轮多猜 3 个，单请求平均解码速度从每秒 160.39 个 Token 涨到了 242.63 个。光看这一行，我大概会把 3 写进启动脚本，顺手关掉表格。</p>
+<p>还好下面有一行 256。</p>
+<h2 id="一轮能走多远一轮要花多久">一轮能走多远，一轮要花多久</h2>
+<p>这里的 3 是多 Token 预测（MTP）的草稿长度，记作 k。可以把草稿理解成提前写下的几个候选 Token。主模型检查过，能接上的部分就留下来。从第一个对不上的位置开始，后面还得重新生成。k 设为 0 就关闭这条预测路径。</p>
+<p>我把 3 条单请求的解码用时加起来，除以总轮数，估一下一轮要多久。开着预测时，轮数按引擎记录的草稿次数算。不开预测，单请求下平均一轮约 6.24 毫秒。一次猜 3 个，变成了 11.16 毫秒。每轮更慢，整段解码反而更快，因为一轮能往前走好几个 Token。</p>
+<p>那再猜一个呢？一轮约 13.24 毫秒，平均解码速度退到了 223.48 Token/s。这次多走的那一点，抵不过每轮多花的时间了。</p>
+<h2 id="同一个-k换一批请求">同一个 k，换一批请求</h2>
+<p>这张表要横着读。第一行是 3 个固定请求依次执行，各算一次解码速度再取平均。下面五行是整批输出的 Token 总数除以整批经过的时间，连第一个 Token 出来之前的等待也算在内。单位都是 Token/s。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">并发</th>
+<th style="text-align: right;">关闭</th>
+<th style="text-align: right;">k=1</th>
+<th style="text-align: right;">k=2</th>
+<th style="text-align: right;">k=3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">160.39</td>
+<td style="text-align: right;">222.04</td>
+<td style="text-align: right;">237.09</td>
+<td style="text-align: right;"><strong>242.63</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1494.93</td>
+<td style="text-align: right;">2025.10</td>
+<td style="text-align: right;"><strong>2153.70</strong></td>
+<td style="text-align: right;">2133.24</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">2289.37</td>
+<td style="text-align: right;">3051.78</td>
+<td style="text-align: right;"><strong>3197.06</strong></td>
+<td style="text-align: right;">3174.40</td>
+</tr>
+<tr>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">2845.44</td>
+<td style="text-align: right;">3756.58</td>
+<td style="text-align: right;"><strong>3912.88</strong></td>
+<td style="text-align: right;">3826.50</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">3356.29</td>
+<td style="text-align: right;">4378.53</td>
+<td style="text-align: right;"><strong>4478.58</strong></td>
+<td style="text-align: right;">3720.50</td>
+</tr>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">4615.63</td>
+<td style="text-align: right;"><strong>4885.13</strong></td>
+<td style="text-align: right;">4505.08</td>
+<td style="text-align: right;">3958.44</td>
+</tr>
+</tbody>
+</table>
+<p>最有意思的是最后两行。128 个请求一起跑，猜 2 个的吞吐最高。翻到 256，猜 1 个排到前面。再看猜 3 个的那一列，每秒 3958.44 个，已经低于关掉预测的 4615.63 个。</p>
+<p>下面再把猜 4 个和 5 个的两组也加进来。先停在 256，把平均首 Token 等待上限从“不限”改成 1.5 秒，看看还剩几个选项。</p>
+
+    <figure id="mtp-demo" class="article-lab mtp" aria-labelledby="mtp-title" data-runs="{&quot;1&quot;:[[160.39,29.12,null,null],[222.04,30.6,null,null],[237.09,31.53,null,null],[242.63,31.64,null,null],[223.48,35.58,null,null],[203.99,37.14,null,null]],&quot;32&quot;:[[1494.93,260.05,265.46,265.52],[2025.1,255.14,277.76,278.1],[2153.7,273.51,281.65,281.72],[2133.24,222.76,249.49,249.56],[2027.22,254.53,278.57,278.86],[1946.13,275.84,282.04,282.14]],&quot;64&quot;:[[2289.37,396.36,449.56,449.68],[3051.78,413.02,470.47,470.56],[3197.06,411.13,470.17,470.21],[3174.4,421.73,477.81,477.96],[2969.43,432.1,493.43,493.48],[2789.62,430.6,499.51,499.55]],&quot;96&quot;:[[2845.44,529.88,633.73,653.83],[3756.58,546.84,645.7,690.03],[3912.88,596.65,680.95,681.08],[3826.5,512.49,638.6,638.73],[3499.46,568.48,659.29,659.39],[2621.32,2473.42,11465.53,11924.75]],&quot;128&quot;:[[3356.29,667.25,854.87,859.96],[4378.53,648.19,830.87,830.96],[4478.58,708.4,883.46,883.67],[3720.5,1035.78,855.34,12606.6],[3122.05,3412.83,12632.92,13006.26],[2823.29,4993.09,13255.37,13293.05]],&quot;256&quot;:[[4615.63,1131.45,1642.58,1642.77],[4885.13,1679.04,1680.72,21411.86],[4505.08,6411.75,17434.56,17539.89],[3958.44,8437.68,16994.41,26825.63],[3447.14,11922.84,27246.85,27747.09],[2927.66,14991.89,34888.07,37137.76]]}">
+      <figcaption>
+        <strong id="mtp-title"><svg class="icon i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 这一批，猜几个？</strong>
+        <button class="lab-reset" type="button" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg> 还原</button>
+      </figcaption>
+      <div class="mtp-controls" hidden>
+        <div class="mtp-setting"><span>并发请求</span><div class="lab-pills" role="group" aria-label="并发请求数" hidden><button type="button" data-concurrency="1" aria-pressed="false">1</button><button type="button" data-concurrency="32" aria-pressed="false">32</button><button type="button" data-concurrency="64" aria-pressed="false">64</button><button type="button" data-concurrency="96" aria-pressed="false">96</button><button type="button" data-concurrency="128" aria-pressed="false">128</button><button type="button" data-concurrency="256" aria-pressed="true">256</button></div></div>
+        <div class="mtp-setting">
+          <span>首 Token</span><div class="wait-choices"><div class="lab-pills" role="group" aria-label="首 Token 等待的统计方式" hidden><button type="button" data-latency="1" aria-pressed="true">平均</button><button type="button" data-latency="2" aria-pressed="false">P95</button><button type="button" data-latency="3" aria-pressed="false">最长</button></div><div class="lab-pills" role="group" aria-label="首 Token 等待上限" hidden><button type="button" data-ceiling="0" aria-pressed="true">不限</button><button type="button" data-ceiling="1" aria-pressed="false">1 秒</button><button type="button" data-ceiling="2" aria-pressed="false">1.5 秒</button><button type="button" data-ceiling="3" aria-pressed="false">2 秒</button></div></div>
+        </div>
+      </div>
+      <div class="mtp-legend">
+        <b id="mtp-unit">256 并发 · 整批输出吞吐</b>
+        <span id="mtp-budget">平均等待不限</span>
+      </div>
+      <div class="flight-list" role="table" aria-labelledby="mtp-unit" aria-describedby="mtp-budget">
+        <div class="runway flight-title" role="row">
+          <span role="columnheader">草稿</span><span class="wake" aria-hidden="true"></span>
+          <span role="columnheader">Token/s</span>
+          <span role="columnheader" id="mtp-metric">平均 ms</span>
+          <span role="columnheader">筛选</span>
+        </div>
+        
+          <div class="runway" role="row" data-k="0" data-pass="in">
+            <span role="rowheader">关闭</span>
+            <span class="wake" aria-hidden="true"><i style="width:94.48326%">
+              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+            </i></span>
+            <span class="mtp-rate" role="cell">4615.63</span>
+            <span class="mtp-time" role="cell">1131.45</span>
+            <span class="mtp-state" role="cell">可选</span>
+          </div>
+          <div class="runway" role="row" data-k="1" data-pass="first">
+            <span role="rowheader">k=1</span>
+            <span class="wake" aria-hidden="true"><i style="width:100.00000%">
+              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+            </i></span>
+            <span class="mtp-rate" role="cell">4885.13</span>
+            <span class="mtp-time" role="cell">1679.04</span>
+            <span class="mtp-state" role="cell">选中</span>
+          </div>
+          <div class="runway" role="row" data-k="2" data-pass="in">
+            <span role="rowheader">k=2</span>
+            <span class="wake" aria-hidden="true"><i style="width:92.22027%">
+              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+            </i></span>
+            <span class="mtp-rate" role="cell">4505.08</span>
+            <span class="mtp-time" role="cell">6411.75</span>
+            <span class="mtp-state" role="cell">可选</span>
+          </div>
+          <div class="runway" role="row" data-k="3" data-pass="in">
+            <span role="rowheader">k=3</span>
+            <span class="wake" aria-hidden="true"><i style="width:81.03039%">
+              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+            </i></span>
+            <span class="mtp-rate" role="cell">3958.44</span>
+            <span class="mtp-time" role="cell">8437.68</span>
+            <span class="mtp-state" role="cell">可选</span>
+          </div>
+          <div class="runway" role="row" data-k="4" data-pass="in">
+            <span role="rowheader">k=4</span>
+            <span class="wake" aria-hidden="true"><i style="width:70.56394%">
+              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+            </i></span>
+            <span class="mtp-rate" role="cell">3447.14</span>
+            <span class="mtp-time" role="cell">11922.84</span>
+            <span class="mtp-state" role="cell">可选</span>
+          </div>
+          <div class="runway" role="row" data-k="5" data-pass="in">
+            <span role="rowheader">k=5</span>
+            <span class="wake" aria-hidden="true"><i style="width:59.93003%">
+              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+            </i></span>
+            <span class="mtp-rate" role="cell">2927.66</span>
+            <span class="mtp-time" role="cell">14991.89</span>
+            <span class="mtp-state" role="cell">可选</span>
+          </div>
+      </div>
+      <div class="lab-voice" role="status" aria-live="polite" aria-atomic="true">
+        <b id="mtp-choice">6 组可选，猜 1 个的整批吞吐最高。</b>
+        <p id="mtp-info">4885.13 Token/s，首 Token 平均等待 1679.04 ms。</p>
+      </div>
+      <small id="mtp-foot">每条横线的长度按当前并发的最高速度归一化。超过等待上限的行保留供比较。</small>
+    </figure>
+
+<h2 id="首个-token-能等多久">首个 Token 能等多久</h2>
+<p>在这批 256 个请求里，每组都输出了 131,072 个 Token。猜 1 个，跑完整批用了 26.83 秒。关掉预测，要 28.40 秒。站在处理整批任务的人这边，我愿意省下这一秒半。</p>
+<p>换到屏幕前，问题就不一样了。猜 1 个时，等到第一个 Token 平均用了 1.68 秒。关掉预测，平均只等 1.13 秒。把上限定在 1.5 秒，吞吐最高的那组先出局了。</p>
+<p>刚才要是漏掉“平均”两个字，答案又得改。把这批请求按等待时间从短到长排好，去看 95% 附近那一个，也就是 P95。上面的统计方式切到 P95，保留 1.5 秒的上限。这一批里，连关掉预测的那组也到了 1.64 秒，六个选项都得划掉。</p>
+<h3 id="p95-怎么比平均还小">P95 怎么比平均还小</h3>
+<p>把并发换成 128，找到猜 3 个的那行。平均要等 1035.78 毫秒，P95 却只要 855.34 毫秒。这两个数字看起来像是写反了。</p>
+<p>这一批有 128 个请求，脚本把它们从快到慢排好，取第 122 个作为 P95。排在它后面的 6 个没参与这个位置的取值，却都进了平均数。切到“最长”，你会看到有个请求足足等了 12.61 秒。</p>
+<p>所以真要给所有人都定一道上限，我还会看一眼最后一个人等了多久。这里只知道这一批里最慢的一条，换一批还得重新看。</p>
+<h2 id="我会把哪几行留下来">我会把哪几行留下来</h2>
+<p>我会留下 64 并发那一行。猜 2 个和猜 3 个的吞吐只差约 0.7%。如果我想据此改默认值，还得先把输入固定下来，换个顺序多跑几遍。</p>
+<p>这次回去翻脚本，才留意到多并发的请求编号跟运行时间有关，编号还会改变输入里词的排列。只看 256 这一档，每组输入的 Token 总数最少 50,209 个，最多 50,231 个。输出一样长，输入却有细小差别。表里能看出这几次谁跑在前面，差得近的地方，我会先留个问号。</p>
+<p>下次再有人问我一次猜几个，我想先问问，你打算让多少人一起用，他们愿意等多久才看到第一个字？</p>
+<h2 id="实验记录">实验记录</h2>
+<p>这组记录来自一张 96 GB 的 NVIDIA RTX PRO 6000 Blackwell，模型为 Qwen4-35B-A3B-FP8-Abliterated，推理引擎为 vLLM。只取温度为 0、固定输出 512 个 Token 的基线和五组 MTP 对照。首 Token 等待从发出请求算到收到第一段有内容的流式响应。图里的等待上限是给读者试选的条件。</p>
+<p><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/results/exp00_baseline.json" rel="noopener noreferrer">猜 3 个的原始记录</a> · <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/results/summary_experiments.csv" rel="noopener noreferrer">完整实验表</a> · <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/docs/PERFORMANCE_REPORT.md#L122-L150" rel="noopener noreferrer">各组配置与环境</a> · <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/scripts/bench_vllm.py#L260-L389" rel="noopener noreferrer">客户端计时</a> · <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/scripts/bench_vllm.py#L61-L74" rel="noopener noreferrer">输入生成</a> · <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/scripts/bench_vllm.py#L490-L500" rel="noopener noreferrer">多并发输入编号</a></p></div>
+      </div>
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F#entries"># 推理加速</a><a href="/tech/?tag=vLLM#entries"># vLLM</a><a href="/tech/?tag=MTP#entries"># MTP</a><a href="/tech/?tag=%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90#entries"># 性能分析</a><a href="/tech/?tag=GPU#entries"># GPU</a></div><a class="read-note" href="/about/#gpu-inference"><svg class="icon i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3v12m0 0v1m3 2c5 0 9-2 9-8"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/></svg> 看这组单卡推理实验 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      
+    <section class="comments" id="comments" data-post="paper-planes" data-url="https://124.221.220.86/api/comments/paper-planes">
+      <div class="thread-head">
+        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="分享你的想法…"></textarea></label>
+        <p>昵称和留言经作者审核后公开。请勿填写联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+    </section>
+      <a class="also" href="/posts/column-stride/"><small>继续阅读</small><strong>lda 填了合法的值，矩阵怎么还会乘错？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+    </article></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/paper-planes/">
+          <img src="/assets/glider.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>一次多猜几个 Token，会更快吗？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/heard-myself/">
+          <img src="/assets/cinema.webp?v=9247d78654" width="76" height="44" loading="lazy" alt="">
+          <span><strong>电影院这么响，我怎么还能听见自己？</strong>
+            <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/column-stride/">
+          <img src="/assets/lightbox.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>lda 填了合法的值，矩阵怎么还会乘错？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

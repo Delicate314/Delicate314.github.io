@@ -21,13 +21,13 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=4762fc7aac">
-  <link rel="stylesheet" href="/assets/folio.css?v=4762fc7aac">
-  <script src="/assets/site.js?v=4762fc7aac" defer></script>
-  <script src="/assets/reading.js?v=4762fc7aac" defer></script>
-  <script defer src="/assets/comments.js?v=4762fc7aac"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=eab4732460">
+  <link rel="stylesheet" href="/assets/folio.css?v=eab4732460">
+  <script src="/assets/site.js?v=eab4732460" defer></script>
+  <script src="/assets/reading.js?v=eab4732460" defer></script>
+  <script defer src="/assets/comments.js?v=eab4732460"></script>
 </head>
-<body class="inner" data-revision="4762fc7aac">
+<body class="inner" data-revision="eab4732460">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -70,30 +70,40 @@
 <li><strong>端到端时延</strong> 是 700 毫秒。它回答从发出请求到收到完整输出要等多久。</li>
 <li><strong>后续每个 Token 的平均间隔</strong> 是 (700 − 200) ÷ (11 − 1) = 50 毫秒。第一个 Token 已经到了，剩下的 10 个间隔才是分母。</li>
 </ul>
-    <figure class="pace" id="pace" hidden>
+    <figure class="pace" id="pace" aria-labelledby="pace-title">
       <figcaption>
-        <strong><svg class="icon i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 试算一次推理</strong>
-        <button type="button" class="subtle" id="pace-reset"><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg> 还原示例</button>
+        <strong id="pace-title"><svg class="icon i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 试算一次推理</strong>
+        <button type="button" class="subtle" id="pace-reset" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg> 还原示例</button>
       </figcaption>
       <div class="pace-strip" aria-hidden="true"><i></i><span></span></div>
+      <div id="pace-arrivals" aria-hidden="true"><i style="left:28.5714%"></i><i style="left:35.7143%"></i><i style="left:42.8571%"></i><i style="left:50.0000%"></i><i style="left:57.1429%"></i><i style="left:64.2857%"></i><i style="left:71.4286%"></i><i style="left:78.5714%"></i><i style="left:85.7143%"></i><i style="left:92.8571%"></i><i style="left:100.0000%"></i></div>
       <div class="pace-stats">
         <span>首 Token <b id="first-ms">200 ms</b></span>
         <span>后续平均间隔 <b id="gap-ms">50 ms</b></span>
         <span>总耗时 <b id="all-ms">700 ms</b></span>
       </div>
-      <label for="first-token"><span>首 Token 等待</span>
-        <input id="first-token" type="range" min="0" max="1000" step="10" value="200">
-        <output for="first-token">200 ms</output>
-      </label>
-      <label for="generation"><span>后续生成用时</span>
-        <input id="generation" type="range" min="0" max="2000" step="10" value="500">
-        <output for="generation">500 ms</output>
-      </label>
-      <label for="tokens"><span>输出 Token 数</span>
-        <input id="tokens" type="range" min="2" max="51" value="11">
-        <output for="tokens">11</output>
-      </label>
-      <p id="pace-calc" aria-live="polite"></p>
+      <div class="pace-change" hidden>
+        <label for="first-token"><span>首 Token 等待</span>
+          <input id="first-token" type="range" min="0" max="1000" step="10" value="200">
+          <output for="first-token">200 ms</output>
+        </label>
+        <label for="generation"><span>后续生成用时</span>
+          <input id="generation" type="range" min="0" max="2000" step="10" value="500">
+          <output for="generation">500 ms</output>
+        </label>
+        <label for="tokens"><span>输出 Token 数</span>
+          <input id="tokens" type="range" min="1" max="51" value="11">
+          <output for="tokens">11</output>
+        </label>
+        <div class="time-cases" role="group" aria-label="模拟流式返回">
+          <button type="button" data-arrival="even" aria-pressed="true">均匀到达</button>
+          <button type="button" data-arrival="stall" aria-pressed="false">中途停顿</button>
+        </div>
+      </div>
+      <div class="pace-report" aria-live="polite" aria-atomic="true">
+        <p id="pace-calc">500 ms ÷ 10 个间隔 = 50 ms</p>
+        <p id="pace-why">每个圆点代表一个 Token。11 个 Token 均匀到达，最长间隔和平均间隔都是 50 ms。</p>
+      </div>
     </figure>
 <p>如果服务只在最后一次性返回整段文本，客户端就看不到中间的抵达时刻。要测首 Token 时延，需要先把流式返回和计时点对齐。</p>
 <h2 id="并发提高以后">并发提高以后</h2>
@@ -156,7 +166,7 @@
         </div>
       </form>
     </section>
-      <a class="also" href="/posts/column-stride/"><small>继续阅读</small><strong>lda 填了合法的值，矩阵怎么还会乘错？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+      <a class="also" href="/posts/paper-planes/"><small>继续阅读</small><strong>一次多猜几个 Token，会更快吗？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
     </article></main>
   <footer class="wrap">
     <div class="copyright">© 2026 Delicate314</div>
@@ -183,6 +193,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/paper-planes/">
+          <img src="/assets/glider.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>一次多猜几个 Token，会更快吗？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/heard-myself/">
           <img src="/assets/cinema.webp?v=9247d78654" width="76" height="44" loading="lazy" alt="">
           <span><strong>电影院这么响，我怎么还能听见自己？</strong>
@@ -195,15 +211,16 @@
             <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
-        <a href="/posts/untouched-rows/">
-          <img src="/assets/mailroom.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>只算三行，为什么还要验另外两行？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
       </div>
     </div>
   </dialog>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
   
   <dialog id="searchbox" aria-label="站内搜索">
     <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>

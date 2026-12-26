@@ -1,3 +1,81 @@
+// Share only the numeric settings of one demonstration. Never forward the current query.
+function addExperimentLink(root, fields, valid, restore, current) {
+  const template=document.getElementById("experiment-copy");
+  if (!template) return;
+  const key=root.id.replace(/-demo$/, "");
+  const params=new URLSearchParams(location.search).getAll(key);
+  const panel=template.content.firstElementChild.cloneNode(true);
+  const action=panel.querySelector("button"), label=action.querySelector("span");
+  const note=panel.querySelector(".trial-notice");
+  const isValid=values=>values.length===fields && values.every(Number.isSafeInteger) && valid(values);
+  const address=()=>{
+    const settings=current();
+    if(!isValid(settings))return "";
+    const link=new URL(location.pathname,location.origin);
+    link.searchParams.set(key,settings.join("."));
+    link.hash=root.id;
+    return link.href;
+  };
+  if (location.hash==="#"+root.id && params.length) {
+    const value=params[0];
+    const values=params.length===1 && /^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value)
+      ? value.split(".").map(Number) : [];
+    if(isValid(values)){
+      restore(values);
+      note.textContent="已载入链接中的设置";
+    } else {
+      note.textContent="链接参数无效，已用示例值";
+    }
+  }
+  const host=root.querySelector(".estimate-controls") || root;
+  host.append(panel);
+  const initial=label.textContent;
+  let timer, fallback;
+  const reset=()=>{
+    clearTimeout(timer);
+    note.textContent="";
+    label.textContent=initial;
+    if(fallback)fallback.hidden=true;
+  };
+  for (const type of ["input","change","click"]) {
+    root.addEventListener(type,event=>{
+      if(!panel.contains(event.target)) reset();
+    });
+  }
+  action.addEventListener("click", async()=>{
+    reset();
+    const link=address();
+    if(!link){
+      note.textContent="请重新选择一组参数";
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      if (link!==address()) return;
+      label.textContent="演示链接已复制";
+      timer=setTimeout(reset,2200);
+    } catch {
+      if(link!==address())return;
+      if(!fallback){
+        fallback=document.createElement("input");
+        fallback.readOnly=true;
+        fallback.setAttribute("aria-label","当前演示链接");
+        panel.append(fallback);
+        fallback.addEventListener("keydown",e=>{
+          if(e.key==="Escape"){reset();action.focus();}
+        });
+      }
+      note.textContent="请手动复制";
+      fallback.value=link;
+      fallback.hidden=false;
+      fallback.focus();
+      fallback.select();
+    }
+  });
+  return reset;
+}
+
+
 (() => {
   "use strict";
   const $ = (s, scope = document) => scope.querySelector(s);

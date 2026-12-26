@@ -7,17 +7,91 @@
   function select(group, button) {
     for (const btn of $$("button",group)) btn.setAttribute("aria-pressed", String(btn === button));
   }
-  for (const btn of $$(".timeline button")) {
-    btn.onclick = () => {
-      select(btn.parentNode,btn);
-      const figure = btn.closest("figure");
-      figure.dataset.mode = btn.dataset.mode;
-      $("figcaption",figure).textContent = btn.dataset.mode === "block"
-        ? "示意数据 · 共 6 个时间单位，A 无需等待。"
-        : "示意数据 · 共 9 个时间单位，A 等待 3 个单位。";
+  const diagram = $("#sync-demo");
+  if (diagram) {
+    const a = $("#a-tail"), b = $("#b-tail"), needsB = $("#requires-b");
+    const lanes = $$(".lane",diagram), ticks = $$(".ticks span",diagram);
+    const reset = $("#sync-reset");
+    function drawLane(lane,parts,end) {
+      $$("i",lane).forEach((bar,i)=>{
+        bar.style.width = parts[i]/end*100+"%";
+        bar.textContent = parts[i] || "";
+      });
+    }
+    function refresh() {
+      // The two preparation stages always take 2 and 5 units in the essay.
+      const ta=+a.value, tb=+b.value, linked=needsB.checked;
+      const aReady=linked ? 5 : 2;
+      const barrier=5+Math.max(ta,tb);
+      const endB=5+tb;
+      const byBlock=Math.max(aReady+ta,endB);
+      const saved=barrier-byBlock;
+      const global=diagram.dataset.mode==="barrier";
+      const start=global ? 5 : aReady;
+      const endA=start+ta;
+      diagram.style.setProperty("--span",barrier);
+      drawLane(lanes[0],[2,start-2,ta],barrier);
+      drawLane(lanes[1],[5,0,tb],barrier);
+      [0,2,5,barrier].forEach((time,i)=>{
+        ticks[i].style.left=time/barrier*100+"%";
+        ticks[i].textContent=time;
+      });
+      $("#sync-all").textContent=barrier;
+      $("#sync-local").textContent=byBlock;
+      $("#sync-saved").textContent=saved;
+      [a,b].forEach(input=>{
+        input.nextElementSibling.textContent=input.value;
+        input.style.setProperty("--filled",(input.value-input.min)/(input.max-input.min)*100+"%");
+        input.setAttribute("aria-valuetext",input.value+" 个时间单位");
+      });
+      const wait=start===2 ? "在第 2 格就能开始" : "从第 2 格等到第 5 格";
+      $("#sync-summary").textContent=(global?"全局同步":"块级通知")+"时，A "+wait+"，最后在第 "+endA+" 格做完。B 在第 "+endB+" 格做完。";
+      let why;
+      if (linked) {
+        why="A 用得到 B 的数据。即使一块一块通知，也得等到第 5 格，两种方案都是 "+barrier+" 格。";
+      } else if (!saved) {
+        why="按块通知让 A 少等 3 格。B 仍要做到第 "+endB+" 格，整段耗时没变。";
+      } else if (saved===3 && endB===aReady+ta) {
+        why="块级通知下，两条路径都能在第 "+endB+" 格做完，整段省下 3 格。";
+      } else if (saved===3) {
+        why="A 决定最后的完成时间。少等 3 格，整段也省下 3 格。";
+      } else {
+        why="按块通知后，A 提前 3 格做完，最后要等 B 收尾。整段只省下 "+saved+" 格。";
+      }
+      $("#sync-why").textContent=why;
+      $(".sync-unit",diagram).textContent=(ta!==4 || tb!==1 || linked
+        ? "正文按 A 用 4 格、B 用 1 格且互不依赖的初始值讲解。"
+        : "每格一个时间单位。")+"示例只考虑两条路径的数据依赖，忽略通知本身的开销。";
+    }
+    const modes=$$(".time-controls button",diagram);
+    function mode(button) {
+      select(button.parentNode,button);
+      diagram.dataset.mode=button.dataset.mode;
+      refresh();
+    }
+    modes.forEach(button=>{button.onclick=()=>mode(button);});
+    $$(".time-cases button",diagram).forEach(button=>{
+      button.onclick=()=>{
+        a.value=4;
+        b.value=button.dataset.scenario==="short" ? 5 : 1;
+        needsB.checked=button.dataset.scenario==="linked";
+        mode(modes[1]);
+      };
+    });
+    reset.onclick=()=>{
+      a.value=a.defaultValue;
+      b.value=b.defaultValue;
+      needsB.checked=false;
+      mode(modes[0]);
     };
+    diagram.addEventListener("input",refresh);
+    if (typeof addExperimentLink==="function") addExperimentLink(diagram,4,
+      ([x,y,linked,kind])=>x>=1 && x<=7 && y>=1 && y<=7 && [0,1].includes(linked) && [0,1].includes(kind),
+      ([x,y,linked,kind])=>{ a.value=x; b.value=y; needsB.checked=!!linked; mode(modes[kind]); },
+      ()=>[+a.value,+b.value,+needsB.checked,Number(diagram.dataset.mode==="block")]);
+    refresh();
+    $$("[hidden]",diagram).forEach(el=>{el.hidden=false;});
   }
-
 
   // Product gradients in one scatter bucket, with a second bucket left untouched.
   const product = $("#product-demo");
@@ -79,6 +153,10 @@
       setFactors([2,0,3]);
     };
     product.addEventListener("input",update);
+    if (typeof addExperimentLink==="function") addExperimentLink(product,5,
+      ([x,y,z,self,g])=>[x,y,z].every(n=>n>=-3 && n<=3) && [0,1].includes(self) && [1,-2,0].includes(g),
+      ([x,y,z,self,g])=>{ include.checked=!!self; upstream.value=g; setFactors([x,y,z]); },
+      ()=>[...sliders.map(s=>+s.value),+include.checked,+upstream.value]);
     update();
     $$("[hidden]",product).forEach(el=>{el.hidden=false;});
   }
@@ -86,32 +164,96 @@
   // The first token is already present when subsequent generation starts.
   const pace = $("#pace");
   if (pace) {
-    const sliders = $$("input",pace);
-    const updateClock = () => {
-      const [first,after,n] = sliders.map(input => +input.value);
-      const total = first + after, mean = after/(n-1);
-      const average = Number(mean.toFixed(2));
-      const ratio = total ? first/total : 0;
-      $(".pace-strip i",pace).style.width = ratio*100+"%";
-      $(".pace-strip span",pace).style.width = (total ? 1-ratio : 0)*100+"%";
-      $("#first-ms").textContent = first+" ms";
-      $("#gap-ms").textContent = average+" ms";
-      $("#all-ms").textContent = total+" ms";
-      sliders.forEach((input,i) => {
-        const text = input.value + (i<2 ? " ms" : "");
-        input.nextElementSibling.textContent = text;
-        input.style.setProperty("--filled",(input.value-input.min)/(input.max-input.min)*100+"%");
-        input.setAttribute("aria-valuetext", input.value + (i<2 ? " 毫秒" : " 个 Token"));
+    const controls=$$("input",pace);
+    const [firstInput,genInput,countInput]=controls;
+    const arrival=$$("#pace [data-arrival]");
+    const dots=$("#pace-arrivals"), reset=$("#pace-reset");
+    const fmt=n=>Number(n.toFixed(2));
+    const describe=n=>Math.abs(fmt(n)-n)>1e-9 ? "约 "+fmt(n) : fmt(n);
+    let stall=false;
+    function updateClock() {
+      const n=+countInput.value, first=+firstInput.value;
+      const intervals=n-1;
+      if (!intervals && !genInput.disabled) {
+        genInput.dataset.previous=genInput.value;
+        genInput.value=0;
+      } else if (intervals && genInput.disabled) {
+        genInput.value=genInput.dataset.previous ?? genInput.defaultValue;
+      }
+      genInput.disabled=!intervals;
+      const after=intervals ? +genInput.value : 0;
+      const total=first+after, ratio=total? first/total : 0;
+      const average=intervals ? after/intervals : null;
+      arrival[1].disabled=intervals<2 || !after;
+      if (arrival[1].disabled) stall=false;
+      select(arrival[0].parentNode,arrival[Number(stall)]);
+      $(".pace-strip i",pace).style.width=ratio*100+"%";
+      $(".pace-strip span",pace).style.width=(total? 1-ratio : 0)*100+"%";
+      $("#first-ms").textContent=first+" ms";
+      $("#gap-ms").textContent=intervals ? fmt(average)+" ms" : "—";
+      $("#all-ms").textContent=total+" ms";
+      controls.forEach((input,i)=>{
+        const value=input.disabled ? 0 : +input.value;
+        input.nextElementSibling.textContent=value+(i<2?" ms":"");
+        input.style.setProperty("--filled",(value-input.min)/(input.max-input.min)*100+"%");
+        input.setAttribute("aria-valuetext",value+(i<2?" 毫秒":" 个 Token"));
       });
-      $("#pace-calc").textContent = after+" ms ÷ "+(n-1)+" 个间隔 "+(mean === average ? "=" : "≈")+" "+average+" ms";
-    };
-    $("#pace-reset").onclick = () => {
-      for (const input of sliders) input.value = input.defaultValue;
+      // Keep both endpoints fixed. Put half the generation budget in one gap,
+      // then distribute the remaining half equally among every gap.
+      const delay=Math.ceil(intervals/2);
+      const at=j=>{
+        if (!intervals) return first;
+        if (!stall) return first+after*j/intervals;
+        return first+after*.5*(j/intervals+Number(j>=delay));
+      };
+      const fragment=document.createDocumentFragment();
+      for(let j=0;j<n;j++){
+        const dot=document.createElement("i");
+        dot.style.left=(total ? at(j)/total*100 : 0)+"%";
+        if (stall && (j===delay-1 || j===delay)) dot.className="edge";
+        fragment.append(dot);
+      }
+      dots.replaceChildren(fragment);
+      const calc=$("#pace-calc"), why=$("#pace-why");
+      if (!intervals) {
+        calc.textContent="1 个 Token，0 个后续间隔";
+        why.textContent="第一枚 Token 也是最后一枚。总耗时等于首 Token 时延，没有可供平均的后续间隔。";
+        return;
+      }
+      const op=fmt(average)===average ? " = " : " ≈ ";
+      calc.textContent=after+" ms ÷ "+intervals+" 个间隔"+op+fmt(average)+" ms";
+      if (!after) {
+        why.textContent="在这个示例里，所有 Token 同时到达，圆点叠在了一起。";
+      } else if (intervals===1) {
+        why.textContent="两枚 Token 之间只有一个间隔，最长间隔就是平均间隔。";
+      } else if (stall) {
+        const longest=at(delay)-at(delay-1);
+        why.textContent="第 "+delay+" 个 Token 之后，等了 "+describe(longest)+" ms。其余间隔各为 "+describe(average/2)+" ms，平均值没变。";
+      } else {
+        why.textContent="每个圆点代表一个 Token。"+n+" 个 Token 均匀到达，最长间隔和平均间隔都是 "+describe(average)+" ms。";
+      }
+    }
+    for (const button of arrival) {
+      button.onclick=()=>{stall=button.dataset.arrival==="stall";updateClock();};
+    }
+    reset.onclick=()=>{
+      genInput.disabled=false;
+      for (const input of controls) input.value=input.defaultValue;
+      stall=false;
       updateClock();
     };
     pace.addEventListener("input",updateClock);
+    if (typeof addExperimentLink==="function") addExperimentLink(pace,4,
+      ([first,after,n,pause])=>first>=0 && first<=1000 && first%10===0 && after>=0 && after<=2000
+        && after%10===0 && n>=1 && n<=51 && (n>1 || !after)
+        && (pause===0 || (pause===1 && n>2 && after>0)),
+      ([first,after,n,pause])=>{
+        firstInput.value=first; genInput.value=n===1 ? genInput.defaultValue : after;
+        countInput.value=n; stall=!!pause;
+      },
+      ()=>[+firstInput.value,+genInput.value,+countInput.value,+stall]);
     updateClock();
-    pace.hidden = false;
+    $$("[hidden]",pace).forEach(el=>{el.hidden=false;});
   }
 
   function copyButton(button, caption, text, copied, label) {

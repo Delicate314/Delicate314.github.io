@@ -269,3 +269,96 @@ html[data-motion=off] .article-lab * { transition:none !important }
   .stride-lab [data-mark=wanted],.stride-lab .logical-map [aria-pressed=true] { border:2px solid #222 }
   .stride-lab [data-mark=read] { border:2px dashed #222 }
 }
+
+/* Comparison of six actually measured draft lengths for each tested request count. */
+.mtp {
+  background:radial-gradient(ellipse at 28% 4%,#244b7b80,transparent 70%),
+    linear-gradient(180deg,#102c50,#061731);
+}
+.mtp .lab-reset { white-space:nowrap }
+.mtp-controls { margin:15px 0 22px; display:grid; gap:10px }
+.mtp-setting,.wait-choices { display:flex; gap:12px; align-items:center }
+.mtp-setting > span { color:var(--label); min-width:5.3em; font-size:14px }
+.mtp-setting .lab-pills { min-width:0; display:flex; gap:2px }
+.mtp .lab-pills button { min-width:0; padding:0 5px; font-size:14px; white-space:nowrap }
+.mtp .lab-pills button:disabled { cursor:not-allowed; opacity:.47 }
+.mtp-setting button[aria-pressed=true] { background:#265182 }
+.wait-choices { flex:1 }
+.wait-choices .lab-pills:first-child { flex:1.5 }
+.wait-choices .lab-pills:last-child { flex:2.5 }
+.mtp-legend { margin:18px 0 6px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:3px 9px }
+.mtp-legend b { font-size:15px; color:#e2f3ff }
+.mtp-legend span,#mtp-foot { font-size:13px; color:var(--label) }
+#mtp-foot { display:block; margin-top:12px; line-height:1.65 }
+.flight-list { font:14px/1.4 var(--mono); font-variant-numeric:tabular-nums; color:#e2eeff }
+.runway {
+  --active:#85d5ff;
+  display:grid; grid-template-columns:3.5em minmax(0,1fr) 6.1em 6.9em 3.3em; gap:12px;
+  padding:10px 12px; align-items:center; border-bottom:1px solid #abc6e01a;
+}
+.runway span:first-child { color:var(--active); font-weight:600 }
+.runway [role=cell],.flight-title [role=columnheader] { text-align:right }
+.runway .mtp-state,.flight-title [role=columnheader]:last-child { text-align:center }
+.flight-title [role=columnheader]:first-child { color:var(--label); text-align:left }
+.flight-title { color:var(--label); padding-block:7px }
+.runway .wake { display:block; min-height:1px; background:#86b5ec23 }
+.runway .wake i {
+  display:block; position:relative; height:3px; border-radius:20px; background:linear-gradient(90deg,transparent,var(--active));
+  transition:width .42s cubic-bezier(.17,.68,.28,1);
+}
+.runway .wake svg { position:absolute; width:18px; height:14px; right:-2px; top:50%; transform:translateY(-50%); color:var(--active) }
+.runway[data-pass=first] { border-radius:9px; background:#0e9e9830; box-shadow:inset 0 0 0 1px #8df9df48; --active:#99ffdf }
+.runway[data-pass=first] :is(.mtp-rate,.mtp-state) { font-weight:600; color:var(--active) }
+.runway[data-pass=over] { --active:#8099b3; color:#a9bcd3 }
+.runway[data-pass=over] :is(.mtp-time,.mtp-state) { color:var(--cream) }
+.runway[data-pass=over] .wake i { background:repeating-linear-gradient(90deg,var(--active) 0 4px,transparent 4px 8px); height:1px }
+.mtp .lab-voice b { line-height:1.8; text-wrap:pretty }
+@media(max-width:719px) {
+  .mtp-setting { display:grid; grid-template-columns:minmax(0,1fr); gap:6px }
+  .mtp-setting > span { font-size:13px }
+  .wait-choices { gap:6px }
+  .mtp .lab-pills { gap:1px; padding:3px }
+  .mtp .lab-pills button { padding-inline:2px; font-size:13px }
+  .runway { grid-template-columns:3.1em 1fr 5.4em 6.4em 2.9em; padding-inline:7px; gap:6px }
+  .mtp .flight-list { font-size:13px }
+}
+@media(max-width:550px) {
+  .mtp .flight-list { font-size:12px }
+  .mtp-controls { gap:9px; margin:10px 0 12px }
+  .mtp .lab-pills button { min-height:37px; font-size:12px }
+  .mtp .mtp-legend { margin-top:14px; align-items:center }
+  .mtp-legend b { font-size:13px }
+  .mtp-legend span,#mtp-foot { font-size:12px }
+  .wait-choices { display:grid; grid-template-columns:minmax(0,1fr) }
+  .runway { grid-template-columns:2.6em 1fr 5.1em 6.1em 2.6em; padding:9px 5px; gap:4px }
+  .runway .wake svg { width:14px; height:11px; right:0 }
+  .mtp .lab-voice { padding:10px 12px }
+  .mtp .lab-voice b,.prose .mtp .lab-voice p { font-size:13px }
+}
+@media(max-width:349px) {
+  .mtp.article-lab { padding-inline:10px }
+  .runway { grid-template-columns:2.3em 1fr 4.9em 5.9em 2.3em; gap:3px; padding-inline:3px }
+  .mtp .flight-list { font-size:11px }
+  .mtp .lab-pills button { font-size:11px }
+}
+@media print {
+  .mtp.article-lab { break-inside:avoid; padding:2.5mm; margin:3mm 0 }
+  .mtp .mtp-controls,.mtp .wake { display:none }
+  .mtp .runway { grid-template-columns:1fr repeat(3,1.2fr); padding:1.6pt 5pt; border-bottom:1px solid #c3ced6 }
+  .mtp .runway[data-pass=first] { font-weight:700; border:1px solid #193457; border-radius:0 }
+  .mtp .lab-voice { padding:0; margin-top:4pt }
+  .mtp .flight-list,.mtp #mtp-foot,.mtp .lab-voice,.prose .mtp .lab-voice p { font-size:9pt }
+  .mtp .mtp-legend,#mtp-foot { margin-block:4pt }
+}
+
+
+
+/* Keep all four draft lengths in view even on a narrow screen. */
+.prose:has(> #mtp-demo) table { font-variant-numeric:tabular-nums }
+.prose:has(> #mtp-demo) table strong { color:var(--aqua) }
+@media screen and (max-width:535px) {
+  #article-content:has(> #mtp-demo) table {
+    font-size:clamp(12px,3.55vw,14px); line-height:1.75; letter-spacing:-.015em;
+  }
+  #article-content:has(> #mtp-demo) table :is(th,td) { padding:7px clamp(2px,1vw,5px) }
+}

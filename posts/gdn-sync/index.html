@@ -21,13 +21,13 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=4762fc7aac">
-  <link rel="stylesheet" href="/assets/folio.css?v=4762fc7aac">
-  <script src="/assets/site.js?v=4762fc7aac" defer></script>
-  <script src="/assets/reading.js?v=4762fc7aac" defer></script>
-  <script defer src="/assets/comments.js?v=4762fc7aac"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=eab4732460">
+  <link rel="stylesheet" href="/assets/folio.css?v=eab4732460">
+  <script src="/assets/site.js?v=eab4732460" defer></script>
+  <script src="/assets/reading.js?v=eab4732460" defer></script>
+  <script defer src="/assets/comments.js?v=eab4732460"></script>
 </head>
-<body class="inner" data-revision="4762fc7aac">
+<body class="inner" data-revision="eab4732460">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -68,16 +68,44 @@
 <p>假设有两条互相独立的计算路径 A 和 B。每条路径都要先准备数据，再使用数据。A 的准备工作花 2 个时间单位，B 需要 5 个。拿到数据后，各自还有 4 和 1 个单位的工作。为了看清等待，先假设两条路径有各自的计算资源。</p>
 <p>如果在准备阶段结束时设置一道全局屏障，先完成的 A 就得停下来。试着切换下面的同步方式，观察两条路径最后在什么时候结束。</p>
 
-    <figure class="timeline" id="sync-demo" data-mode="barrier">
-      <div class="filters" role="group" aria-label="切换同步方式">
-        <button data-mode="barrier" aria-pressed="true">全局同步</button>
-        <button data-mode="block" aria-pressed="false">块级通知</button>
+    <figure class="timeline" id="sync-demo" data-mode="barrier" aria-labelledby="sync-caption">
+      <div class="lab-title">
+        <strong id="sync-caption">两块数据，哪一块先做完？</strong>
+        <button class="subtle" id="sync-reset" type="button" hidden>还原示例</button>
       </div>
-      <div class="lane a"><b>A</b><div><i></i><i></i><i></i></div></div>
-      <div class="lane b"><b>B</b><div><i></i><i></i><i></i></div></div>
-      <div class="ticks"><span>0</span><span>3</span><span>6</span><span>9</span></div>
-      <div class="key"><span>准备</span><span>等待</span><span>使用</span></div>
-      <figcaption aria-live="polite">示意数据 · 共 9 个时间单位，A 等待 3 个单位。</figcaption>
+      <div class="time-controls" hidden>
+        <div class="filters" role="group" aria-label="切换同步方式">
+          <button type="button" data-mode="barrier" aria-pressed="true">全局同步</button>
+          <button type="button" data-mode="block" aria-pressed="false">块级通知</button>
+        </div>
+      </div>
+      <div class="sync-drawing" aria-hidden="true">
+        <div class="lane a"><b>A</b><div><i>2</i><i>3</i><i>4</i></div></div>
+        <div class="lane b"><b>B</b><div><i>5</i><i></i><i>1</i></div></div>
+        <div class="ticks"><span>0</span><span>2</span><span>5</span><span>9</span></div>
+        <div class="key"><span>准备</span><span>等待</span><span>使用</span></div>
+      </div>
+      <div class="sync-sums">
+        <span>全局同步 <b id="sync-all">9</b></span>
+        <span>块级通知 <b id="sync-local">6</b></span>
+        <span>省下的时间 <b id="sync-saved">3</b></span>
+      </div>
+      <div class="sync-change" hidden>
+        <label for="a-tail"><span>A 使用数据</span><input id="a-tail" type="range" min="1" max="7" value="4">
+          <output for="a-tail">4</output></label>
+        <label for="b-tail"><span>B 使用数据</span><input id="b-tail" type="range" min="1" max="7" value="1">
+          <output for="b-tail">1</output></label>
+        <label class="need-together"><input type="checkbox" id="requires-b"> A 还要用 B 准备的数据</label>
+        <div class="time-cases" role="group" aria-label="换个例子">
+          <button type="button" data-scenario="short">让 B 多做一会儿</button>
+          <button type="button" data-scenario="linked">让 A 等 B 的数据</button>
+        </div>
+      </div>
+      <figcaption aria-live="polite" aria-atomic="true">
+        <span id="sync-summary">全局同步时，A 从第 2 格等到第 5 格，最后在第 9 格做完。B 在第 6 格做完。</span>
+        <span id="sync-why">换成块级通知，两条路径都能在第 6 格做完，整段省下 3 格。</span>
+      </figcaption>
+      <small class="sync-unit">每格一个时间单位。示例只考虑两条路径的数据依赖，忽略通知本身的开销。</small>
     </figure>
 
 <p>全局同步时，A 在第 5 格才开始后半段工作，到第 9 格结束。按块通知时，A 在第 2 格就能接着做。到第 6 格，两边恰好都结束了。省下的 3 格正好处在决定总耗时的那条路径上。</p>
@@ -143,6 +171,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/paper-planes/">
+          <img src="/assets/glider.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>一次多猜几个 Token，会更快吗？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/heard-myself/">
           <img src="/assets/cinema.webp?v=9247d78654" width="76" height="44" loading="lazy" alt="">
           <span><strong>电影院这么响，我怎么还能听见自己？</strong>
@@ -155,15 +189,16 @@
             <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
-        <a href="/posts/untouched-rows/">
-          <img src="/assets/mailroom.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>只算三行，为什么还要验另外两行？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
       </div>
     </div>
   </dialog>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
   
   <dialog id="searchbox" aria-label="站内搜索">
     <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
