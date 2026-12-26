@@ -264,7 +264,9 @@ function addExperimentLink(root, fields, valid, restore, current) {
     list.append(part);
   }
   async function getIndex(file) {
-    const url = "/" + file + ".json?v=" + encodeURIComponent(document.body.dataset.revision);
+    const {revision,searchRevision}=document.body.dataset;
+    const stamp = file==="search" ? (searchRevision || revision) : revision;
+    const url = "/" + file + ".json?v=" + encodeURIComponent(stamp);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(),9000);
     let entries;
