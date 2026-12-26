@@ -135,6 +135,79 @@
   .mix-credit { gap:9px; font-size:11px }
 }
 
+/* Poster and print tools share one row. The full-size image loads only on request. */
+.mix-prints { margin-left:auto; display:flex; align-items:center; gap:clamp(18px,3.1vw,44px); white-space:nowrap }
+.mix-jumps .mix-prints :is(a,button) { gap:7px; min-height:41px; padding:0; font-size:14px }
+.mix-prints .icon { width:17px; height:17px }
+#poster { scroll-margin-block:30vh; font-weight:540 }
+#year-sheet {
+  width:min(94vw,510px); max-width:calc(100vw - 16px); height:min(96vh,1130px);
+  height:min(96dvh,1130px); max-height:96vh; max-height:96dvh; padding:0 15px; margin:auto;
+  overscroll-behavior:contain; overflow:auto; color:var(--fg);
+}
+#year-sheet[open] { display:grid; grid-template-rows:auto minmax(112px,1fr) auto }
+#year-sheet :is(.sheet-head,.sheet-tools,.sheet-tools a,#sheet-title) { display:flex; align-items:center; gap:9px }
+#year-sheet #sheet-title { color:var(--fg); margin-right:auto; font-weight:610; font-size:15px }
+#year-sheet #sheet-title .icon { color:var(--accent) }
+#year-sheet .sheet-head { min-height:51px; gap:5px }
+#year-sheet .sheet-head button { min-width:42px; height:42px; color:var(--copy); font-size:14px }
+#sheet-close { margin-right:-8px }
+#sheet-fit { border-radius:9px; padding:0 7px }
+#year-sheet .sheet-head button:hover { color:var(--fg); background:var(--cloud); border-radius:10px }
+.sheet-port {
+  position:relative; min-height:0; width:100%; overflow:auto; overscroll-behavior:contain;
+  color:#c7dbfc; border-radius:9px; background:linear-gradient(154deg,#0e2a50,#041126);
+}
+#sheet-port:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+#sheet-image { display:block; width:100%; height:100%; object-fit:contain; -webkit-touch-callout:default }
+.to-width #sheet-image { height:auto }
+.sheet-status { position:absolute; inset:0; text-align:center; display:grid; justify-items:center; align-content:center; gap:8px; font-size:14px }
+#sheet-retry { color:#fff; font-weight:520; min-height:42px; padding:0 18px; background:#284876; border-radius:12px }
+.sheet-foot { padding:12px 0 11px }
+#year-sheet .sheet-tools a { border-radius:10px; min-height:43px; flex:1; justify-content:center; text-decoration:none; font-size:14px; font-weight:550 }
+#sheet-raw { color:var(--accent); background:var(--tint); border:1px solid var(--thin) }
+#sheet-save { background:var(--accent); color:var(--bg) }
+#year-sheet .sheet-tools a:hover { filter:brightness(1.08) }
+#year-sheet .sheet-tools .icon { flex:none; width:16px; height:16px }
+#sheet-tip { font-size:12px; text-align:center; line-height:1.5; margin:8px auto 0; color:var(--dim) }
+#year-sheet [hidden] { display:none !important }
+@media(max-width:760px) {
+  .mix-jumps .mix-prints :is(a,button) { font-size:13px; justify-content:center; min-width:auto }
+  .mix-jumps .mix-prints { margin:0 }
+}
+@media(max-width:630px) {
+  .mix-jumps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px }
+  .mix-jumps > a { justify-content:center }
+  .mix-prints { grid-column:1/-1; justify-content:center; gap:46px }
+}
+@media(max-width:365px) {
+  #year-sheet { padding-inline:10px }
+  #year-sheet .sheet-tools a { font-size:13px; gap:6px }
+  #year-sheet #sheet-title { font-size:14px }
+  #year-sheet #sheet-tip { font-size:11px }
+}
+@media(min-width:500px) and (max-height:560px) {
+  #year-sheet[open] { width:min(96vw,744px); grid-template-rows:auto minmax(129px,1fr); grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:0 18px; padding-bottom:11px }
+  #year-sheet .sheet-head { grid-column:1/-1 }
+  .sheet-foot { align-self:center; padding:0 }
+  #year-sheet .sheet-tools { flex-direction:column }
+  #year-sheet .sheet-tools a { width:100% }
+}
+@media(max-height:345px) {
+  #year-sheet[open] { grid-template-rows:42px minmax(70px,1fr) auto }
+  #year-sheet .sheet-head { min-height:42px }
+  #year-sheet .sheet-foot { padding:5px 0 }
+  #year-sheet #sheet-tip { display:none }
+  #year-sheet .sheet-tools a { min-height:37px }
+  #year-sheet .sheet-status { gap:0; font-size:12px }
+  #sheet-retry { min-height:34px }
+}
+@media(min-width:500px) and (max-height:345px) {
+  #year-sheet[open] { grid-template-rows:42px minmax(80px,1fr) }
+}
+@media (prefers-reduced-motion:reduce) { #year-sheet[open] { animation:none } }
+:root[data-motion=off] #year-sheet[open] { animation:none }
+
 /* Omit the separate, fixed harbour behind the numbers in this edition. */
 body.music-year::before { content:none; background:none }
 @media screen {

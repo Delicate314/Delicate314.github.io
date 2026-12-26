@@ -76,6 +76,97 @@
     } finally { print.disabled = false; }
   });
 
+  // The report poster is its own same-origin image. Do not request it until opened.
+  function poster() {
+    const open=byId("poster"), modal=byId("year-sheet");
+    if (!open || !modal?.showModal) return;
+    const pic=byId("sheet-image"), port=byId("sheet-port"), status=byId("sheet-state");
+    const close=byId("sheet-close"), retry=byId("sheet-retry"), fit=byId("sheet-fit");
+    const box=one(".sheet-status",modal);
+    open.setAttribute("aria-controls",modal.id);
+    open.setAttribute("aria-haspopup","dialog");
+    let waiting=false;
+    function expand(wide){
+      port.classList.toggle("to-width",wide);
+      port.scrollTop=0;
+      port.tabIndex=wide?0:-1;
+      fit.textContent=wide?"看全图":"放大";
+      fit.setAttribute("aria-label",wide?"看完整长图":"放大长图到窗口宽度");
+    }
+    function measure(){
+      if(!modal.open)return;
+      const fits=port.clientWidth*2860<=port.clientHeight*1200;
+      if(fits){
+        if(document.activeElement===fit || document.activeElement===port)close.focus({preventScroll:true});
+        expand(false);
+      }
+      fit.hidden=fits||pic.hidden;
+    }
+    function settled(){
+      waiting=false;
+      const error=pic.naturalWidth!==1200 || pic.naturalHeight!==2860;
+      port.removeAttribute("aria-busy");
+      status.textContent=error?"长图暂时没能打开。":"";
+      retry.hidden=box.hidden=!error;
+      pic.hidden=error;
+      measure();
+    }
+    function request(){
+      if(waiting || !pic.hidden)return;
+      waiting=true;
+      retry.hidden=true;
+      port.setAttribute("aria-busy","true");
+      status.textContent="正在打开长图…";
+      pic.src=open.href;
+    }
+    function focusIfOutside(){
+      if(modal.open && !modal.contains(document.activeElement))close.focus({preventScroll:true});
+    }
+    // On a direct visit, native fragment navigation may focus the link behind the dialog.
+    window.addEventListener("pageshow",()=>requestAnimationFrame(focusIfOutside));
+    function showSheet(){
+      if(modal.open)return;
+      modal.showModal();
+      requestAnimationFrame(focusIfOutside);
+      // Show enough detail on landscape phones. Keep Save and Close in view.
+      expand(port.clientHeight*1200/2860<Math.min(200,port.clientWidth*.75));
+      measure();
+      request();
+    }
+    pic.addEventListener("load",settled);
+    pic.addEventListener("error",settled);
+    retry.addEventListener("click",()=>{close.focus({preventScroll:true});request();});
+    fit.addEventListener("click",()=>{
+      const next=!port.classList.contains("to-width");
+      expand(next);
+      if(next)port.focus({preventScroll:true});
+    });
+    open.addEventListener("click",e=>{
+      if (e.defaultPrevented || e.button!==0 || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      showSheet();
+    });
+    close.addEventListener("click",()=>modal.close());
+    modal.addEventListener("close",()=>{
+      if (modal.open) return;
+      expand(false);
+      if(location.hash==="#poster"){
+        try { history.replaceState(history.state,"",location.pathname+location.search); } catch {}
+        open.focus({preventScroll:true});
+      }
+    });
+    function locateSheet(){
+      if(location.hash==="#poster")showSheet();
+      else if(modal.open)modal.close();
+    }
+    window.addEventListener("hashchange",locateSheet);
+    window.addEventListener("popstate",locateSheet);
+    if("ResizeObserver" in window)new ResizeObserver(measure).observe(port);
+    else window.addEventListener("resize",measure);
+    locateSheet();
+  }
+  poster();
+
   // Reuse the rendered calendar. Dates are day numbers, independent of the device's timezone.
   const cells = all(".month-marks [data-id]");
   const months = all(".cal-month");
