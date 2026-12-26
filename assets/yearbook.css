@@ -152,6 +152,9 @@
 #year-sheet .sheet-head { min-height:51px; gap:5px }
 #year-sheet .sheet-head button { min-width:42px; height:42px; color:var(--copy); font-size:14px }
 #sheet-close { margin-right:-8px }
+#year-sheet .sheet-head :is(a,button):focus-visible { border-radius:11px; outline:2px solid var(--accent); outline-offset:-4px }
+#year-sheet .sheet-head #sheet-close:focus-visible { border-radius:50% }
+#year-sheet .sheet-tools a:focus-visible { outline-width:2px; outline-offset:2px }
 #sheet-fit { border-radius:9px; padding:0 7px }
 #year-sheet .sheet-head button:hover { color:var(--fg); background:var(--cloud); border-radius:10px }
 .sheet-port {
@@ -165,8 +168,18 @@
 #sheet-retry { color:#fff; font-weight:520; min-height:42px; padding:0 18px; background:#284876; border-radius:12px }
 .sheet-foot { padding:12px 0 11px }
 #year-sheet .sheet-tools a { border-radius:10px; min-height:43px; flex:1; justify-content:center; text-decoration:none; font-size:14px; font-weight:550 }
-#sheet-raw { color:var(--accent); background:var(--tint); border:1px solid var(--thin) }
+#sheet-raw { display:inline-flex; min-width:42px; min-height:42px; gap:4px; justify-content:center; align-items:center; color:var(--copy); font-size:14px }
+#sheet-raw .icon { width:14px; height:14px }
+#sheet-raw:hover { color:var(--accent) }
+#sheet-raw,#sheet-fit,#sheet-title,#year-sheet .sheet-tools a { white-space:nowrap }
+#year-sheet #sheet-fast[hidden] { display:none }
 #sheet-save { background:var(--accent); color:var(--bg) }
+#sheet-fast { color:var(--accent); background:var(--tint); border:1px solid var(--thin) }
+@media(max-width:350px) {
+  #sheet-raw .icon,#year-sheet .sheet-tools .icon { display:none }
+  #year-sheet .sheet-head { gap:2px }
+  #year-sheet #sheet-raw,#year-sheet .sheet-head button { font-size:13px }
+}
 #year-sheet .sheet-tools a:hover { filter:brightness(1.08) }
 #year-sheet .sheet-tools .icon { flex:none; width:16px; height:16px }
 #sheet-tip { font-size:12px; text-align:center; line-height:1.5; margin:8px auto 0; color:var(--dim) }

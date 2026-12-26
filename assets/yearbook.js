@@ -85,7 +85,45 @@
     const box=one(".sheet-status",modal);
     open.setAttribute("aria-controls",modal.id);
     open.setAttribute("aria-haspopup","dialog");
-    let waiting=false;
+    // A JPEG can be saved after the preview arrives, even if the connection drops.
+    // The PNG link always targets the untouched original, including when encoding fails.
+    const fast=byId("sheet-fast"), tip=byId("sheet-tip"), originalTip=tip.textContent;
+    let waiting=false, encoding=false, jpeg=null;
+    function offerJPEG(){
+      if (!fast || !modal.open || pic.hidden || encoding || !fast.hidden) return;
+      try {
+        if (jpeg) {
+          fast.href=URL.createObjectURL(jpeg);
+          fast.hidden=false;
+          tip.textContent="JPG 取自预览，可离线保存 · 1200 × 2860";
+          return;
+        }
+        if (!HTMLCanvasElement.prototype.toBlob || !URL.createObjectURL) return;
+        const canvas=document.createElement("canvas");
+        canvas.width=pic.naturalWidth;
+        canvas.height=pic.naturalHeight;
+        const context=canvas.getContext("2d",{alpha:false});
+        if (!context) return;
+        context.drawImage(pic,0,0);
+        encoding=true;
+        canvas.toBlob(blob=>{
+          canvas.width=canvas.height=0;
+          encoding=false;
+          if (!blob || blob.type!=="image/jpeg" || !blob.size) return;
+          jpeg=blob;
+          offerJPEG();
+        },"image/jpeg",0.95);
+      } catch { encoding=false; }
+    }
+    function releaseJPEG(){
+      if (!fast || fast.hidden) return;
+      const old=fast.href;
+      fast.hidden=true;
+      fast.removeAttribute("href");
+      tip.textContent=originalTip;
+      // A mobile browser may start its save just after the dialog is closed.
+      setTimeout(()=>URL.revokeObjectURL(old),2000);
+    }
     function expand(wide){
       port.classList.toggle("to-width",wide);
       port.scrollTop=0;
@@ -116,6 +154,7 @@
       retry.hidden=box.hidden=!error;
       pic.hidden=error;
       measure();
+      if (!error) requestAnimationFrame(offerJPEG);
     }
     function request(){
       if(waiting || !pic.hidden)return;
@@ -137,7 +176,8 @@
       // Show enough detail on landscape phones. Keep Save and Close in view.
       expand(port.clientHeight*1200/2860<Math.min(200,port.clientWidth*.75));
       measure();
-      request();
+      if (pic.hidden) request();
+      else offerJPEG();
     }
     pic.addEventListener("load",settled);
     pic.addEventListener("error",settled);
@@ -155,6 +195,7 @@
     close.addEventListener("click",()=>modal.close());
     modal.addEventListener("close",()=>{
       if (modal.open) return;
+      releaseJPEG();
       expand(false);
       if(location.hash==="#poster"){
         try { history.replaceState(history.state,"",location.pathname+location.search); } catch {}
