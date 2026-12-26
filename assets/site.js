@@ -123,7 +123,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
   const groups = [
     ["all","全部",["纸飞机","GDN","随笔","吉他","星空","开源"]],
     ["tech","技术",["推理","GDN","TopK","梯度","CSS"]],
-    ["life","生活",["随笔","年报","红心","吉他","星空"]],
+    ["life","生活",["随笔","朋友圈","说说","年报","红心","吉他","星空"]],
     ["works","作品",["弹唱","单车","像素","校园"]],
     ["about","关于我",["CANN","开源","研究","实习","荣誉"]]
   ];
@@ -144,7 +144,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
   });
   function groupFor(r) {
     if(r.path.startsWith("/about/")) return "about";
-    if(["弹唱视频","音乐作品","像素动画","校园记录"].includes(r.label)) return "works";
+    if(["弹唱手记","音乐作品","像素动画","校园记录"].includes(r.label)) return "works";
     if(r.category==="tech" || r.path.startsWith("/tech/") ||
        r.label==="交互演示" || ["/#topic-timing","/#topic-ops"].includes(r.path)) return "tech";
     return "life";
@@ -547,6 +547,8 @@ function addExperimentLink(root, fields, valid, restore, current) {
       if(reading) last=i;
       heading.textContent=reading?"主题阅读":title;
       cards.hidden=reading;
+      const diary=$(".journal-shortcut",root);
+      if (diary) diary.hidden=reading || filter!=="life";
       book.hidden=!reading;
       if(reading) switcher.setAttribute("aria-current","location");
       else switcher.removeAttribute("aria-current");

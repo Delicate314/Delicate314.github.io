@@ -243,66 +243,6 @@
     });
   }
 
-  function journal() {
-    const section = $("#essays");
-    if (!section) return;
-    const controls = $(".essay-controls",section), tabs = $$(".bookmarks a",section);
-    const pages = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
-    if (!controls || !pages.length || pages.some(page => !page)) return;
-    const n = tabs.length, count = $("span",controls);
-    const two = i => String(i).padStart(2,"0");
-    const match = () => tabs.findIndex(tab => tab.hash === location.hash);
-    let current = -1;
-    function choose(i,write=false) {
-      if (current !== i) {
-        current = i;
-        tabs.forEach((tab,j) => {
-          if (i === j) tab.setAttribute("aria-current","true");
-          else tab.removeAttribute("aria-current");
-          pages[j].hidden = j !== i;
-        });
-        count.textContent = two(i+1)+" / "+two(n);
-        count.setAttribute("aria-label","第 "+(i+1)+" 篇，"+$("h3",pages[i]).textContent);
-        const next = $(".continue-essay",section);
-        next.href = tabs[(i+1)%n].hash;
-        next.firstChild.textContent = i===n-1 ? "回到第一篇 " : "下一篇 ";
-      }
-      if (write && location.hash !== tabs[i].hash) history.replaceState(history.state,"",tabs[i].hash);
-    }
-    function jump() {
-      if (location.hash === "#essays") { choose(0); return; }
-      const i = match();
-      if (i < 0) return;
-      choose(i);
-      // The active spread uses display:contents. Scroll its parent instead of the fragment.
-      section.scrollIntoView({block:"start",behavior:"instant"});
-    }
-    tabs.forEach((tab,i)=>{
-      tab.addEventListener("click",e=>{
-        if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
-        e.preventDefault();
-        choose(i,true);
-        if (section.getBoundingClientRect().top < -80) section.scrollIntoView({block:"start"});
-      });
-      tab.addEventListener("keydown",e=>{
-        if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
-        const j = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[e.key];
-        if (typeof j !== "number") return;
-        e.preventDefault();
-        tabs[j].focus({preventScroll:true});
-        tabs[j].click();
-      });
-    });
-    $$("button",controls).forEach(btn=>{
-      btn.onclick = () => choose((current+n+Number(btn.dataset.essayStep))%n,true);
-    });
-    choose(Math.max(0,match()));
-    section.classList.add("bound");
-    controls.hidden = false;
-    $(".continue-essay",section).hidden = false;
-    followNotes(pages,jump);
-  }
-
   function favorites() {
     const section = $("#likes"), canvas = $("#sunset"), ctx = canvas?.getContext("2d",{alpha:false});
     if (!section || !ctx) return;
@@ -426,7 +366,6 @@
 
   function album() {
     const button = $("#flip-sleeve"), book = $("#bicycle"), liner = $("#liner");
-    const copy = $("#channel-copy"), artist = $("#channel-name"), status = $(".channel-status");
     if (!book) return;
     function flip(back) {
       book.classList.toggle("flipped",back);
@@ -442,38 +381,31 @@
     addEventListener("hashchange",() => {
       if (location.hash === "#bicycle" || location.hash === "#liner") flip(location.hash === "#liner");
     });
-    let timer, attempt = 0;
-    copy.hidden = false;
-    copy.onclick = async () => {
-      const seq = ++attempt;
-      clearTimeout(timer);
-      status.textContent = "";
-      try {
-        await navigator.clipboard.writeText(artist.textContent);
-        if (seq !== attempt) return;
-        copy.classList.add("copied");
-        $("span",copy).textContent = "已复制";
-        status.textContent = "已复制视频号名称";
-      } catch {
-        if (seq !== attempt) return;
-        const selection = getSelection();
-        const r = document.createRange();
-        r.selectNodeContents(artist);
-        selection.removeAllRanges();
-        selection.addRange(r);
-        copy.classList.remove("copied");
-        $("span",copy).textContent = "已选中";
-        status.textContent = "请手动复制已选中的名称";
-      }
-      timer = setTimeout(() => {
-        copy.classList.remove("copied");
-        $("span",copy).textContent = "复制名称";
-        status.textContent = "";
-      },2600);
-    };
+    const notes = $$(".take-note",document);
+    const current = () => notes.find(d => "#" + d.id === location.hash);
+    function openNote() {
+      const note = current();
+      if (!note) return;
+      for (const other of notes) other.open = other === note;
+      note.scrollIntoView({block:"nearest",behavior:"instant"});
+    }
+    for (const note of notes) {
+      note.addEventListener("toggle",()=>{
+        const active = current();
+        if (!note.open && active !== note) return;
+        if (note.open) {
+          for (const other of notes) if (other !== note) other.open = false;
+          if (active === note) return;
+        }
+        const u = new URL(location.href);
+        u.hash = note.open ? note.id : "";
+        history.replaceState(null,"",u.href);
+      });
+    }
+    openNote();
+    addEventListener("hashchange",openNote);
   }
 
-  journal();
   wind();
   contactSheet();
   album();
