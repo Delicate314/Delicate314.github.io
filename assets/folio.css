@@ -1659,6 +1659,22 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 @media(max-width:350px) {
   .demo-links:has(> a:nth-child(10)) a { font-size:12px }
 }
+/* Eleven links. Use equal cells with a centered last row down to 280px. */
+.demo-links:has(> a:nth-child(11)) { grid-template-columns:repeat(11,minmax(0,1fr)) }
+.demo-links [data-try="streak-demo"] svg { color:#ffdb96 }
+@media(max-width:960px) {
+  .demo-links:has(> a:nth-child(11)) { grid-template-columns:repeat(12,minmax(0,1fr)); row-gap:4px }
+  .demo-links:has(> a:nth-child(11)) a:nth-child(n) { grid-column:span 2; min-height:64px; padding-block:5px }
+  .demo-links:has(> a:nth-child(11)) a:nth-child(7) { grid-column:2 / span 2 }
+  .demo-links:has(> a:nth-child(11)) a:nth-child(n+2)::before { display:block }
+  .demo-links:has(> a:nth-child(11)) a:nth-child(7)::before { display:none }
+}
+@media(max-width:540px) {
+  .demo-links:has(> a:nth-child(11)) a:nth-child(n) { grid-column:span 3 }
+  .demo-links:has(> a:nth-child(11)) a:nth-child(n+9) { grid-column:span 4 }
+  .demo-links:has(> a:nth-child(11)) a:is(:nth-child(4),:nth-child(7))::before { display:block }
+  .demo-links:has(> a:nth-child(11)) a:is(:nth-child(5),:nth-child(9))::before { display:none }
+}
 @media print { .quick-start { display:none } }
 /* Live, unit-labelled examples. The default diagrams also read without scripts. */
 #sync-demo,#pace { scroll-margin-top:max(2rem,8vh) }
