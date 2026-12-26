@@ -21,12 +21,12 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=ad1f890662">
-  <link rel="stylesheet" href="/assets/folio.css?v=ad1f890662">
-  <script src="/assets/site.js?v=ad1f890662" defer></script>
-  <link rel="stylesheet" href="/assets/yearbook.css?v=ad1f890662"><script src="/assets/yearbook.js?v=ad1f890662" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=cf3d104cbf">
+  <link rel="stylesheet" href="/assets/folio.css?v=cf3d104cbf">
+  <script src="/assets/site.js?v=cf3d104cbf" defer></script>
+  <link rel="stylesheet" href="/assets/yearbook.css?v=cf3d104cbf"><script src="/assets/yearbook.js?v=cf3d104cbf" defer></script>
 </head>
-<body class="inner music-year" data-revision="ad1f890662" data-search-revision="52ed7042b2">
+<body class="inner music-year" data-revision="cf3d104cbf" data-search-revision="52ed7042b2">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -159,9 +159,35 @@
               <button type="button" data-cue="138">连听起点</button>
               <button type="button" data-cue="354">第 314 天</button>
             </div>
+            <button type="button" id="make-card" aria-haspopup="dialog" aria-controls="day-card" hidden><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7M3 18l6-6m12 6-6-6"/></svg> 留一张明信片</button>
           </div>
         </div>
       </div>
+      <dialog id="day-card" aria-labelledby="day-card-title" aria-describedby="card-tip">
+        <div class="card-top">
+          <span id="day-card-title"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7M3 18l6-6m12 6-6-6"/></svg> 听歌明信片</span>
+          <button type="button" id="card-close" aria-label="关闭明信片" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+        <div class="card-view" id="card-view">
+          <canvas id="card-proof" role="img" hidden></canvas>
+          <img id="card-print" width="1200" height="1600" alt="" hidden>
+          <span id="card-loading" role="status">正在绘制明信片…</span>
+        </div>
+        <div class="card-options">
+          <div class="card-date-tools" role="group" aria-label="切换明信片日期">
+            <button type="button" id="card-back" aria-label="明信片前一天"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <time id="card-date" aria-live="polite" aria-atomic="true"></time>
+            <button type="button" id="card-next" aria-label="明信片后一天"><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+          <div class="card-actions">
+            <button type="button" id="card-url"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg> 复制日期链接</button>
+            <a id="card-save" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg> 保存图片</a>
+            <button type="button" id="card-retry" hidden>重新生成</button>
+          </div>
+          <p id="card-tip" role="status">长按图片也可以保存，扫码回到这一天。</p>
+          <input id="card-address" type="text" readonly aria-label="这一天的链接" hidden>
+        </div>
+      </dialog>
       <p class="mix-line">从 <b>5 月 18 日</b> 到 <b>6 月 27 日</b>，每一格都有光。这一年里，最长的一段连着听了 <b>41 天</b>。</p>
       <p class="mix-fine">按听歌日历逐日整理。每周从周一开始，统计到 12 月 20 日。每月标出当月听得最久的歌手。</p>
     </section>

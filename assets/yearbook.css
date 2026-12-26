@@ -230,6 +230,69 @@ body.music-year::before { content:none; background:none }
   #cal-ordinal { font-size:14px }
 }
 
+/* Print a listening day in the browser. The controls stay outside the saved image. */
+#make-card {
+  width:100%; min-height:39px; display:flex; justify-content:center; align-items:center; gap:8px;
+  margin:16px 0 0; color:var(--accent); border-radius:9px;
+  border:1px solid var(--thin); background:var(--cloud); font-size:14px; font-weight:540;
+}
+#make-card:hover { color:var(--gold); border-color:var(--ring) }
+#make-card .icon { width:17px; height:17px }
+#day-card {
+  width:min(94vw,474px); max-width:calc(100% - 16px);
+  max-height:96vh; max-height:96dvh; margin:auto; padding:0 16px 12px;
+  color:var(--fg); background:var(--panel); border:1px solid var(--border);
+  box-shadow:0 30px 110px #01081c99; overscroll-behavior:contain; overflow:auto; border-radius:20px;
+}
+#day-card :is(.card-top,.card-date-tools,.card-actions) { display:flex; justify-content:space-between; align-items:center }
+#day-card .card-top { gap:18px; padding:4px 0 }
+#day-card-title { display:inline-flex; align-items:center; gap:9px; font-size:15px; font-weight:600 }
+#day-card-title .icon { color:var(--accent); width:18px }
+#day-card button,#card-save { min-height:42px; border-radius:12px; justify-content:center; display:inline-flex; align-items:center; gap:7px }
+#card-close,.card-date-tools button { flex:none; width:42px; height:42px; color:var(--copy) }
+#card-close { margin-right:-9px }
+#day-card button:disabled { opacity:.45; cursor:default }
+#day-card button:enabled:hover { color:var(--fg); background:var(--cloud) }
+#day-card .card-view {
+  position:relative; width:min(100%,max(199px,calc(71dvh - 149px))); margin:auto;
+  aspect-ratio:3/4; display:grid; place-items:center; background:var(--slate);
+  border-radius:6px; text-align:center; box-shadow:0 7px 24px #01091829
+}
+#card-print,#card-proof { width:100%; height:auto; border-radius:inherit; display:block; -webkit-touch-callout:default }
+#card-loading { color:var(--copy); font-size:14px; padding:1em; line-height:1.75 }
+#day-card .card-date-tools { max-width:290px; gap:5px; margin:4px auto; color:var(--copy) }
+#card-date { font:500 15px var(--mono); letter-spacing:.05em; color:var(--fg); font-variant-numeric:tabular-nums }
+.card-actions { gap:10px }
+#day-card .card-actions > * { flex:1 1 0; font-size:14px; line-height:1.4; padding:7px; font-weight:550; text-decoration:none }
+.card-actions .icon { width:16px; height:16px; flex:none }
+#card-url,#card-retry { background:var(--tint); color:var(--accent); border:1px solid var(--thin) }
+#card-save { background:var(--accent); color:var(--bg) }
+#card-save:hover { filter:brightness(1.08) }
+#day-card #card-tip { color:var(--dim); font-size:12px; line-height:1.6; text-align:center; margin:10px 0 0 }
+#card-address { margin-top:10px; width:100%; background:var(--bg); border:1px solid var(--border); padding:8px; font-size:16px; border-radius:8px; color:var(--fg) }
+#day-card [hidden],#make-card[hidden] { display:none !important }
+@media(max-width:760px) {
+  #make-card { margin-top:7px; font-size:13px; min-height:36px }
+}
+@media(max-width:365px) {
+  #day-card { padding-inline:11px }
+  #day-card .card-actions > * { font-size:13px; gap:5px; padding-inline:4px }
+  #day-card .card-actions .icon { display:none }
+  #day-card #card-tip { font-size:11px }
+}
+@media(min-width:460px) and (max-height:660px) {
+  #day-card[open] {
+    display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap:0 18px;
+    width:min(94vw,740px); align-items:center;
+  }
+  #day-card .card-top { grid-column:1/-1 }
+  #day-card .card-view { width:min(100%,max(168px,calc(70dvh - 51px))) }
+  #day-card .card-actions { flex-direction:column }
+  #day-card .card-actions > * { width:100% }
+}
+@media(max-height:640px) { .music-year .tunable .cal-console { position:static } }
+@media(prefers-reduced-motion:reduce) { #day-card[open] { animation:none } }
+
 /* Liner notes. The linked rows remain readable in document order if enhancement is unavailable. */
 .chart-tabs { display:flex; gap:clamp(26px,4vw,68px); border-bottom:1px solid var(--thin); margin-bottom:23px }
 .chart-tabs a { padding:12px 2px; min-height:48px; margin-bottom:-1px; color:var(--dim); border-bottom:2px solid transparent; font-weight:560; letter-spacing:.03em }

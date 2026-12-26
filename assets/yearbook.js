@@ -62,7 +62,7 @@
   const print = byId("year-paper");
   print.hidden = false;
   const printImages = () => {
-    const images = all("img", page);
+    const images = all("img[src]", page).filter(img=>!img.closest("dialog"));
     images.forEach(image => { image.loading = "eager"; });
     return images;
   };
@@ -157,6 +157,291 @@
   restoreDay();
   byId("calendar").classList.add("tunable");
   one(".cal-seek").hidden = false;
+
+  // The postcard is a local, printable composition. Use only the report artwork,
+  // the public listening calendar and one pre-checked first-party QR code.
+  function drawCard(info, art, codes) {
+    const page = byId("card-proof");
+    page.width=1200;
+    page.height=1600;
+    const g=page.getContext("2d",{alpha:false});
+    if (!g) throw Error("canvas");
+    const paper="#fbf6e9", ink="#102d4c", ocean="#215689", pale="#506678", gold="#ffd18b";
+    const serif='Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif';
+    const sans='-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    const mono='"SFMono-Regular",Consolas,"Liberation Mono",monospace';
+    const {m,d,no,active,cell,month}=info;
+    const num=Number(cell.dataset.id);
+    const row=days.filter(day=>day.m===m);
+    const lit=row.filter(day=>day.active).length;
+    const short=two(m)+"."+two(d);
+    const weekday="日一二三四五六"[new Date(Date.UTC(2026,m-1,d)).getUTCDay()];
+    const dayLabel=active?"第 "+no+" 个听歌日":"这一天没有点亮";
+    function label(text,x,y,size,color=ink,font=sans,style="400",align="left",width=1048) {
+      g.textAlign=align;
+      g.fillStyle=color;
+      g.font=style+" "+size+"px "+font;
+      const used=g.measureText(text).width;
+      if (used>width) g.font=style+" "+Math.floor(size*width/used)+"px "+font;
+      g.fillText(text,x,y);
+    }
+    function rule(x,y,end,bottom,color,weight=2) {
+      g.beginPath();g.moveTo(x,y);g.lineTo(end,bottom);
+      g.strokeStyle=color;g.lineWidth=weight;g.stroke();
+    }
+    function ring(x,y,r,color,width) {
+      g.beginPath();g.arc(x,y,r,0,Math.PI*2);
+      if (width) { g.strokeStyle=color;g.lineWidth=width;g.stroke(); }
+      else { g.fillStyle=color;g.fill(); }
+    }
+    g.fillStyle=paper;
+    g.fillRect(0,0,1200,1600);
+
+    // Sea and sky. Fit the original artwork without distorting the shoreline.
+    const height=664, width=1200*art.naturalHeight/height;
+    g.drawImage(art,art.naturalWidth-width,0,width,art.naturalHeight,0,0,1200,height);
+    const veil=g.createLinearGradient(0,0,762,0);
+    veil.addColorStop(0,"#041b41c2");veil.addColorStop(.7,"#071e403b");veil.addColorStop(1,"#071e4000");
+    g.fillStyle=veil;g.fillRect(0,0,1200,height);
+    g.shadowColor="#07172a88";g.shadowBlur=12;g.shadowOffsetY=2;
+    label("2026   /   年度听歌报告",74,104,36,"#eff8ff",sans,"500");
+    label("刚好，",68,260,82,"#fff7df",serif,"500");
+    label("314",55,458,214,gold,serif,"italic");
+    const pad=g.measureText("314").width;
+    label("天",75+pad,451,86,"#fff7df",serif);
+    label("777 小时 49 分钟",77,583,39,"#fff9ea",sans,"500");
+    g.shadowBlur=0;g.shadowOffsetY=0;
+
+    // Postmark. A miniature cassette is drawn from simple outlines.
+    g.save();
+    g.translate(995,714);
+    g.rotate(-.21);
+    const stamp="#154d7e";
+    ring(0,0,128,paper);ring(0,0,116,stamp,4);ring(0,0,104,stamp,1.6);
+    const legend=(text,step,top)=>{
+      [...text].forEach((char,i)=>{
+        g.save();g.rotate((top?1:-1)*(i-(text.length-1)/2)*step);
+        label(char,0,top?-74:91,23,stamp,mono,"600","center");
+        g.restore();
+      });
+    };
+    legend("DELICATE 314",.177,true);
+    legend("MUSIC LOG",.194,false);
+    for (const x of [-86,86]) ring(x,0,4.5,stamp);
+    g.lineWidth=4;g.strokeStyle=stamp;
+    g.strokeRect(-60,-38,120,76);g.strokeRect(-43,-23,86,30);
+    for (const x of [-25,25]) ring(x,-8,8,stamp,3);
+    rule(-32,36,-28,21,stamp,3);rule(-28,21,28,21,stamp,3);rule(28,21,32,36,stamp,3);
+    g.restore();
+
+    // The month strip is drawn from the same calendar, including unlit days.
+    label(short,65,831,132,ink,serif,"italic","left",354);
+    rule(457,741,457,833,"#adc0c6",2);
+    label("2026 年  ·  星期"+weekday,497,768,31,pale,sans,"400","left",339);
+    label(dayLabel,495,833,46,ocean,sans,"600","left",350);
+    const lines={
+      1:"年初第一格空着，第二天就有了光。",
+      2:"这一晚，第一次听到《あいつら全員同窓会》。",
+      73:"网址里的 314，在听歌日历里又遇见了一次。",
+      138:"从这一天起，日历一连亮了 41 格。",
+      178:"从 5 月 18 日到今天，连续听了 41 天。",
+      354:"听歌日历翻到最后一格，刚好 314 天。"
+    };
+    const note=()=>{
+      if (lines[num]) return lines[num];
+      if (cell.classList.contains("chain")) return "从 5 月 18 日数过来，今天是连续听歌的第 "+(num-137)+" 天。";
+      if (!active) {
+        const next=days.slice(num).find(day=>day.active);
+        return next ? "再往后翻到 "+next.m+" 月 "+next.d+" 日，日历又亮了起来。" : "这一天，听歌日历上留了一个空心的圆。";
+      }
+      const which=row.slice(0,d).filter(x=>x.active).length;
+      if (which===1) return "这个月，第一个亮起的圆点落在了 "+m+" 月 "+d+" 日。";
+      if (which===lit && m!==12) return "这个月的最后一格灯，亮在 "+m+" 月 "+d+" 日。";
+      return "这个月点亮的 "+lit+" 格里，这是第 "+which+" 格。";
+    };
+    const story=note();
+    label(story,74,942,46,ink,serif,"500","left",1052);
+    rule(76,993,1124,993,"#b3c3c8");
+    label(m+" 月  ·  点亮 "+lit+" 天",76,1062,36,ocean,sans,"600","left",332);
+    label("本月听得最久     "+month.dataset.artist,1124,1062,34,pale,sans,"500","right",691);
+    const spacing=1024/(row.length-1);
+    row.forEach((day,i)=>{
+      const x=88+i*spacing, y=1116;
+      const selected=day===info;
+      const color=day.cell.classList.contains("chain") ? "#d5842b" : ocean;
+      ring(x,y,selected?10:8.3,day.active?color:"#8a9ca5",day.active?0:2.8);
+      if (selected) ring(x,y,16,"#b44624",3.5);
+      if (selected || (Math.abs(day.d-d)>2 && (i===0 || day.d%5===0))) {
+        label(two(day.d),x,1170,selected?34:28,selected?"#a63b1a":pale,mono,selected?"600":"400","center");
+      }
+    });
+    g.setLineDash([8,9]);rule(76,1224,735,1224,"#92a9b9");g.setLineDash([]);
+
+    label("Rudy Chaplin",72,1342,70,ink,serif,"italic");
+    label("网易云音乐  ·  统计至 2026 年 12 月 20 日",76,1427,34,pale,sans,"400","left",662);
+    label("delicate314.github.io",76,1514,31,ocean,mono);
+    label("扫码回到这一天",733,1513,29,pale,sans,"400","right",225);
+    // Leave a four-module white margin around the code.
+    const module=9, span=33*module, qrX=1124-span, qrY=1386-Math.floor(span/2);
+    g.save();
+    g.imageSmoothingEnabled=false;
+    g.globalCompositeOperation="multiply";
+    g.drawImage(codes,(num-1)%18*33,Math.floor((num-1)/18)*33,33,33,qrX,qrY,span,span);
+    g.restore();
+    for (let x=-70;x<1200;x+=112) {
+      for (const [dx,color] of [[0,ocean],[56,"#b96342"]]) {
+        g.fillStyle=color;g.beginPath();g.moveTo(x+dx,1600);g.lineTo(x+dx+12,1582);
+        g.lineTo(x+dx+46,1582);g.lineTo(x+dx+34,1600);g.fill();
+      }
+    }
+    const alt="听歌明信片，2026 年 "+m+" 月 "+d+" 日，"+dayLabel+"。"+story+
+      "本月点亮 "+lit+" 天，听得最久的歌手是 "+month.dataset.artist+"。";
+    return {page,alt};
+  }
+
+  function cards() {
+    const maker=byId("make-card"), modal=byId("day-card");
+    if (!modal.showModal || !HTMLCanvasElement.prototype.toBlob || !URL.createObjectURL) return;
+    const proof=byId("card-proof"), picture=byId("card-print"), status=byId("card-loading"), view=byId("card-view");
+    const save=byId("card-save"), tip=byId("card-tip"), retry=byId("card-retry");
+    const date=byId("card-date"), back=byId("card-back"), next=byId("card-next");
+    const address=byId("card-address"), original=one(".night-window img",hero);
+    const hint=tip.textContent;
+    const href=day=>"https://delicate314.github.io/life/2026/?day="+code(day)+"#calendar";
+    let ready=null, attempt=0, imageURL="", frame=0;
+    const loadImage=src=>new Promise((resolve,reject)=>{
+      const img=new Image();
+      img.onload=()=>resolve(img);
+      img.onerror=()=>reject(Error("image"));
+      img.src=src;
+    });
+    function sources() {
+      if (!ready) {
+        // 354 date symbols, loaded once on request. No third-party QR service.
+        const atlas="/assets/cal-code-2026.webp?v="+document.body.dataset.revision;
+        ready=Promise.all([
+          original.naturalWidth ? original : loadImage(original.src),
+          loadImage(atlas)
+        ]);
+      }
+      return ready;
+    }
+    function release() {
+      cancelAnimationFrame(frame);
+      save.hidden=proof.hidden=picture.hidden=address.hidden=retry.hidden=true;
+      picture.removeAttribute("src");
+      save.removeAttribute("href");
+      if (imageURL) {
+        const old=imageURL;
+        setTimeout(()=>URL.revokeObjectURL(old),1500);
+        imageURL="";
+      }
+    }
+    function compose() {
+      const day=previous, token=++attempt;
+      const focused=document.activeElement;
+      release();
+      const n=Number(day.cell.dataset.id);
+      date.dateTime="2026-"+two(day.m)+"-"+two(day.d);
+      date.textContent=date.dateTime.replaceAll("-",".");
+      back.disabled=n<=1;
+      next.disabled=n===days.length;
+      // Redrawing hides Retry and Save. Keep keyboard control within the dialog.
+      if (!modal.contains(document.activeElement) || focused.hidden || focused.disabled) {
+        const target=focused===back?next:focused===next?back:byId("card-close");
+        target.focus({preventScroll:true});
+      }
+      address.value=href(day);
+      tip.textContent=hint;
+      status.hidden=false;
+      status.textContent="正在绘制明信片…";
+      view.setAttribute("aria-busy","true");
+      const pending=()=>modal.open && token===attempt;
+      frame=requestAnimationFrame(async()=>{
+        try {
+          const [art,grid]=await sources();
+          if (!pending()) return;
+          if (grid.naturalWidth!==594 || grid.naturalHeight!==660) throw Error("dates");
+          const {page,alt}=drawCard(day,art,grid);
+          const blob=await new Promise(resolve=>page.toBlob(resolve,"image/png"));
+          if (!pending()) return;
+          if (!blob) throw Error("encoding");
+          imageURL=URL.createObjectURL(blob);
+          // Preview disallows blob images. Keep its policy intact and show
+          // the canvas directly there, and whenever image decoding is unavailable.
+          let image=false;
+          if (!one('meta[name="robots"][content*="noindex"]') && picture.decode) {
+            picture.alt=alt;
+            picture.src=imageURL;
+            try { await picture.decode(); image=true; } catch {}
+          }
+          if (!pending()) return;
+          if (image) picture.hidden=false;
+          else {
+            proof.setAttribute("aria-label",alt);
+            proof.hidden=false;
+            tip.textContent="保存图片后，扫码回到这一天。";
+          }
+          save.download="Rudy-Chaplin-2026-"+code(day)+".png";
+          save.href=imageURL;
+          status.hidden=true;
+          save.hidden=false;
+        } catch {
+          if (!pending()) return;
+          ready=null;
+          release();
+          status.textContent="图片暂时无法生成，请重试。";
+          tip.textContent="也可以复制日期链接，稍后回来。";
+          retry.hidden=false;
+        } finally {
+          if (pending()) view.removeAttribute("aria-busy");
+        }
+      });
+    }
+    function step(by) {
+      const i=Number(previous.cell.dataset.id)+by;
+      if (i<1 || i>days.length) return;
+      setDay(i);
+      compose();
+    }
+    maker.addEventListener("click",()=>{
+      modal.showModal();
+      compose();
+    });
+    byId("card-close").addEventListener("click",()=>modal.close());
+    retry.addEventListener("click",compose);
+    modal.addEventListener("close",()=>{
+      if (modal.open) return;
+      ++attempt;
+      release();
+    });
+    document.addEventListener("keydown",e=>{
+      if (!modal.open || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target===address) return;
+      if (e.key==="ArrowLeft" || e.key==="ArrowRight") {
+        e.preventDefault();
+        step(e.key==="ArrowLeft"?-1:1);
+      }
+    });
+    back.addEventListener("click",()=>step(-1));
+    next.addEventListener("click",()=>step(1));
+    byId("card-url").addEventListener("click",async()=>{
+      const token=attempt;
+      try {
+        await navigator.clipboard.writeText(address.value);
+        if (token!==attempt || !modal.open) return;
+        address.hidden=true;
+        tip.textContent="已复制 "+date.textContent+" 的日期链接";
+      } catch {
+        if (token!==attempt || !modal.open) return;
+        address.hidden=false;
+        address.focus();address.select();
+        tip.textContent="链接已选中，请手动复制。";
+      }
+    });
+    window.addEventListener("popstate",()=>{ if (modal.open) modal.close(); });
+    maker.hidden=false;
+  }
+  cards();
 
   // Each link also works as a fragment without script. Keep each note adjacent to its track on mobile.
   const tabs = all(".chart-tabs a");
