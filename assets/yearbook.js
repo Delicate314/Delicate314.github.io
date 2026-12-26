@@ -103,8 +103,14 @@
       fit.hidden=fits||pic.hidden;
     }
     function settled(){
-      waiting=false;
       const error=pic.naturalWidth!==1200 || pic.naturalHeight!==2860;
+      if(error && pic.src!==open.href){
+        // Keep the original as the fallback for older browsers or a missing preview.
+        status.textContent="预览暂时不可用，正在打开原图…";
+        pic.src=open.href;
+        return;
+      }
+      waiting=false;
       port.removeAttribute("aria-busy");
       status.textContent=error?"长图暂时没能打开。":"";
       retry.hidden=box.hidden=!error;
@@ -117,7 +123,7 @@
       retry.hidden=true;
       port.setAttribute("aria-busy","true");
       status.textContent="正在打开长图…";
-      pic.src=open.href;
+      pic.src=pic.dataset.src || open.href;
     }
     function focusIfOutside(){
       if(modal.open && !modal.contains(document.activeElement))close.focus({preventScroll:true});

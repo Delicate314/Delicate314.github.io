@@ -21,12 +21,12 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="/assets/sakura-breeze.webp" fetchpriority="high">
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=bf9d627bef">
-  <link rel="stylesheet" href="/assets/folio.css?v=bf9d627bef">
-  <script src="/assets/site.js?v=bf9d627bef" defer></script>
-  <script src="/assets/scenes.js?v=bf9d627bef" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=bdbbf23f6d">
+  <link rel="stylesheet" href="/assets/folio.css?v=bdbbf23f6d">
+  <script src="/assets/site.js?v=bdbbf23f6d" defer></script>
+  <script src="/assets/scenes.js?v=bdbbf23f6d" defer></script>
 </head>
-<body class="home" data-release="bfeaa277d6ca619c31b6" data-revision="bf9d627bef" data-search-revision="57589c9808">
+<body class="home" data-release="2a7704abc6b1ba8bbaf0" data-revision="bdbbf23f6d" data-search-revision="99bf3f7a92">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -83,6 +83,18 @@
         </div>
       </div>
       <div class="cards">
+    <article class="card" data-type="tech" data-tags="[&quot;GDN&quot;, &quot;数值精度&quot;, &quot;PyTorch&quot;, &quot;昇腾&quot;]">
+      <a href="/posts/error-pairs/">
+        <div class="cover"><img src="/assets/buoys.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
+        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <div class="card-copy">
+          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读</div>
+          <h3>0.0117 大于 0.01，测试却通过了</h3>
+          <p>把两处误差交换一下。最大误差没变，参考值也没变，刚才通过的测试却亮了红灯。问题藏在每个数和谁配对。</p>
+          <span class="lead-link">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </article>
     <article class="card" data-type="tech" data-tags="[&quot;Python&quot;, &quot;区间合并&quot;, &quot;前缀&quot;, &quot;后缀&quot;, &quot;并行归约&quot;, &quot;听歌年历&quot;]">
       <a href="/posts/joined-days/">
         <div class="cover"><img src="/assets/lamps.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
@@ -309,6 +321,11 @@
               <span class="page-no" aria-hidden="true">05</span>
               <span><small>技术 · 9 分钟</small><strong>乘积是 0，梯度怎么会是 6？</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/posts/error-pairs/">
+              <span class="page-no" aria-hidden="true">06</span>
+              <span><small>技术 · 6 分钟</small><strong>0.0117 大于 0.01，测试却通过了</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li></ol>
         </section>
         <section id="topic-sky" class="path-panel" aria-labelledby="topic-sky-title">
@@ -499,6 +516,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/error-pairs/">
+          <img src="/assets/buoys.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>0.0117 大于 0.01，测试却通过了</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/joined-days/">
           <img src="/assets/lamps.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>连听了 41 天，按月一算怎么只剩 27 天？</strong>
@@ -508,12 +531,6 @@
         <a href="/posts/tile-turn/">
           <img src="/assets/panes.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>把分块竖起来，矩阵乘法怎么慢了三成？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/star-loop/">
-          <img src="/assets/lantern.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>星空走了一千像素，怎么还差八十？</strong>
             <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
