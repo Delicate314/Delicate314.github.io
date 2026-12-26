@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>lda 填了合法的值，矩阵怎么还会乘错？ · Delicate314</title>
+  <meta name="description" content="一张只有两行的矩阵，每列却要走四格。试着给同一块内存换个列距，看看那个本来不该参与计算的 9 是怎么跑进来的。">
+  <meta property="og:title" content="lda 填了合法的值，矩阵怎么还会乘错？ · Delicate314">
+  <meta property="og:description" content="一张只有两行的矩阵，每列却要走四格。试着给同一块内存换个列距，看看那个本来不该参与计算的 9 是怎么跑进来的。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/column-stride/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/lightbox.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"lda 填了合法的值，矩阵怎么还会乘错？ · Delicate314","description":"一张只有两行的矩阵，每列却要走四格。试着给同一块内存换个列距，看看那个本来不该参与计算的 9 是怎么跑进来的。","url":"https://delicate314.github.io/posts/column-stride/","image":"https://delicate314.github.io/assets/lightbox.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"lda 填了合法的值，矩阵怎么还会乘错？","datePublished":"2026-12-26","keywords":["BLAS","矩阵乘法","昇腾","GEMM"],"mainEntityOfPage":"https://delicate314.github.io/posts/column-stride/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/column-stride/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/site.css?v=ebc8573559">
+  <link rel="stylesheet" href="/assets/folio.css?v=ebc8573559">
+  <script src="/assets/site.js?v=ebc8573559" defer></script>
+  <script src="/assets/reading.js?v=ebc8573559" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=ebc8573559"><script defer src="/assets/labs.js?v=ebc8573559"></script>  <script defer src="/assets/comments.js?v=ebc8573559"></script>
+</head>
+<body class="inner" data-revision="ebc8573559">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>lda 填了合法的值，矩阵怎么还会乘错？</h1>
+        <div class="meta"><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/lightbox.webp" alt="蓝色灯箱上放着三条海边风光胶片，放大镜正对一座灯塔。" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E6%AF%8F%E5%88%97%E4%BB%8E%E5%93%AA%E9%87%8C%E5%BC%80%E5%A7%8B">每列从哪里开始？</a><a class="level-2" href="#%E4%B8%80%E4%B8%AA%E5%90%88%E6%B3%95%E5%8D%B4%E9%94%99%E4%BD%8D%E7%9A%84%E8%AF%BB%E6%B3%95">一个合法却错位的读法</a><a class="level-2" href="#%E8%BD%AC%E7%BD%AE%E5%BC%80%E5%85%B3%E6%94%B9%E5%8F%98%E4%BA%86%E8%B0%81">转置开关改变了谁？</a><a class="level-2" href="#%E6%89%B9%E9%87%8F%E6%8E%A5%E5%8F%A3%E5%8F%88%E5%A4%9A%E4%BA%86%E4%B8%80%E6%AD%A5">批量接口又多了一步</a><a class="level-2" href="#%E6%8A%8A%E4%B8%A4%E7%A7%8D%E5%B8%83%E5%B1%80%E6%94%BE%E5%9C%A8%E4%B8%80%E8%B5%B7%E6%B5%8B">把两种布局放在一起测</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>我给 Atlas A2、A3 写<a href="https://gitcode.com/cann/ops-blas/merge_requests/1482" rel="noopener noreferrer">批量矩阵乘法</a>时，有一组参数值得先拿纸笔画一画。矩阵 A 有两行，按列存放。接口说 <code>lda</code> 至少是 2。那就填 2，行吗？</p>
+<p>有时行。下面这块内存就不行。</p>
+<h2 id="每列从哪里开始">每列从哪里开始？</h2>
+<p>这次左边的矩阵有两行三列。右边只有一列，从上到下是 1、−1、2。先按行把答案算出来。</p>
+<table>
+<thead>
+<tr>
+<th>左矩阵的一行</th>
+<th>乘加</th>
+<th style="text-align: right;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1，2，3</td>
+<td>1 − 2 + 6</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>4，5，6</td>
+<td>4 − 5 + 12</td>
+<td style="text-align: right;">11</td>
+</tr>
+</tbody>
+</table>
+<p>现在把左边的矩阵放进内存。第一列依次存 1、4，后面刻意留两格。第二列存 2、5，也留两格。每个空位先填上容易认出的 9。</p>
+<p><code>[1, 4, 9, 9 | 2, 5, 9, 9 | 3, 6, 9, 9]</code></p>
+<p>从第一列的开头走到第二列的开头，要跨过四个元素。这就是这块缓冲区的 <code>lda</code>。它的单位是元素。换用 FP16 或 FP32，跨过的字节数会变，四格仍然是四格。</p>
+<h2 id="一个合法却错位的读法">一个合法却错位的读法</h2>
+<p>保留这块内存，把传给函数的 <code>lda</code> 换成 2。函数按你说的去找下一列，从偏移 2 开始读。那儿躺着两个 9。</p>
+
+    <figure id="stride-demo" class="article-lab stride-lab" aria-labelledby="stride-title" data-mode="fallback">
+      <figcaption>
+        <strong id="stride-title"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg> 这个数存在哪一格？</strong>
+        <button type="button" class="lab-reset" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg> 还原</button>
+      </figcaption>
+      <div class="stride-modes" hidden><div class="lab-pills" role="group" aria-label="选择指针" hidden><button type="button" data-batch="0" aria-pressed="true">第 1 组</button><button type="button" data-batch="1" aria-pressed="false">第 2 组</button></div><div class="lab-pills" role="group" aria-label="物理存储和转置标志" hidden><button type="button" data-trans="0" aria-pressed="true">N · 原样</button><button type="button" data-trans="1" aria-pressed="false">T · 转置</button></div></div>
+      <div class="stride-pitch" hidden><span>传入的 lda</span><div class="lab-pills" role="group" aria-label="传入的列距" hidden><button type="button" data-lda="2" aria-pressed="true">2</button><button type="button" data-lda="3" aria-pressed="false">3</button><button type="button" data-lda="4" aria-pressed="false">4</button></div></div>
+      <p class="stride-state">第 1 组，N，传入的 lda 为 2，实际列距为 4。</p>
+      <div class="light-desk">
+        <div class="stride-map">
+          <div class="map-tip">想要的左矩阵</div>
+          <div class="logical-map" role="group" aria-label="选择矩阵中的位置"><button type="button" aria-pressed="false" disabled>1</button><button type="button" aria-pressed="false" disabled>2</button><button type="button" aria-pressed="true" disabled>3</button><button type="button" aria-pressed="false" disabled>4</button><button type="button" aria-pressed="false" disabled>5</button><button type="button" aria-pressed="false" disabled>6</button></div>
+          <div class="desk-guide" hidden>点任意元素看偏移</div>
+        </div>
+        <div class="stride-map">
+          <div class="map-tip">内存 · 每列 4 格</div>
+          <div class="film-grid" role="group" aria-label="按列存储，左上角的小数字为偏移"><span data-pad="false" data-mark=""><i>0</i><b>1</b></span><span data-pad="false" data-mark=""><i>1</i><b>4</b></span><span data-pad="true" data-mark=""><i>2</i><b>9</b></span><span data-pad="true" data-mark=""><i>3</i><b>9</b></span><span data-pad="false" data-mark="read"><i>4</i><b>2</b></span><span data-pad="false" data-mark=""><i>5</i><b>5</b></span><span data-pad="true" data-mark=""><i>6</i><b>9</b></span><span data-pad="true" data-mark=""><i>7</i><b>9</b></span><span data-pad="false" data-mark="wanted"><i>8</i><b>3</b></span><span data-pad="false" data-mark=""><i>9</i><b>6</b></span><span data-pad="true" data-mark=""><i>10</i><b>9</b></span><span data-pad="true" data-mark=""><i>11</i><b>9</b></span></div>
+          <div class="desk-key"><span>应读</span><span>误读</span></div>
+        </div>
+      </div>
+      <div class="stride-check">
+        <div><span>按传入值计算</span><b id="stride-value">[−4, 5]</b></div>
+        <div><span>正确结果</span><b id="stride-gold">[5, 11]</b></div>
+      </div>
+      <div class="lab-voice" role="status" aria-live="polite" aria-atomic="true">
+        <b id="stride-verdict">lda 满足下限，却和实际列距不符。</b>
+        <p id="stride-why">要找第 0 行第 2 列的 3。按 0 + 2 × 2 算，读到偏移 4 的 2，应该读偏移 8。</p>
+      </div>
+    </figure>
+
+<p>第一组使用 N，传入 2 时，第一行取到 1、9、2。乘完变成 <code>1 − 9 + 2 × 2 = −4</code>。最后一次读也只到偏移 5，离这块缓冲区的末尾还很远。</p>
+<p><strong>接口能检查列距是否容得下这一列，无法从一个地址猜出你原来把下一列放在了哪里。</strong></p>
+<h2 id="转置开关改变了谁">转置开关改变了谁？</h2>
+<p>保持数学上的左矩阵不变。这次把它的转置存进内存，再让乘法接口按转置方式读取。演示里切到 T 时，这两件事一起做了。</p>
+<p><code>[1, 2, 3, 9 | 4, 5, 6, 9]</code></p>
+<p>仍然从 0 开始编号。点左矩阵右上角的 3。普通读法里，它在第 2 列的开头，偏移是 8。转置读法里，它在第 0 列里行号为 2 的那格，偏移是 2。两种布局都传 4，结果都是 <code>[5, 11]</code>。</p>
+<table>
+<thead>
+<tr>
+<th>读法</th>
+<th>计算需要的元素 (i, j) 存在哪里</th>
+<th style="text-align: right;">这次 lda 的下限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N</td>
+<td><code>i + j × lda</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>T</td>
+<td><code>j + i × lda</code></td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>切到 T 后再填 2，这次连参数检查都通不过。填 3 能通过，第二列却从原来的填充位开始读，结果就变成了 <code>[5, 15]</code>。第一个输出还完全正确，只验第一行会漏掉这个问题。</p>
+<h2 id="批量接口又多了一步">批量接口又多了一步</h2>
+<p>这两个接口 <code>aclblasSgemmBatched</code> 和 <code>aclblasHgemmBatched</code> 接收的是一组矩阵指针。先取 <code>Aarray[t]</code> 找到第 t 个矩阵的起点，再用这一批共用的 <code>lda</code> 找到它的各列。</p>
+<p>演示里的第二组把 1 到 6 倒过来摆，两行分别是 6、5、4 和 3、2、1。切到第二组，列距仍是 4，正确结果换成 <code>[9, 3]</code>。<strong>这里的 9 恰好是算出来的。</strong> 只靠在答案里找 9，还是会误判。</p>
+<h2 id="把两种布局放在一起测">把两种布局放在一起测</h2>
+<p>下面把右矩阵固定为一列，取 <code>α = 1</code>、<code>β = 0</code>，用 Python 只模拟取数和乘加。缓冲区按例子给足长度。</p>
+<pre><code class="language-python">def multiply(buf, lda, transposed=False):
+    m, k = 2, 3
+    if lda &lt; (k if transposed else m):
+        raise ValueError("列距太小")
+    b = [1, -1, 2]
+
+    def read(i, j):
+        return buf[j + i * lda] if transposed else buf[i + j * lda]
+
+    return [sum(read(i, j) * b[j] for j in range(k))
+            for i in range(m)]
+
+
+normal = [1, 4, 9, 9, 2, 5, 9, 9, 3, 6, 9, 9]
+stored_t = [1, 2, 3, 9, 4, 5, 6, 9]
+
+assert multiply(normal, 4) == [5, 11]
+assert multiply(normal, 2) == [-4, 5]
+assert multiply(stored_t, 4, True) == [5, 11]
+assert multiply(stored_t, 3, True) == [5, 15]
+</code></pre>
+<p>写这篇文章时，我把 1 到 6 的 720 种排列都试了一遍。每张矩阵分别按 N 和 T 存储，各做紧密排列和每列四格两份，再把填充值设为 9 或 −31。紧密排列时没有空位，两次输入相同。</p>
+<p>实际列距和传入值一致时，本机 Apple Accelerate 的单精度矩阵乘法与上面这段 Python 都给出了预期结果。这个对照只检查地址和计算规则，没用它推断昇腾上的性能。</p>
+<p>输出端还可以反过来查。给 C 每列末尾的空位做上记号，执行完再看记号还在不在。输入侧怕多读，输出侧怕多写，同一排空格子正好能帮着查两件事。</p>
+<p><a href="https://gitcode.com/cann/ops-blas/blob/d1f6fa6d5e522dc3862c706e1b6181558f6cbaee/blas/gemm_batched/arch22/gemm_batched_host.cpp#L70" rel="noopener noreferrer">参数检查</a> · <a href="https://gitcode.com/cann/ops-blas/blob/d1f6fa6d5e522dc3862c706e1b6181558f6cbaee/test/gemm_batched/gemm_batched_arch22_test_verify.h#L136" rel="noopener noreferrer">输出填充位测试</a> · <a href="https://netlib.org/blas/sgemm.f" rel="noopener noreferrer">Netlib SGEMM 的参数定义</a></p></div>
+      </div>
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=BLAS#entries"># BLAS</a><a href="/tech/?tag=%E7%9F%A9%E9%98%B5%E4%B9%98%E6%B3%95#entries"># 矩阵乘法</a><a href="/tech/?tag=%E6%98%87%E8%85%BE#entries"># 昇腾</a><a href="/tech/?tag=GEMM#entries"># GEMM</a></div><a class="read-note" href="/about/#ops-blas-1482"><svg class="icon i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3v12m0 0v1m3 2c5 0 9-2 9-8"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/></svg> 看 ops-blas 合入记录 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      
+    <section class="comments" id="comments" data-post="column-stride" data-url="https://124.221.220.86/api/comments/column-stride">
+      <div class="thread-head">
+        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="分享你的想法…"></textarea></label>
+        <p>昵称和留言经作者审核后公开。请勿填写联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+    </section>
+      <a class="also" href="/posts/untouched-rows/"><small>继续阅读</small><strong>只算三行，为什么还要验另外两行？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+    </article></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/column-stride/">
+          <img src="/assets/lightbox.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>lda 填了合法的值，矩阵怎么还会乘错？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/untouched-rows/">
+          <img src="/assets/mailroom.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>只算三行，为什么还要验另外两行？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/rank-window/">
+          <img src="/assets/ticket.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>排在第六，怎么进了 Top 4？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

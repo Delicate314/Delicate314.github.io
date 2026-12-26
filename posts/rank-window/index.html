@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>排在第六，怎么进了 Top 4？ · Delicate314</title>
+  <meta name="description" content="只按十位数排一次，取中间四张票再细排。漏掉的那张 78 分，刚好能挤进前四。多看几张才够？">
+  <meta property="og:title" content="排在第六，怎么进了 Top 4？ · Delicate314">
+  <meta property="og:description" content="只按十位数排一次，取中间四张票再细排。漏掉的那张 78 分，刚好能挤进前四。多看几张才够？">
+  <meta property="og:url" content="https://delicate314.github.io/posts/rank-window/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/ticket.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"排在第六，怎么进了 Top 4？ · Delicate314","description":"只按十位数排一次，取中间四张票再细排。漏掉的那张 78 分，刚好能挤进前四。多看几张才够？","url":"https://delicate314.github.io/posts/rank-window/","image":"https://delicate314.github.io/assets/ticket.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"排在第六，怎么进了 Top 4？","datePublished":"2026-12-26","keywords":["Triton","昇腾","TopK","LightningIndexer"],"mainEntityOfPage":"https://delicate314.github.io/posts/rank-window/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/rank-window/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/site.css?v=ebc8573559">
+  <link rel="stylesheet" href="/assets/folio.css?v=ebc8573559">
+  <script src="/assets/site.js?v=ebc8573559" defer></script>
+  <script src="/assets/reading.js?v=ebc8573559" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=ebc8573559"><script defer src="/assets/labs.js?v=ebc8573559"></script>  <script defer src="/assets/comments.js?v=ebc8573559"></script>
+</head>
+<body class="inner" data-revision="ebc8573559">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>排在第六，怎么进了 Top 4？</h1>
+        <div class="meta"><time datetime="2026-12-26">2026.12.26</time><i></i>8 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/ticket.webp" alt="雪夜的海边车站，一只蓝猫从票箱里拨出一张橘色车票。" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E4%B8%80%E5%BC%A0%E8%A2%AB%E6%8C%A1%E5%9C%A8%E5%A4%96%E9%9D%A2%E7%9A%84%E7%A5%A8">一张被挡在外面的票</a><a class="level-2" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%8F%AF%E4%BB%A5%E7%9B%B8%E4%BF%A1%E8%BF%99%E4%B8%AA%E7%AA%97%E5%8F%A3">什么时候可以相信这个窗口？</a><a class="level-2" href="#%E5%85%AD%E5%BC%A0%E7%A5%A8%E5%B0%B1%E4%B8%80%E5%AE%9A%E5%A4%9F%E5%90%97">六张票就一定够吗？</a><a class="level-2" href="#%E6%8A%8A%E5%88%A4%E5%AE%9A%E5%86%99%E6%88%90%E5%8D%81%E5%87%A0%E8%A1%8C-python">把判定写成十几行 Python</a><a class="level-2" href="#%E5%9B%9E%E5%88%B0-triton-%E9%87%8C">回到 Triton 里</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>如果有人让我从八张票里挑出分数最高的四张，我大概一眼就能看出来。</p>
+<p><code>94　86　72　79　75　78　53　42</code></p>
+<p>现在把每张票的个位盖住。只看十位，队伍已经排好了。揭开个位才发现，第六张有 78 分，前面的 72 和 75 都得给它让位。</p>
+<p>我在写 <a href="https://gitcode.com/Delicate02/lightning-indexer-triton" rel="noopener noreferrer">LightningIndexer</a> 的 TopK 时，碰到的就是这类问题。算子给一批候选位置打分，最后要交出去的是<strong>按分数排好序的原始下标</strong>。如果先按高位粗排一次，后面能不能只给一小段精排，仍然拿到正确的下标？</p>
+<h2 id="一张被挡在外面的票">一张被挡在外面的票</h2>
+<p>给票依次标上 A 到 H。假设我们分工，我写出前两名，你负责第三、第四名。你可以从粗排队伍里多看几张，挑好之后只交两张。</p>
+<p>先左右各多看一张。窗口里是 B、C、D、E，按真实分数排好，得到 B 86、D 79、E 75、C 72。B 占的是全局第二名的位置，你交出 D 和 E。看上去很合理。</p>
+<p>但站在窗口外面的 F 有 78 分。<strong>D 没选错，E 却该让位给 F。</strong></p>
+
+    <figure id="rank-demo" class="article-lab rank-lab" aria-labelledby="rank-title" data-sets="[[94,86,72,79,75,78,53,42],[94,86,72,79,65,68,53,42],[81,89,88,74,64,67,53,42],[94,86,72,79,75,74,78,42]]">
+      <figcaption>
+        <strong id="rank-title"><svg class="icon i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.3"/></svg> 谁排第三、第四？</strong>
+        <button class="lab-reset" type="button" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg> 还原</button>
+      </figcaption>
+      <div class="lab-pills" role="group" aria-label="一组示例分数" hidden><button type="button" data-scene="0" aria-pressed="true">右侧漏票</button><button type="button" data-scene="1" aria-pressed="false">两端分开</button><button type="button" data-scene="2" aria-pressed="false">左侧漏票</button><button type="button" data-scene="3" aria-pressed="false">第七张</button></div>
+      <div class="rack-heading"><span>按十位粗排</span><span id="rack-range">只看第 2 至 5 张</span></div>
+      <div class="ticket-rack" role="img" aria-label="按十位粗排，A 94、B 86、C 72、D 79、E 75、F 78、G 53、H 42">
+        <div class="rail-numbers"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+        <div class="rail-cards"><span class="ticket" data-letter="A"><i>A</i><b>94</b></span><span class="ticket" data-letter="B"><i>B</i><b>86</b></span><span class="ticket" data-letter="C"><i>C</i><b>72</b></span><span class="ticket" data-letter="D"><i>D</i><b>79</b></span><span class="ticket" data-letter="E"><i>E</i><b>75</b></span><span class="ticket" data-letter="F"><i>F</i><b>78</b></span><span class="ticket" data-letter="G"><i>G</i><b>53</b></span><span class="ticket" data-letter="H"><i>H</i><b>42</b></span></div>
+        <div class="rail-window"></div>
+      </div>
+      <div class="rack-tools" hidden>
+        <label for="ticket-f">F 的分数 <b id="f-now" aria-hidden="true">78</b></label>
+        <input type="range" id="ticket-f" min="40" max="99" value="78" step="1">
+        <div class="lab-pills" role="group" aria-label="窗口里的票数" hidden><button type="button" data-width="4" aria-pressed="true">4 张</button><button type="button" data-width="6" aria-pressed="false">6 张</button><button type="button" data-width="8" aria-pressed="false">8 张</button></div>
+      </div>
+      <div class="ticket-result">
+        <div><span>只排窗口</span><b id="rank-local">D 79 · E 75</b></div>
+        <div><span>最终交出</span><b id="rank-final">D 79 · F 78</b></div>
+      </div>
+      <div class="lab-voice" role="status" aria-live="polite" aria-atomic="true">
+        <b id="rank-choice">回到整组排序</b>
+        <p id="rank-note">右端的 E 和第 4 张同属 70 多分。窗口外的 F 有 78 分，超过了 E 的 75 分。</p>
+      </div>
+    </figure>
+
+<p>把 F 从 78 拖到 74。现在交出 D 和 E 恰好就对了。再把 74 改回 78，只看 B 到 E，连一张票都没变，你拿到的正确答案却变了。</p>
+<p>这就是我想让程序分清的两件事。一次碰巧排对了，和手头的信息足够保证排对，差别在哪里？</p>
+<h2 id="什么时候可以相信这个窗口">什么时候可以相信这个窗口？</h2>
+<p>粗排只保证 80 多分的都在 70 多分前面。至于四张 70 多分的票，暂时谁前谁后都有可能。这四张票构成一个桶。它们挨在一起，所以要判断有没有漏票，可以从桶的两端下手。</p>
+<ul>
+<li>看左边。窗口已经到达队首，或者窗口第一张和粗排第三张分属不同的桶，就不用再向左找。</li>
+<li>看右边。窗口已经到达队尾，或者窗口最后一张和粗排第四张分属不同的桶，就不用再向右找。</li>
+</ul>
+<p>两边都满足，覆盖第三、第四名的桶就都完整地落在窗口里。窗口左边有多少张票比它们更靠前也是确定的。窗口内排好序，扣除左边跳过的张数，就能取出这两名。</p>
+<p>在演示里选“两端分开”。四张票已经够用。再切回“右侧漏票”，选六张。F 这回在里面了，为什么仍然要回退？</p>
+<p>因为窗口最后一张还是 70 多分，右边还有两张看不见。读者看得到第七张只有 53 分，程序只检查了窗口的边界，没读第七张。这个判定宁可多做一次完整排序，也不赌外面没有更高的分。</p>
+<h2 id="六张票就一定够吗">六张票就一定够吗？</h2>
+<p>把演示的前三组初始分数轮流摆上桌，每次只改 F，让它从 40 走到 99。每种宽度各有 180 次机会。先假装没有回退，把窗口交出的两张票和完整排序逐一比对。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">看几张</th>
+<th style="text-align: right;">边界足够</th>
+<th style="text-align: right;">边界不明，恰好选对</th>
+<th style="text-align: right;">边界不明，确实选错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>中间那一行让我想试试第七张票。回到开头那一组，先把 F 调到 74，窗口加到六张。这次 E 保住了第四名。</p>
+<p>再试试<a href="#rank-demo" rel="noopener noreferrer">“第七张”</a>那一组。只把 G 从 53 换成 78，十位数仍然排得整整齐齐，前六张票一动没动。这回轮到 G 挤掉 E 了。</p>
+<p>所以表里的 0 只属于刚才那 180 组输入。换掉一张之前没动过的票，结论就变了。真正写回结果之前，遇到不能确定的边界，程序仍要回退。</p>
+<h2 id="把判定写成十几行-python">把判定写成十几行 Python</h2>
+<p>这里从 0 开始编号，用整数分数演示。分数相同，原始下标小的排在前面。返回的是下标，所以 D、F 对应 3 和 5。</p>
+<pre><code class="language-python">def third_and_fourth(scores, width=4):
+    # 至少四张票，width 取 4、6、8
+    assert len(scores) &gt;= 4 and width in (4, 6, 8)
+    bucket = lambda i: scores[i] // 10
+    fine = lambda i: (-scores[i], i)
+    order = sorted(range(len(scores)), key=bucket, reverse=True)
+
+    lo = max(0, 2 - (width - 2) // 2)
+    hi = min(len(order), lo + width)
+    left = lo == 0 or bucket(order[lo]) != bucket(order[2])
+    right = hi == len(order) or bucket(order[hi-1]) != bucket(order[3])
+    if not (left and right):
+        return sorted(order, key=fine)[2:4]
+
+    local = sorted(order[lo:hi], key=fine)
+    return local[2-lo:4-lo]
+
+
+scores = [94, 86, 72, 79, 75, 78, 53, 42]
+assert third_and_fourth(scores) == [3, 5]  # D, F
+scores[5:7] = [74, 78]
+assert third_and_fourth(scores, 6) == [3, 6]  # D, G
+</code></pre>
+<p>有个很短的测试。把每张票的分数限制在 53、64、72、79 里，八张票能组成 65,536 种输入。这里故意让两个分数共用十位数，也允许多张票同分。接着上面的代码运行就行。</p>
+<pre><code class="language-python">from itertools import product
+
+for row in product((53, 64, 72, 79), repeat=8):
+    gold = sorted(range(8), key=lambda i: (-row[i], i))
+    for width in (4, 6, 8):
+        assert third_and_fourth(row, width) == gold[2:4]
+</code></pre>
+<h2 id="回到-triton-里">回到 Triton 里</h2>
+<p>上面用十位数分桶。实际输入是浮点分数。我在<a href="https://gitcode.com/Delicate02/lightning-indexer-triton/blob/e9e9332cbe507132059263e01b5aa19a69b8e439/kernel.py#L317" rel="noopener noreferrer">单个排序块的一条路径</a>里，把分数的一部分低位暂时借给块内位置，先完成粗排。原始分数和原始下标一起留下来，后面才有机会把同一个桶里的先后排准。</p>
+<p>在<a href="https://gitcode.com/Delicate02/lightning-indexer-triton/blob/e9e9332cbe507132059263e01b5aa19a69b8e439/kernel.py#L527" rel="noopener noreferrer">这条分支</a>里，排序块有 4,096 个位置。一个任务最多写出 128 个名次，通常在两边各留 64 个位置，最多看 256 个。贴近两端时还要处理边界。检查通过就用完整排序键细排这个窗口，过不了就回到整个块上排。跨多个块的归并另有处理。</p>
+<p>八张票的测试只核对了整数分桶和边界判定。设备上要另看浮点数的特殊值、打分精度和最终索引顺序。我在<a href="https://gitcode.com/Delicate02/lightning-indexer-triton/blob/e9e9332cbe507132059263e01b5aa19a69b8e439/README.md" rel="noopener noreferrer">仓库记录</a>里也把公开容差检查和严格的有序下标对照分开列了。</p>
+<p>现在再看那张 78 分的票。要是我只看前四名对不对，改成 74 的那一轮就会让我放心。两组输入放在一起才看得出来，最值得动一动的，恰好是窗口外的第一张票。</p></div>
+      </div>
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=Triton#entries"># Triton</a><a href="/tech/?tag=%E6%98%87%E8%85%BE#entries"># 昇腾</a><a href="/tech/?tag=TopK#entries"># TopK</a><a href="/tech/?tag=LightningIndexer#entries"># LightningIndexer</a></div><a class="read-note" href="/tech/#bench-topk"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 另一个 TopK 问题，怎么计时？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      
+    <section class="comments" id="comments" data-post="rank-window" data-url="https://124.221.220.86/api/comments/rank-window">
+      <div class="thread-head">
+        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="分享你的想法…"></textarea></label>
+        <p>昵称和留言经作者审核后公开。请勿填写联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+    </section>
+      <a class="also" href="/posts/zero-product/"><small>继续阅读</small><strong>乘积是 0，梯度怎么会是 6？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+    </article></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/column-stride/">
+          <img src="/assets/lightbox.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>lda 填了合法的值，矩阵怎么还会乘错？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/untouched-rows/">
+          <img src="/assets/mailroom.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>只算三行，为什么还要验另外两行？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/rank-window/">
+          <img src="/assets/ticket.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>排在第六，怎么进了 Top 4？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>
