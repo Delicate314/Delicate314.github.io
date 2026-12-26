@@ -220,6 +220,80 @@
     return pixels;
   }
 
+  // Revisit a selection through search even when the fragment hasn't changed.
+  function followNotes(cards,jump) {
+    addEventListener("hashchange",jump);
+    addEventListener("pageshow",e=>{if (!e.persisted) jump();});
+    document.addEventListener("click",e=>{
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      const a=e.target.closest("a[href]");
+      if (a?.hash && a.href===location.href && cards.some(card=>card.id===a.hash.slice(1))) {
+        e.preventDefault();
+        jump();
+      }
+    });
+  }
+
+  function journal() {
+    const section = $("#essays");
+    if (!section) return;
+    const controls = $(".essay-controls",section), tabs = $$(".bookmarks a",section);
+    const pages = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+    if (!controls || !pages.length || pages.some(page => !page)) return;
+    const n = tabs.length, count = $("span",controls);
+    const two = i => String(i).padStart(2,"0");
+    const match = () => tabs.findIndex(tab => tab.hash === location.hash);
+    let current = -1;
+    function choose(i,write=false) {
+      if (current !== i) {
+        current = i;
+        tabs.forEach((tab,j) => {
+          if (i === j) tab.setAttribute("aria-current","true");
+          else tab.removeAttribute("aria-current");
+          pages[j].hidden = j !== i;
+        });
+        count.textContent = two(i+1)+" / "+two(n);
+        count.setAttribute("aria-label","第 "+(i+1)+" 篇，"+$("h3",pages[i]).textContent);
+        const next = $(".continue-essay",section);
+        next.href = tabs[(i+1)%n].hash;
+        next.firstChild.textContent = i===n-1 ? "回到第一篇 " : "下一篇 ";
+      }
+      if (write && location.hash !== tabs[i].hash) history.replaceState(history.state,"",tabs[i].hash);
+    }
+    function jump() {
+      if (location.hash === "#essays") { choose(0); return; }
+      const i = match();
+      if (i < 0) return;
+      choose(i);
+      // The active spread uses display:contents. Scroll its parent instead of the fragment.
+      section.scrollIntoView({block:"start",behavior:"instant"});
+    }
+    tabs.forEach((tab,i)=>{
+      tab.addEventListener("click",e=>{
+        if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+        e.preventDefault();
+        choose(i,true);
+        if (section.getBoundingClientRect().top < -80) section.scrollIntoView({block:"start"});
+      });
+      tab.addEventListener("keydown",e=>{
+        if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+        const j = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[e.key];
+        if (typeof j !== "number") return;
+        e.preventDefault();
+        tabs[j].focus({preventScroll:true});
+        tabs[j].click();
+      });
+    });
+    $$("button",controls).forEach(btn=>{
+      btn.onclick = () => choose((current+n+Number(btn.dataset.essayStep))%n,true);
+    });
+    choose(Math.max(0,match()));
+    section.classList.add("bound");
+    controls.hidden = false;
+    $(".continue-essay",section).hidden = false;
+    followNotes(pages,jump);
+  }
+
   function favorites() {
     const section = $("#likes"), canvas = $("#sunset"), ctx = canvas?.getContext("2d",{alpha:false});
     if (!section || !ctx) return;
@@ -254,7 +328,7 @@
       cancelAnimationFrame(raf);
       const n=Number(panels[i].dataset.count);
       const lit=highlights(i===0 ? 0 : n,cols);
-      canvas.setAttribute("aria-label",i===0 ? dusk : buttons[i].textContent+"，"+total+" 格中亮起 "+n+" 格。");
+      canvas.setAttribute("aria-label",i===0 ? dusk : buttons[i].getAttribute("aria-label")+"，"+total+" 格中亮起 "+n+" 格。");
       const start=performance.now();
       function show(now) {
         const t=animate&&motion() ? Math.min(1,Math.max(0,(now-start)/460)) : 1;
@@ -283,27 +357,52 @@
       });
       paint(i,direct);
     }
+    const notes = $(".sidenotes",section);
+    function reveal(i,direct) {
+      const focus=buttons[i].getBoundingClientRect();
+      const box=notes.getBoundingClientRect();
+      const visible=innerHeight-18;
+      // Bring the liner note up just enough to read, keeping the chosen jacket in view.
+      if (direct) {
+        const bottom=Math.max(box.bottom,focus.bottom);
+        const top=Math.min(box.top,focus.top);
+        const move=top<10 ? Math.min(0,Math.max(bottom-visible,top-10)) :
+          Math.max(0,Math.min(focus.top-10,bottom-visible));
+        if (move) scrollBy({top:move,behavior:motion() ? "smooth" : "instant"});
+        return;
+      }
+      const shelf=$(".likescape",section).getBoundingClientRect();
+      const start=section.getBoundingClientRect().top;
+      const bottom=Math.max(box.bottom,focus.bottom);
+      const top=bottom-start<=visible ? start-12 :
+        Math.min(focus.top-12,Math.max(shelf.top-14,bottom-visible));
+      scrollBy({top,behavior:"instant"});
+    }
     function jump() {
       const target=location.hash.slice(1);
       if (target==="likes") { choose(0); return; }
       const idx=panels.findIndex(p=>p.id===target);
       if (idx<0) return;
       choose(idx);
-      $(".likescape",section).scrollIntoView({block:"start",behavior:"instant"});
+      reveal(idx,false);
     }
     buttons.forEach((button,i)=>{
-      button.onclick = ()=>{
+      button.onclick = (e)=>{
         choose(i,true);
+        if (e.detail) reveal(i,true);
         history.replaceState(history.state,"",i ? "#"+panels[i].id : "#likes");
       };
       button.onkeydown=e=>{
         if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
         const n=buttons.length;
-        const j={ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[e.key];
+        const j={ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1,
+          ArrowUp:Math.max(0,i-3), ArrowDown:i===0 ? 1 : Math.min(n-1,i+3)}[e.key];
         if (typeof j!=="number") return;
         e.preventDefault();
         buttons[j].focus({preventScroll:true});
         buttons[j].click();
+        buttons[j].scrollIntoView({block:"nearest",behavior:"instant"});
+        reveal(j,true);
       };
     });
     controls.hidden=false;
@@ -313,8 +412,7 @@
     choose(Math.max(0,panels.findIndex(p=>p.id===location.hash.slice(1))));
     if ("ResizeObserver" in window) new ResizeObserver(fit).observe(canvas);
     else addEventListener("resize",fit);
-    addEventListener("hashchange",jump);
-    addEventListener("pageshow",e=>{if (!e.persisted) jump();});
+    followNotes(panels,jump);
   }
 
   function album() {
@@ -366,6 +464,7 @@
     };
   }
 
+  journal();
   wind();
   contactSheet();
   album();
