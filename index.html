@@ -21,12 +21,12 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="/assets/sakura-breeze.webp" fetchpriority="high">
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=eab4732460">
-  <link rel="stylesheet" href="/assets/folio.css?v=eab4732460">
-  <script src="/assets/site.js?v=eab4732460" defer></script>
-  <script src="/assets/scenes.js?v=eab4732460" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=8b5b4f82b2">
+  <link rel="stylesheet" href="/assets/folio.css?v=8b5b4f82b2">
+  <script src="/assets/site.js?v=8b5b4f82b2" defer></script>
+  <script src="/assets/scenes.js?v=8b5b4f82b2" defer></script>
 </head>
-<body class="home" data-revision="eab4732460">
+<body class="home" data-revision="8b5b4f82b2">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -74,14 +74,27 @@
     </section>
     <section id="posts" class="wrap latest" aria-labelledby="post-title">
       <div class="section-head">
-        <h2 id="post-title"><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg>最新文章</h2>
+        <h2 id="post-title"><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg><span>最新文章</span></h2>
         <div class="filters" role="group" aria-label="筛选文章分类">
           <button data-filter="all" aria-pressed="true">全部</button>
-          <button data-filter="tech" aria-pressed="false">技术博客</button>
-          <button data-filter="life" aria-pressed="false">生活日志</button>
+          <button id="posts-tech" data-filter="tech" aria-pressed="false" aria-label="技术博客">技术<span>博客</span></button>
+          <button id="posts-life" data-filter="life" aria-pressed="false" aria-label="生活日志">生活<span>日志</span></button>
+          <a href="#topics" class="topic-switch" aria-label="按主题读"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><span>按主题读</span><b>主题</b></a>
         </div>
       </div>
       <div class="cards">
+    <article class="card" data-type="tech" data-tags="[&quot;CSS&quot;, &quot;动效&quot;, &quot;前端&quot;, &quot;xjtu_writer&quot;, &quot;星空&quot;]">
+      <a href="/posts/star-loop/">
+        <div class="cover"><img src="/assets/lantern.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
+        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <div class="card-copy">
+          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>4 分钟阅读</div>
+          <h3>星空走了一千像素，怎么还差八十？</h3>
+          <p>翻到两年前写的星空背景，我把一轮动画停在最后一刻。背景图明明开着平铺，底下却能空出来。补好这块，还留着一道 80 像素的接缝。</p>
+          <span class="lead-link">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </article>
     <article class="card" data-type="tech" data-tags="[&quot;推理加速&quot;, &quot;vLLM&quot;, &quot;MTP&quot;, &quot;性能分析&quot;, &quot;GPU&quot;]">
       <a href="/posts/paper-planes/">
         <div class="cover"><img src="/assets/glider.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
@@ -190,6 +203,176 @@
         </div>
       </a>
     </article></div>
+      
+      <div id="topics" class="path-book">
+        <div class="path-picker" role="navigation" aria-label="按主题读">
+        <a href="#topic-timing" aria-label="推理计时" aria-controls="topic-timing">
+          <svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg><span>推理计时</span><b>推理</b>
+        </a>
+        <a href="#topic-ops" aria-label="算子边界" aria-controls="topic-ops">
+          <svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg><span>算子边界</span><b>算子</b>
+        </a>
+        <a href="#topic-sky" aria-label="星空与像素" aria-controls="topic-sky">
+          <svg class="icon i-moonrise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 14a7 7 0 1 1-9-10 7 7 0 0 0 9 10Zm0-11v5m-2.5-2.5h5M3 21h18"/></svg><span>星空与像素</span><b>星空</b>
+        </a>
+        <a href="#topic-sound" aria-label="听歌与弹唱" aria-controls="topic-sound">
+          <svg class="icon i-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M12 18.5a6.5 6.5 0 0 0 6.5-6.5"/></svg><span>听歌与弹唱</span><b>听歌</b>
+        </a>
+        <a href="#topic-photos" aria-label="旧照与随笔" aria-controls="topic-photos">
+          <svg class="icon i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg><span>旧照与随笔</span><b>旧照</b>
+        </a></div>
+        <div class="path-pages">
+        <section id="topic-timing" class="path-panel" aria-labelledby="topic-timing-title">
+          <div class="path-leaf">
+            <div class="path-picture"><img src="/assets/glider.webp" loading="lazy" decoding="async" alt=""></div>
+            <div class="path-intro">
+              <h3 id="topic-timing-title">等到第一个字</h3>
+              <p>把单个请求换成 256 个并发请求，最快的设置还一样吗？再到算子里看看两块数据在等谁。</p>
+            </div>
+          </div>
+          <ol>
+            <li><a href="/posts/inference-timing/">
+              <span class="page-no" aria-hidden="true">01</span>
+              <span><small>技术 · 3 分钟</small><strong>推理快了多少？先看怎么计时</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/posts/paper-planes/">
+              <span class="page-no" aria-hidden="true">02</span>
+              <span><small>技术 · 6 分钟</small><strong>一次多猜几个 Token，会更快吗？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/posts/gdn-sync/">
+              <span class="page-no" aria-hidden="true">03</span>
+              <span><small>技术 · 3 分钟</small><strong>GDN 算子里，谁在等谁？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/tech/#estimate">
+              <span class="page-no" aria-hidden="true">04</span>
+              <span><small>交互试算</small><strong>整次请求能省多少时间？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li></ol>
+        </section>
+        <section id="topic-ops" class="path-panel" aria-labelledby="topic-ops-title">
+          <div class="path-leaf">
+            <div class="path-picture"><img src="/assets/tubes.webp" loading="lazy" decoding="async" alt=""></div>
+            <div class="path-intro">
+              <h3 id="topic-ops-title">差一点就算对了</h3>
+              <p>矩阵里多读了一个 9，排行榜漏掉一张 78 分的票。还有一个零，刚好难住了除法。</p>
+            </div>
+          </div>
+          <ol>
+            <li><a href="/posts/column-stride/">
+              <span class="page-no" aria-hidden="true">01</span>
+              <span><small>技术 · 6 分钟</small><strong>lda 填了合法的值，矩阵怎么还会乘错？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/posts/untouched-rows/">
+              <span class="page-no" aria-hidden="true">02</span>
+              <span><small>技术 · 6 分钟</small><strong>只算三行，为什么还要验另外两行？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/posts/rank-window/">
+              <span class="page-no" aria-hidden="true">03</span>
+              <span><small>技术 · 8 分钟</small><strong>排在第六，怎么进了 Top 4？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/posts/zero-product/">
+              <span class="page-no" aria-hidden="true">04</span>
+              <span><small>技术 · 9 分钟</small><strong>乘积是 0，梯度怎么会是 6？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li></ol>
+        </section>
+        <section id="topic-sky" class="path-panel" aria-labelledby="topic-sky-title">
+          <div class="path-leaf">
+            <div class="path-picture"><img src="/assets/lantern.webp" loading="lazy" decoding="async" alt=""></div>
+            <div class="path-intro">
+              <h3 id="topic-sky-title">把夜空留在网页上</h3>
+              <p>第一篇日志里，一人一猫坐在山坡上。后来，我试着让远处的星星走得慢一些。</p>
+            </div>
+          </div>
+          <ol>
+            <li><a href="/posts/first-page/">
+              <span class="page-no" aria-hidden="true">01</span>
+              <span><small>日志 · 1 分钟</small><strong>把第一篇日志留给这片夜空</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/posts/star-loop/">
+              <span class="page-no" aria-hidden="true">02</span>
+              <span><small>技术 · 4 分钟</small><strong>星空走了一千像素，怎么还差八十？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/life/#starry">
+              <span class="page-no" aria-hidden="true">03</span>
+              <span><small>交互星空</small><strong>一千像素的夜空</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/life/#films">
+              <span class="page-no" aria-hidden="true">04</span>
+              <span><small>影像作品</small><strong>后来，我把像素放大了</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li></ol>
+        </section>
+        <section id="topic-sound" class="path-panel" aria-labelledby="topic-sound-title">
+          <div class="path-leaf">
+            <div class="path-picture"><img src="/assets/frame-guitar-df520d4d37.webp" loading="lazy" decoding="async" alt=""></div>
+            <div class="path-intro">
+              <h3 id="topic-sound-title">从耳机到琴弦</h3>
+              <p>熄灯以后，我用点读笔听歌。几年后，一首听熟了的《普通朋友》，轮到自己抱着吉他唱。</p>
+            </div>
+          </div>
+          <ol>
+            <li><a href="/life/#night-train">
+              <span class="page-no" aria-hidden="true">01</span>
+              <span><small>随笔 · 夜车</small><strong>耳机里还有一列火车</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/posts/heard-myself/">
+              <span class="page-no" aria-hidden="true">02</span>
+              <span><small>日志 · 2 分钟</small><strong>电影院这么响，我怎么还能听见自己？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/life/#first-chord">
+              <span class="page-no" aria-hidden="true">03</span>
+              <span><small>随笔 · 按弦</small><strong>后来，弹《普通朋友》的人换成了我</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/life/#music">
+              <span class="page-no" aria-hidden="true">04</span>
+              <span><small>琴边 · 弹唱</small><strong>两小时，三分二十三秒</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li></ol>
+        </section>
+        <section id="topic-photos" class="path-panel" aria-labelledby="topic-photos-title">
+          <div class="path-leaf">
+            <div class="path-picture"><img src="/assets/frame-cloud-14bb2d12dc.webp" loading="lazy" decoding="async" alt=""></div>
+            <div class="path-intro">
+              <h3 id="topic-photos-title">那天为什么拍它？</h3>
+              <p>拍糊了的飞机，捡回来的卡，还有课本的第一页。要是当时没多写一句，光看照片，真想不起来。</p>
+            </div>
+          </div>
+          <ol>
+            <li><a href="/life/#ten-seconds">
+              <span class="page-no" aria-hidden="true">01</span>
+              <span><small>随笔 · 交卷</small><strong>片头曲放了两个小时</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/life/#not-moon">
+              <span class="page-no" aria-hidden="true">02</span>
+              <span><small>随笔 · 抬头</small><strong>四月一日，拍到一轮飞机</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/life/#preface">
+              <span class="page-no" aria-hidden="true">03</span>
+              <span><small>随笔 · 前言</small><strong>第十六周，想起了第一页</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/life/#subway">
+              <span class="page-no" aria-hidden="true">04</span>
+              <span><small>随笔 · 出站</small><strong>三十秒，半个小时</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li></ol>
+        </section></div>
+      </div>
     </section>
     
     <section class="wrap routes" aria-labelledby="route-title">
@@ -272,6 +455,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/star-loop/">
+          <img src="/assets/lantern.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>星空走了一千像素，怎么还差八十？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/paper-planes/">
           <img src="/assets/glider.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>一次多猜几个 Token，会更快吗？</strong>
@@ -284,12 +473,6 @@
             <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
-        <a href="/posts/column-stride/">
-          <img src="/assets/lightbox.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>lda 填了合法的值，矩阵怎么还会乘错？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
       </div>
     </div>
   </dialog>
@@ -297,7 +480,9 @@
   
   <dialog id="searchbox" aria-label="站内搜索">
     <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
       <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
     <p id="search-count" role="status"></p>
     <div id="search-results"></div>
     <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>

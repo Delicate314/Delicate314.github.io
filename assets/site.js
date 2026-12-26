@@ -27,7 +27,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
       note.textContent="链接参数无效，已用示例值";
     }
   }
-  const host=root.querySelector(".estimate-controls") || root;
+  const host=root.querySelector(".estimate-controls,[data-trial-host]") || root;
   host.append(panel);
   const initial=label.textContent;
   let timer, fallback;
@@ -81,6 +81,9 @@ function addExperimentLink(root, fields, valid, restore, current) {
   const $ = (s, scope = document) => scope.querySelector(s);
   const $$ = (s, scope = document) => Array.from(scope.querySelectorAll(s));
   const root = document.documentElement;
+  addEventListener("pageshow",()=>requestAnimationFrame(()=>{
+    root.dataset.scrollReady="";
+  }),{once:true});
 
   function remember(name, value) {
     root.dataset[name] = value;
@@ -110,76 +113,155 @@ function addExperimentLink(root, fields, valid, restore, current) {
   window.matchMedia("(max-width: 760px)").addEventListener("change", () => toggleNav(false));
 
   const dialog = $("#searchbox"), input = $("input",dialog), list = $("#search-results");
-  const count = $("#search-count");
+  const count = $("#search-count"), clearQuery=$("#reset-search");
   const node = (tag, text) => {
     const el = document.createElement(tag);
     if (text !== undefined) el.textContent = text;
     return el;
   };
   let records = [], ready = false, loading = false;
-  const clean = text => String(text).normalize("NFKC").toLowerCase();
-  function highlight(el, text, words) {
-    const lower = text.toLowerCase();
-    let start = 0, match;
-    while (start < text.length) {
-      match = null;
-      for (const word of words) {
-        const i = lower.indexOf(word, start);
-        if (i >= 0 && (!match || i < match.i)) match = {i, length: word.length};
-      }
-      if (!match) break;
-      el.append(text.slice(start,match.i), node("mark",text.slice(match.i,match.i+match.length)));
-      start = match.i + match.length;
-    }
-    el.append(text.slice(start));
+  const groups = [
+    ["all","全部",["纸飞机","GDN","随笔","吉他","星空","开源"]],
+    ["tech","技术",["推理","GDN","TopK","梯度","CSS"]],
+    ["life","生活",["随笔","红心","吉他","十一月","星空"]],
+    ["works","作品",["弹唱","单车","像素","校园"]],
+    ["about","关于我",["CANN","开源","研究","实习","荣誉"]]
+  ];
+  const scopes=$("#search-scope");
+  let scope="all";
+  const picks=groups.map(([key,label])=>{
+    const btn=node("button");
+    btn.type="button";
+    btn.dataset.scope=key;
+    btn.setAttribute("aria-controls","search-results");
+    btn.append(node("span",label),node("small",""));
+    btn.addEventListener("click",()=>{
+      scope=key;
+      renderResults();
+    });
+    scopes.append(btn);
+    return btn;
+  });
+  function groupFor(r) {
+    if(r.path.startsWith("/about/")) return "about";
+    if(["弹唱视频","音乐作品","像素动画","校园记录"].includes(r.label)) return "works";
+    if(r.category==="tech" || r.path.startsWith("/tech/") ||
+       r.label==="交互演示" || ["/#topic-timing","/#topic-ops"].includes(r.path)) return "tech";
+    return "life";
   }
-  function snippet(record, words) {
-    const body = record.text || "", summary = record.summary || "";
-    const word = words.find(w => !record.heading.includes(w) && !clean(summary).includes(w) && clean(body).includes(w));
-    if (!word) return summary || body;
-    const i = Math.max(0, clean(body).indexOf(word)-18);
-    return (i ? "…" : "") + body.slice(i, i+106) + (body.length > i+106 ? "…" : "");
+  const clean = text => String(text).normalize("NFKC").toLowerCase();
+  // Matching uses normalized text. Display and mark the corresponding original graphemes.
+  const segmenter=typeof Intl.Segmenter==="function"?new Intl.Segmenter("zh",{granularity:"grapheme"}):null;
+  function searchable(text) {
+    const key=clean(text);
+    if(key.length===text.length) return {key,start:i=>i,end:i=>i};
+    const left=[],right=[];
+    let at=0;
+    const parts=segmenter ? segmenter.segment(text) : Array.from(text,ch=>({segment:ch}));
+    for(const {segment} of parts) {
+      const n=clean(segment).length;
+      for(let i=0;i<n;i++) { left.push(at); right.push(at+segment.length); }
+      at+=segment.length;
+    }
+    return {key,start:i=>left[i]??0,end:i=>right[i-1]??text.length};
+  }
+  function highlight(el,text,words) {
+    if(!words.length) {el.textContent=text;return;}
+    const {key,start,end}=searchable(text);
+    let offset=0,done=0;
+    while(offset<key.length) {
+      let hit=-1,len=0;
+      for(const w of words) {
+        const i=key.indexOf(w,offset);
+        if(i>=0 && (hit<0 || i<hit || i===hit&&w.length>len)) {hit=i;len=w.length;}
+      }
+      if(hit<0) break;
+      const a=start(hit),b=end(hit+len);
+      if(a>=done) {
+        el.append(text.slice(done,a),node("mark",text.slice(a,b)));
+        done=b;
+      }
+      offset=hit+len;
+    }
+    el.append(text.slice(done));
+  }
+  function snippet(record,words) {
+    const body=record.text||"", summary=record.summary||"";
+    const word=words.find(w=>!record.name.includes(w)&&!clean(record.label).includes(w)) || "";
+    const tag=(record.tags||[]).find(t=>word&&clean(t).includes(word));
+    let line=summary||body;
+    if(word && !clean(line).includes(word) && tag) line=tag+" · "+line;
+    else if(word && !clean(line).includes(word) && clean(body).includes(word)) line=body;
+    let hit=0;
+    if(word){
+      const view=searchable(line);
+      hit=view.start(Math.max(0,view.key.indexOf(word)));
+    }
+    let start=Math.max(0,hit-11),end=Math.min(line.length,start+150);
+    // Avoid splitting a surrogate pair at either end of the excerpt.
+    if(start>0 && /[\uDC00-\uDFFF]/.test(line[start]))start--;
+    if(end<line.length && /[\uDC00-\uDFFF]/.test(line[end]))end++;
+    return (start?"…":"")+line.slice(start,end)+(end<line.length?"…":"");
   }
   function renderResults() {
-    if (loading) return;
-    const words = [...new Set(clean(input.value).trim().split(/\s+/).filter(Boolean))];
-    const results = [];
-    for (const record of records) {
-      if (!words.every(w => record.key.includes(w))) continue;
-      let rank = 0;
-      for (const w of words) {
-        rank += record.name.startsWith(w) ? 10 : record.name.includes(w) ? 7 : record.heading.includes(w) ? 4 : 1;
-      }
-      results.push({record,rank});
+    clearQuery.hidden=!input.value;
+    if(loading) return;
+    const words=[...new Set(clean(input.value).trim().split(/\s+/).filter(Boolean))];
+    const matches=[];
+    const totals={all:0,tech:0,life:0,works:0,about:0};
+    for(const record of records) {
+      if(!words.every(w=>record.key.includes(w))) continue;
+      totals.all++;totals[record.group]++;
+      if(scope!=="all" && record.group!==scope) continue;
+      let rank=0;
+      for(const w of words) rank+=record.name.startsWith(w)?10:record.name.includes(w)?7:record.heading.includes(w)?4:1;
+      matches.push({record,rank});
     }
-    results.sort((a,b) => b.rank-a.rank);
-    const label = words.length ? "找到 " + results.length + " 条结果" : "站内索引";
-    count.textContent = !records.length ? "暂时无法读取索引" : label + (ready ? "" : " · 部分索引未加载");
+    matches.sort((a,b)=>b.rank-a.rank);
+    const [,label,choices]=groups.find(([key])=>key===scope);
+    scopes.hidden=!records.length;
+    for(const btn of picks) {
+      const name=btn.dataset.scope;
+      btn.setAttribute("aria-pressed",String(name===scope));
+      $("small",btn).textContent=String(totals[name]);
+      btn.setAttribute("aria-label",$("span",btn).textContent+"，"+totals[name]+" 条");
+    }
+    const status=words.length?"找到 "+matches.length+" 条结果":"站内索引 · "+matches.length+" 条";
+    count.textContent=!records.length?"暂时无法读取索引":(scope==="all"?"":label+" · ")+status+(ready?"":" · 部分索引未加载");
     list.replaceChildren();
-    list.scrollTop = 0;
-    if (!results.length) {
-      list.append(node("p", records.length ? "换一个关键词，或试试空格分词。" : "请检查网络后重新打开搜索。"));
+    list.scrollTop=0;
+    if(!matches.length) {
+      if(totals.all) {
+        const other=node("button","查看其他栏目中的 "+totals.all+" 条结果");
+        other.className="search-elsewhere";
+        other.type="button";
+        other.addEventListener("click",()=>{scope="all";input.focus();renderResults();});
+        list.append(other);
+      } else list.append(node("p",records.length?"换一个关键词，或试试空格分词。":"请检查网络后重新打开搜索。"));
     }
-    if (!words.length || !results.length) {
-      const suggestions = node("div");
-      suggestions.className = "suggestions";
-      for (const tag of ["GDN","推理","CANN","随笔","红心","吉他","像素","星空"]) {
-        const btn = node("button",tag);
-        btn.type = "button";
-        btn.onclick = () => { input.value = tag; input.focus(); renderResults(); };
+    if((!words.length||!matches.length)&&records.length) {
+      const suggestions=node("div");
+      suggestions.className="suggestions";
+      for(const tag of choices) {
+        if(!records.some(r=>(scope==="all"||r.group===scope)&&r.key.includes(clean(tag)))) continue;
+        const btn=node("button",tag);
+        btn.type="button";
+        btn.addEventListener("click",()=>{input.value=tag;input.focus();renderResults();});
         suggestions.append(btn);
       }
-      if (records.length) list.append(suggestions);
+      if(suggestions.childElementCount) list.append(suggestions);
     }
-    for (const {record} of results.slice(0,50)) {
-      const row = node("a"), title = node("strong"), line = node("small");
-      row.href = record.path;
+    const part=document.createDocumentFragment();
+    for(const {record} of matches) {
+      const row=node("a"),badge=node("span"),title=node("strong"),line=node("small");
+      row.href=record.path;
+      highlight(badge,record.label,words);
       highlight(title,record.title,words);
-      highlight(line,snippet(record,words).slice(0,165),words);
-      row.append(node("span",record.label),title,line);
-      list.append(row);
+      highlight(line,snippet(record,words),words);
+      row.append(badge,title,line);
+      part.append(row);
     }
-    if (results.length > 50) list.append(node("p","仅显示前 50 项，可输入更多关键词缩小范围。"));
+    list.append(part);
   }
   async function getIndex(file) {
     const url = "/" + file + ".json?v=" + encodeURIComponent(document.body.dataset.revision);
@@ -197,17 +279,21 @@ function addExperimentLink(root, fields, valid, restore, current) {
       const name = clean(r.title);
       const heading = clean([label,r.title,(r.tags || []).join(" ")].join(" "));
       const key = heading + " " + clean([r.text,r.summary].join(" "));
-      return {...r,name,label,heading,key};
+      return {...r,name,label,heading,key,group:groupFor(r)};
     });
   }
   async function openSearch() {
     toggleNav(false);
     if (!dialog.open) dialog.showModal();
+    scope="all";
+    clearQuery.hidden=true;
     input.value = "";
     input.focus();
     if (loading) return;
     if (!ready) {
       loading = true;
+      scopes.hidden=true;
+      list.replaceChildren();
       count.textContent = "正在读取索引…";
       const sources = await Promise.allSettled(["search","guide"].map(getIndex));
       records = sources.flatMap(result => result.value || []);
@@ -218,6 +304,11 @@ function addExperimentLink(root, fields, valid, restore, current) {
   }
   $("#find").onclick = openSearch;
   $("#close-search").onclick = () => dialog.close();
+  clearQuery.addEventListener("click",()=>{
+    input.value="";
+    input.focus();
+    renderResults();
+  });
   input.oninput = renderResults;
   list.addEventListener("click",e => {
     if (e.target.closest("a") && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) dialog.close();
@@ -228,6 +319,11 @@ function addExperimentLink(root, fields, valid, restore, current) {
   };
   dialog.addEventListener("keydown", e => {
     if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if(e.key==="Escape") {
+      e.preventDefault();
+      dialog.close();
+      return;
+    }
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     const rows = [input,...$$("a",list)];
     const i = rows.indexOf(document.activeElement);
@@ -428,16 +524,100 @@ function addExperimentLink(root, fields, valid, restore, current) {
   }
 
 
-  function select(group, button) {
-    for (const btn of $$("button",group)) btn.setAttribute("aria-pressed", String(btn === button));
+  // Allow a direct link to a reading path without recording what anyone has read.
+  function readingPaths(root) {
+    const cards=$(".cards",root), rows=$$(".card",cards);
+    const header=$(".section-head",root), heading=$("#post-title span",root);
+    const book=$("#topics",root), switcher=$(".topic-switch",root);
+    const filters=$$("button[data-filter]",root);
+    const tabs=$$(".path-picker a",root), panels=tabs.map(a=>document.getElementById(a.hash.slice(1)));
+    if(!book || !switcher || !tabs.length || panels.some(panel=>!panel)) return;
+    const title=heading.textContent;
+    let last=0;
+
+    function choose(i,filter="all") {
+      const reading=i>=0;
+      if(reading) last=i;
+      heading.textContent=reading?"主题阅读":title;
+      cards.hidden=reading;
+      book.hidden=!reading;
+      if(reading) switcher.setAttribute("aria-current","location");
+      else switcher.removeAttribute("aria-current");
+      for(const btn of filters) btn.setAttribute("aria-pressed",String(!reading && btn.dataset.filter===filter));
+      for(const row of rows) row.hidden=!reading && filter!=="all" && row.dataset.type!==filter;
+      panels.forEach((panel,j)=>{
+        panel.hidden=i!==j;
+        if(i===j) tabs[j].setAttribute("aria-current","location");
+        else tabs[j].removeAttribute("aria-current");
+      });
+    }
+    // Native fragment positioning can run after pageshow. Include wrapped headers and the picker.
+    function measure() {
+      if(book.hidden) return;
+      const top=header.getBoundingClientRect().top;
+      const offset=el=>Math.ceil(el.getBoundingClientRect().top-top)+13+"px";
+      book.style.scrollMarginTop=offset(book);
+      book.style.setProperty("--path-offset",offset($(".path-pages",book)));
+    }
+    function align() {
+      measure();
+      header.scrollIntoView({block:"start",behavior:"instant"});
+    }
+    function move(hash,replace=false) {
+      if(hash===location.hash) return;
+      try {
+        history[replace?"replaceState":"pushState"](history.state,"",hash);
+      } catch { location.hash=hash; }
+    }
+    function select(i,arrows=false) {
+      const top=header.getBoundingClientRect().top;
+      choose(i);
+      measure();
+      move(tabs[i].hash,arrows);
+      if(top<0 || top>innerHeight*.38) align();
+    }
+    function click(e, i) {
+      if(e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button!==0) return;
+      e.preventDefault();
+      select(i);
+    }
+    function fromLocation() {
+      const hash=location.hash;
+      const active=hash==="#topics"?0:tabs.findIndex(a=>a.hash===hash);
+      const picked=filters.find(btn=>btn.id && "#"+btn.id===hash);
+      choose(active,picked?.dataset.filter);
+      if(active>=0 || picked) align();
+    }
+    switcher.addEventListener("click",e=>click(e,last));
+    filters.forEach(btn=>btn.addEventListener("click",()=>{
+      const top=header.getBoundingClientRect().top;
+      choose(-1,btn.dataset.filter);
+      move(btn.id?"#"+btn.id:"#posts");
+      if(top<0) align();
+    }));
+    tabs.forEach((a,i)=>{
+      a.addEventListener("click",e=>click(e,i));
+      a.addEventListener("keydown",e=>{
+        if(e.defaultPrevented || e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return;
+        const n=tabs.length;
+        const dest={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];
+        if(!Number.isInteger(dest)) return;
+        e.preventDefault();
+        select(dest,true);
+        tabs[dest].focus({preventScroll:true});
+      });
+    });
+    book.classList.add("bound");
+    if ("ResizeObserver" in window) {
+      const sizing=new ResizeObserver(measure);
+      sizing.observe(header);sizing.observe($(".path-picker",book));
+    }
+    fromLocation();
+    addEventListener("hashchange", fromLocation);
+    addEventListener("pageshow",e=>{if(!e.persisted) fromLocation();});
   }
-  for (const btn of $$("[data-filter]")) {
-    btn.onclick = () => {
-      select(btn.parentNode,btn);
-      const kind = btn.dataset.filter;
-      for (const item of $$(".card")) item.hidden = kind !== "all" && item.dataset.type !== kind;
-    };
-  }
+  const homePosts=$("#posts.latest");
+  if(homePosts) readingPaths(homePosts);
 
   if ($("#print")) $("#print").onclick = () => window.print();
   root.dataset.ui = "ready";

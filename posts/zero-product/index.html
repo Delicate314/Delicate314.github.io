@@ -21,13 +21,13 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=eab4732460">
-  <link rel="stylesheet" href="/assets/folio.css?v=eab4732460">
-  <script src="/assets/site.js?v=eab4732460" defer></script>
-  <script src="/assets/reading.js?v=eab4732460" defer></script>
-  <script defer src="/assets/comments.js?v=eab4732460"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=8b5b4f82b2">
+  <link rel="stylesheet" href="/assets/folio.css?v=8b5b4f82b2">
+  <script src="/assets/site.js?v=8b5b4f82b2" defer></script>
+  <script src="/assets/reading.js?v=8b5b4f82b2" defer></script>
+  <script defer src="/assets/comments.js?v=8b5b4f82b2"></script>
 </head>
-<body class="inner" data-revision="eab4732460">
+<body class="inner" data-revision="8b5b4f82b2">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -214,6 +214,17 @@ print(s.grad.tolist())  # [0.0, 1.0]
         <div class="tags"><a href="/tech/?tag=%E6%98%87%E8%85%BE#entries"># 昇腾</a><a href="/tech/?tag=CANN#entries"># CANN</a><a href="/tech/?tag=%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD#entries"># 反向传播</a><a href="/tech/?tag=%E7%A8%80%E7%96%8F%E7%AE%97%E5%AD%90#entries"># 稀疏算子</a></div><a class="read-note" href="/about/#ops-sparse-802"><svg class="icon i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3v12m0 0v1m3 2c5 0 9-2 9-8"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/></svg> 回到我的开源记录 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
       
+        <div class="path-turn" role="navigation" aria-label="同主题阅读">
+          <div class="path-caption">
+            <a href="/#topic-ops"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>算子边界<span> · 主题目录</span></a>
+            <span>04 / 04</span>
+          </div>
+          <div class="path-neighbors">
+              <a class="turn-left" href="/posts/rank-window/">
+                <small><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一篇</small><strong>排在第六，怎么进了 Top 4？</strong>
+              </a></div>
+        </div>
+      
     <section class="comments" id="comments" data-post="zero-product" data-url="https://124.221.220.86/api/comments/zero-product">
       <div class="thread-head">
         <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
@@ -232,7 +243,7 @@ print(s.grad.tolist())  # [0.0, 1.0]
         </div>
       </form>
     </section>
-      <a class="also" href="/posts/gdn-sync/"><small>继续阅读</small><strong>GDN 算子里，谁在等谁？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+      
     </article></main>
   <footer class="wrap">
     <div class="copyright">© 2026 Delicate314</div>
@@ -259,6 +270,12 @@ print(s.grad.tolist())  # [0.0, 1.0]
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/star-loop/">
+          <img src="/assets/lantern.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>星空走了一千像素，怎么还差八十？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/paper-planes/">
           <img src="/assets/glider.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>一次多猜几个 Token，会更快吗？</strong>
@@ -269,12 +286,6 @@ print(s.grad.tolist())  # [0.0, 1.0]
           <img src="/assets/cinema.webp?v=9247d78654" width="76" height="44" loading="lazy" alt="">
           <span><strong>电影院这么响，我怎么还能听见自己？</strong>
             <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/column-stride/">
-          <img src="/assets/lightbox.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>lda 填了合法的值，矩阵怎么还会乘错？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>
@@ -290,7 +301,9 @@ print(s.grad.tolist())  # [0.0, 1.0]
   
   <dialog id="searchbox" aria-label="站内搜索">
     <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
       <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
     <p id="search-count" role="status"></p>
     <div id="search-results"></div>
     <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>

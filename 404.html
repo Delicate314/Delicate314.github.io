@@ -21,12 +21,12 @@
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   <meta name="robots" content="noindex,nofollow">
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=eab4732460">
-  <link rel="stylesheet" href="/assets/folio.css?v=eab4732460">
-  <script src="/assets/site.js?v=eab4732460" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=8b5b4f82b2">
+  <link rel="stylesheet" href="/assets/folio.css?v=8b5b4f82b2">
+  <script src="/assets/site.js?v=8b5b4f82b2" defer></script>
   
 </head>
-<body class="inner" data-revision="eab4732460">
+<body class="inner" data-revision="8b5b4f82b2">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -69,6 +69,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/star-loop/">
+          <img src="/assets/lantern.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>星空走了一千像素，怎么还差八十？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/paper-planes/">
           <img src="/assets/glider.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>一次多猜几个 Token，会更快吗？</strong>
@@ -81,12 +87,6 @@
             <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
-        <a href="/posts/column-stride/">
-          <img src="/assets/lightbox.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>lda 填了合法的值，矩阵怎么还会乘错？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
       </div>
     </div>
   </dialog>
@@ -94,7 +94,9 @@
   
   <dialog id="searchbox" aria-label="站内搜索">
     <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
       <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
     <p id="search-count" role="status"></p>
     <div id="search-results"></div>
     <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>

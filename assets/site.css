@@ -34,7 +34,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 1rem; -webkit-text-size-adjust: 100% }
 body {
   margin: 0;
-  min-width: 300px;
+  min-width: 280px;
   background: var(--bg);
   color: var(--fg);
   font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -622,7 +622,8 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
   .section-head h2 .icon { display: none }
 }
 @media print { .sky,.cover-tools,.hero-actions,#gallery-view { display: none } }
-html[data-motion=off] { scroll-behavior: auto }
+/* A deep link starts at its target. User-initiated jumps may animate once the page is visible. */
+html:not([data-scroll-ready]),html[data-motion=off] { scroll-behavior: auto }
 [data-motion=off] *,[data-motion=off] *::before,[data-motion=off] *::after { transition-duration: 0s !important; animation: none !important }
 @media (prefers-reduced-motion: reduce) {
   html:not([data-motion=on]) { scroll-behavior: auto }

@@ -743,7 +743,11 @@
     ctx.globalAlpha = 1;
     onTheBank(t);
   }
+  const stops=$$("[data-instant-sky]");
   let displayTime = -1;
+  function stopMarker(){
+    for(const button of stops)button.setAttribute("aria-pressed",String(!running && seconds===+button.dataset.instantSky));
+  }
   function updateClock() {
     const label = Number(seconds.toFixed(1));
     if (displayTime === label) return;
@@ -771,6 +775,7 @@
     cancelAnimationFrame(raf);
     toggle.setAttribute("aria-label", toggle.title = running ? "暂停星空" : "播放星空");
     toggle.dataset.playing = String(running);
+    stopMarker();
     if (inView && !document.hidden && !document.querySelector("dialog[open]")) {
       buildScene();
       if (running) {
@@ -779,13 +784,15 @@
       }
     }
   }
-  range.addEventListener("input", () => {
+  function holdAt(t) {
     running = false;
-    seconds = +range.value;
+    seconds = t;
     updateClock();
     sync();
     render();
-  });
+  }
+  range.addEventListener("input",()=>holdAt(+range.value));
+  for(const button of stops)button.onclick=()=>holdAt(+button.dataset.instantSky);
   toggle.onclick = () => {
     if (!running && seconds === 300) {
       seconds = 0;
@@ -805,6 +812,14 @@
     };
   }
   for (const el of $$(".star-window [hidden]")) el.hidden = false;
+  const note=$("#starry");
+  if(typeof addExperimentLink==="function") addExperimentLink(note,2,
+    ([decis,layered])=>decis>=0 && decis<=3000 && (layered===0 || layered===1),
+    ([decis,layered])=>{ speeds[layered?0:1].click(); holdAt(decis/10); },
+    ()=>[Math.round(seconds*10),Number(separated)]);
+  note.addEventListener("click",e=>{
+    if(e.target.closest(".trial-copy"))holdAt(Math.round(seconds*10)/10);
+  },true);
   updateClock();
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;

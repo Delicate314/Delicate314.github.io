@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>星空走了一千像素，怎么还差八十？ · Delicate314</title>
+  <meta name="description" content="翻到两年前写的星空背景，我把一轮动画停在最后一刻。背景图明明开着平铺，底下却能空出来。补好这块，还留着一道 80 像素的接缝。">
+  <meta property="og:title" content="星空走了一千像素，怎么还差八十？ · Delicate314">
+  <meta property="og:description" content="翻到两年前写的星空背景，我把一轮动画停在最后一刻。背景图明明开着平铺，底下却能空出来。补好这块，还留着一道 80 像素的接缝。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/star-loop/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/lantern.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"星空走了一千像素，怎么还差八十？ · Delicate314","description":"翻到两年前写的星空背景，我把一轮动画停在最后一刻。背景图明明开着平铺，底下却能空出来。补好这块，还留着一道 80 像素的接缝。","url":"https://delicate314.github.io/posts/star-loop/","image":"https://delicate314.github.io/assets/lantern.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"星空走了一千像素，怎么还差八十？","datePublished":"2026-12-26","keywords":["CSS","动效","前端","xjtu_writer","星空"],"mainEntityOfPage":"https://delicate314.github.io/posts/star-loop/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/star-loop/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/site.css?v=8b5b4f82b2">
+  <link rel="stylesheet" href="/assets/folio.css?v=8b5b4f82b2">
+  <script src="/assets/site.js?v=8b5b4f82b2" defer></script>
+  <script src="/assets/reading.js?v=8b5b4f82b2" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=8b5b4f82b2"><script defer src="/assets/labs.js?v=8b5b4f82b2"></script>  <script defer src="/assets/comments.js?v=8b5b4f82b2"></script>
+</head>
+<body class="inner" data-revision="8b5b4f82b2">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>星空走了一千像素，怎么还差八十？</h1>
+        <div class="meta"><time datetime="2026-12-26">2026.12.26</time><i></i>4 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/lantern.webp" alt="阁楼的星空灯洒下金色星光，英短蓝猫伸爪碰了碰桌上的一颗小星星。" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E4%B8%80%E5%BC%A0%E5%9B%BE%E4%B8%A4%E4%B8%AA%E9%AB%98%E5%BA%A6">一张图，两个高度</a><a class="level-2" href="#%E5%86%8D%E7%9C%8B%E4%B8%8B%E4%B8%80%E8%BD%AE%E7%9A%84%E7%AC%AC%E4%B8%80%E9%A2%97%E6%98%9F">再看下一轮的第一颗星</a><a class="level-2" href="#%E6%8A%8A%E5%85%AB%E7%A7%92%E8%BF%98%E7%BB%99%E5%AE%83">把八秒还给它</a><a class="level-2" href="#%E7%8E%B0%E5%9C%A8%E7%9A%84%E9%82%A3%E7%89%87%E5%A4%9C%E7%A9%BA">现在的那片夜空</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>2024 年夏天，我给一个写作工具做了星空背景。翻到当时的提交，标题里还老老实实地留着「待完善」三个字。</p>
+<p>印象里，那片夜空有三层。近处的星星走得快，远处走得慢。再看代码，先吸引我注意的却是最后一行里的 <code>-1000px</code>。</p>
+<p>为什么恰好是一千？</p>
+<h2 id="一张图两个高度">一张图，两个高度</h2>
+<p>当时，我在窗口上铺了三层透明的星图，三层都向上走 1,000 像素，分别花 100 秒、200 秒和 300 秒。先只看走得最快的一层，每秒走 10 像素。</p>
+<p>我把这层单独拎出来，放进一个 600 像素高的窗口。图层跟窗口一样高，背景图开启平铺。让它跑 30 秒，图层的上边沿到了窗口上方 300 像素处，下边沿也跟着上去了。窗口底下那 300 像素就没有星星了。</p>
+<p><code>repeat</code> 的工作范围到图层边沿为止。给一张纸印满星星，再把纸抽走一半，露出来的还是桌面。</p>
+<h2 id="再看下一轮的第一颗星">再看下一轮的第一颗星</h2>
+<p>这次把纸留在原处，只让上面的图案往上滚。到第 100 秒，窗口已经被星星铺满。可就在准备接回开头的时候，还有一件事没对齐。</p>
+<p>我去看了那次提交里的三张 PNG。它们的尺寸都是 <strong>1920 × 1080</strong>。假设网页上按原高平铺，往上滚 1,080 像素，图案才回到原处。滚了 1,000 像素就重来，还差 80。</p>
+<p>下面用新画的一小片星空试试。左边是这一轮的画面，右边是下一轮的起点。先在「只移背景」的终点找那颗金色星星，再选「对齐周期」。</p>
+
+    <figure class="article-lab star-lab" id="stars-demo" aria-labelledby="stars-title">
+      <figcaption>
+        <strong id="stars-title"><svg class="icon i-moonrise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 14a7 7 0 1 1-9-10 7 7 0 0 0 9 10Zm0-11v5m-2.5-2.5h5M3 21h18"/></svg> 星星接得上吗？</strong>
+        <button type="button" class="lab-reset" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg> 还原</button>
+      </figcaption>
+      <div class="lab-pills" role="group" aria-label="星空的移动方式" hidden><button type="button" data-drift="0" aria-pressed="false">移动整层</button><button type="button" data-drift="1" aria-pressed="true">只移背景</button><button type="button" data-drift="2" aria-pressed="false">对齐周期</button></div>
+      <div class="star-strip-labels" aria-hidden="true">
+        <span><strong id="star-print-mode">只移背景 · </strong><b id="sky-at">本轮终点</b><i id="sky-clock">100 s</i></span>
+        <span><b>下一轮起点</b><i>0 s</i></span>
+      </div>
+      <svg class="star-strip" viewBox="0 0 1840 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="new-sky" x2="0" y2="1">
+            <stop stop-color="#020a2b"/><stop offset=".38" stop-color="#092865"/>
+            <stop offset=".76" stop-color="#155ca0"/><stop offset=".91" stop-color="#5f70ac"/>
+            <stop offset="1" stop-color="#fca48d"/>
+          </linearGradient>
+          <radialGradient id="lamp-light">
+            <stop stop-color="#fff9ae" stop-opacity=".93"/><stop offset=".22" stop-color="#ffae5e" stop-opacity=".62"/>
+            <stop offset="1" stop-color="#ff984b" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="uncovered" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <rect width="28" height="28" fill="#122344" fill-opacity=".77"/>
+            <rect width="6" height="28" fill="#afcbf2" fill-opacity=".33"/>
+          </pattern>
+          <clipPath id="orbital-window"><rect width="900" height="600" rx="36"/></clipPath>
+          <clipPath id="star-field"><rect id="star-bounds" width="900" height="600"/></clipPath>
+          <g id="star-flare">
+            <path d="M0 -20 Q2 -2 18 0 Q2 2 0 20 Q-2 2 -18 0 Q-2 -2 0 -20" fill="#fff"/>
+            <circle r="6" fill="#e9f9ff"/>
+          </g>
+          <g id="stars-tile" color="#deeeff">
+            <path d="M194 454h.1M868 545h.1M833 809h.1M587 582h.1M120 863h.1M178 93h.1M4 928h.1M187 686h.1M341 52h.1M706 309h.1M837 639h.1M17 325h.1M123 277h.1M502 314h.1M511 138h.1M606 949h.1M676 629h.1M812 964h.1M436 527h.1M891 763h.1M122 1043h.1M890 728h.1M160 212h.1M64 5h.1M816 552h.1M759 779h.1M612 184h.1M197 439h.1M399 361h.1M609 949h.1M677 351h.1M771 353h.1M292 948h.1M468 707h.1M338 794h.1M473 321h.1M115 916h.1M267 1010h.1M541 303h.1M126 727h.1M113 229h.1M747 347h.1M318 374h.1M791 548h.1M216 814h.1M521 217h.1M330 806h.1M238 922h.1M531 172h.1M853 613h.1M357 163h.1M223 229h.1M728 1036h.1M588 868h.1M856 167h.1M606 825h.1M858 829h.1M127 469h.1M756 310h.1M332 1050h.1M894 585h.1M39 603h.1M62 60h.1M797 20h.1M140 49h.1M495 130h.1M155 108h.1M91 430h.1M226 477h.1M417 944h.1M590 188h.1M735 520h.1M544 1059h.1M783 474h.1M190 605h.1M369 1018h.1M101 1062h.1M543 218h.1M518 333h.1M882 151h.1M458 543h.1M159 266h.1M516 846h.1M698 811h.1M15 918h.1M662 85h.1M352 981h.1M664 969h.1M800 21h.1M344 349h.1M101 142h.1M327 953h.1M0 587h.1M334 955h.1M184 291h.1M871 164h.1M799 129h.1M818 266h.1M246 134h.1M258 632h.1M264 555h.1M691 645h.1M290 116h.1M110 229h.1M137 385h.1M480 533h.1M472 907h.1M314 339h.1M386 641h.1M750 1075h.1M9 440h.1M291 1017h.1M737 161h.1M886 506h.1M599 820h.1M873 679h.1M541 590h.1M180 610h.1M371 36h.1M229 289h.1M798 82h.1M798 863h.1M724 934h.1M601 6h.1M87 236h.1M208 598h.1M271 876h.1M748 628h.1M434 420h.1M422 329h.1M139 624h.1M450 547h.1M680 809h.1M854 840h.1M10 436h.1M605 442h.1M319 691h.1M261 548h.1M662 271h.1M692 754h.1M197 889h.1M538 359h.1M295 863h.1M878 421h.1M510 816h.1M266 183h.1M897 246h.1M14 501h.1M446 946h.1M695 188h.1M223 939h.1M137 24h.1M6 750h.1M791 937h.1M83 53h.1M490 1010h.1M152 830h.1M491 84h.1M718 166h.1M170 804h.1M372 436h.1M710 114h.1M773 381h.1M419 468h.1M39 486h.1M209 709h.1M857 607h.1M328 252h.1M390 706h.1M581 261h.1M523 787h.1" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M723 1051h.1M75 343h.1M111 604h.1M165 236h.1M561 1065h.1M205 310h.1M841 513h.1M755 1053h.1M345 1046h.1M238 236h.1M8 101h.1M847 443h.1M740 470h.1M205 504h.1M648 571h.1M379 434h.1M810 162h.1M720 268h.1M739 429h.1M299 259h.1M696 491h.1M96 809h.1M310 136h.1M372 271h.1M322 406h.1M700 545h.1M594 614h.1M64 798h.1M144 88h.1M339 241h.1M551 509h.1M300 1071h.1M775 621h.1M513 110h.1M294 19h.1M869 714h.1M341 169h.1M206 753h.1M269 133h.1M312 211h.1M832 466h.1M18 484h.1M99 372h.1M779 778h.1M574 383h.1M750 517h.1M283 480h.1M370 398h.1M637 868h.1M67 892h.1M719 211h.1M56 952h.1M390 337h.1M165 453h.1M166 38h.1M312 396h.1M610 642h.1M97 868h.1M164 950h.1M760 734h.1M237 290h.1M201 187h.1M839 368h.1M25 668h.1M820 408h.1M293 865h.1M297 245h.1M277 1062h.1M537 478h.1M671 173h.1M215 260h.1M676 603h.1M194 578h.1M423 506h.1M865 69h.1M75 586h.1M54 864h.1M297 650h.1" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/><path d="M188 32h.1M240 761h.1M420 528h.1M268 192h.1M616 904h.1M835 156h.1M585 1040h.1M367 876h.1M625 423h.1M230 577h.1M47 289h.1M331 1074h.1M437 1017h.1M22 152h.1M883 196h.1M590 13h.1M811 588h.1M539 380h.1M175 1062h.1M527 889h.1M208 224h.1M552 906h.1M692 185h.1M640 264h.1M847 650h.1M46 810h.1M469 961h.1M675 529h.1M832 638h.1M497 4h.1M649 723h.1" stroke="currentColor" stroke-width="7.2" stroke-linecap="round"/><path d="M658 729h.1M498 746h.1M76 816h.1M472 49h.1M567 212h.1M360 108h.1M876 882h.1M381 78h.1M161 134h.1" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+            <g stroke="#91eaff" stroke-width="2.6" stroke-opacity=".35" fill="none">
+              <path d="M155 88 252 164 186 258 90 337 M252 164 333 85"/>
+              <path d="M691 144 812 209 777 262 760 375 M777 262 630 294"/>
+            </g>
+            <use href="#star-flare" transform="translate(90 337) scale(0.42)"/><use href="#star-flare" transform="translate(155 88) scale(0.63)"/><use href="#star-flare" transform="translate(760 375) scale(0.87)"/><use href="#star-flare" transform="translate(691 144) scale(0.6)"/><use href="#star-flare" transform="translate(297 404) scale(0.72)"/><use href="#star-flare" transform="translate(133 897) scale(0.74)"/><use href="#star-flare" transform="translate(495 878) scale(0.54)"/><use href="#star-flare" transform="translate(616 1038) scale(0.7)"/><use href="#star-flare" transform="translate(392 585) scale(0.45)"/>
+            <g transform="translate(434 188)">
+              <circle r="103" fill="url(#lamp-light)"/>
+              <path d="M0 -50 Q6 -6 48 0 Q6 6 0 50 Q-6 6 -48 0 Q-6 -6 0 -50" fill="#ffdc6a" stroke="#ffc767" stroke-width="7"/>
+              <path d="M-21 -21 0 -10 21 -21 10 0 21 21 0 10 -21 21 -10 0Z" fill="#fff4ad"/>
+              <circle r="9" fill="#fff"/>
+            </g>
+          </g>
+          <g id="blue-ridge">
+            <path d="M0 498 102 512 163 539 268 516 400 556 500 550 629 563 734 526 778 522 889 481 900 492V600H0Z" fill="#182950"/>
+            <path d="M0 544 107 530 168 557 242 548 332 574 451 573 494 583 627 554 676 570 815 529 900 537V600H0Z" fill="#091632"/>
+            <g fill="#081330" transform="translate(198 529)">
+              <path d="M-47 21V0a47 47 0 0 1 94 0V21ZM-50 19H50V34H-50Z"/>
+              <path d="M12 -45 22 -40 12 -21 2 -24Z" fill="#637fb4"/>
+              <path d="M11 -32 43 -87" stroke="#111f46" stroke-linecap="round" stroke-width="13"/>
+              <path d="M37 -92 50 -84" stroke="#182b50" stroke-width="9" stroke-linecap="round"/>
+              <path d="M-26 13h6m13 0h6m13 0h6" stroke="#ffdc80" stroke-width="7"/>
+            </g>
+            <path d="M88 551h8m214 24h6m172 10h9m131-24h12m93-5h9m16-4h11m46-8h7m23-4h9" stroke="#ffc484" stroke-width="6"/>
+          </g>
+          <g id="star-base">
+            <rect width="900" height="600" fill="url(#new-sky)"/>
+            <path d="M0 188h900" stroke="#ffebac" stroke-opacity=".46" stroke-width="3" stroke-dasharray="10 12"/>
+          </g>
+        </defs>
+        <g clip-path="url(#orbital-window)">
+          <use href="#star-base"/>
+          <g clip-path="url(#star-field)">
+            <g id="star-translation" transform="translate(0 -1000)">
+              <use href="#stars-tile"/><use href="#stars-tile" y="1080"/>
+            </g>
+          </g>
+          <use href="#blue-ridge"/>
+          <rect id="missing-night" y="600" width="900" height="0" fill="url(#uncovered)"/>
+          <path id="star-offset" d="M490 188h42m-10 0v80m10 0h-42" stroke="#ffdf82" stroke-width="5" fill="none"/>
+        </g>
+        <g transform="translate(940 0)" clip-path="url(#orbital-window)">
+          <use href="#star-base"/><use href="#stars-tile"/><use href="#blue-ridge"/>
+        </g>
+      </svg>
+      <div class="star-strip-control" hidden>
+        <label for="star-phase">时间</label>
+        <input type="range" id="star-phase" min="0" max="1000" step="1" value="1000">
+        <output for="star-phase" id="star-count">100 / 100 s</output>
+      </div>
+      <div class="sky-tools" hidden>
+        <button type="button" id="star-play"><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 5.8v12.4m8-12.4v12.4" stroke-width="3.2"/></svg><span>快放一轮</span></button>
+        <button type="button" data-instant="30">第 30 秒</button>
+        <button type="button" data-instant="end">看接缝</button>
+      </div>
+      <div class="lab-voice" role="status" aria-atomic="true">
+        <b id="stars-choice">金色星星还在虚线下方 80 px。</b>
+        <p id="stars-info">背景走了 1,000 px，窗口一直铺满。接回开头时，这颗星会突然向上跳 80 px。</p>
+      </div>
+      <small class="star-scale">按 600 px 高的窗口等比缩放。虚线标出金色星星的起始高度。</small>
+    </figure>
+
+<p>把模式切回「移动整层」，拖到第 30 秒。下方那片斜线就是图层没能盖住的地方。再拖到第 60 秒，这一层就完全移出去了。</p>
+<h2 id="把八秒还给它">把八秒还给它</h2>
+<p>我想保留原来每秒 10 像素的速度。补完剩下的 80 像素，得再给它 8 秒。下面这段 CSS 固定了平铺高度，一轮刚好走过一张图。</p>
+<pre><code class="language-css">.stars {
+  --tile: 1080px;
+  position: absolute;
+  inset: 0;
+  background: url("stars.png") repeat;
+  background-size: auto var(--tile);
+  animation: drift 108s linear infinite;
+}
+
+@keyframes drift {
+  from { background-position: 0 0; }
+  to   { background-position: 0 calc(-1 * var(--tile)); }
+}
+</code></pre>
+<p>三层的速度都保留下来，时间就从 100、200、300 秒变成了 108、216、324 秒。如果设计上想保留原来的三个时长，也可以把背景高度和位移一起改为 1,000 像素。图案会跟着缩小一点。</p>
+<p>这里用的是背景画到屏幕上的高度。把一张 1,080 像素高的图缩到 540 个 CSS 像素，一轮就走 540。至于图案本身的上下两条边能不能拼好，还得把两张图接起来看。</p>
+<h2 id="现在的那片夜空">现在的那片夜空</h2>
+<p>生活日志里的星空后来用 Canvas 重新画过。每颗星有自己的起点。我先算它走了多远，再把纵坐标绕回 1,000 像素的范围。这样，一千这个数字终于有了着落。</p>
+<p>有时间可以拖一拖那里的时间轴。到第 100 秒，最近一层的星星已经回到了原来的高度，中间一层走到一半，最远那层才刚走完三分之一。</p>
+<p><a href="https://github.com/Delicate314/xjtu_writer/pull/3" rel="noopener noreferrer">当年的改动</a> · <a href="https://github.com/Delicate314/xjtu_writer/blob/6a311a2ad35578c889e10184e8e26f76a0d26415/font_end/src/components/StarryBackground.vue#L16-L52" rel="noopener noreferrer">三层星空组件</a> · <a href="https://github.com/Delicate314/xjtu_writer/blob/6a311a2ad35578c889e10184e8e26f76a0d26415/font_end/public/stars.png" rel="noopener noreferrer">第一张星图</a> · <a href="https://github.com/Delicate314/xjtu_writer/blob/6a311a2ad35578c889e10184e8e26f76a0d26415/font_end/public/stars2.png" rel="noopener noreferrer">第二张</a> · <a href="https://github.com/Delicate314/xjtu_writer/blob/6a311a2ad35578c889e10184e8e26f76a0d26415/font_end/public/stars3.png" rel="noopener noreferrer">第三张</a> · <a href="https://www.w3.org/TR/css-backgrounds-3/#the-background-repeat" rel="noopener noreferrer">CSS 背景平铺规则</a></p></div>
+      </div>
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=CSS#entries"># CSS</a><a href="/tech/?tag=%E5%8A%A8%E6%95%88#entries"># 动效</a><a href="/tech/?tag=%E5%89%8D%E7%AB%AF#entries"># 前端</a><a href="/tech/?tag=xjtu_writer#entries"># xjtu_writer</a><a href="/tech/?tag=%E6%98%9F%E7%A9%BA#entries"># 星空</a></div><a class="read-note" href="/life/?starry=1000.1#starry"><svg class="icon i-moonrise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 14a7 7 0 1 1-9-10 7 7 0 0 0 9 10Zm0-11v5m-2.5-2.5h5M3 21h18"/></svg> 去湖边看第 100 秒的星空 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      
+        <div class="path-turn" role="navigation" aria-label="同主题阅读">
+          <div class="path-caption">
+            <a href="/#topic-sky"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>星空与像素<span> · 主题目录</span></a>
+            <span>02 / 04</span>
+          </div>
+          <div class="path-neighbors">
+              <a class="turn-left" href="/posts/first-page/">
+                <small><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一篇</small><strong>把第一篇日志留给这片夜空</strong>
+              </a>
+              <a class="turn-right" href="/life/#starry">
+                <small><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>接着读</small><strong>一千像素的夜空</strong>
+              </a></div>
+        </div>
+      
+    <section class="comments" id="comments" data-post="star-loop" data-url="https://124.221.220.86/api/comments/star-loop">
+      <div class="thread-head">
+        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="分享你的想法…"></textarea></label>
+        <p>昵称和留言经作者审核后公开。请勿填写联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+    </section>
+      
+    </article></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/star-loop/">
+          <img src="/assets/lantern.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>星空走了一千像素，怎么还差八十？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/paper-planes/">
+          <img src="/assets/glider.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>一次多猜几个 Token，会更快吗？</strong>
+            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/heard-myself/">
+          <img src="/assets/cinema.webp?v=9247d78654" width="76" height="44" loading="lazy" alt="">
+          <span><strong>电影院这么响，我怎么还能听见自己？</strong>
+            <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>
