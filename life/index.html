@@ -5,22 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#061124">
   <title>生活日志 · Delicate314</title>
-  <meta name="description" content="Delicate314 的生活日志">
+  <meta name="description" content="张辰菁的生活日志，写木吉他、窗边的秋天、像素动画和一片可以拨动的星空。">
   <meta property="og:title" content="生活日志 · Delicate314">
-  <meta property="og:description" content="Delicate314 的生活日志">
+  <meta property="og:description" content="张辰菁的生活日志，写木吉他、窗边的秋天、像素动画和一片可以拨动的星空。">
   <meta property="og:url" content="https://delicate314.github.io/life/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://delicate314.github.io/assets/night.webp">
+  <meta property="og:image" content="https://delicate314.github.io/assets/rain-guitar.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"生活日志 · Delicate314","description":"张辰菁的生活日志，写木吉他、窗边的秋天、像素动画和一片可以拨动的星空。","url":"https://delicate314.github.io/life/","image":"https://delicate314.github.io/assets/rain-guitar.webp","@type":"CollectionPage","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Chenjing Zhang","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]}}</script>
   <link rel="canonical" href="https://delicate314.github.io/life/">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
-  
+  <link rel="preload" as="image" href="/assets/rain-guitar.webp" fetchpriority="high">
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=80cd307eda">
-  <script src="/assets/site.js?v=80cd307eda" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=9e1f7ed195">
+  <link rel="stylesheet" href="/assets/folio.css?v=9e1f7ed195">
+  <script src="/assets/site.js?v=9e1f7ed195" defer></script>
+  <script src="/assets/scenes.js?v=9e1f7ed195" defer></script><script src="/assets/notes.js?v=9e1f7ed195" defer></script>
 </head>
-<body class="inner">
+<body class="inner illustrated" data-revision="9e1f7ed195">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -28,7 +34,7 @@
         <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
         <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/">技术博客</a><a href="/life/" aria-current="page">生活日志</a><a href="/about/">关于我</a></nav>
         <div class="actions">
-          <button class="icon-btn" id="find" title="搜索文章 (/)" aria-label="搜索文章" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
           <span class="separator"></span>
           <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
           <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -36,15 +42,33 @@
       </div>
     </header>
   <main id="main">
-    <section class="wrap archive">
-      <div class="page-lead">
-        <div class="eyebrow"><svg class="icon i-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zm14 1h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></svg> JOURNAL</div>
-        <h1>生活日志</h1><p>代码之外，给日常的小事留一点篇幅。</p>
+    
+    <div class="chapter chapter-life">
+      <div class="chapter-art">
+        <img class="wallpaper" data-key="rain-guitar" src="/assets/rain-guitar.webp" width="1672" height="941" alt="初音未来闭着眼弹电吉他，窗外的夜雨映出城市的灯光。" fetchpriority="high">
+        <canvas id="sky" data-scene="rain-guitar" aria-hidden="true"></canvas>
       </div>
+      <div class="wrap chapter-copy">
+        <div class="page-lead">
+          <div class="eyebrow"><svg class="icon i-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zm14 1h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></svg> JOURNAL</div>
+          <h1>生活日志</h1><p>窗边的木吉他，<span>镜头里的校园，像素里的两颗星。</span></p></div>
+      </div>
+      <div class="wrap chapter-tools">
+        
+        <span>雨夜和弦</span>
+        <button id="motion" class="icon-btn" aria-label="暂停动效" title="暂停动效" hidden><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 5.8v12.4m8-12.4v12.4" stroke-width="3.2"/></svg><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <section class="wrap archive" aria-label="生活日志文章列表">
+      <div class="archive-head" id="entries">
+        <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>日志<small>01</small></h2>
+        <div class="note-index" role="navigation" aria-label="生活日志专题"><a href="#november"><svg class="icon i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 3C13 6 6 3 4 12a7 7 0 0 0 8 8c9-1 9-11 8-17ZM3 21 15 9m-5 5v-4m0 4h5"/></svg>十一月的两帧</a><a href="#films"><svg class="icon i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg>影像作品</a><a href="#starry"><svg class="icon i-moonrise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 14a7 7 0 1 1-9-10 7 7 0 0 0 9 10Zm0-11v5m-2.5-2.5h5M3 21h18"/></svg>星空</a></div>
+      </div>
+      <div class="chosen-tag" hidden><span role="status"></span><a href="/life/#entries">查看全部 <svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a></div>
       <div class="cards">
-    <article class="card" data-type="life">
+    <article class="card" data-type="life" data-tags="[&quot;随笔&quot;, &quot;博客&quot;]">
       <a href="/posts/first-page/">
-        <div class="cover"><img src="/assets/desk.webp" width="1200" height="600" alt="" decoding="async">
+        <div class="cover"><img src="/assets/desk.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
         <span class="badge"><svg class="icon i-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zm14 1h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></svg>生活日志</span></div>
         <div class="card-copy">
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-21">2026.12.21</time><i></i>1 分钟阅读</div>
@@ -54,9 +78,108 @@
         </div>
       </a>
     </article></div>
+      
+    </section>
+    
+    <section class="wrap notebook autumn" id="november" aria-labelledby="autumn-title">
+      <div class="note-label"><svg class="icon i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 3C13 6 6 3 4 12a7 7 0 0 0 8 8c9-1 9-11 8-17ZM3 21 15 9m-5 5v-4m0 4h5"/></svg> NOVEMBER · 随笔</div>
+      <div class="note-heading">
+        <h2 id="autumn-title">十一月的两帧</h2>
+      </div>
+      <div class="prose"><p>月初，镜头朝上。树梢一半青，一半黄，枝叶的缝隙里是很蓝很蓝的天。</p><p>月底，镜头低下来。一截毛衣袖口，按弦的手，半把木吉他。</p></div>
+      <figure>
+        <div class="window-art">
+          <img src="/assets/november-window.webp" loading="lazy" decoding="async" width="1774" height="887"
+               alt="金黄的树影落在木吉他上，窗边的蓝猫仰头望向一片叶子，旁边的小狗睡着了。">
+          <div id="gust" aria-hidden="true"></div>
+          <template id="ginkgo">
+            <svg viewBox="0 0 42 43" fill="currentColor">
+              <path d="M5 4Q15 8 19 22l2-1Q15 6 6 3Z" fill="#ffd360"/>
+              <path d="M17 14Q13 25 5 31L8 35l4-1 1 3 5-1 3 2 2-4 4 1-3-10 6 9 2-3 4-1-1-2 4-4-3-2 1-3Q27 20 17 14Z"/>
+              <path d="M17 14Q14 26 5 31l3 4 4-1 1 3Q18 26 17 14ZM17 14l13 20 2-3 4-1Z" fill="#fff296" opacity=".65"/>
+              <path d="M18 16l3 22m-3-22 17 12M17 17l-4 17m5-18 5 18" stroke="#e88018" stroke-width=".8" fill="none" opacity=".65"/>
+            </svg>
+          </template>
+          <button type="button" class="breeze" id="breeze" hidden><svg class="icon i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8h8a2.5 2.5 0 1 0-2.4-3.3M2 12h16a3.1 3.1 0 1 0-3-4M5 16h9a2.5 2.5 0 1 1-2.4 3.3"/></svg>吹一阵风</button>
+        </div>
+        <figcaption><span>两帧叠起来，树影落在琴上。窗台上多了两位听众，一个忙着看叶子，一个已经睡着了。</span><small>AI 辅助插画</small></figcaption>
+      </figure>
+    </section>
+    <section class="wrap notebook cinema" id="films" aria-labelledby="film-title">
+      <div class="note-label"><svg class="icon i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg> SHORT FILMS</div>
+      <div class="note-heading">
+        <h2 id="film-title">后来，我把像素放大了</h2>
+        <a class="film-author" href="https://space.bilibili.com/38346089/upload/video" target="_blank" rel="noopener noreferrer">B 站 · 沧海_无珠 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <div class="prose"><p>2024 年 6 月，出门漫无目的地走了一圈。平时隔着一扇窗，看惯了蓝和黑，偶尔还有一点很深的紫。走到外面才发现，到处都绿了。</p><p>那天写了好几行颜色，最后一句却在嫌照片的像素差。</p><p>两年后做动画，我倒想让人看清每一格像素。尤其是那两颗星，一颗在贺卡上，一颗在发梢。</p></div>
+      <div class="pixels" hidden>
+        <label for="pixel-step"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg> 放大像素</label>
+        <input type="range" id="pixel-step" min="0" max="10" step="1" value="0" aria-controls="film-strip">
+        <output for="pixel-step" aria-live="off">896 × 504</output>
+        <button type="button" id="pixel-clear" aria-label="还原封面分辨率" title="还原封面"><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button>
+      </div>
+      <div id="film-strip">
+        <a class="film" id="film-letter" href="https://www.bilibili.com/video/BV1qWS4zLEhc/" target="_blank" rel="noopener noreferrer"
+           aria-label="平安夜的贺卡，像素动画，4 分 41 秒，在 B 站打开">
+          <div class="film-still">
+            <img src="/assets/film-letter.webp" width="896" height="504" loading="lazy" decoding="async" alt="">
+            <canvas hidden aria-hidden="true"></canvas>
+            <span class="runtime"><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>04:41</span>
+          </div>
+          <div class="film-info"><span>像素动画</span><time datetime="2026-12-24">2026.12.24</time></div>
+          <h3>平安夜的贺卡 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></h3>
+          <p>陈奕迅《Lonely Christmas》</p>
+        </a>
+        <a class="film" id="film-prints" href="https://www.bilibili.com/video/BV1giC9z8E1Z/" target="_blank" rel="noopener noreferrer"
+           aria-label="如约而至，像素动画，4 分 16 秒，在 B 站打开">
+          <div class="film-still">
+            <img src="/assets/film-prints.webp" width="896" height="504" loading="lazy" decoding="async" alt="">
+            <canvas hidden aria-hidden="true"></canvas>
+            <span class="runtime"><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>04:16</span>
+          </div>
+          <div class="film-info"><span>像素动画</span><time datetime="2026-12-14">2026.12.14</time></div>
+          <h3>如约而至 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></h3>
+          <p>把两张旧照片之间的一生，画进许嵩的歌里。</p>
+        </a>
+        <a class="film" id="film-campus" href="https://www.bilibili.com/video/BV1ce4y127Ru/" target="_blank" rel="noopener noreferrer"
+           aria-label="疫情下，我走过的西交，校园记录，3 分 19 秒，在 B 站打开">
+          <div class="film-still">
+            <img src="/assets/film-campus.webp" width="896" height="504" loading="lazy" decoding="async" alt="">
+            <canvas hidden aria-hidden="true"></canvas>
+            <span class="runtime"><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>03:19</span>
+          </div>
+          <div class="film-info"><span>校园记录</span><time datetime="2022-10-25">2022.10.25</time></div>
+          <h3>疫情下，我走过的西交 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></h3>
+          <p>2022 年秋天，镜头里的西安交通大学。</p>
+        </a></div>
+      <p class="film-fine">封面为 AI 辅助插画，点击作品可在 B 站观看。</p>
+    </section>
+    <section class="wrap notebook star-note" id="starry" aria-labelledby="star-title">
+      <div class="note-label"><svg class="icon i-moonrise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 14a7 7 0 1 1-9-10 7 7 0 0 0 9 10Zm0-11v5m-2.5-2.5h5M3 21h18"/></svg> JUL 2024 · XJTU WRITER</div>
+      <h2 id="star-title">一千像素的夜空</h2>
+      <p class="note-deck">2024 年夏天，我给一个写作工具做了星空背景。三层星星走过同样的 1,000 像素，分别要花 100 秒、200 秒和 300 秒。把它们叠在一起，屏幕就有了远近。</p>
+      <figure class="star-window">
+        <div class="sky-study">
+          <canvas id="star-study" aria-hidden="true"></canvas>
+          <div class="star-legend" role="group" aria-label="星星移动方式" hidden>
+            <button data-speed="depth" aria-pressed="true">分层</button>
+            <button data-speed="flat" aria-pressed="false">同速</button>
+          </div>
+          <span id="star-speed" aria-live="polite" hidden>近 100 s  ·  中 200 s  ·  远 300 s</span>
+          <button class="icon-btn" id="sky-play" hidden aria-label="播放星空"><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 5.8v12.4m8-12.4v12.4" stroke-width="3.2"/></svg></button>
+          <div class="orbit-scale" hidden>
+            <label for="sky-time">时间</label>
+            <input aria-label="预览时间（秒）" type="range" id="sky-time" min="0" max="300" step="0.1" value="0">
+            <output for="sky-time" aria-live="off">0 s</output>
+          </div>
+        </div>
+        <figcaption>沿用当年的三组速度，重新画了一片星空。<span hidden>拖动时间轴，再切换到同速，看看远近感怎么变。</span></figcaption>
+      </figure>
+      <div class="source-links"><a href="https://github.com/Delicate314/xjtu_writer/pull/3" target="_blank" rel="noopener noreferrer">2024 年的提交 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="/posts/first-page/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> 翻到第一篇日志 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
     </section></main>
   <footer class="wrap">
-    <div>© 2026 Delicate314</div>
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
     <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
     <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </footer>
@@ -101,9 +224,11 @@
     </div>
   </dialog>
   <dialog id="searchbox" aria-label="站内搜索">
-    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、标签或正文…" aria-label="搜索内容" maxlength="80" autofocus autocomplete="off">
-      <button aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
-    <div id="search-results" aria-live="polite"></div>
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
   </dialog>
 </body>
 </html>

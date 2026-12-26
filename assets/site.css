@@ -892,3 +892,134 @@ html[data-motion=off] { scroll-behavior: auto }
   }
 }
 
+
+/* The illustration and its animation have exactly the same crop. */
+@media screen {
+  .illustrated .bar {
+    position:absolute; inset:0 0 auto; color:white; border:0;
+    --accent:#9deff8; --border:#ffffff2b; text-shadow:0 1px 5px #04132d;
+  }
+  .illustrated .bar .row,.chapter .wrap { width:min(1350px,85%) }
+  .illustrated:not(.profile)::before { content:none }
+  .illustrated:not(.profile) {
+    background:radial-gradient(ellipse 90% 490px at 48% 100%,#308bff14,transparent),var(--bg);
+  }
+  .chapter {
+    --ink:#071734; --accent:#9eeeff; --dim:#c8e1ff; --copy:#e9f2ff;
+    position:relative; display:grid; align-items:center; isolation:isolate; overflow:hidden;
+    color:white; background:var(--ink); min-height:clamp(452px,43vw,740px);
+    padding:calc(var(--bar) + 24px) 0 69px;
+  }
+  .chapter-tech .page-lead p span { display:inline-block }
+  .chapter-life { --ink:#07152d; --accent:#94f4ed }
+  .chapter-about { --ink:#0c1c46; --accent:#a5eaff }
+  .chapter-art {
+    position:absolute; inset:0 0 0 auto; width:min(90%,1530px); z-index:-3;
+    user-select:none; mask-image:linear-gradient(90deg,transparent,#000 22%);
+  }
+  .chapter-art .wallpaper[data-key],.chapter-art .chapter-live {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:74% 9%;
+    pointer-events:none;
+  }
+  .chapter-art .chapter-live { display:block }
+  .chapter-art #sky { pointer-events:none }
+  .chapter::before,.chapter::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:-1 }
+  .chapter::before {
+    background:linear-gradient(#0209219c,transparent 22%),
+      linear-gradient(90deg,var(--ink) 1%,#06122b90 26%,#06163345 43%,transparent 62%),
+      linear-gradient(0deg,#0313339c,transparent 22%);
+  }
+  .chapter::after { background:linear-gradient(0deg,var(--bg),transparent 9%) }
+  [data-theme=light] .chapter::after { background:linear-gradient(0deg,#040d2b3d,transparent 9%) }
+  .chapter .page-lead {
+    position:relative; margin:0; padding:0; width:min(50%,550px); text-shadow:0 2px 14px #041228a6;
+  }
+  .chapter .eyebrow { font-size:clamp(14px,1.05vw,17px); letter-spacing:.15em; gap:11px }
+  .chapter .eyebrow::after {
+    content:""; width:54px; height:1px; background:linear-gradient(90deg,currentColor,transparent); opacity:.7;
+  }
+  .chapter .page-lead h1 { font-size:clamp(48px,4.55vw,74px); margin:13px 0; line-height:1.22; letter-spacing:.012em }
+  .chapter .page-lead p { font-size:clamp(16px,1.25vw,19px); line-height:1.85; text-wrap:balance }
+  .chapter-about .page-lead { width:min(48%,522px) }
+  .chapter-about .page-lead h1 { font-size:clamp(40px,3.75vw,60px); letter-spacing:0 }
+  .chapter-about .page-lead p { font-size:clamp(15px,1.18vw,17px); max-width:100% }
+  .chapter-about .skills { max-width:100%; margin-top:20px; gap:7px }
+  .chapter .chapter-tools {
+    position:absolute; inset:auto 0 6.5%; display:flex; align-items:center; justify-content:flex-end;
+    gap:11px; pointer-events:none;
+  }
+  .chapter-tools span {
+    color:#f4f8ff; font-size:13px; font-weight:540; letter-spacing:.11em;
+    text-shadow:0 1px 5px #021432,0 0 9px #04152e;
+  }
+  .chapter-tools #motion,.chapter-tools #print {
+    pointer-events:auto; position:static; width:38px; height:38px; background:#04163294; border:1px solid #d2eeff55;
+    color:#fff; backdrop-filter:blur(9px); transition:background .2s,border-color .2s;
+  }
+  .chapter-tools #print { width:auto; margin-right:auto; padding:0 14px }
+  .chapter-tools :is(#print,#motion):hover { background:#0c315ecc; border-color:#b3e4ffb8 }
+  .illustrated .archive { margin-top:clamp(32px,3.3vw,56px) }
+  .illustrated footer { text-shadow:none }
+  .chapter-life .chapter-tools { bottom:4.2% }
+  .chapter-about .page-lead p { text-wrap:pretty }
+}
+@media screen and (min-width:1700px) {
+  .chapter-art { inset-inline:50% auto; transform:translateX(-44%); mask-image:linear-gradient(90deg,transparent,#000 20%,#000 92%,transparent) }
+  .chapter::before { background:linear-gradient(#0209219c,transparent 22%),radial-gradient(ellipse 540px 330px at calc(50% - 458px) 50%,#04132ba6,transparent) }
+}
+@media screen and (min-width:761px) and (max-width:1110px) {
+  .chapter-art { width:98%; mask-image:linear-gradient(90deg,transparent,#000 16%) }
+  .chapter { min-height:clamp(432px,49vw,546px) }
+  .chapter-about { padding:calc(var(--bar) + 10px) 0 78px; min-height:484px }
+  .chapter-about .page-lead { width:50% }
+  .chapter-about .page-lead p { text-wrap:pretty }
+  .chapter-about .skills { max-width:305px; margin-top:14px }
+  .chapter-about .page-lead h1 small { margin-left:4px }
+  .chapter-about .chapter-tools { bottom:4.8% }
+  .chapter::before {
+    background:linear-gradient(#020921bb,transparent 25%),
+      linear-gradient(90deg,#071431cc,#06122b92 36%,transparent 62%),linear-gradient(0deg,#03133399,transparent 20%);
+  }
+}
+@media screen and (max-width:760px) {
+  .illustrated .bar .row,.chapter .wrap { width:89% }
+  .illustrated nav { text-shadow:none; --border: #7dbcfe30 }
+  .chapter {
+    --scene-h:clamp(318px,90vw,458px);
+    min-height:0; padding:calc(var(--scene-h) + 4px) 0 28px;
+    background:linear-gradient(var(--ink) 60%,#081b38);
+  }
+  .chapter-art { inset:28px 0 auto; width:100%; height:var(--scene-h); mask-image:linear-gradient(transparent,#000 12%,#000 71%,transparent) }
+  .chapter-art .wallpaper[data-key],.chapter-art .chapter-live { object-position:84% 20% }
+  .chapter-tech .chapter-art :is(.wallpaper[data-key],.chapter-live) { object-position:78% 20% }
+  .chapter::before { background:linear-gradient(#040d2499,transparent 23%),linear-gradient(30deg,#03173880,transparent 40%) }
+  .chapter::after { background:linear-gradient(0deg,var(--bg),transparent 12%) }
+  .chapter .page-lead { width:100% }
+  .chapter .page-lead h1 { margin:10px 0 8px; font-size:clamp(34px,8.7vw,43px) }
+  .chapter .page-lead h1 small { margin-left:4px }
+  .chapter .page-lead p { font-size:15px; text-wrap:pretty; line-height:1.85 }
+  .chapter .eyebrow { font-size:12px; gap:8px; height:25px }
+  .chapter .eyebrow .icon { width:18px; height:18px }
+  .chapter .eyebrow::after { width:32px }
+  .chapter .chapter-tools { bottom:auto; top:calc(var(--scene-h) - 3px); gap:9px }
+  .chapter-tools #print { margin:0; font-size:12px; padding:0 11px; height:34px }
+  .chapter-tools span { font-size:12px }
+  .chapter-about .chapter-tools span { display:none }
+  .chapter-about .skills { margin-top:13px }
+  .illustrated .archive,.profile .resume > section:first-of-type { margin-top:25px }
+}
+@media screen and (max-width:360px) {
+  .chapter .eyebrow::after { display:none }
+  .chapter .page-lead h1 { font-size:31px }
+}
+@media print {
+  .chapter-art,.chapter-tools { display:none }
+  .chapter .wrap { width:100% }
+}
+@media screen and (min-width:1111px) and (max-width:1699px) {
+  .chapter-tech .chapter-art { width:83%; mask-image:linear-gradient(90deg,transparent,#000 25%) }
+  .chapter-tech .chapter-art :is(.wallpaper[data-key],.chapter-live) { object-position:75% 45% }
+  .chapter-life .chapter-art { width:85% }
+  .chapter-about .chapter-art { width:84%; mask-image:linear-gradient(90deg,transparent,#000 13%) }
+  .chapter-about .skills { max-width:355px }
+}

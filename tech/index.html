@@ -5,22 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#061124">
   <title>技术博客 · Delicate314</title>
-  <meta name="description" content="Delicate314 的技术博客">
+  <meta name="description" content="算子优化与推理加速的技术笔记，附 GDN、GEMM 和 TopK 的昇腾实测记录。">
   <meta property="og:title" content="技术博客 · Delicate314">
-  <meta property="og:description" content="Delicate314 的技术博客">
+  <meta property="og:description" content="算子优化与推理加速的技术笔记，附 GDN、GEMM 和 TopK 的昇腾实测记录。">
   <meta property="og:url" content="https://delicate314.github.io/tech/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://delicate314.github.io/assets/night.webp">
+  <meta property="og:image" content="https://delicate314.github.io/assets/miku-bay.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"技术博客 · Delicate314","description":"算子优化与推理加速的技术笔记，附 GDN、GEMM 和 TopK 的昇腾实测记录。","url":"https://delicate314.github.io/tech/","image":"https://delicate314.github.io/assets/miku-bay.webp","@type":"CollectionPage","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Chenjing Zhang","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]}}</script>
   <link rel="canonical" href="https://delicate314.github.io/tech/">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
-  
+  <link rel="preload" as="image" href="/assets/miku-bay.webp" fetchpriority="high">
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=80cd307eda">
-  <script src="/assets/site.js?v=80cd307eda" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=9e1f7ed195">
+  <link rel="stylesheet" href="/assets/folio.css?v=9e1f7ed195">
+  <script src="/assets/site.js?v=9e1f7ed195" defer></script>
+  <script src="/assets/scenes.js?v=9e1f7ed195" defer></script><script src="/assets/notes.js?v=9e1f7ed195" defer></script>
 </head>
-<body class="inner">
+<body class="inner illustrated" data-revision="9e1f7ed195">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -28,7 +34,7 @@
         <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
         <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
         <div class="actions">
-          <button class="icon-btn" id="find" title="搜索文章 (/)" aria-label="搜索文章" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
           <span class="separator"></span>
           <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
           <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -36,15 +42,33 @@
       </div>
     </header>
   <main id="main">
-    <section class="wrap archive">
-      <div class="page-lead">
-        <div class="eyebrow"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg> TECH NOTES</div>
-        <h1>技术博客</h1><p>从算子到推理服务，记录实验里的问题、取舍和结果。</p>
+    
+    <div class="chapter chapter-tech">
+      <div class="chapter-art">
+        <img class="wallpaper" data-key="miku-bay" src="/assets/miku-bay.webp" width="1672" height="941" alt="初音未来和蓝猫望向海湾，蓝色花丛远处亮起了灯塔。" fetchpriority="high">
+        <canvas id="sky" data-scene="miku-bay" aria-hidden="true"></canvas>
       </div>
+      <div class="wrap chapter-copy">
+        <div class="page-lead">
+          <div class="eyebrow"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg> TECH NOTES</div>
+          <h1>技术博客</h1><p>从算子到推理服务，<span>记录实验里的问题、取舍和结果。</span></p></div>
+      </div>
+      <div class="wrap chapter-tools">
+        
+        <span>星落海湾</span>
+        <button id="motion" class="icon-btn" aria-label="暂停动效" title="暂停动效" hidden><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 5.8v12.4m8-12.4v12.4" stroke-width="3.2"/></svg><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+    <section class="wrap archive" aria-label="技术博客文章列表">
+      <div class="archive-head" id="entries">
+        <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>02</small></h2>
+        <div class="note-index" role="navigation" aria-label="技术博客专题"><a href="#lab"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>算子实验</a><a href="#two-machines"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>调试小记</a></div>
+      </div>
+      <div class="chosen-tag" hidden><span role="status"></span><a href="/tech/#entries">查看全部 <svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a></div>
       <div class="cards">
-    <article class="card" data-type="tech">
+    <article class="card" data-type="tech" data-tags="[&quot;昇腾&quot;, &quot;线性注意力&quot;, &quot;GDN&quot;, &quot;Megakernel&quot;]">
       <a href="/posts/gdn-sync/">
-        <div class="cover"><img src="/assets/chip.webp" width="1200" height="600" alt="" decoding="async">
+        <div class="cover"><img src="/assets/chip.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
         <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
         <div class="card-copy">
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-21">2026.12.21</time><i></i>3 分钟阅读</div>
@@ -54,9 +78,9 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech">
+    <article class="card" data-type="tech" data-tags="[&quot;AI 系统&quot;, &quot;性能分析&quot;, &quot;vLLM&quot;]">
       <a href="/posts/inference-timing/">
-        <div class="cover"><img src="/assets/train.webp" width="1200" height="600" alt="" decoding="async">
+        <div class="cover"><img src="/assets/train.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
         <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
         <div class="card-copy">
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-21">2026.12.21</time><i></i>3 分钟阅读</div>
@@ -66,9 +90,147 @@
         </div>
       </a>
     </article></div>
+      
+    </section>
+    
+    <section class="wrap notebook" id="lab" aria-labelledby="lab-title">
+      <div class="note-label"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> BENCH NOTES</div>
+      <div class="note-heading">
+        <h2 id="lab-title">三次算子实验</h2>
+        <div class="bench-picks" aria-label="选择算子"><a href="#bench-gdn">GDN</a><a href="#bench-gemm">GEMM</a><a href="#bench-topk">TopK</a></div>
+      </div>
+      <p class="note-deck">我在昇腾 910B1 上为 KLineage 做的三个样例。每组只比较相同输入下的设备耗时。</p>
+      <div class="bench">
+        <div class="experiment" id="bench-gdn" data-op="GDN" data-before="4764.4145" data-after="3393.4375">
+          <div class="bench-notes">
+            <h3>把状态递推和输出计算放到一起</h3>
+            <p>后一步计算要读前一步刚更新的状态。我把这两步合到一起，计时仍覆盖整条算子链。还要核对两个结果，当前块的输出和留给下一块的状态。</p>
+            <div class="source-links">
+              <a href="https://github.com/ict-agent/klineage/pull/4" target="_blank" rel="noopener noreferrer">代码 #4 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+              <a href="https://github.com/ict-agent/klineage/blob/9f97f84df029050c904bd2d366de9b12bd76780c/experiment/ascend/optimization/results/gdn.json" target="_blank" rel="noopener noreferrer">原始数据 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            </div>
+          </div>
+          <figure class="measure">
+            <figcaption><span>设备耗时 · 中位数</span><strong>1.404×<small> 加速比</small></strong></figcaption>
+            
+          <div class="duration">
+            <div><span>vLLM-Ascend</span><b>4,764.41 <small>μs</small></b></div>
+            <div class="track" aria-hidden="true"><i style="--w:100.0000%"></i></div>
+          </div>
+          <div class="duration">
+            <div><span>融合第 6、7 阶段</span><b>3,393.44 <small>μs</small></b></div>
+            <div class="track" aria-hidden="true"><i style="--w:71.2246%"></i></div>
+          </div>
+            <p>T = 4096 · HQ / HV = 16 / 48 · D = 128 · 块长 64</p>
+          </figure>
+          <details class="sample-record">
+            <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 计时方法与 10 轮数据 <svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div><p>预热 3 次，每轮加总设备内核耗时。记录 10 轮，去掉最大值和最小值后取中位数。主机侧的启动间隔不计入。</p>
+              <table>
+                <caption>单位为微秒（μs）</caption>
+                <thead><tr><th scope="col">轮次</th><th scope="col">基线</th><th scope="col">优化后</th></tr></thead>
+                <tbody><tr><th scope="row">1</th><td>4792.336</td><td>3393.408</td></tr><tr><th scope="row">2</th><td>4743.994</td><td>3378.748</td></tr><tr><th scope="row">3</th><td>4766.574</td><td>3373.207</td></tr><tr><th scope="row">4</th><td>4748.797</td><td>3374.548</td></tr><tr><th scope="row">5</th><td>4786.436</td><td>3393.688</td></tr><tr><th scope="row">6</th><td>4773.736</td><td>3416.887</td></tr><tr><th scope="row">7</th><td>4771.736</td><td>3405.829</td></tr><tr><th scope="row">8</th><td>4761.015</td><td>3379.107</td></tr><tr><th scope="row">9</th><td>4744.134</td><td>3393.467</td></tr><tr><th scope="row">10</th><td>4762.255</td><td>3402.468</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <div class="experiment" id="bench-gemm" data-op="GEMM" data-before="444.59" data-after="424.2">
+          <div class="bench-notes">
+            <h3>二十微秒的差距，换一轮还在吗？</h3>
+            <p>我给矩阵乘法写了一个分块内核。两边都只计设备上的执行时间，再把整套脚本跑六轮。把数据展开，就能看到每一轮的差距。</p>
+            <div class="source-links">
+              <a href="https://github.com/ict-agent/klineage/pull/1" target="_blank" rel="noopener noreferrer">代码 #1 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+              <a href="https://github.com/ict-agent/klineage/blob/2520b986bacc8efa9fcc7a5e5a35b9ae2d171f25/experiment/ascend/optimization/gemm/README.md" target="_blank" rel="noopener noreferrer">实验记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            </div>
+          </div>
+          <figure class="measure">
+            <figcaption><span>设备耗时 · 第 6 轮</span><strong>1.048×<small> 加速比</small></strong></figcaption>
+            
+          <div class="duration">
+            <div><span>torch.matmul</span><b>444.59 <small>μs</small></b></div>
+            <div class="track" aria-hidden="true"><i style="--w:100.0000%"></i></div>
+          </div>
+          <div class="duration">
+            <div><span>Ascend C</span><b>424.20 <small>μs</small></b></div>
+            <div class="track" aria-hidden="true"><i style="--w:95.4138%"></i></div>
+          </div>
+            <p>M = N = K = 4096 · BF16 输入 · FP32 累加</p>
+          </figure>
+          <details class="sample-record">
+            <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 计时方法与 6 轮数据 <svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div><p>每轮都用 msprof op 预热 3 次，记录 10 次设备 Task Duration 并取中位数。主图采用公开记录的第 6 轮。六轮加速比在 1.045× 到 1.054× 之间。</p>
+              <table>
+                <caption>单位为微秒（μs）</caption>
+                <thead><tr><th scope="col">轮次</th><th scope="col">基线</th><th scope="col">优化后</th></tr></thead>
+                <tbody><tr><th scope="row">1</th><td>446.26</td><td>425.24</td></tr><tr><th scope="row">2</th><td>445.01</td><td>423.69</td></tr><tr><th scope="row">3</th><td>443.64</td><td>424.34</td></tr><tr><th scope="row">4</th><td>446.89</td><td>424.02</td></tr><tr><th scope="row">5</th><td>445.89</td><td>425.04</td></tr><tr><th scope="row">6</th><td>444.59</td><td>424.20</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <div class="experiment" id="bench-topk" data-op="TopK" data-before="19.832" data-after="15.484">
+          <div class="bench-notes">
+            <h3>找出最大的 512 个数，索引也要算</h3>
+            <p>每行分成两段，先排序，再把两段的候选项合并。除了选到的值，还要检查按索引取回来的值是否一致。基线的索引类型转换也计入总时间。</p>
+            <div class="source-links">
+              <a href="https://github.com/ict-agent/klineage/pull/5" target="_blank" rel="noopener noreferrer">代码 #5 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+              <a href="https://github.com/ict-agent/klineage/blob/eb463b2976272a4922625321465154586d3c4fd1/experiment/ascend/optimization/topk/README.md" target="_blank" rel="noopener noreferrer">实验记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            </div>
+          </div>
+          <figure class="measure">
+            <figcaption><span>设备耗时 · 第 3 轮</span><strong>1.281×<small> 加速比</small></strong></figcaption>
+            
+          <div class="duration">
+            <div><span>torch.topk</span><b>19.832 <small>μs</small></b></div>
+            <div class="track" aria-hidden="true"><i style="--w:100.0000%"></i></div>
+          </div>
+          <div class="duration">
+            <div><span>Triton-Ascend</span><b>15.484 <small>μs</small></b></div>
+            <div class="track" aria-hidden="true"><i style="--w:78.0758%"></i></div>
+          </div>
+            <p>64 行 × 4096 列 · K = 512 · FP32 数值 · INT64 索引</p>
+          </figure>
+          <details class="sample-record">
+            <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 计时方法与 3 轮数据 <svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div><p>预热 2 次，取随后 5 次调用的平均设备耗时。主图采用独立运行的第 3 轮。另一次同进程复核中，基线为 19.952 μs，优化后为 15.484 μs。</p>
+              <table>
+                <caption>单位为微秒（μs）</caption>
+                <thead><tr><th scope="col">轮次</th><th scope="col">基线</th><th scope="col">优化后</th></tr></thead>
+                <tbody><tr><th scope="row">1</th><td>20.561</td><td>15.449</td></tr><tr><th scope="row">2</th><td>19.637</td><td>15.588</td></tr><tr><th scope="row">3</th><td>19.832</td><td>15.484</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+        </div></div>
+      <div class="estimate" id="estimate" hidden>
+        <div>
+          <h3>整次请求能省多少时间？</h3>
+          <p>假设只替换这一段计算，各阶段互不重叠，其余用时不变。拖动滑块，试试不同占比。</p>
+        </div>
+        <div class="estimate-controls">
+          <label for="portion"><span><b id="op-name">GDN</b> 原耗时占比</span><output for="portion">30%</output></label>
+          <input type="range" id="portion" value="30" min="0" max="100" step="1">
+          <div class="prediction" aria-live="polite" aria-atomic="true">
+            <span>预计总时延缩短</span><strong id="saving"></strong>
+          </div>
+          <p id="equation"></p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap notebook dispatch" id="two-machines" aria-labelledby="dispatch-title">
+      <div class="note-label"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg> NOV 2023 · 调试小记</div>
+      <h2 id="dispatch-title">两台虚拟机，中间坐着我</h2>
+      <div class="prose"><p>那时我有两台虚拟机。一台用来写代码，用 VS Code 调试。另一台装了 openEuler，用来跑测试。代码改完，文件怎么过去？</p><p>我在主机上开了两个 SSH 连接，把文件从这头接过来，再往那头送。当时还挺得意，给自己的评语是「最聪明的一集」。</p></div>
+      <div class="transfer" role="img" aria-label="主机分别通过 SSH 连接两台虚拟机。文件从调试机经主机传到测试机。">
+        <div><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg><b>VS Code</b><span>调试</span></div>
+        <span class="cable" aria-hidden="true">SSH<i></i></span>
+        <div><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg><b>主机</b><span>中转</span></div>
+        <span class="cable" aria-hidden="true">SSH<i></i></span>
+        <div><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><b>openEuler</b><span>测试</span></div>
+      </div>
+      <p class="note-deck">现在我更想问当时的自己，刚才跑的，确实是刚才改的那一版吗？</p>
     </section></main>
   <footer class="wrap">
-    <div>© 2026 Delicate314</div>
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
     <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
     <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </footer>
@@ -113,9 +275,11 @@
     </div>
   </dialog>
   <dialog id="searchbox" aria-label="站内搜索">
-    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、标签或正文…" aria-label="搜索内容" maxlength="80" autofocus autocomplete="off">
-      <button aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
-    <div id="search-results" aria-live="polite"></div>
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
   </dialog>
 </body>
 </html>

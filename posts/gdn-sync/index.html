@@ -11,17 +11,23 @@
   <meta property="og:url" content="https://delicate314.github.io/posts/gdn-sync/">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://delicate314.github.io/assets/chip.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"GDN 算子里，谁在等谁？ · Delicate314","description":"从两块数据的时间线看起，看看把全局同步换成块级通知，能省下多少等待。","url":"https://delicate314.github.io/posts/gdn-sync/","image":"https://delicate314.github.io/assets/chip.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Chenjing Zhang","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"GDN 算子里，谁在等谁？","datePublished":"2026-12-21","keywords":["昇腾","线性注意力","GDN","Megakernel"],"mainEntityOfPage":"https://delicate314.github.io/posts/gdn-sync/"}</script>
   <link rel="canonical" href="https://delicate314.github.io/posts/gdn-sync/">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=80cd307eda">
-  <script src="/assets/site.js?v=80cd307eda" defer></script>
-  <script defer src="/assets/comments.js?v=80cd307eda"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=9e1f7ed195">
+  <link rel="stylesheet" href="/assets/folio.css?v=9e1f7ed195">
+  <script src="/assets/site.js?v=9e1f7ed195" defer></script>
+  <script src="/assets/reading.js?v=9e1f7ed195" defer></script>
+  <script defer src="/assets/comments.js?v=9e1f7ed195"></script>
 </head>
-<body class="inner">
+<body class="inner" data-revision="9e1f7ed195">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -29,7 +35,7 @@
         <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
         <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
         <div class="actions">
-          <button class="icon-btn" id="find" title="搜索文章 (/)" aria-label="搜索文章" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
           <span class="separator"></span>
           <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
           <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -37,21 +43,32 @@
       </div>
     </header>
   <main id="main">
-    <div id="progress"></div>
+    <div id="progress" aria-hidden="true"></div>
     <article class="reading wrap">
-      <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
-      <h1>GDN 算子里，谁在等谁？</h1>
-      <div class="meta"><time datetime="2026-12-21">2026.12.21</time><i></i>3 分钟阅读
-        <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
-        <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
-      <img class="wide" src="/assets/chip.webp" width="1200" height="600" alt="">
-      <div class="prose"><p>做 Gated DeltaNet（GDN）推理优化时，我经常在时间线上找一段空白。一个计算单元停下来了，它需要的那块数据，究竟有没有算完？</p>
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>GDN 算子里，谁在等谁？</h1>
+        <div class="meta"><time datetime="2026-12-21">2026.12.21</time><i></i>3 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/chip.webp" alt="" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E5%85%88%E6%8A%8A%E9%97%AE%E9%A2%98%E7%BC%A9%E5%B0%8F%E5%88%B0%E4%B8%A4%E5%9D%97%E6%95%B0%E6%8D%AE">先把问题缩小到两块数据</a><a class="level-2" href="#%E5%8F%AF%E4%BB%A5%E6%8F%90%E5%89%8D%E8%B5%B0%E7%9A%84%E6%9D%A1%E4%BB%B6">可以提前走的条件</a><a class="level-2" href="#%E5%9B%9E%E5%88%B0%E6%98%87%E8%85%BE%E4%B8%8A%E7%9A%84%E5%AE%9E%E9%AA%8C">回到昇腾上的实验</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>做 Gated DeltaNet（GDN）推理优化时，我经常在时间线上找一段空白。一个计算单元停下来了，它需要的那块数据，究竟有没有算完？</p>
 <p>GDN 是一种带门控的线性注意力模型。处理一段输入时，模型要不断更新一个状态，后续计算会读到之前积累的信息。把多个计算阶段放进一个大内核（Megakernel）后，这些先后关系就得在内核里安排好。</p>
 <h2 id="先把问题缩小到两块数据">先把问题缩小到两块数据</h2>
 <p>假设有两条互相独立的计算路径 A 和 B。每条路径都要先准备数据，再使用数据。A 的准备工作花 2 个时间单位，B 需要 5 个。拿到数据后，各自还有 4 和 1 个单位的工作。为了看清等待，先假设两条路径有各自的计算资源。</p>
 <p>如果在准备阶段结束时设置一道全局屏障，先完成的 A 就得停下来。试着切换下面的同步方式，观察两条路径最后在什么时候结束。</p>
 
-    <figure class="timeline" data-mode="barrier">
+    <figure class="timeline" id="sync-demo" data-mode="barrier">
       <div class="filters" role="group" aria-label="切换同步方式">
         <button data-mode="barrier" aria-pressed="true">全局同步</button>
         <button data-mode="block" aria-pressed="false">块级通知</button>
@@ -76,7 +93,10 @@
 <p>在昇腾 910B3 上做 GDN 时，我把三处全局同步调整成了块级通知。两轮单卡实验各覆盖 36 种布局，算子耗时几何均值的降幅在 4.73% 到 5.66% 之间。上面的两行小图只用来说明依赖关系，真实设备还有通知开销、计算资源竞争和其他依赖。</p>
 <p>测完耗时，我还会单独看各层的末状态。一个短输入通过了，长序列里累积的偏差仍然可能很明显。最后再把算子接回推理框架，单独测首个 Token 的等待时间。</p>
 <p>画一张依赖图只需要几分钟。下次遇到时间线上的空白，我还是会先画那几条箭头。</p></div>
-      <div class="tags"><span># 昇腾</span><span># 线性注意力</span><span># GDN</span><span># Megakernel</span></div>
+      </div>
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=%E6%98%87%E8%85%BE#entries"># 昇腾</a><a href="/tech/?tag=%E7%BA%BF%E6%80%A7%E6%B3%A8%E6%84%8F%E5%8A%9B#entries"># 线性注意力</a><a href="/tech/?tag=GDN#entries"># GDN</a><a href="/tech/?tag=Megakernel#entries"># Megakernel</a></div><a class="read-note" href="/tech/#bench-gdn"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>看一组 GDN 融合实验 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
       
     <section class="comments" id="comments" data-post="gdn-sync" data-url="https://124.221.220.86/api/comments/gdn-sync">
       <div class="thread-head">
@@ -84,7 +104,7 @@
         <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
       </div>
       <div id="thread" aria-live="polite"></div>
-      <noscript>请开启 JavaScript 查看和提交评论。</noscript>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
       <form id="reply" method="post" hidden>
         <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
         <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
@@ -96,10 +116,11 @@
         </div>
       </form>
     </section>
-      <a class="also" href="/posts/first-page/"><small>继续阅读</small><strong>把第一篇日志留给这片夜空 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+      <a class="also" href="/posts/inference-timing/"><small>继续阅读</small><strong>推理快了多少？先看怎么计时 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
     </article></main>
   <footer class="wrap">
-    <div>© 2026 Delicate314</div>
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
     <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
     <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </footer>
@@ -144,9 +165,11 @@
     </div>
   </dialog>
   <dialog id="searchbox" aria-label="站内搜索">
-    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、标签或正文…" aria-label="搜索内容" maxlength="80" autofocus autocomplete="off">
-      <button aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
-    <div id="search-results" aria-live="polite"></div>
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
   </dialog>
 </body>
 </html>

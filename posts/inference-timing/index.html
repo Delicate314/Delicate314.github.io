@@ -11,17 +11,23 @@
   <meta property="og:url" content="https://delicate314.github.io/posts/inference-timing/">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://delicate314.github.io/assets/train.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"推理快了多少？先看怎么计时 · Delicate314","description":"首个字等了多久，一秒能完成多少个请求？用一组简单的数字，把时延和吞吐量分开看。","url":"https://delicate314.github.io/posts/inference-timing/","image":"https://delicate314.github.io/assets/train.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Chenjing Zhang","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"推理快了多少？先看怎么计时","datePublished":"2026-12-21","keywords":["AI 系统","性能分析","vLLM"],"mainEntityOfPage":"https://delicate314.github.io/posts/inference-timing/"}</script>
   <link rel="canonical" href="https://delicate314.github.io/posts/inference-timing/">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css?v=80cd307eda">
-  <script src="/assets/site.js?v=80cd307eda" defer></script>
-  <script defer src="/assets/comments.js?v=80cd307eda"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=9e1f7ed195">
+  <link rel="stylesheet" href="/assets/folio.css?v=9e1f7ed195">
+  <script src="/assets/site.js?v=9e1f7ed195" defer></script>
+  <script src="/assets/reading.js?v=9e1f7ed195" defer></script>
+  <script defer src="/assets/comments.js?v=9e1f7ed195"></script>
 </head>
-<body class="inner">
+<body class="inner" data-revision="9e1f7ed195">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -29,7 +35,7 @@
         <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
         <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
         <div class="actions">
-          <button class="icon-btn" id="find" title="搜索文章 (/)" aria-label="搜索文章" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
           <span class="separator"></span>
           <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
           <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -37,15 +43,26 @@
       </div>
     </header>
   <main id="main">
-    <div id="progress"></div>
+    <div id="progress" aria-hidden="true"></div>
     <article class="reading wrap">
-      <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
-      <h1>推理快了多少？先看怎么计时</h1>
-      <div class="meta"><time datetime="2026-12-21">2026.12.21</time><i></i>3 分钟阅读
-        <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
-        <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
-      <img class="wide" src="/assets/train.webp" width="1200" height="600" alt="">
-      <div class="prose"><p>给推理服务做优化时，常常会同时拿到两类数据。一类以毫秒为单位，越低越好。另一类以每秒完成的请求数为单位，越高越好。把它们写进同一份报告之前，我会先想一想，读这份报告的人正在等什么。</p>
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>推理快了多少？先看怎么计时</h1>
+        <div class="meta"><time datetime="2026-12-21">2026.12.21</time><i></i>3 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/train.webp" alt="" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E4%B8%80%E4%B8%AA%E8%AF%B7%E6%B1%82%E9%87%8C%E7%9A%84%E4%B8%89%E5%8F%AA%E8%A1%A8">一个请求里的三只表</a><a class="level-2" href="#%E5%B9%B6%E5%8F%91%E6%8F%90%E9%AB%98%E4%BB%A5%E5%90%8E">并发提高以后</a><a class="level-2" href="#%E6%88%91%E4%BC%9A%E9%9A%8F%E7%BB%93%E6%9E%9C%E4%B8%80%E8%B5%B7%E7%95%99%E4%B8%8B%E4%BB%80%E4%B9%88">我会随结果一起留下什么</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>给推理服务做优化时，常常会同时拿到两类数据。一类以毫秒为单位，越低越好。另一类以每秒完成的请求数为单位，越高越好。把它们写进同一份报告之前，我会先想一想，读这份报告的人正在等什么。</p>
 <h2 id="一个请求里的三只表">一个请求里的三只表</h2>
 <p>假设从客户端看，发出请求是第 0 毫秒，第一个输出 Token 在第 200 毫秒抵达，第 11 个也是最后一个 Token 在第 700 毫秒抵达。</p>
 <ul>
@@ -53,6 +70,31 @@
 <li><strong>端到端时延</strong> 是 700 毫秒。它回答从发出请求到收到完整输出要等多久。</li>
 <li><strong>后续每个 Token 的平均间隔</strong> 是 (700 − 200) ÷ (11 − 1) = 50 毫秒。第一个 Token 已经到了，剩下的 10 个间隔才是分母。</li>
 </ul>
+    <figure class="pace" id="pace" hidden>
+      <figcaption>
+        <strong><svg class="icon i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 试算一次推理</strong>
+        <button type="button" class="subtle" id="pace-reset"><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg> 还原示例</button>
+      </figcaption>
+      <div class="pace-strip" aria-hidden="true"><i></i><span></span></div>
+      <div class="pace-stats">
+        <span>首 Token <b id="first-ms">200 ms</b></span>
+        <span>后续平均间隔 <b id="gap-ms">50 ms</b></span>
+        <span>总耗时 <b id="all-ms">700 ms</b></span>
+      </div>
+      <label for="first-token"><span>首 Token 等待</span>
+        <input id="first-token" type="range" min="0" max="1000" step="10" value="200">
+        <output for="first-token">200 ms</output>
+      </label>
+      <label for="generation"><span>后续生成用时</span>
+        <input id="generation" type="range" min="0" max="2000" step="10" value="500">
+        <output for="generation">500 ms</output>
+      </label>
+      <label for="tokens"><span>输出 Token 数</span>
+        <input id="tokens" type="range" min="2" max="51" value="11">
+        <output for="tokens">11</output>
+      </label>
+      <p id="pace-calc" aria-live="polite"></p>
+    </figure>
 <p>如果服务只在最后一次性返回整段文本，客户端就看不到中间的抵达时刻。要测首 Token 时延，需要先把流式返回和计时点对齐。</p>
 <h2 id="并发提高以后">并发提高以后</h2>
 <p>下面是两组<strong>假设数据</strong>。为了方便比较，设定每个请求都完成同样的工作量，而且所有请求都成功返回。表里记录的是在相同稳态时间窗内，每秒完成多少个请求。</p>
@@ -91,7 +133,10 @@
 <p>在相同的 8 并发下，吞吐量从每秒 8 个请求提高到 12 个。允许分别选择并发时，两个版本在本轮测试中达到的最高吞吐量分别为每秒 8 和 14 个请求。</p>
 </blockquote>
 <p>这样等下次翻回记录，读到“快了多少”的时候，就知道该复现哪一行了。</p></div>
-      <div class="tags"><span># AI 系统</span><span># 性能分析</span><span># vLLM</span></div>
+      </div>
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=AI%20%E7%B3%BB%E7%BB%9F#entries"># AI 系统</a><a href="/tech/?tag=%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90#entries"># 性能分析</a><a href="/tech/?tag=vLLM#entries"># vLLM</a></div><a class="read-note" href="/tech/#bench-topk"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>看 TopK 的两种计时记录 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
       
     <section class="comments" id="comments" data-post="inference-timing" data-url="https://124.221.220.86/api/comments/inference-timing">
       <div class="thread-head">
@@ -99,7 +144,7 @@
         <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
       </div>
       <div id="thread" aria-live="polite"></div>
-      <noscript>请开启 JavaScript 查看和提交评论。</noscript>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
       <form id="reply" method="post" hidden>
         <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
         <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
@@ -114,7 +159,8 @@
       <a class="also" href="/posts/gdn-sync/"><small>继续阅读</small><strong>GDN 算子里，谁在等谁？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
     </article></main>
   <footer class="wrap">
-    <div>© 2026 Delicate314</div>
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
     <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
     <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </footer>
@@ -159,9 +205,11 @@
     </div>
   </dialog>
   <dialog id="searchbox" aria-label="站内搜索">
-    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、标签或正文…" aria-label="搜索内容" maxlength="80" autofocus autocomplete="off">
-      <button aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
-    <div id="search-results" aria-live="polite"></div>
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
   </dialog>
 </body>
 </html>
