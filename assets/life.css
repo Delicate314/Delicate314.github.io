@@ -467,3 +467,40 @@
   .moment-page .moment-by { font-size:9pt }
   .moment-page .story-gap { font-size:9pt }
 }
+
+/* Intersections of the two diaries. */
+.moment-essay { display:inline-flex; align-items:center; gap:5px; color:var(--aqua); font-size:14px; min-height:36px; margin-top:4px; line-height:1.55 }
+.moment-essay svg { width:16px; height:16px; flex:none }
+.moment-essay:hover { color:var(--fg) }
+#by-source { scroll-margin-top:8px }
+@media(max-width:520px){
+  .moment-toolbar .moment-tabs { width:100% }
+  .moment-tabs button { flex:1 1 auto; padding-inline:4px; white-space:nowrap; min-height:42px }
+}
+@media(max-width:365px){
+  .moment-tabs button { font-size:13px; padding-inline:2px }
+  .moment-essay { font-size:13px; min-height:42px }
+  .moment-header { gap:12px; padding-block:16px }
+  .moment-header p { font-size:15px; line-height:1.75 }
+}
+@media(max-width:300px){
+  .moment-toolbar .moment-tabs { flex-wrap:wrap }
+  .moment-tabs button { flex-basis:46% }
+}
+@media print { .moment-essay { display:none } }
+
+/* One compact sheet for the dates that both sources mention. */
+@media print {
+  .moment-page:not([data-story-active]):has([data-source-pick="qw"][aria-pressed=true]) {
+    & .moment-header::after { content:"同一天的两页　 /　 朋友圈和 QQ 说说，按发出日期改写。" }
+    & .moment-columns { margin-top:3mm }
+    & .moment-year + .moment-year { margin-top:2.5mm }
+    & .moment-year h2 { font-size:14pt }
+    & .moment-year ol { margin-top:.5mm }
+    & .moment { padding:.75mm 0 }
+    & .moment-body { padding:1mm 2mm }
+    & .moment-body h3 { font-size:12pt; margin:.5mm 0 }
+    & .moment-copy p { line-height:1.55 }
+    & .moment-more { margin-top:.8mm }
+  }
+}

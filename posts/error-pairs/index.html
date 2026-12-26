@@ -52,13 +52,13 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=14584ae0d2">
-  <link rel="stylesheet" href="/assets/folio.css?v=14584ae0d2">
-  <script src="/assets/site.js?v=14584ae0d2" defer></script>
-  <script src="/assets/reading.js?v=14584ae0d2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=14584ae0d2"><script defer src="/assets/labs.js?v=14584ae0d2"></script>  <script defer src="/assets/comments.js?v=14584ae0d2"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=49ce49e852">
+  <link rel="stylesheet" href="/assets/folio.css?v=49ce49e852">
+  <script src="/assets/site.js?v=49ce49e852" defer></script>
+  <script src="/assets/reading.js?v=49ce49e852" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=49ce49e852"><script defer src="/assets/labs.js?v=49ce49e852"></script>  <script defer src="/assets/comments.js?v=49ce49e852"></script>
 </head>
-<body class="inner" data-revision="14584ae0d2" data-search-revision="9425786845">
+<body class="inner" data-revision="49ce49e852" data-search-revision="7a89438ed6">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -230,6 +230,7 @@ print(check((110, 120)))  # (0, True)
 <p>这次实验用昇腾 910B1，单条输入 4096 个 Token，块长 64。开头比较的是融合实现和 vLLM-Ascend。换成 FLA 参考实现，融合版本末状态的最大绝对误差约为 0.010261，超限数同样是 0。两组对照各有自己的参考值。</p>
 <p><a href="https://github.com/ict-agent/klineage/blob/9f97f84df029050c904bd2d366de9b12bd76780c/experiment/ascend/optimization/results/gdn.json#L1-L78" rel="noopener noreferrer">原始检查结果</a> · <a href="https://github.com/ict-agent/klineage/blob/9f97f84df029050c904bd2d366de9b12bd76780c/experiment/ascend/optimization/bench_gdn.py#L279-L301" rel="noopener noreferrer">逐元素比较</a> · <a href="https://github.com/ict-agent/klineage/blob/9f97f84df029050c904bd2d366de9b12bd76780c/experiment/ascend/optimization/ours/fused.py#L1434-L1439" rel="noopener noreferrer">FP32 暂存</a> · <a href="https://github.com/ict-agent/klineage/blob/9f97f84df029050c904bd2d366de9b12bd76780c/experiment/ascend/optimization/README.md#L105-L109" rel="noopener noreferrer">三处超限的记录</a> · <a href="https://docs.pytorch.org/docs/2.10/generated/torch.allclose.html" rel="noopener noreferrer">PyTorch 的比较规则</a></p></div>
       </div>
+      
       <div class="article-end">
         <div class="tags"><a href="/tech/?tag=GDN#entries"># GDN</a><a href="/tech/?tag=%E6%95%B0%E5%80%BC%E7%B2%BE%E5%BA%A6#entries"># 数值精度</a><a href="/tech/?tag=PyTorch#entries"># PyTorch</a><a href="/tech/?tag=%E6%98%87%E8%85%BE#entries"># 昇腾</a></div><a class="read-note" href="/tech/#bench-gdn"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 看同一组 GDN 的十轮计时 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
@@ -290,6 +291,12 @@ print(check((110, 120)))  # (0, True)
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/sky-plus/">
+          <img src="/assets/contrails.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>抬头，又是一个加号</strong>
+            <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/two-crates/">
           <img src="/assets/crates.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>两张单曲榜，能拼出年度歌手吗？</strong>
@@ -299,12 +306,6 @@ print(check((110, 120)))  # (0, True)
         <a href="/posts/error-pairs/">
           <img src="/assets/buoys.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>0.0117 大于 0.01，测试却通过了</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/joined-days/">
-          <img src="/assets/lamps.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>连听了 41 天，按月一算怎么只剩 27 天？</strong>
             <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>

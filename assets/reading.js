@@ -9,6 +9,54 @@
   function select(group, button) {
     for (const btn of $$("button",group)) btn.setAttribute("aria-pressed", String(btn === button));
   }
+  // Date links also work on paper and without JS. Enhance only this diary.
+  const pairs=$("#same-days");
+  if(pairs){
+    const links=$$("nav a",pairs), pages=$$(".pair-sheet",pairs);
+    const chosen=$("#link-pair",pairs), label=$("span",chosen);
+    // Anchor all six URLs above the controls, even when the browser restores
+    // a fragment after the deferred script. Without JS each pin stays by its page.
+    pairs.classList.add("paired-index");
+    let active=null;
+    const reveal=(hash,scroll=false)=>{
+      const link=links.find(a=>a.hash===hash)||links.find(a=>a.hash==="#pair-20240416")||links[0];
+      if(active!==link){
+        active=link;
+        label.textContent="复制这一天";
+        for(const a of links){
+          if(a===link)a.setAttribute("aria-current","date");
+          else a.removeAttribute("aria-current");
+        }
+        for(const page of pages)page.hidden=("#"+page.previousElementSibling.id)!==link.hash;
+      }
+      if(scroll&&(hash===link.hash||hash==="#same-days"))pairs.scrollIntoView({block:"start",behavior:"instant"});
+    };
+    reveal(location.hash,true);
+    chosen.hidden=false;
+    copyButton(chosen,label,()=>location.origin+location.pathname+active.hash,"链接已复制","复制这一天");
+    for(const [i,a] of links.entries()){
+      a.addEventListener("click",e=>{
+        if(e.defaultPrevented||e.button||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;
+        e.preventDefault();
+        if(location.hash!==a.hash)history.pushState(null,"",a.hash);
+        const box=pairs.getBoundingClientRect();
+        reveal(a.hash,box.top<0||box.bottom>innerHeight);
+      });
+      a.addEventListener("keydown",e=>{
+        if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+        const pos={ArrowRight:(i+1)%links.length,ArrowLeft:(i+links.length-1)%links.length,
+                   Home:0,End:links.length-1}[e.key];
+        if(!Number.isInteger(pos))return;
+        e.preventDefault();
+        links[pos].focus({preventScroll:true});
+        links[pos].click();
+      });
+    }
+    addEventListener("popstate",()=>reveal(location.hash,true));
+    addEventListener("hashchange",()=>reveal(location.hash,true));
+    addEventListener("pageshow",e=>{if(e.persisted)reveal(location.hash);});
+  }
+
   const diagram = $("#sync-demo");
   if (diagram) {
     const a = $("#a-tail"), b = $("#b-tail"), needsB = $("#requires-b");

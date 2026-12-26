@@ -2161,3 +2161,126 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 @media(max-width:325px) {
   .journal-prints img { width:37px; height:45px }
 }
+
+/* A date index shared by the two notebooks, with native anchor fallbacks. */
+.sky-cover img { aspect-ratio:1838/856; object-position:56% 50% }
+.day-pairs {
+  --inset:clamp(16px,3vw,30px);
+  background:linear-gradient(131deg,var(--tint),transparent 58%),var(--paper);
+  border:1px solid var(--border); border-radius:22px; margin:34px 0 12px; padding:var(--inset);
+  scroll-margin-top:24px
+}
+.pair-pin { display:block; scroll-margin-top:24px }
+.paired-index { position:relative }
+.paired-index .pair-pin { position:absolute; inset:0 auto auto 0; width:1px; height:1px; scroll-margin-top:inherit }
+.day-pairs header,.day-pairs button,.pair-sheet a,.pair-sheet h3 { display:flex; align-items:center }
+.day-pairs header { justify-content:space-between; flex-wrap:wrap; gap:4px 10px }
+.day-pairs h2 { font-size:clamp(21px,4vw,27px); letter-spacing:-.035em; line-height:1.4 }
+.day-pairs button,.pair-sheet a { min-height:40px; gap:6px; font-size:14px; color:var(--aqua); max-width:max-content }
+.day-pairs button svg,.pair-sheet a svg { width:16px; height:16px }
+.day-pairs button:hover,.pair-sheet a:hover { color:var(--fg) }
+.day-pairs nav { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin-top:16px; gap:7px }
+.day-pairs nav a { display:grid; place-items:center; text-align:center; padding-block:8px; border:1px solid var(--border); border-radius:10px; color:var(--copy); background:var(--panel) }
+.day-pairs nav time { font:600 15px/1.4 var(--mono) }
+.day-pairs nav span { display:block; font-size:12px; font-weight:500; color:var(--dim) }
+.day-pairs nav a:hover { border-color:var(--accent) }
+.day-pairs nav a[aria-current] { background:var(--aqua); color:var(--ink); border-color:transparent }
+.day-pairs nav a[aria-current] span { color:inherit }
+.pair-sheet {
+  margin-top:22px; padding-top:22px; border-top:1px dashed var(--border); display:grid; align-items:center;
+  grid-template-columns:minmax(130px,31%) minmax(0,1fr); gap:clamp(22px,4vw,42px); scroll-margin-top:24px
+}
+.pair-sheet figure {
+  background:#f8fbff; border-radius:3px; padding:7px; transform:rotate(-2deg);
+  box-shadow:0 6px 15px #021a391a,0 1px 4px #01153522; margin:2px 5px
+}
+.pair-sheet :is(img,.pair-clock,.pair-lights) { display:grid; width:100%; aspect-ratio:1.53; object-fit:cover; height:auto }
+.pair-sheet figcaption {
+  color:#405370; font-size:12px; letter-spacing:.035em; line-height:1.4; padding:8px 1px 2px;
+  text-align:center; text-wrap:balance
+}
+.pair-sheet time { color:var(--dim); font:13px/1.4 var(--mono); letter-spacing:.08em }
+.pair-sheet h3 { font-size:clamp(21px,2.2vw,28px); line-height:1.4; gap:0 .3em; margin:5px 0 6px; letter-spacing:-.03em; flex-wrap:wrap }
+.pair-sheet h3 b { color:var(--aqua); font:500 1.1em/1 var(--mono) }
+.pair-sheet p { font-size:15px; line-height:1.8; color:var(--copy); text-wrap:pretty }
+.pair-sheet a { margin-top:6px }
+.pair-clock {
+  place-content:center; color:#ccf5f4; background:linear-gradient(145deg,#06254e,#174264);
+  text-shadow:0 0 14px #62faf6a1; font:500 clamp(26px,4.5vw,41px)/1 var(--mono); letter-spacing:.025em
+}
+.pair-lights {
+  position:relative; isolation:isolate; overflow:hidden; border-top:1px solid #132351;
+  background:
+    radial-gradient(ellipse at 50% 76%,#e8fbff 0%,#678aef 7%,transparent 35%),
+    linear-gradient(62deg,transparent 40%,#a4d5ff41 41% 44%,transparent 47%),
+    linear-gradient(112deg,transparent 49%,#62ccff8c 52% 54%,transparent 56%),
+    linear-gradient(42deg,transparent 39%,#ac95dc59 40% 45%,transparent 47%),
+    linear-gradient(137deg,transparent 43%,#e5b1ff4f 46% 49%,transparent 51%),
+    radial-gradient(ellipse at 50% 100%,#714ec8 0 25%,#19267e 59%,#0c1138)
+}
+.pair-lights::before,.pair-lights::after { content:""; position:absolute; inset:0; pointer-events:none }
+.pair-lights::before {
+  background:
+    radial-gradient(circle at 60% 72%,#ffdafd 0 1px,transparent 2px) 0 1px / 23px 17px,
+    radial-gradient(circle,#cefaff 0 .7px,transparent 1.2px) 1px 4px / 13px 9px,
+    radial-gradient(circle,#85c1ff 0 .6px,transparent 1px) -1px 0 / 5px 6px,
+    linear-gradient(80deg,#3c256b,#0b2c6c 27%,#133d87 72%,#202269);
+  clip-path:polygon(0 35%,8% 42%,17% 49%,34% 58%,34% 74%,66% 74%,66% 58%,83% 49%,92% 42%,100% 35%,100% 100%,0 100%)
+}
+.pair-lights::after {
+  inset:55% 0 0;
+  background:
+    radial-gradient(ellipse 1.4px 4px at center,#70eaff,transparent) 0 0 / 19px 17px,
+    radial-gradient(ellipse 1px 3px at center,#aadfff,transparent) 0 0 / 8px 9px,
+    radial-gradient(ellipse 2px 6px at center,#658fff,transparent) 3px 0 / 28px 13px,
+    radial-gradient(ellipse at 50% 5%,#3775bb,#0d1b4d 50%,#050f27);
+  clip-path:polygon(0 6%,19% 23%,35% 29%,42% 31%,44% 21%,56% 21%,58% 31%,66% 29%,81% 23%,100% 6%,100% 100%,0 100%);
+  transform:skewX(-7deg) scaleX(1.08)
+}
+.pair-clock { position:relative }
+.pair-clock::after {
+  content:""; position:absolute; inset:auto 12% 14%; height:5%;
+  background:repeating-linear-gradient(to right,#82d1e6 0 1px,transparent 1px 5%);
+  opacity:.6
+}
+@media (prefers-reduced-motion:no-preference){
+  :root:not([data-motion=off]) .pair-sheet:not([hidden]) figure { animation:pair-snap .31s ease-out }
+  @keyframes pair-snap { from { opacity:.35; transform:translateY(4px) rotate(1deg) } }
+}
+@media(max-width:650px){
+  .sky-cover img { aspect-ratio:1.65; object-fit:cover; object-position:56% 50% }
+  .day-pairs nav { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:10px }
+  .day-pairs nav a { padding-block:5px }
+  .day-pairs header button { font-size:13px }
+  .pair-sheet { gap:14px; padding-top:18px; margin-top:17px }
+  .pair-sheet h3 { font-size:20px }
+}
+@media(max-width:520px){
+  .day-pairs { scroll-margin-top:12px }
+  .day-pairs h2 { font-size:19px }
+  .pair-sheet { display:block; position:relative }
+  .pair-sheet figure { width:calc(100% - 12px); margin:0 auto 14px; transform:rotate(-1.3deg) }
+  .pair-sheet :is(img,.pair-clock,.pair-lights) { aspect-ratio:2.4; object-position:center 46% }
+  .pair-sheet figcaption { padding-top:6px }
+  .pair-sheet time { display:block; padding-top:4px }
+  .pair-sheet p { font-size:14px }
+  .pair-sheet a { min-height:44px; margin-bottom:-6px }
+}
+@media(max-width:365px) {
+  .day-pairs { --inset:12px }
+  .day-pairs h2 { font-size:18px }
+  .day-pairs header button { font-size:12px; gap:3px }
+  .pair-sheet h3 { font-size:18px }
+}
+@media print {
+  .day-pairs { border:0; background:none; padding:0; margin:5mm 0; break-inside:avoid }
+  .day-pairs nav,.day-pairs button,.pair-sheet figure,.pair-sheet p { display:none }
+  .day-pairs h2 { font-size:13pt; margin-bottom:2mm }
+  .day-pairs .pair-sheet,.day-pairs .pair-sheet[hidden] { display:block!important; border:0; margin:0; padding:0 }
+  .pair-sheet>div { display:flex; gap:6mm; align-items:baseline; padding-block:.65mm }
+  .pair-sheet time,.pair-sheet h3,.pair-sheet a { display:flex; min-height:0; margin:0; padding:0; font-size:10pt; color:#214267 }
+  .pair-sheet a { margin-left:auto }
+  .pair-sheet svg { display:none }
+  .sky-cover img { max-height:57mm; width:auto; margin-inline:auto; object-fit:contain }
+  .sky-cover figcaption { justify-content:center }
+}

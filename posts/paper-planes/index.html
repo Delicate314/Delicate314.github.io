@@ -52,13 +52,13 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=14584ae0d2">
-  <link rel="stylesheet" href="/assets/folio.css?v=14584ae0d2">
-  <script src="/assets/site.js?v=14584ae0d2" defer></script>
-  <script src="/assets/reading.js?v=14584ae0d2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=14584ae0d2"><script defer src="/assets/labs.js?v=14584ae0d2"></script>  <script defer src="/assets/comments.js?v=14584ae0d2"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=49ce49e852">
+  <link rel="stylesheet" href="/assets/folio.css?v=49ce49e852">
+  <script src="/assets/site.js?v=49ce49e852" defer></script>
+  <script src="/assets/reading.js?v=49ce49e852" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=49ce49e852"><script defer src="/assets/labs.js?v=49ce49e852"></script>  <script defer src="/assets/comments.js?v=49ce49e852"></script>
 </head>
-<body class="inner" data-revision="14584ae0d2" data-search-revision="9425786845">
+<body class="inner" data-revision="49ce49e852" data-search-revision="7a89438ed6">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -261,6 +261,7 @@
 <p>这组记录来自一张 96 GB 的 NVIDIA RTX PRO 6000 Blackwell，模型为 Qwen4-35B-A3B-FP8-Abliterated，推理引擎为 vLLM。只取温度为 0、固定输出 512 个 Token 的基线和五组 MTP 对照。首 Token 等待从发出请求算到收到第一段有内容的流式响应。图里的等待上限是给读者试选的条件。</p>
 <p><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/results/exp00_baseline.json" rel="noopener noreferrer">猜 3 个的原始记录</a> · <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/results/summary_experiments.csv" rel="noopener noreferrer">完整实验表</a> · <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/docs/PERFORMANCE_REPORT.md#L122-L150" rel="noopener noreferrer">各组配置与环境</a> · <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/scripts/bench_vllm.py#L260-L389" rel="noopener noreferrer">客户端计时</a> · <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/scripts/bench_vllm.py#L61-L74" rel="noopener noreferrer">输入生成</a> · <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/8042a042cf4f1cba3f11ea48a54d833e966a2a79/scripts/bench_vllm.py#L490-L500" rel="noopener noreferrer">多并发输入编号</a></p></div>
       </div>
+      
       <div class="article-end">
         <div class="tags"><a href="/tech/?tag=%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F#entries"># 推理加速</a><a href="/tech/?tag=vLLM#entries"># vLLM</a><a href="/tech/?tag=MTP#entries"># MTP</a><a href="/tech/?tag=%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90#entries"># 性能分析</a><a href="/tech/?tag=GPU#entries"># GPU</a></div><a class="read-note" href="/about/#gpu-inference"><svg class="icon i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3v12m0 0v1m3 2c5 0 9-2 9-8"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/></svg> 看这组单卡推理实验 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
@@ -324,6 +325,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/sky-plus/">
+          <img src="/assets/contrails.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>抬头，又是一个加号</strong>
+            <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/two-crates/">
           <img src="/assets/crates.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>两张单曲榜，能拼出年度歌手吗？</strong>
@@ -333,12 +340,6 @@
         <a href="/posts/error-pairs/">
           <img src="/assets/buoys.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>0.0117 大于 0.01，测试却通过了</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/joined-days/">
-          <img src="/assets/lamps.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>连听了 41 天，按月一算怎么只剩 27 天？</strong>
             <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>

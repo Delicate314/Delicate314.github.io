@@ -157,7 +157,7 @@
       for(const item of sorted(chronology)){
         item.hidden=!matches(item);
         const gap=$(".story-gap",item);
-        if(!story||item.hidden){
+        if((!story&&source!=="qw")||item.hidden){
           gap?.remove();
           continue;
         }
@@ -227,7 +227,7 @@
     const read=(align=false)=>{
       const params=new URLSearchParams(location.search);
       story=stories.get(params.get("story"))||null;
-      source=["q","w"].includes(params.get("from")) ? params.get("from") : "";
+      source=["q","w","qw"].includes(params.get("from")) ? params.get("from") : "";
       const orderParam=params.get("order");
       oldest=orderParam==="old"||(!!story&&orderParam!=="new");
       const wanted=target();
@@ -242,9 +242,15 @@
           history.replaceState(history.state,"",address(wanted.id));
         }
       }
+      const paired=sources.find(b=>b.dataset.sourcePick==="qw");
+      paired.hidden=!chronology.some(item=>inStory(item)&&item.dataset.source==="qw");
+      if(source==="qw"&&paired.hidden){
+        source="";
+        history.replaceState(history.state,"",address(wanted?.id));
+      }
       present();
       arrange();
-      if(align&&(year||wanted===storyMark||wanted===root))wanted.scrollIntoView({behavior:"instant",block:"start"});
+      if(align&&(year||wanted===storyMark||wanted===root||wanted?.id==="by-source"))wanted.scrollIntoView({behavior:"instant",block:"start"});
     };
     const apply=()=>{
       history.replaceState(history.state,"",address());
