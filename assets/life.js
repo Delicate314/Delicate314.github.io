@@ -83,6 +83,7 @@
     const reset=()=>{attempt++;input.hidden=true;clearTimeout(timer);label.textContent=initial;};
     addEventListener("hashchange",reset);
     addEventListener("popstate",reset);
+    button.addEventListener('foldchange',reset);
     // Hiding the input on blur moves the next button between touchstart and click.
     document.addEventListener("click",e=>{
       if(!input.hidden&&e.target!==input&&!button.contains(e.target))reset();
@@ -278,7 +279,17 @@
   }
 
   if($(".journal-list"))catalogue($(".journal-list"));
-  if($("#link-entry")&&!$("#moments"))share($("#link-entry"));
+  if($("#link-entry")&&!$("#moments")) {
+    const desk=$("#same-day");
+    if(!desk)share($("#link-entry"));
+    else share($("#link-entry"),()=>{
+      const url=new URL(location.pathname,location.origin);
+      const page=$(".fold-sheet:not([hidden])",desk);
+      if(desk.classList.contains("active")&&page)url.hash=page.id;
+      else if(target()?.classList.contains("fold-sheet"))url.hash=target().id;
+      return url;
+    });
+  }
   for (const button of all("[data-share-note]"))share(button);
   if($("#moments"))historyOfDays($("#moments"));
 })();

@@ -463,3 +463,9 @@
     & .moment-more { margin-top:.8mm }
   }
 }
+
+.moment-views,.moment-by { display:flex; flex-wrap:wrap; align-items:center; gap:0 18px }
+.moment-again { display:inline-flex; align-items:center; gap:5px; color:var(--copy); min-height:34px; font-weight:450; letter-spacing:0 }
+.moment-again svg { width:14px; height:14px }
+.moment-again:hover { color:var(--aqua) }
+@media print { .moment-again,.moment-views { display:none } }

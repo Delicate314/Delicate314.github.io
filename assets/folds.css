@@ -1,0 +1,193 @@
+/* 同月同日. Dates stay ordinary fragment links when scripting is unavailable. */
+.fold { max-width:1000px; --serif:"Songti SC","STSong","Noto Serif CJK SC",serif; --paper-ink:#152e4b }
+.fold-hero { display:grid; grid-template-columns: .98fr 1.12fr; gap:5%; align-items:center; margin-bottom:38px }
+.fold-hero .note-label { letter-spacing:.08em }
+.fold-hero .note-label .icon { width:19px; height:19px }
+.fold-hero h1 { margin:.24em 0 .38em; font:660 clamp(34px,4.25vw,52px)/1.32 var(--serif); letter-spacing:.025em }
+.fold-hero p { font-size:16px; line-height:1.95; color:var(--copy); text-wrap:pretty }
+.fold-hero p+p { margin-top:.4em }
+.fold-hero p a,.fold-signature a { color:var(--aqua) }
+.fold-hero p a { text-decoration:underline; text-underline-offset:5px; text-decoration-color:var(--accent); text-decoration-thickness:1px }
+.fold-hero figure { margin:0; border-radius:21px; overflow:hidden; position:relative; align-self:stretch; min-height:210px; box-shadow:0 12px 28px -17px var(--shadow) }
+.fold-hero figure img { position:absolute; width:100%; height:100%; object-fit:cover }
+.fold-hero figcaption { position:absolute; right:10px; bottom:10px; padding:4px 10px; border-radius:16px; font-size:11px; color:#fff; background:#081f3bc9 }
+.fold-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.fold-desk { scroll-margin-top:18px }
+.fold-controls,.fold-footer,.fold-controls>a,.fold-controls summary,.fold-footer a,
+.fold-title span,.fold-sheet header,.fold-piece a,.fold-signature,.fold-signature a {
+  display:flex; align-items:center; gap:9px
+}
+.fold-controls,.fold-footer,.fold-signature { justify-content:space-between; flex-wrap:wrap }
+.fold-controls { padding:5px; border:1px solid var(--border); border-radius:18px; background:var(--paper); position:relative; z-index:3; margin-bottom:18px }
+.fold-controls:not(:has(>a:not([hidden]))) { justify-content:center }
+.fold-controls :is(a,summary) { color:var(--copy); font-size:14px; min-height:44px; border-radius:12px; padding:0 14px; line-height:1.4 }
+.fold-controls summary { list-style:none; color:var(--fg); background:var(--tint); cursor:pointer; user-select:none }
+.fold-controls summary::-webkit-details-marker { display:none }
+.fold-controls summary b { font:540 13px/1.5 var(--mono); color:var(--accent) }
+.fold-controls details[open] summary .icon { transform:rotate(180deg) }
+.fold .icon { width:18px; height:18px; flex-shrink:0 }
+.fold a:focus-visible,.fold summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.fold .fold-piece a:focus-visible { outline-color:#16589b; border-radius:5px }
+.fold-picker {
+  z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; position:absolute; top:calc(100% + 6px);
+  left:50%; width:min(630px,100%); transform:translateX(-50%); max-height:min(56vh,480px); overflow:auto;
+  overscroll-behavior:contain; padding:12px; border-radius:17px;
+  border:1px solid var(--border); box-shadow:0 14px 50px #0615283d; background:var(--paper)
+}
+.fold-picker a { display:flex; align-items:center; gap:14px; min-width:0; padding:8px 12px }
+.fold-picker a[aria-current] { background:var(--tint); color:var(--fg) }
+.fold-picker b { font:550 14px/1.35 var(--mono); color:var(--aqua) }
+.fold:not(.active) .fold-controls:has(details[open]) { display:block }
+.fold:not(.active) .fold-picker { position:static; transform:none; width:auto; background:none; box-shadow:none; border:0 }
+.fold:not(.active) .fold-sheet+.fold-sheet { margin-top:26px }
+.fold:not(.active) .fold-sheet { scroll-margin-top:16px }
+.fold.active .fold-sheet { scroll-margin-top:92px }
+.fold.active #fold-pages { touch-action:pan-y pinch-zoom; perspective:1600px }
+.fold-sheet {
+  position:relative; isolation:isolate; transform-origin:50% 0; border-radius:21px;
+  padding:clamp(20px,3vw,36px) clamp(22px,3.8vw,48px) 25px; color:var(--paper-ink);
+  background:linear-gradient(135deg,#fffdf7 0%,#f9f6ef 75%,#f0eae0);
+  box-shadow:inset 0 1px white,0 5px #cbd4de,0 8px #a3b3c9,0 16px 50px -18px #040d233d;
+}
+.fold-sheet::before {
+  content:""; position:absolute; pointer-events:none; inset:0; z-index:-1; border-radius:inherit;
+  background:repeating-linear-gradient(0deg,#536e8505 0 1px,transparent 1px 4px),
+             linear-gradient(116deg,transparent 66%,#92b9e00c 66.3%,#92b9e00c 80%,transparent 80.3%);
+}
+.fold-sheet header { gap:clamp(16px,3vw,32px) }
+.fold-mark { color:#3e6f90; flex:none; width:clamp(94px,10vw,124px); margin-left:auto; opacity:.74; transform:rotate(-7deg) }
+@media screen and (max-width:540px) {
+  .fold .fold-sheet header { gap:12px }
+  .fold-mark { width:clamp(51px,14vw,73px) }
+  .fold .fold-title h2 { word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance }
+}
+@media screen and (max-width:364px){ .fold-mark { display:none } }
+.fold-stamp {
+  flex:none; display:grid; text-align:center; align-content:center; width:83px; position:relative;
+  border-radius:6px; background:#fff; box-shadow:0 1px 0 1px #25487416,0 3px white,0 4px 0 1px #25487414,0 7px 14px #31527021;
+  transform:rotate(-3deg); margin-left:1px
+}
+.fold-stamp::before,.fold-stamp::after { position:absolute; content:""; width:5px; height:11px; top:-6px; border-radius:5px; background:linear-gradient(90deg,#59768f,#b0bdc7,#425d78); box-shadow:0 1px 2px #143758 }
+.fold-stamp::before { left:17% }
+.fold-stamp::after { right:17% }
+.fold-stamp span { background:#245886; color:#fff; font-weight:580; letter-spacing:.1em; font-size:13px; border-radius:6px 6px 0 0; line-height:2 }
+.fold-stamp strong { font:620 40px/1.33 var(--serif); letter-spacing:.01em; padding-bottom:3px }
+.fold-title span:not(.fold-sr) { color:#456482; font:500 13px/1.7 var(--mono); letter-spacing:.04em }
+.fold-title span i { height:3px; width:3px; border-radius:50%; background:currentColor }
+.fold-title h2 { font:670 clamp(24px,3.4vw,35px)/1.45 var(--serif); letter-spacing:.01em; margin:4px 0 0; text-wrap:pretty; color:var(--paper-ink) }
+.fold-years { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:0; margin:30px 0 12px; list-style:none }
+.fold-years[data-years="3"] { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.fold-piece { display:grid; grid-template-columns:auto 1fr; align-items:baseline; grid-template-rows:auto 1fr auto; gap:6px 13px; padding:0 clamp(16px,2.8vw,36px) }
+.fold-piece+.fold-piece { border-left:1px dashed #95a9bc }
+.fold-piece:first-child { padding-left:0 }
+.fold-piece:last-child { padding-right:0 }
+.fold-piece time { font:590 23px/1.4 var(--mono); color:#245886; letter-spacing:-.025em }
+.fold-piece small { font-size:12px; color:#4c6481 }
+.fold-piece p,.fold-pencil p { font-size:16.5px; color:var(--paper-ink); text-wrap:pretty; line-height:1.94 }
+.fold-piece p { grid-column:1/-1; padding-bottom:4px }
+.fold-piece a { color:#125988; grid-column:1/-1; font-size:14px; min-height:42px; width:fit-content }
+.fold-piece a .icon { width:16px }
+.fold-pencil { display:flex; gap:15px; align-items:baseline; border-top:1px solid #bec9c9; padding-top:17px }
+.fold-pencil span { flex:none; color:#815013; letter-spacing:.07em; font-size:12px; font-weight:550; line-height:1.8; background:#f6e6c6; padding:2px 9px; border-radius:4px; transform:rotate(-2deg) }
+.fold-pencil p { font:550 17px/1.91 var(--serif) }
+.fold-footer { margin-top:22px; color:var(--copy); font-size:14px }
+.fold-footer a,.fold-signature a { min-height:44px }
+.fold-footer a:last-child { color:var(--accent); margin-left:auto }
+.fold-footer a:first-child { color:var(--copy) }
+.fold-footer a[aria-current] { color:var(--dim) }
+.fold-signature { padding-top:15px; margin-top:20px; border-top:1px solid var(--border); font-size:14px }
+.fold-signature>span { color:var(--dim); font:italic 25px/1.2 "Snell Roundhand","Segoe Script",cursive }
+@media (hover:hover) {
+  .fold-controls :is(a,summary):hover { background:var(--tint); color:var(--fg) }
+  .fold a:hover:not(.fold-controls a) { text-decoration:underline; text-underline-offset:4px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) .fold.active .fold-sheet:not([hidden]) { animation:turn-paper .34s cubic-bezier(.22,.68,.21,1) }
+  :root:not([data-motion=off]) .fold.active .fold-sheet:not([hidden]) .fold-stamp { animation:stamp-paper .4s cubic-bezier(.24,.66,.19,1) }
+  @keyframes turn-paper { from { opacity:.65; transform:rotateX(-6deg) translateY(-5px) } to { opacity:1; transform:none } }
+  @keyframes stamp-paper { 0%,30% { transform:rotate(-7deg) scale(.94) } 74% { transform:rotate(0deg) scale(1.03) } }
+}
+
+@media(max-width:900px) {
+  .fold-hero { gap:25px; grid-template-columns:1.15fr 1fr }
+  .fold-hero p { font-size:15px }
+  .fold-piece p,.fold-pencil p { font-size:16px }
+}
+@media screen and (max-width:760px) {
+  .fold-hero { display:flex; flex-direction:column; gap:18px; align-items:stretch; margin-bottom:24px }
+  .fold-hero figure { aspect-ratio:2; min-height:0; border-radius:16px }
+  .fold-hero h1 { margin:8px 0 11px; font-size:34px }
+  .fold-hero p { line-height:1.85 }
+  .fold-sheet { padding:24px 21px 20px; border-radius:17px }
+  .fold-controls { padding:4px; gap:3px; flex-wrap:nowrap; border-radius:15px; margin-bottom:15px }
+  .fold-controls>a,.fold-controls summary { padding:0 10px; gap:6px; font-size:13px }
+  .fold-controls summary b { font-size:12px }
+  .fold-title h2 { font-size:24px; line-height:1.35 }
+  .fold-stamp { width:66px }
+  .fold-stamp strong { font-size:34px }
+  .fold-stamp span { font-size:12px }
+  .fold-title span:not(.fold-sr) { font-size:12px; gap:7px }
+  .fold-years,.fold-years[data-years="3"] { grid-template-columns:minmax(0,1fr); margin:24px 0 4px }
+  .fold-piece { padding:0; gap:1px 12px }
+  .fold-piece+.fold-piece { border-left:0; border-top:1px dashed #9fb0c0; padding-top:13px; margin-top:5px }
+  .fold-piece p { padding:3px 0 0; line-height:1.83 }
+  .fold-piece time { font-size:21px }
+  .fold-piece a { min-height:42px; font-size:13px }
+  .fold-pencil { display:block; padding-top:13px }
+  .fold-pencil span { float:left; margin:3px 9px 0 0; line-height:1.65 }
+  .fold-pencil p { line-height:1.87 }
+  .fold-footer { gap:0 12px; margin-top:19px; flex-wrap:wrap; font-size:13px }
+  .fold-signature { margin-top:15px; gap:3px }
+  .fold-signature>span { font-size:21px }
+}
+@media screen and (max-width:620px) {
+  .fold-picker { grid-template-columns:1fr; padding:8px; max-height:52vh; max-height:52svh }
+  .fold-picker a { min-height:44px }
+}
+@media screen and (max-width:399px) {
+  .fold-controls>a { padding-inline:7px }
+  .fold-controls summary { padding:0 7px }
+  .fold-controls summary b { font-size:11px; letter-spacing:-.04em }
+  .fold-controls :is(summary,a) { gap:5px }
+  .fold-controls .icon { width:15px }
+  .fold .fold-title { flex:1; min-width:0 }
+  .fold-title span:not(.fold-sr) { font-size:11px; letter-spacing:0 }
+  .fold-stamp { width:56px }
+  .fold-stamp strong { font-size:29px }
+  .fold-sheet { padding-inline:17px }
+  .fold-title h2 { font-size:22px }
+  .fold-piece p { font-size:15px }
+}
+@media screen and (max-width:355px) {
+  .fold-controls>a span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  .fold-controls>a { width:44px; justify-content:center }
+  .fold-controls .icon { width:18px }
+  .fold-stamp { width:52px }
+  .fold-title h2 { font-size:20px }
+  .fold-sheet header { gap:14px }
+}
+@media print {
+  .fold-hero { margin:0 0 10pt; gap:20pt; grid-template-columns:1.4fr 1fr }
+  .fold-hero figure { min-height:105pt; aspect-ratio:auto; border-radius:8pt }
+  .fold-hero h1 { font-size:20pt; margin:4pt 0 }
+  .fold-hero p,.fold-piece p,.fold-pencil p { font-size:10.5pt; line-height:1.65 }
+  .fold-controls,.fold-footer,.fold-signature,.fold-hero figcaption { display:none!important }
+  .life-entry .fold .fold-sheet,.life-entry .fold .fold-sheet[hidden] {
+    display:block!important; background:white; border:1px solid #bdc9db; border-radius:10pt;
+    padding:13pt; margin-block:12pt!important; box-shadow:none; break-inside:avoid
+  }
+  .fold .fold-sheet::before,.fold-stamp::before,.fold-stamp::after { display:none }
+  .fold-sheet header { gap:12pt }
+  .fold-title h2 { font-size:15pt; margin:0 }
+  .fold-stamp { transform:none; box-shadow:none; border:1px solid #456482; width:42pt }
+  .fold-stamp span { background:none; color:#142539; line-height:1.45; font-size:9pt }
+  .fold-stamp strong { font-size:15pt; line-height:1.2 }
+  .fold-years { margin:9pt 0 }
+  .fold-piece { padding:0 11pt; gap:3pt 7pt }
+  .fold-piece time { font-size:12pt }
+  .fold-piece small,.fold-piece a { font-size:8.5pt }
+  .fold-piece a { min-height:0 }
+  .fold-pencil { padding-top:6pt; gap:6pt }
+  .fold-pencil span { background:none; padding:0; font-size:10pt; transform:none }
+  .fold.active #fold-pages { perspective:none }
+}
