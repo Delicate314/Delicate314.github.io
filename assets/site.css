@@ -290,6 +290,9 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 .subtle { width: fit-content; gap: 7px; font-size: 14px; color: var(--dim); transition: color .2s }
 .jump-comments { margin-left: auto; padding: 6px 10px }
 #copy { padding: 5px 0 }
+.post-heading .subtle, .thread-head .subtle { min-height:44px; min-width:44px }
+.post-heading > a.subtle { margin-block:-9px }
+.post-heading .meta .subtle { justify-content:center }
 @media (max-width: 420px) {
   .reading .meta { flex-wrap: wrap }
   .reading .meta .subtle { font-size: 12px; gap: 3px }
@@ -314,6 +317,22 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 .prose table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: .92em }
 .prose th,.prose td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border) }
 .prose th { background: var(--panel-high) }
+.joined-months :is(th,td):first-child { white-space:nowrap }
+.joined-months .run-count {
+  display:inline-block; position:relative; line-height:1.4; min-width:1.35em;
+  font-variant-numeric:tabular-nums; text-align:center; color:var(--fg);
+}
+.joined-months .run-count::after {
+  content:""; position:absolute; inset:-.13em -.38em -.07em; border:1.7px solid #ffbb91;
+  border-radius:59% 42% 53% 47% / 50% 44% 57% 48%; transform:rotate(-9deg);
+}
+.joined-months tr:nth-child(2) .run-count::after { transform:rotate(6deg) }
+:root[data-theme=light] .joined-months .run-count::after { border-color:#a33b21 }
+@media (max-width:540px) {
+  .prose .joined-months :is(th,td) { text-align:center!important; padding-inline:4px; line-height:1.6 }
+  .prose .joined-months td { padding-block:11px }
+  .prose .joined-months th span { display:block }
+}
 .prose code { font-family: var(--mono); border-radius: 5px; padding: .15em .28em; background: var(--panel-high); font-size: .91em }
 .prose pre { background: var(--panel); padding: 1em; overflow: auto; border-radius: 12px }
 .prose pre code { padding: 0; background: transparent }
@@ -472,7 +491,7 @@ body:has(.warm-water) .diary-mail { max-width:766px }
 @media (max-width: 420px) {
   .prose table { font-size: 13px; letter-spacing: 0; font-variant-numeric: tabular-nums }
   .prose th,.prose td { padding: 7px 5px; text-wrap: balance }
-  .prose th { word-break: keep-all; overflow-wrap: break-word }
+  .prose th { word-break:normal; overflow-wrap:anywhere; line-height:1.55; text-wrap:balance }
 }
 @media (max-width: 374px) {
   .bar .brand { font-size: 18px }
