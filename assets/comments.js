@@ -61,7 +61,7 @@
       for (const item of items) fragment.append(renderComment(item));
       thread.replaceChildren(fragment);
       total.textContent = items.length ? String(items.length) : "";
-      if (!items.length) thread.textContent = "还没有评论，来写下第一条吧。";
+      if (!items.length) thread.textContent = "";
       reload.textContent = "刷新评论";
     } catch {
       if (!thread.children.length) thread.textContent = "评论暂时无法加载，请稍后重试。";
