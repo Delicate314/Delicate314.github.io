@@ -121,9 +121,9 @@ function addExperimentLink(root, fields, valid, restore, current) {
   };
   let records = [], ready = false, loading = false;
   const groups = [
-    ["all","全部",["纸飞机","GDN","随笔","吉他","星空","开源"]],
+    ["all","全部",["小面","GDN","随笔","吉他","星空","开源"]],
     ["tech","技术",["推理","GDN","TopK","梯度","CSS"]],
-    ["life","生活",["随笔","朋友圈","说说","年报","红心","吉他","星空"]],
+    ["life","生活",["随笔","朋友圈","说说","10月4日","年报","红心","吉他"]],
     ["works","作品",["弹唱","单车","像素","校园"]],
     ["about","关于我",["CANN","开源","研究","实习","荣誉"]]
   ];
@@ -203,19 +203,58 @@ function addExperimentLink(root, fields, valid, restore, current) {
     if(end<line.length && /[\uDC00-\uDFFF]/.test(line[end]))end++;
     return (start?"…":"")+line.slice(start,end)+(end<line.length?"…":"");
   }
+  // A day may belong to a post, a photo, a timeline entry and a shared anniversary.
+  const dayKey = (year,month,day) => (year||"") + "-" + month.padStart(2,"0") + "-" + day.padStart(2,"0");
+  // In writing, only explicit calendar phrases count. Keep numbers in benchmarks literal.
+  function mentionedDays(text) {
+    const dates = [];
+    const written = /(?:(\d{4})\s*年\s*)?(\d\d?)\s*月\s*(\d\d?)\s*[日号]/g;
+    for (const [token,y,m,d] of text.matchAll(written)) dates.push({token,key:dayKey(y,m,d)});
+    return dates;
+  }
+  function readQuery(text) {
+    const parts = clean(text).trim();
+    const full = parts.match(/(?:^|\D)((?:(\d{4})\s*年\s*)?(\d\d?)\s*月\s*(\d\d?)(?:\s*[日号]|(?=\s|$)))/) ||
+      parts.match(/(?:^|\s)((\d{4})[-./](\d\d?)[-./](\d\d?))(?=\s|$)/) ||
+      parts.match(/(?:^|\s)((\d{4})(\d\d)(\d\d))(?=\s|$)/);
+    // Timeline cards print MM.DD. Avoid treating version names like Qwen3.6 as dates.
+    const short = !full && parts.match(/(?:^|\s)(\d\d?\s*\/\s*\d\d?|\d\d\.\d\d)(?=\s|$)/);
+    let date = "", rest = parts;
+    if (full || short) {
+      const [,token,year=""] = full || short;
+      const [month,day] = full ? full.slice(3) : token.split(/\s*[./]\s*/);
+      if (+month >= 1 && +month <= 12 && +day >= 1 && +day <= 31) {
+        date = dayKey(year,month,day);
+        rest = parts.replace(token, " ");
+      } else if (short && token.includes("/")) {
+        // An expression like 0/0 is one term, not a pair of numbers in photo dates.
+        rest = parts.replace(token,month + " / " + day);
+      }
+    }
+    return {date, words:[...new Set(rest.match(/\d+\s+\/\s+\d+|\S+/g)||[])]};
+  }
+  function markDate(line, days) {
+    const [,month,day] = days[0].split("-");
+    const years = days.map(d=>d.slice(0,4)).join("、");
+    line.prepend(node("mark", years + "年" + Number(month) + "月" + Number(day) + "日"), " · ");
+  }
   function renderResults() {
     clearQuery.hidden=!input.value;
     if(loading) return;
-    const words=[...new Set(clean(input.value).trim().split(/\s+/).filter(Boolean))];
+    const {date,words}=readQuery(input.value);
+    const searching=!!date||!!words.length;
     const matches=[];
     const totals={all:0,tech:0,life:0,works:0,about:0};
     for(const record of records) {
       if(!words.every(w=>record.key.includes(w))) continue;
+      const days=date ? record.days.filter(d=>d.endsWith(date)) : null;
+      const mention=days && !days.length && record.mentions.find(d=>d.key.endsWith(date));
+      if(date && !days.length && !mention) continue;
       totals.all++;totals[record.group]++;
       if(scope!=="all" && record.group!==scope) continue;
-      let rank=0;
+      let rank=days?.length ? (record.path.startsWith("/life/moments/#day-") ? 6 : 1) : 0;
       for(const w of words) rank+=record.name.startsWith(w)?10:record.name.includes(w)?7:record.heading.includes(w)?4:1;
-      matches.push({record,rank});
+      matches.push({record,rank,days,mention});
     }
     matches.sort((a,b)=>b.rank-a.rank);
     const [,label,choices]=groups.find(([key])=>key===scope);
@@ -226,7 +265,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
       $("small",btn).textContent=String(totals[name]);
       btn.setAttribute("aria-label",$("span",btn).textContent+"，"+totals[name]+" 条");
     }
-    const status=words.length?"找到 "+matches.length+" 条结果":"站内索引 · "+matches.length+" 条";
+    const status=searching?"找到 "+matches.length+" 条结果":"站内索引 · "+matches.length+" 条";
     count.textContent=!records.length?"暂时无法读取索引":(scope==="all"?"":label+" · ")+status+(ready?"":" · 部分索引未加载");
     list.replaceChildren();
     list.scrollTop=0;
@@ -239,7 +278,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
         list.append(other);
       } else list.append(node("p",records.length?"换一个关键词，或试试空格分词。":"请检查网络后重新打开搜索。"));
     }
-    if((!words.length||!matches.length)&&records.length) {
+    if((!searching||!matches.length)&&records.length) {
       const suggestions=node("div");
       suggestions.className="suggestions";
       for(const tag of choices) {
@@ -252,12 +291,14 @@ function addExperimentLink(root, fields, valid, restore, current) {
       if(suggestions.childElementCount) list.append(suggestions);
     }
     const part=document.createDocumentFragment();
-    for(const {record} of matches) {
+    for(const {record,days,mention} of matches) {
       const row=node("a"),badge=node("span"),title=node("strong"),line=node("small");
       row.href=record.path;
       highlight(badge,record.label,words);
-      highlight(title,record.title,words);
-      highlight(line,snippet(record,words),words);
+      const terms=mention ? [mention.token,...words] : words;
+      highlight(title,record.title,terms);
+      highlight(line,snippet(record,terms),terms);
+      if(days?.length) markDate(line,days);
       row.append(badge,title,line);
       part.append(row);
     }
@@ -281,7 +322,9 @@ function addExperimentLink(root, fields, valid, restore, current) {
       const name = clean(r.title);
       const heading = clean([label,r.title,(r.tags || []).join(" ")].join(" "));
       const key = heading + " " + clean([r.text,r.summary].join(" "));
-      return {...r,name,label,heading,key,group:groupFor(r)};
+      const days=[...new Set([r.date,...(r.tags||[])].filter(d=>typeof d==="string" && /^\d{4}-\d\d-\d\d$/.test(d)))];
+      const mentions=mentionedDays(clean([r.title,r.text,r.summary].join(" ")));
+      return {...r,name,label,heading,key,days,mentions,group:groupFor(r)};
     });
   }
   async function openSearch() {
