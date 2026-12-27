@@ -2376,3 +2376,17 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
   @keyframes steam-line { 0%,100% { opacity:.13; transform:translateY(2px) } 45% { opacity:.95 } 90% { opacity:0; transform:translateY(-5px) } }
 }
 @media print { .bowl,.aside-photo { display:none!important } }
+
+/* A short diary about three days in July. Keep a little room around the one-letter log. */
+.lake-post.noodle-post img { object-position:49% 50% }
+/* Keep a Chinese phrase on one line when it fits. Let long unspaced titles break. */
+.post-heading h1,.card h3,.log-body h3 {
+  overflow-wrap:anywhere; text-wrap:balance;
+}
+[data-phrases] > :is(h1,h3) { word-break:keep-all }
+.reading:has(.noodle-post) .prose > p:has(> strong:only-child) { margin-block:.4em }
+.reading:has(.noodle-post) .prose > p > strong:only-child { font:650 1.25em/1.4 var(--mono) }
+.aside-photo p,.practice-path > a,.bowl p { text-wrap:pretty }
+@media screen and (max-width:380px) {
+  .aside-photo p,.practice-path > a { text-wrap:balance }
+}
