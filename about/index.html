@@ -29,7 +29,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -52,12 +52,12 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=d61344e75f">
-  <link rel="stylesheet" href="/assets/folio.css?v=d61344e75f">
-  <script src="/assets/site.js?v=d61344e75f" defer></script>
-  <script src="/assets/scenes.js?v=d61344e75f" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=eaabbf50d6">
+  <link rel="stylesheet" href="/assets/folio.css?v=eaabbf50d6">
+  <script src="/assets/site.js?v=eaabbf50d6" defer></script>
+  <script src="/assets/scenes.js?v=eaabbf50d6" defer></script>
 </head>
-<body class="inner profile illustrated" data-revision="d61344e75f" data-search-revision="aaac679672">
+<body class="inner profile illustrated" data-revision="eaabbf50d6" data-search-revision="7a78bcefbc">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -141,7 +141,7 @@
         <div id="datamate" class="entry project-row">
            <div class="project">DataMate<span>2026.06 · 已合入</span></div>
            <div><h3>同一条数据处理流水线，接入图像和文本</h3><p>我给 DataMate 提交了两个处理组件。一个把病理全切片图像切成小块，做染色标准化和图像增强。另一个解析医疗文本，做纠错、实体识别和术语规范化。</p>
-             <div class="related"><a href="https://github.com/ModelEngine-Group/DataMate/pull/483" target="_blank" rel="noopener noreferrer">切片图像 #483 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/ModelEngine-Group/DataMate/pull/484" target="_blank" rel="noopener noreferrer">文本处理 #484 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+             <div class="related"><a href="/posts/window-center/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> 十六扇窗的切图实验</a><a href="https://github.com/ModelEngine-Group/DataMate/pull/483" target="_blank" rel="noopener noreferrer">切片图像 #483 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://github.com/ModelEngine-Group/DataMate/pull/484" target="_blank" rel="noopener noreferrer">文本处理 #484 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
            </div>
         </div>
         <h3 class="cann-label" id="cann">CANN 算子</h3>
@@ -243,6 +243,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/window-center/">
+          <img src="/assets/harbor-rooms.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>同样亮了十五扇窗，怎么漏掉了一整块？</strong>
+            <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/blue-picks/">
           <img src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>给博客挑一种蓝</strong>
@@ -253,12 +259,6 @@
           <img src="/assets/projector.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>一半黑，一半白，缩成一格怎么是 188？</strong>
             <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/sky-plus/">
-          <img src="/assets/contrails.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>抬头，又是一个加号</strong>
-            <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>

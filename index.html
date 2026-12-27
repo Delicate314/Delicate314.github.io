@@ -29,7 +29,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -52,12 +52,12 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=d61344e75f">
-  <link rel="stylesheet" href="/assets/folio.css?v=d61344e75f">
-  <script src="/assets/site.js?v=d61344e75f" defer></script>
-  <script src="/assets/scenes.js?v=d61344e75f" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=eaabbf50d6">
+  <link rel="stylesheet" href="/assets/folio.css?v=eaabbf50d6">
+  <script src="/assets/site.js?v=eaabbf50d6" defer></script>
+  <script src="/assets/scenes.js?v=eaabbf50d6" defer></script>
 </head>
-<body class="home" data-release="1ea16c0cca25b8e682fa" data-revision="d61344e75f" data-search-revision="aaac679672">
+<body class="home" data-release="53f46b9df148521aff86" data-revision="eaabbf50d6" data-search-revision="7a78bcefbc">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -358,6 +358,18 @@
       </article></template>
       </div>
       <div class="cards">
+    <article class="card" data-type="tech" data-tags="[&quot;图像处理&quot;, &quot;DataMate&quot;, &quot;掩码&quot;, &quot;切块&quot;, &quot;坐标映射&quot;, &quot;Python&quot;]">
+      <a href="/posts/window-center/">
+        <div class="cover"><img src="/assets/harbor-rooms.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
+        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <div class="card-copy">
+          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-27">2026.12.27</time><i></i>6 分钟阅读</div>
+          <h3>同样亮了十五扇窗，怎么漏掉了一整块？</h3>
+          <p>把封面的小楼看成一张 4 × 4 的图。只有一扇窗没亮。把暗窗往下挪一层，亮灯总数没变，切图程序却给了两个答案。</p>
+          <span class="lead-link">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </article>
     <article class="card" data-type="life" data-tags="[&quot;随笔&quot;, &quot;摄影&quot;, &quot;取色&quot;, &quot;蓝色&quot;, &quot;朋友圈&quot;, &quot;QQ 说说&quot;]">
       <a href="/posts/blue-picks/">
         <div class="cover"><img src="/assets/swatches.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
@@ -745,43 +757,48 @@
               <span><small>技术 · 6 分钟</small><strong>一半黑，一半白，缩成一格怎么是 188？</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
-            <li><a href="/life/ten-seconds/">
+            <li><a href="/posts/window-center/">
               <span class="page-no" aria-hidden="true">03</span>
+              <span><small>技术 · 6 分钟</small><strong>同样亮了十五扇窗，怎么漏掉了一整块？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/life/ten-seconds/">
+              <span class="page-no" aria-hidden="true">04</span>
               <span><small>随笔 · 交卷</small><strong>片头曲放了两个小时</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
             <li><a href="/life/not-moon/">
-              <span class="page-no" aria-hidden="true">04</span>
+              <span class="page-no" aria-hidden="true">05</span>
               <span><small>随笔 · 抬头</small><strong>四月一日，拍到一轮飞机</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
             <li><a href="/life/preface/">
-              <span class="page-no" aria-hidden="true">05</span>
+              <span class="page-no" aria-hidden="true">06</span>
               <span><small>随笔 · 前言</small><strong>第十六周，想起了第一页</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
             <li><a href="/life/subway/">
-              <span class="page-no" aria-hidden="true">06</span>
+              <span class="page-no" aria-hidden="true">07</span>
               <span><small>随笔 · 出站</small><strong>三十秒，半个小时</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
             <li><a href="/life/album/">
-              <span class="page-no" aria-hidden="true">07</span>
+              <span class="page-no" aria-hidden="true">08</span>
               <span><small>相册 · 十六张旧图</small><strong>照片背面</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
             <li><a href="/posts/sky-plus/">
-              <span class="page-no" aria-hidden="true">08</span>
+              <span class="page-no" aria-hidden="true">09</span>
               <span><small>日志 · 3 分钟</small><strong>抬头，又是一个加号</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
             <li><a href="/life/moments/">
-              <span class="page-no" aria-hidden="true">09</span>
+              <span class="page-no" aria-hidden="true">10</span>
               <span><small>时间线 · 135 天</small><strong>朋友圈与说说</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
             <li><a href="/life/same-day/">
-              <span class="page-no" aria-hidden="true">10</span>
+              <span class="page-no" aria-hidden="true">11</span>
               <span><small>同月同日 · 17 组</small><strong>把年份盖住</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li></ol>
@@ -869,6 +886,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/window-center/">
+          <img src="/assets/harbor-rooms.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>同样亮了十五扇窗，怎么漏掉了一整块？</strong>
+            <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/blue-picks/">
           <img src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>给博客挑一种蓝</strong>
@@ -879,12 +902,6 @@
           <img src="/assets/projector.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>一半黑，一半白，缩成一格怎么是 188？</strong>
             <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/sky-plus/">
-          <img src="/assets/contrails.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>抬头，又是一个加号</strong>
-            <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>

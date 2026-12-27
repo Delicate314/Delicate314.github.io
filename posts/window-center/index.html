@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>同样亮了十五扇窗，怎么漏掉了一整块？ · Delicate314</title>
+  <meta name="description" content="把封面的小楼看成一张 4 × 4 的图。只有一扇窗没亮。把暗窗往下挪一层，亮灯总数没变，切图程序却给了两个答案。">
+  <meta property="og:title" content="同样亮了十五扇窗，怎么漏掉了一整块？ · Delicate314">
+  <meta property="og:description" content="把封面的小楼看成一张 4 × 4 的图。只有一扇窗没亮。把暗窗往下挪一层，亮灯总数没变，切图程序却给了两个答案。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/window-center/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/harbor-rooms.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"同样亮了十五扇窗，怎么漏掉了一整块？ · Delicate314","description":"把封面的小楼看成一张 4 × 4 的图。只有一扇窗没亮。把暗窗往下挪一层，亮灯总数没变，切图程序却给了两个答案。","url":"https://delicate314.github.io/posts/window-center/","image":"https://delicate314.github.io/assets/harbor-rooms.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"同样亮了十五扇窗，怎么漏掉了一整块？","datePublished":"2026-12-27","keywords":["图像处理","DataMate","掩码","切块","坐标映射","Python"],"mainEntityOfPage":"https://delicate314.github.io/posts/window-center/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/window-center/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=eaabbf50d6">
+  <link rel="stylesheet" href="/assets/folio.css?v=eaabbf50d6">
+  <script src="/assets/site.js?v=eaabbf50d6" defer></script>
+  <script src="/assets/reading.js?v=eaabbf50d6" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=eaabbf50d6"><script defer src="/assets/labs.js?v=eaabbf50d6"></script><link rel="stylesheet" href="/assets/windows.css?v=eaabbf50d6"><script defer src="/assets/windows.js?v=eaabbf50d6"></script>  <script defer src="/assets/comments.js?v=eaabbf50d6"></script>
+</head>
+<body class="inner" data-revision="eaabbf50d6" data-search-revision="7a78bcefbc">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>同样亮了十五扇窗，怎么漏掉了一整块？</h1>
+        <div class="meta"><time datetime="2026-12-27">2026.12.27</time><i></i>6 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/harbor-rooms.webp" alt="蓝猫坐在岸边看一栋四层小楼。水里倒映着一排排灯，二排三列的窗是暗的。" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E6%8A%8A%E6%9A%97%E7%AA%97%E5%BE%80%E4%B8%8B%E6%8C%AA%E4%B8%80%E6%A0%BC">把暗窗往下挪一格</a><a class="level-2" href="#%E5%8F%AA%E7%95%99%E4%B8%A4%E7%9B%8F%E5%86%8D%E5%85%B3%E6%8E%89%E4%B8%80%E7%9B%8F">只留两盏，再关掉一盏</a><a class="level-2" href="#%E7%94%A8%E4%B8%80%E5%B0%8F%E6%AE%B5-python-%E9%AA%8C%E4%B8%80%E9%81%8D">用一小段 Python 验一遍</a><a class="level-2" href="#%E5%85%A5%E9%80%89%E4%BB%A5%E5%90%8E">入选以后</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>封面那栋楼有四层。把底下亮着灯的门也算一格，一排四格。唯一没亮的那扇窗，在从上往下第二排、从左往右第三列。</p>
+<p>现在请楼上把灯打开，楼下正对着的那一间关灯。</p>
+<p>如果只记亮了几盏，连数字都不用改。我在 <a href="https://github.com/ModelEngine-Group/DataMate/pull/483" rel="noopener noreferrer">DataMate 里写过一段切图代码</a>。用它来找切块的起点，第一张图能留下一个坐标，第二张却只剩一个空列表。</p>
+<h2 id="把暗窗往下挪一格">把暗窗往下挪一格</h2>
+<p>我把这个例子做成了一排排可以点的窗。块边长选 4 格，先试「封面」，再试「下移一格」。注意看薄荷色的框始终套着哪一扇。</p>
+
+    <figure class="article-lab window-lab" id="windows-demo" aria-labelledby="windows-title">
+      <figcaption>
+        <strong id="windows-title"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg> 对岸的十六扇窗</strong>
+        <span class="win-total">亮灯 <b>15 / 16</b></span>
+      </figcaption>
+      <div class="win-presets" role="group" aria-label="换一组灯光" hidden><button type="button" data-block-preset="0" aria-pressed="true">封面</button><button type="button" data-block-preset="1" aria-pressed="false">下移一格</button><button type="button" data-block-preset="2" aria-pressed="false">只留两盏</button><button type="button" data-block-preset="3" aria-pressed="false">只留一盏</button><button type="button" data-block-preset="4" aria-pressed="false">全亮</button><button type="button" data-block-preset="5" aria-pressed="false">全灭</button></div>
+      <div class="win-pair">
+        <div class="win-scenery">
+          <div class="win-cloud" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="win-house" role="group" aria-label="开关窗灯。方向键换位置，空格键开关。">
+            <button type="button" disabled data-window="0" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 1 排第 1 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="1" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 1 排第 2 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="2" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 1 排第 3 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="3" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 1 排第 4 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="4" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 2 排第 1 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="5" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 2 排第 2 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="6" aria-pressed="false"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 2 排第 3 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="7" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 2 排第 4 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="8" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 3 排第 1 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="9" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 3 排第 2 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="10" aria-pressed="true"
+                    data-selected="true" data-inside="true"
+                    aria-label="第 3 排第 3 列，取样格">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="11" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 3 排第 4 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="12" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 4 排第 1 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="13" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 4 排第 2 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="14" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 4 排第 3 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button>
+            <button type="button" disabled data-window="15" aria-pressed="true"
+                    data-selected="false" data-inside="true"
+                    aria-label="第 4 排第 4 列">
+              <i aria-hidden="true"></i><span aria-hidden="true"></span>
+            </button></div>
+          <svg class="win-watcher" viewBox="0 0 68 30" aria-hidden="true" fill="#07172d">
+            <path d="M0 27 Q9 22 18 23 L28 20 L42 23 L55 25 L68 30 H0Z"/>
+            <path d="M19 24 C15 22 16 14 20 10 Q18 8 19 3 L22 5 Q25 4 28 5 L31 2 Q33 7 30 11 C34 17 36 21 32 24Z"/>
+            <path d="M22 21 C13 26 7 22 6 18 C5 14 9 14 8 12" stroke="#07172d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M19 5 L19 3 L22 5 M28 5 L31 2 L31.7 5 M30.6 12 Q35 19 33 22" stroke="#f6bf7b" stroke-width=".85" fill="none"/>
+          </svg>
+          <div class="win-water" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="win-readout">
+          <div class="win-plan">
+            <svg viewBox="-6 -6 152 152" fill="none" aria-hidden="true" class="win-map">
+              <defs>
+                <pattern id="win-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <rect width="20" height="20" fill="#132d4b" stroke="#335375" stroke-width="1"/>
+                  <path d="M4 16 16 4" stroke="#3d5c7e" stroke-width="1.5"/>
+                </pattern>
+              </defs>
+              <rect width="140" height="140" fill="url(#win-grid)" rx="4"/>
+              <rect class="win-tile" x="0" y="0" width="20" height="20" data-lit="true"/><rect class="win-tile" x="20" y="0" width="20" height="20" data-lit="true"/><rect class="win-tile" x="40" y="0" width="20" height="20" data-lit="true"/><rect class="win-tile" x="60" y="0" width="20" height="20" data-lit="true"/><rect class="win-tile" x="0" y="20" width="20" height="20" data-lit="true"/><rect class="win-tile" x="20" y="20" width="20" height="20" data-lit="true"/><rect class="win-tile" x="40" y="20" width="20" height="20" data-lit="false"/><rect class="win-tile" x="60" y="20" width="20" height="20" data-lit="true"/><rect class="win-tile" x="0" y="40" width="20" height="20" data-lit="true"/><rect class="win-tile" x="20" y="40" width="20" height="20" data-lit="true"/><rect class="win-tile" x="40" y="40" width="20" height="20" data-lit="true"/><rect class="win-tile" x="60" y="40" width="20" height="20" data-lit="true"/><rect class="win-tile" x="0" y="60" width="20" height="20" data-lit="true"/><rect class="win-tile" x="20" y="60" width="20" height="20" data-lit="true"/><rect class="win-tile" x="40" y="60" width="20" height="20" data-lit="true"/><rect class="win-tile" x="60" y="60" width="20" height="20" data-lit="true"/>
+              <g class="win-geometry">
+                <rect class="win-outline" width="80" height="80" stroke="#092143" stroke-width="5"/>
+                <rect class="win-boundary" width="80" height="80" stroke="#aef8f2" stroke-width="3"/>
+                <circle class="win-start" r="4.5" cx="0" cy="0" fill="#f5f8ff" stroke="#15305a" stroke-width="2"/>
+                <path class="win-cross" transform="translate(40 40)" d="M-7 0H7M0-7V7" stroke="#ff5172" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div class="win-coords">
+              <div><span>起点 · 原图</span><b id="win-origin">(0, 0)</b></div>
+              <div><span>查找 · 掩码</span><b id="win-probe">(2, 2)</b></div>
+            </div>
+          </div>
+          <div class="win-hit" role="status" aria-atomic="true" data-verdict="keep">
+            <span class="win-description"></span><b id="win-state">留下这个坐标</b>
+            <span id="win-why">第三排第三列亮着。候选框虽然覆盖十六扇窗，这一步只查一格。</span>
+          </div>
+        </div>
+      </div>
+      <div class="win-live" hidden>
+        <div class="win-row"><span>块边长 <b id="win-width">256 px</b></span>
+          <div role="group" class="win-size" aria-label="更改块的边长"><button type="button" data-block-size="2" aria-pressed="false">2 格</button><button type="button" data-block-size="3" aria-pressed="false">3 格</button><button type="button" data-block-size="4" aria-pressed="true">4 格</button></div>
+        </div>
+        <div class="win-summary"><span>候选框 <b id="win-total">1</b></span>
+          <span>坐标留下 <b id="win-kept">1</b> 个</span></div>
+        <div class="win-output" role="group" aria-label="按起点查看每个候选框"></div>
+        <div class="win-help">点窗户开关灯，薄荷框标出查找的格子。小图上白点是起点，红色十字是中心，斜线区在图外。</div>
+      </div>
+      <div class="win-static">亮灯 15 格，坐标留下 1 个。把第二排的暗窗下移一格，中心就会落进暗窗。打开脚本可以直接试。</div>
+      <div data-trial-host></div>
+    </figure>
+
+<p>实际处理大图时，可以先用一张更小的图，标出哪些地方值得回到原图去读。这张标记图叫掩码。在这个例子里，亮窗填 1，暗窗填 0。楼是插画，下面的数字是我为说明坐标规则选的。</p>
+<p>假设原图有 256 × 256 个像素，掩码只有 4 × 4 格。横向、纵向各缩小了 64 倍。先取一整块，左上角在原图的 <code>(0, 0)</code>，边长 256。</p>
+<p>算出这块的中心，在原图上是 <code>(128, 128)</code>。为了去小图上查它，横纵坐标各除以 64，得到 <code>(2, 2)</code>。<strong>下标从 0 开始，查的是第三排、第三列。</strong></p>
+<p>那儿正好是四个格子的交点。按左边和上边算在格内、右边和下边留给下一格的约定，落点归右下那一格。封面里这一格亮着。换一次灯，唯一的 0 就到了这里。</p>
+<p><a href="https://github.com/ModelEngine-Group/DataMate/blob/45d19d98a24a55a87b23bb92eef007e3ace4fb2f/runtime/ops/mapper/wsi_enhance_operator/process.py#L104-L110" rel="noopener noreferrer">这几行代码</a>只问中心落在哪一格，以及那一格亮不亮。旁边的十五扇窗都没参与这次判断。</p>
+<h2 id="只留两盏再关掉一盏">只留两盏，再关掉一盏</h2>
+<p>点「只留两盏」。现在只有左上角和第三排第三列亮着。亮格从十五个掉到了两个，这一整块照样入选。</p>
+<p>然后把左上角那盏也关掉。原来的中心还亮着，结果怎么又空了？</p>
+<p>把框的左上角钉在原点，就看不出这两张图的差别。回去看<a href="https://github.com/ModelEngine-Group/DataMate/blob/45d19d98a24a55a87b23bb92eef007e3ace4fb2f/runtime/ops/mapper/wsi_enhance_operator/process.py#L95-L105" rel="noopener noreferrer">循环从哪里开始</a>，就知道还得多画一步。代码先找到所有亮格，取最小的横坐标和最小的纵坐标，把这个外接矩形的左上角换算回原图，才迈出第一步。</p>
+<p>只剩第三排第三列那一盏，起点就从 <code>(0, 0)</code> 变成了 <code>(128, 128)</code>。从那里再走半个块宽，中心到了 <code>(256, 256)</code>。换回小图是 <code>(4, 4)</code>，已经跑到第四排、第四列之外。刚才关掉的那盏灯，悄悄挪动了整副框。</p>
+<h2 id="用一小段-python-验一遍">用一小段 Python 验一遍</h2>
+<p>这里直接在小图的格子上走。因为这个例子里每一格都恰好对应原图的 64 个像素，块边长也都是 64 的整数倍，所以省掉了来回换算。返回的仍是原图的左上角坐标，先横后纵。</p>
+<pre><code class="language-python">def starts(rows, side=4):
+    lit = [(x, y) for y, row in enumerate(rows)
+           for x, value in enumerate(row) if value == "1"]
+    if not lit:
+        return []
+    xs, ys = zip(*lit)
+    out = []
+    for y in range(min(ys), max(ys) + 1, side):
+        for x in range(min(xs), max(xs) + 1, side):
+            middle = (x + side // 2, y + side // 2)
+            if middle in lit:
+                out.append((64 * x, 64 * y))
+    return out
+
+
+front = ["1111", "1101", "1111", "1111"]
+lower = ["1111", "1111", "1101", "1111"]
+pair = ["1000", "0000", "0010", "0000"]
+last = ["0000", "0000", "0010", "0000"]
+
+assert starts(front) == [(0, 0)]
+assert starts(lower) == []
+assert starts(pair) == [(0, 0)]
+assert starts(last) == []
+assert starts(last, 2) == []
+assert starts(front, 2) == [
+    (0, 0), (128, 0), (0, 128), (128, 128)
+]
+</code></pre>
+<p>把边长换成三格，再把十六扇窗全部点亮。候选框的左上角有四种放法，能留下的只有一个。试着先在纸上圈出四个中心，你会发现其余三个中心至少有一个坐标等于 4。</p>
+<h2 id="入选以后">入选以后</h2>
+<p>算出一个左上角，程序才会<a href="https://github.com/ModelEngine-Group/DataMate/blob/45d19d98a24a55a87b23bb92eef007e3ace4fb2f/runtime/ops/mapper/wsi_enhance_operator/process.py#L295-L303" rel="noopener noreferrer">回到原图读取这一块，再检查背景比例</a>。这里的亮格数只描述小图，和后面在原图像素上计算的背景比例是两回事。</p>
+<p>给这一步写测试，我会留两组。一组只换两盏灯的位置，让数亮格子的办法露馅。另一组保持原来的中心亮着，只动最边上的一盏，看看谁把起点写死了。</p>
+<p>少了一块图，先把框画出来。画框之前，别急着把笔落在左上角。</p></div>
+      </div>
+      
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86#entries"># 图像处理</a><a href="/tech/?tag=DataMate#entries"># DataMate</a><a href="/tech/?tag=%E6%8E%A9%E7%A0%81#entries"># 掩码</a><a href="/tech/?tag=%E5%88%87%E5%9D%97#entries"># 切块</a><a href="/tech/?tag=%E5%9D%90%E6%A0%87%E6%98%A0%E5%B0%84#entries"># 坐标映射</a><a href="/tech/?tag=Python#entries"># Python</a></div>
+      </div>
+      
+        <div class="path-turn" role="navigation" aria-label="同主题阅读">
+          <div class="path-caption">
+            <a href="/#topic-photos"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>旧照与随笔<span> · 主题目录</span></a>
+            <span>03 / 11</span>
+          </div>
+          <div class="path-neighbors">
+              <a class="turn-left" href="/posts/light-average/">
+                <small><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一篇</small><strong>一半黑，一半白，缩成一格怎么是 188？</strong>
+              </a>
+              <a class="turn-right" href="/life/ten-seconds/">
+                <small><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>接着读</small><strong>片头曲放了两个小时</strong>
+              </a></div>
+        </div>
+      
+    <section class="comments" id="comments" data-post="window-center" data-url="https://124.221.220.86/api/comments/window-center">
+      <div class="thread-head">
+        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="分享你的想法…"></textarea></label>
+        <p>昵称和留言经作者审核后公开。请勿填写联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+    </section>
+      
+    </article></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/window-center/">
+          <img src="/assets/harbor-rooms.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>同样亮了十五扇窗，怎么漏掉了一整块？</strong>
+            <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/blue-picks/">
+          <img src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>给博客挑一种蓝</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/light-average/">
+          <img src="/assets/projector.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>一半黑，一半白，缩成一格怎么是 188？</strong>
+            <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>
