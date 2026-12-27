@@ -535,6 +535,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
   function readingPaths(root) {
     const cards=$(".cards",root), rows=$$(".card",cards);
     const header=$(".section-head",root), heading=$("#post-title span",root);
+    const journal=$("#home-journal",root), count=$("#home-log-count",root);
     const book=$("#topics",root), switcher=$(".topic-switch",root);
     const filters=$$("button[data-filter]",root);
     const tabs=$$(".path-picker a",root), panels=tabs.map(a=>document.getElementById(a.hash.slice(1)));
@@ -545,10 +546,17 @@ function addExperimentLink(root, fields, valid, restore, current) {
     function choose(i,filter="all") {
       const reading=i>=0;
       if(reading) last=i;
-      heading.textContent=reading?"主题阅读":title;
-      cards.hidden=reading;
-      const diary=$(".journal-shortcut",root);
-      if (diary) diary.hidden=reading || filter!=="life";
+      const showJournal=!reading && filter==="life" && !!journal;
+      heading.textContent=reading?"主题阅读":showJournal?"生活日志":title;
+      // Keep the covers inert until the first visit to Life. Reuse the same
+      // nodes when changing sections or returning from an entry.
+      if (showJournal) {
+        const template=$("template",journal);
+        if (template) template.replaceWith(template.content);
+      }
+      if (journal) journal.hidden=!showJournal;
+      if (count) count.hidden=!showJournal;
+      cards.hidden=reading || showJournal;
       book.hidden=!reading;
       if(reading) switcher.setAttribute("aria-current","location");
       else switcher.removeAttribute("aria-current");
