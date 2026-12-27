@@ -25,6 +25,14 @@
   <script>
   addEventListener("error", event => {
     const el=event.target;
+    // The page can arrive at a CDN edge before its two smaller card images.
+    // Drop the candidates only once. The unchanged src still names the full cover.
+    if (el instanceof HTMLImageElement && el.getAttribute("srcset")?.startsWith("/assets/card-")
+        && el.getAttribute("src")?.startsWith("/assets/")) {
+      el.removeAttribute("srcset");
+      el.removeAttribute("sizes");
+      return;
+    }
     if (!(el instanceof Element) || el.parentNode!==document.head) return;
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
@@ -52,13 +60,13 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=2b635a8a45">
-  <link rel="stylesheet" href="/assets/folio.css?v=2b635a8a45">
-  <script src="/assets/site.js?v=2b635a8a45" defer></script>
-  <script src="/assets/reading.js?v=2b635a8a45" defer></script>
-  <script defer src="/assets/comments.js?v=2b635a8a45"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=c5d38d304b">
+  <link rel="stylesheet" href="/assets/folio.css?v=4757dcecae">
+  <script src="/assets/site.js?v=395b2f3053" defer></script>
+  <script src="/assets/reading.js?v=e565921e7d" defer></script>
+  <script defer src="/assets/comments.js?v=5502f96ca0"></script>
 </head>
-<body class="inner" data-revision="2b635a8a45" data-search-revision="f16044f518">
+<body class="inner" data-revision="3a0a068fa3" data-search-revision="f16044f518">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -237,19 +245,19 @@
       <h3>最新文章</h3>
       <div class="rss-latest">
         <a href="/posts/three-days/">
-          <img src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
+          <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>小面挺好吃，顺便帮我看看网页</strong>
             <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
         <a href="/posts/window-center/">
-          <img src="/assets/harbor-rooms.webp" width="76" height="44" loading="lazy" alt="">
+          <img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, 76px" src="/assets/harbor-rooms.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>同样亮了十五扇窗，怎么漏掉了一整块？</strong>
             <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
         <a href="/posts/blue-picks/">
-          <img src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, 76px" src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>给博客挑一种蓝</strong>
             <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
