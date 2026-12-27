@@ -387,6 +387,9 @@ html[data-motion=off] { scroll-behavior: auto }
 @media print {
   .contents,.profile-way,.article-end,.pace,.routes,.notebook .star-legend,#sky-play,.orbit-scale,.code-wrap button,
   .notebook #star-speed,.archive-head a,.bench-picks,.lake-post a { display: none }
+  .prose :is(.code-wrap,pre,code) { background:#fff; color:#142539; text-shadow:none }
+  .prose .code-wrap { border:1px solid #c8cfda; border-radius:6pt }
+  .prose pre,.prose .code-wrap pre { overflow:visible; white-space:pre-wrap; overflow-wrap:anywhere; tab-size:4 }
   .profile .resume .project-row { break-inside: avoid }
   .entry:target { background: none }
   .cann-label { font-size: 11pt; margin-top: 8pt }

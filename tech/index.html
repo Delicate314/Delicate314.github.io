@@ -29,7 +29,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -52,12 +52,12 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=c3ecc2c7d0">
-  <link rel="stylesheet" href="/assets/folio.css?v=c3ecc2c7d0">
-  <script src="/assets/site.js?v=c3ecc2c7d0" defer></script>
-  <script src="/assets/scenes.js?v=c3ecc2c7d0" defer></script><script src="/assets/notes.js?v=c3ecc2c7d0" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=e59137011d">
+  <link rel="stylesheet" href="/assets/folio.css?v=e59137011d">
+  <script src="/assets/site.js?v=e59137011d" defer></script>
+  <script src="/assets/scenes.js?v=e59137011d" defer></script><script src="/assets/notes.js?v=e59137011d" defer></script>
 </head>
-<body class="inner illustrated" data-revision="c3ecc2c7d0" data-search-revision="7a89438ed6">
+<body class="inner illustrated" data-revision="e59137011d" data-search-revision="aaac679672">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -92,7 +92,7 @@
     </div>
     <section class="wrap archive" aria-label="技术博客文章列表">
       <div class="archive-head" id="entries">
-        <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>12</small></h2>
+        <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>13</small></h2>
         <div class="note-index" role="navigation" aria-label="技术博客专题"><a href="#lab"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>算子实验</a><a href="#two-machines"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>调试小记</a></div>
       </div>
       <div class="chosen-tag" hidden><span role="status"></span><a href="/tech/#entries">查看全部 <svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a></div>
@@ -100,6 +100,16 @@
       <div id="demos" class="quick-start" role="navigation" aria-label="直达技术演示">
         <div class="quick-title"><span>动手试试</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
         <div class="demo-links">
+        <a href="/posts/light-average/#linear-demo" data-try="linear-demo" aria-label="像素取色，把黑白棋盘缩成一格，对比两种灰色">
+          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="7" width="28" height="28" rx="3" fill="#102b4b"/>
+      <path d="M6 8h13v13H6zM19 21h13v13H19z" stroke="none" fill="#dfedff"/>
+      <path d="M38 21h8m-3-3 3 3-3 3"/>
+      <rect x="51" y="8" width="15" height="11" rx="2" fill="#808080" stroke="none"/>
+      <rect x="51" y="23" width="15" height="11" rx="2" fill="#bcbcbc" stroke="none"/></svg>
+          <span>像素取色</span>
+        </a>
         <a href="/posts/inference-timing/#pace" data-try="pace" aria-label="推理计时，调一调首个 Token 的等待时间">
           <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -256,6 +266,18 @@
         </a></div>
       </div>
       <div class="cards">
+    <article class="card" data-type="tech" data-tags="[&quot;图像处理&quot;, &quot;sRGB&quot;, &quot;线性光&quot;, &quot;降采样&quot;, &quot;Canvas&quot;, &quot;像素&quot;]">
+      <a href="/posts/light-average/">
+        <div class="cover"><img src="/assets/projector.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
+        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <div class="card-copy">
+          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-27">2026.12.27</time><i></i>6 分钟阅读</div>
+          <h3>一半黑，一半白，缩成一格怎么是 188？</h3>
+          <p>把黑白棋盘缩成一个灰点，直接平均得到 128。先把像素值换成光的强度，结果却是 188。把两种算法用到同一张天桥照片上，差别藏在哪儿？</p>
+          <span class="read-link">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </article>
     <article class="card" data-type="tech" data-tags="[&quot;TopK&quot;, &quot;分组求和&quot;, &quot;昇腾&quot;, &quot;听歌年报&quot;]">
       <a href="/posts/two-crates/">
         <div class="cover"><img src="/assets/crates.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
@@ -566,22 +588,22 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/blue-picks/">
+          <img src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>给博客挑一种蓝</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/light-average/">
+          <img src="/assets/projector.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>一半黑，一半白，缩成一格怎么是 188？</strong>
+            <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/sky-plus/">
           <img src="/assets/contrails.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>抬头，又是一个加号</strong>
             <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/two-crates/">
-          <img src="/assets/crates.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>两张单曲榜，能拼出年度歌手吗？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/error-pairs/">
-          <img src="/assets/buoys.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>0.0117 大于 0.01，测试却通过了</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>

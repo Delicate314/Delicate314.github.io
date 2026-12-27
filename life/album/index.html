@@ -29,7 +29,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -52,12 +52,12 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=c3ecc2c7d0">
-  <link rel="stylesheet" href="/assets/folio.css?v=c3ecc2c7d0">
-  <script src="/assets/site.js?v=c3ecc2c7d0" defer></script>
-  <link rel="stylesheet" href="/assets/album.css?v=c3ecc2c7d0"><script src="/assets/album.js?v=c3ecc2c7d0" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=e59137011d">
+  <link rel="stylesheet" href="/assets/folio.css?v=e59137011d">
+  <script src="/assets/site.js?v=e59137011d" defer></script>
+  <link rel="stylesheet" href="/assets/album.css?v=e59137011d"><script src="/assets/album.js?v=e59137011d" defer></script>
 </head>
-<body class="inner photo-book" data-revision="c3ecc2c7d0" data-search-revision="7a89438ed6">
+<body class="inner photo-book" data-revision="e59137011d" data-search-revision="aaac679672">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -105,6 +105,7 @@
             <h2 id="leaf-title-canopy">灯还没亮</h2>
             <p>两点四十，抬头拍树。今天再看，才发现两盏路灯也探了个头。天还早，先亮起来的是树叶。</p>
             <a class="story-link" href="/life/november/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>两个十一月</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="story-link album-tone" href="/posts/blue-picks/?swatch=3.290.396.9#swatch-demo"><svg class="icon i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 1 2.4 8.5L23 12l-8.6 2.5L12 23l-2.4-8.5L1 12l8.6-2.5z"/></svg><span>从这张照片取色</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-water" aria-labelledby="leaf-title-water">
@@ -121,6 +122,7 @@
             <h2 id="leaf-title-water">三十二分钟以后</h2>
             <p>三点十二分，镜头低了下来。对岸的树好端端站着，水里的那棵已经被风拆成了一小片一小片。</p>
             <a class="story-link" href="/life/november/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>两个十一月</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="story-link album-tone" href="/posts/blue-picks/?swatch=4.221.583.33#swatch-demo"><svg class="icon i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 1 2.4 8.5L23 12l-8.6 2.5L12 23l-2.4-8.5L1 12l8.6-2.5z"/></svg><span>从这张照片取色</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-bridge" aria-labelledby="leaf-title-bridge">
@@ -137,6 +139,7 @@
             <h2 id="leaf-title-bridge">沿路的琴键</h2>
             <p>那晚写了好几行颜色，临了还嫌手机拍不清。现在倒很喜欢脚下这一排影子。要是能踩出声，就可以一路弹到桥的另一头了。</p>
             <a class="story-link" href="/life/films/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>后来，我把像素放大了</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="story-link album-tone" href="/posts/blue-picks/?swatch=2.220.158.33#swatch-demo"><svg class="icon i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 1 2.4 8.5L23 12l-8.6 2.5L12 23l-2.4-8.5L1 12l8.6-2.5z"/></svg><span>从这张照片取色</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-guitar" aria-labelledby="leaf-title-guitar">
@@ -153,6 +156,7 @@
             <h2 id="leaf-title-guitar">剪掉之前</h2>
             <p>弹琴的视频里，琴头常常伸到画面外面去。换弦这天，单给它拍了张正脸。头发还有点乱。</p>
             <a class="story-link" href="/life/first-chord/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>后来，弹《普通朋友》的人换成了我</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-snow" aria-labelledby="leaf-title-snow">
@@ -169,6 +173,7 @@
             <h2 id="leaf-title-snow">给声音配张图</h2>
             <p>写到绿皮火车时，我挑了这张车窗外的雪。那阵咣当咣当的声音其实在一个暑假。把它们放在一起，隔了好几个冬天。</p>
             <a class="story-link" href="/life/night-train/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>耳机里还有一列火车</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-stage" aria-labelledby="leaf-title-stage">
@@ -185,6 +190,7 @@
             <h2 id="leaf-title-stage">银幕外的一个座位</h2>
             <p>这张图里有那么多人，偏偏没有一个坐在我这间放映厅里。倒是有个声音，听得格外清楚，就在我的座位上。</p>
             <a class="story-link" href="/posts/heard-myself/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>电影院这么响，我怎么还能听见自己？</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-piano" aria-labelledby="leaf-title-piano">
@@ -201,6 +207,7 @@
             <h2 id="leaf-title-piano">琴上也开花</h2>
             <p>把照片缩小，台下的灯像一片星星。再点开，离我最近的是钢琴上那排花。</p>
             <a class="story-link" href="/life/night-train/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>耳机里还有一列火车</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-card" aria-labelledby="leaf-title-card">
@@ -217,6 +224,7 @@
             <h2 id="leaf-title-card">十月的叶子</h2>
             <p>这片叶子那天掉过一次，又被我捡了回来。路上要真掉了一片叶子，我大概认不出哪片是我的。</p>
             <a class="story-link" href="/life/subway/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>三十秒，半个小时</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-page" aria-labelledby="leaf-title-page">
@@ -233,6 +241,7 @@
             <h2 id="leaf-title-page">提前夹好的书签</h2>
             <p>第十六周，终于想起来翻前言。现在看这张照片，倒像是给下一本还没拿到手的书，提前夹了张书签。</p>
             <a class="story-link" href="/life/preface/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>第十六周，想起了第一页</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-headphones" aria-labelledby="leaf-title-headphones">
@@ -249,6 +258,7 @@
             <h2 id="leaf-title-headphones">那天的配图</h2>
             <p>大横按总算摸到了点门道。翻到当时挑的这张图，也不知道该心疼它的耳朵，还是心疼自己的手指。</p>
             <a class="story-link" href="/life/first-chord/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>后来，弹《普通朋友》的人换成了我</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-cloud" aria-labelledby="leaf-title-cloud">
@@ -265,6 +275,7 @@
             <h2 id="leaf-title-cloud">拿桥量一量</h2>
             <p>八月的云，大概有多大？沿着照片底下的桥数一数，光是左边那一朵，就能横跨好几个桥孔。</p>
             <a class="story-link" href="/life/not-moon/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>四月一日，拍到一轮飞机</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="story-link album-tone" href="/posts/blue-picks/?swatch=1.398.147.9#swatch-demo"><svg class="icon i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 1 2.4 8.5L23 12l-8.6 2.5L12 23l-2.4-8.5L1 12l8.6-2.5z"/></svg><span>从这张照片取色</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-stars" aria-labelledby="leaf-title-stars">
@@ -281,6 +292,7 @@
             <h2 id="leaf-title-stars">别只看小图</h2>
             <p>这一格缩小了看，像是忘了放照片。把它点开，给眼睛一点时间。</p>
             <a class="story-link" href="/life/not-moon/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>四月一日，拍到一轮飞机</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-plane" aria-labelledby="leaf-title-plane">
@@ -297,6 +309,7 @@
             <h2 id="leaf-title-plane">记住这个点</h2>
             <p>楼顶还在，云也在。先别管它们，记住天上那一点亮光。往后翻一张。</p>
             <a class="story-link" href="/life/not-moon/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>四月一日，拍到一轮飞机</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-moon" aria-labelledby="leaf-title-moon">
@@ -313,6 +326,7 @@
             <h2 id="leaf-title-moon">四月一日的月亮</h2>
             <p>树梢糊了，围墙糊了，偏偏那个点圆了。还好文字不会跟着拍糊。那天飞过去的是一架飞机。</p>
             <a class="story-link" href="/life/not-moon/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>四月一日，拍到一轮飞机</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-leaves" aria-labelledby="leaf-title-leaves">
@@ -329,6 +343,7 @@
             <h2 id="leaf-title-leaves">再低一点</h2>
             <p>镜头要是再往前挪一点，大概就得先把眼前那片叶子拨开了。五年以后，再拍十一月，我把镜头举到了头顶。</p>
             <a class="story-link" href="/life/november/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>两个十一月</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <figure class="keepsake" id="leaf-form" aria-labelledby="leaf-title-form">
@@ -345,6 +360,7 @@
             <h2 id="leaf-title-form">又是十二月二十六日</h2>
             <p>答题卡教了我好几种错误的涂法，没教我只剩十秒钟该怎么办。给这张图补字的这一天，刚好又是十二月二十六日。整整六年。</p>
             <a class="story-link" href="/life/ten-seconds/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> <span>片头曲放了两个小时</span> <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            
           </figcaption>
         </figure>
         <div class="album-index">
@@ -466,22 +482,22 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/blue-picks/">
+          <img src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>给博客挑一种蓝</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/light-average/">
+          <img src="/assets/projector.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>一半黑，一半白，缩成一格怎么是 188？</strong>
+            <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/sky-plus/">
           <img src="/assets/contrails.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>抬头，又是一个加号</strong>
             <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/two-crates/">
-          <img src="/assets/crates.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>两张单曲榜，能拼出年度歌手吗？</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/error-pairs/">
-          <img src="/assets/buoys.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>0.0117 大于 0.01，测试却通过了</strong>
-            <small>技术博客 · <time datetime="2026-12-26">2026.12.26</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>一半黑，一半白，缩成一格怎么是 188？ · Delicate314</title>
+  <meta name="description" content="把黑白棋盘缩成一个灰点，直接平均得到 128。先把像素值换成光的强度，结果却是 188。把两种算法用到同一张天桥照片上，差别藏在哪儿？">
+  <meta property="og:title" content="一半黑，一半白，缩成一格怎么是 188？ · Delicate314">
+  <meta property="og:description" content="把黑白棋盘缩成一个灰点，直接平均得到 128。先把像素值换成光的强度，结果却是 188。把两种算法用到同一张天桥照片上，差别藏在哪儿？">
+  <meta property="og:url" content="https://delicate314.github.io/posts/light-average/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/projector.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"一半黑，一半白，缩成一格怎么是 188？ · Delicate314","description":"把黑白棋盘缩成一个灰点，直接平均得到 128。先把像素值换成光的强度，结果却是 188。把两种算法用到同一张天桥照片上，差别藏在哪儿？","url":"https://delicate314.github.io/posts/light-average/","image":"https://delicate314.github.io/assets/projector.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"一半黑，一半白，缩成一格怎么是 188？","datePublished":"2026-12-27","keywords":["图像处理","sRGB","线性光","降采样","Canvas","像素"],"mainEntityOfPage":"https://delicate314.github.io/posts/light-average/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/light-average/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=e59137011d">
+  <link rel="stylesheet" href="/assets/folio.css?v=e59137011d">
+  <script src="/assets/site.js?v=e59137011d" defer></script>
+  <script src="/assets/reading.js?v=e59137011d" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=e59137011d"><script defer src="/assets/labs.js?v=e59137011d"></script><link rel="stylesheet" href="/assets/optics.css?v=e59137011d"><script defer src="/assets/optics.js?v=e59137011d"></script>  <script defer src="/assets/comments.js?v=e59137011d"></script>
+</head>
+<body class="inner" data-revision="e59137011d" data-search-revision="aaac679672">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading">
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>一半黑，一半白，缩成一格怎么是 188？</h1>
+        <div class="meta"><time datetime="2026-12-27">2026.12.27</time><i></i>6 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/projector.webp" alt="港口入夜，窗边的幻灯机照亮黑白方格，桌上也映出一片棋盘。" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E5%85%88%E9%80%89%E4%B8%80%E5%9D%97%E7%81%B0">先选一块灰</a><a class="level-2" href="#128-%E5%88%B0%E5%BA%95%E6%9C%89%E5%A4%9A%E4%BA%AE">128 到底有多亮</a><a class="level-2" href="#%E6%8A%8A%E5%8A%A0%E6%B3%95%E6%8C%AA%E4%B8%AA%E4%BD%8D%E7%BD%AE">把加法挪个位置</a><a class="level-2" href="#%E5%9B%9E%E5%88%B0%E5%A4%A9%E6%A1%A5">回到天桥</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>给相册做取色器，最简单的办法是读鼠标下面那一个像素。可在天桥那张照片上，手抖一下，白栏杆就变成了栏杆后面的树。</p>
+<p>那就多读一点。以落点为中心，取一块 33 × 33 的区域，算出一个能代表这 1,089 个像素的颜色。</p>
+<p>我先拿一张棋盘试了试。100 格，50 格全黑，50 格全白。看到两种算法给出的两块灰，我又把除法算了一遍。</p>
+<h2 id="先选一块灰">先选一块灰</h2>
+<p>假设这张图没有透明度，颜色用 8 位 sRGB 表示，每个像素占的面积相同。现在想把整张棋盘缩成一格，尽量保留这片区域的平均光强。</p>
+<p>黑是 0，白是 255。直接平均，127.5，四舍五入是 <strong>128</strong>。另一块灰却是 <strong>188</strong>。</p>
+<p>先把白格调到 0，再慢慢推回 50。哪一段差得最远？</p>
+
+    <figure class="article-lab optics" id="linear-demo" data-mode="linear" aria-labelledby="linear-title">
+      <figcaption><strong id="linear-title"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg>把一百格缩成一格</strong>
+        <span class="opt-frame">50 白 · 50 黑</span></figcaption>
+      <div class="opt-choices" role="group" aria-label="选择图案或照片">
+        <button type="button" data-scene="0" aria-pressed="true" disabled><i class="checker-icon" aria-hidden="true"></i>棋盘</button>
+          <button type="button" data-scene="1" data-key="cloud" disabled aria-pressed="false"
+                  data-start="398.147.9" data-other="28.356.33"
+                  data-alt="天是蓝的，云是白的。地平线上横着一座很长的桥。" data-shortcut="试试桥孔"
+                  data-title="桥上有云" data-date="2022.08.12" data-line="在两片云的空隙里，给八月留了一点蓝。">
+            <img src="/assets/frame-cloud-14bb2d12dc.webp" alt="" width="730" height="411" loading="lazy" decoding="async">
+            云间
+          </button>
+          <button type="button" data-scene="2" data-key="bridge" disabled aria-pressed="false"
+                  data-start="220.158.33" data-other="390.217.9"
+                  data-alt="灯光斜穿过白色的栏杆，把桥面一格一格地划开。" data-shortcut="试试橘黄"
+                  data-title="沿着光走" data-date="2024.06.04" data-line="栏杆的影子把这一小段路分成了许多格。">
+            <img src="/assets/frame-bridge-6b52395300.webp" alt="" width="458" height="730" loading="lazy" decoding="async">
+            天桥
+          </button>
+          <button type="button" data-scene="3" data-key="canopy" disabled aria-pressed="false"
+                  data-start="290.396.9" data-other="436.650.33"
+                  data-alt="两盏弯弯的路灯，从金黄和青绿的枝叶间探出来。" data-shortcut="试试树下"
+                  data-title="路灯还没亮" data-date="2026.11.01 14:40" data-line="两盏灯弯下来，树叶先亮了。">
+            <img src="/assets/frame-canopy-85caff67cc.webp" alt="" width="730" height="700" loading="lazy" decoding="async">
+            树梢
+          </button>
+          <button type="button" data-scene="4" data-key="water" disabled aria-pressed="false"
+                  data-start="221.583.33" data-other="442.149.33"
+                  data-alt="隔岸的一树金黄落进湖里，水纹慢慢把它拆开。" data-shortcut="试试树影"
+                  data-title="过了三十二分钟" data-date="2026.11.01 15:12" data-line="把目光放低一点，又能看见天空。">
+            <img src="/assets/frame-water-1a85210119.webp" alt="" width="548" height="730" loading="lazy" decoding="async">
+            湖面
+          </button>
+      </div>
+      <div class="opt-table">
+        
+      <div class="opt-test">
+        <div class="opt-checker" aria-hidden="true"></div>
+        <div class="opt-rule" hidden>
+          <label for="white-tiles">白格数量 <output for="white-tiles">50 / 100</output></label>
+          <input type="range" min="0" max="100" value="50" step="1" id="white-tiles" style="--amount:50%">
+          <div class="opt-stops" role="group" aria-label="把白格调到">
+            <button type="button" data-white="0">全黑</button>
+            <button type="button" data-white="20">20 格</button>
+            <button type="button" data-white="50" aria-pressed="true">一半</button>
+            <button type="button" data-white="100">全白</button>
+          </div>
+        </div>
+      </div>
+        
+      <div class="opt-photo" hidden>
+        <div class="opt-window">
+          <button type="button" class="opt-view" aria-label="点照片取色，用方向键移动取色点，回车重置" disabled>
+            <span class="opt-area" aria-hidden="true"></span><span class="opt-pin" aria-hidden="true"></span>
+          </button>
+          <span class="opt-error" role="status" hidden>这张照片还未载入。可选另一张，或重新点它。</span>
+        </div>
+        <div class="opt-axis">
+          <span class="opt-pos">X 398　Y 147</span><span class="opt-n">81 个像素</span>
+          <button type="button" data-lens aria-expanded="false" aria-controls="linear-loupe" hidden><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>精调</button>
+        </div>
+        <div class="opt-loupe" id="linear-loupe" hidden>
+          <button type="button" class="opt-pixel" aria-label="放大图。点格子移动取色点，用方向键逐格移动，回车重置">
+            <canvas width="180" height="180" aria-hidden="true"></canvas>
+          </button>
+          <div class="opt-nudge" role="group" aria-label="逐个像素移动">
+            <button type="button" data-step="Up" aria-label="向上移一格"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+            <button type="button" data-step="Left" aria-label="向左移一格"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <button type="button" data-step="Down" aria-label="向下移一格"><svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+            <button type="button" data-step="Right" aria-label="向右移一格"><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <span>点左图选点，或用箭头逐格微调。</span>
+          </div>
+        </div>
+      </div>
+        
+      <div class="opt-compare">
+        <div class="opt-paints">
+          <div class="opt-ink" data-ink="plain" style="--ink:#808080;--type:#061020">
+            <span>直接平均</span><b>#808080</b><small>灰度 128</small>
+          </div>
+          <div class="opt-ink" data-ink="light" style="--ink:#bcbcbc;--type:#061020">
+            <span>线性光平均</span><b>#BCBCBC</b><small>灰度 188</small>
+          </div>
+        </div>
+        <div class="opt-delta">
+          <span>两者相差</span><b>60 级</b>
+          <div class="opt-meter" aria-hidden="true"><i style="--value:50.2%"></i><i style="--value:73.7%"></i></div>
+          <small>上条为直接平均，下条为线性光平均。</small>
+        </div>
+      </div>
+      </div>
+      <div class="opt-tune" hidden>
+        <div class="opt-sizes" role="group" aria-label="取样框大小"><button type="button" data-edge="1" aria-pressed="false">1 × 1</button><button type="button" data-edge="9" aria-pressed="true">9 × 9</button><button type="button" data-edge="33" aria-pressed="false">33 × 33</button><button type="button" data-edge="81" aria-pressed="false">81 × 81</button></div>
+        <div class="opt-move">
+          <button type="button" data-home><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>回到原点</button>
+          <button type="button" data-spot><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>试试桥孔</button>
+        </div>
+      </div>
+      <div class="opt-instructions" hidden>把白格调到 20 格，再试一次全白。也可以换成照片，点一点亮处和暗处交界的地方。</div>
+      <div class="opt-static">各 50 格。两块灰对应同一张黑白棋盘。开启脚本后可换图、调节取样。<a href="/life/album/#leaf-cloud">翻看相册</a></div>
+      <div class="opt-actions" hidden>
+        <a class="opt-album" href="/life/album/#leaf-cloud" hidden>回到相册<svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="opt-result" aria-live="polite" aria-atomic="true"></div>
+      <div class="opt-feedback" role="status" hidden></div>
+      <div data-trial-host></div>
+      <a class="opt-peer" href="/posts/blue-picks/#swatch-demo">去相册挑一种蓝 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </figure>
+
+<h2 id="128-到底有多亮">128 到底有多亮</h2>
+<p>在 sRGB 里，一串等间隔的数字，换到线性光强上，间隔就变了。把理想黑记作 0、参考白记作 1，128 解码后只有约 <strong>0.216</strong>。拿这块灰去替换半黑半白的棋盘，平均光强就从 0.5 掉到了 0.216 左右。</p>
+<p>反过来，把线性光强 0.5 编回 sRGB，得到 0.73536 左右。乘 255 再取整，便是 188。把 188 解回去，大约是 0.503。多出来的这一点来自最后一次取整。</p>
+<p>这道题其实用了两把尺子。一把量文件里写的数，一把量这些数在理想显示条件下对应的光。要保住哪一种平均值，就把加法放到哪把尺子上做。</p>
+<h2 id="把加法挪个位置">把加法挪个位置</h2>
+<p>下面是可以直接运行的 Python。每次算一个通道，彩色照片的红、绿、蓝各算一次。转换曲线采用 <a href="https://www.w3.org/TR/css-color-4/#predefined-sRGB" rel="noopener noreferrer">W3C 的 sRGB 定义</a>。为了和上面的整数色号一致，非负数遇到半格向上取整。</p>
+<pre><code class="language-python">def decode(byte):
+    s = byte / 255
+    if s &lt;= 0.04045:
+        return s / 12.92
+    return ((s + 0.055) / 1.055) ** 2.4
+
+
+def encode(light):
+    if light &lt;= 0.0031308:
+        s = 12.92 * light
+    else:
+        s = 1.055 * light ** (1 / 2.4) - 0.055
+    return int(255 * s + 0.5)
+
+
+def compare(values):
+    plain = sum(values) / len(values)
+    light = sum(map(decode, values)) / len(values)
+    return int(plain + 0.5), encode(light)
+
+
+assert compare([0, 255]) == (128, 188)
+assert compare([0, 0, 0, 255]) == (64, 137)
+assert compare([128] * 100) == (128, 128)
+</code></pre>
+<p>我喜欢最后一个用例。手里本来就是一整块均匀的灰，缩完还得是它原来的颜色。漏了最后的编码，128 就会变成 55。</p>
+<p>顺手扫一遍白格从 0 到 100 的情况，会发现差距最大的时候，白格还没占到一半。可以试试 20 格。直接平均是 51，按光强算是 124，相差 73 级。</p>
+<h2 id="回到天桥">回到天桥</h2>
+<p>切到「天桥」，取色点放在 <strong>X 220、Y 158</strong>，保留 33 × 33 的选区。这里同时框进了灯光和暗部。在我这边，直接平均得到 <code>#505D69</code>，线性光平均得到 <code>#667582</code>。只看蓝色通道，就是 105 和 130，相差 25 级。</p>
+<p>试着打开「精调」，把取色点挪到一盏灯的边上。再把取样框从 9 × 9 扩到 81 × 81。亮的地方占多少、暗的地方有多暗，都会改变两块颜色之间的距离。</p>
+<p>再点「云间」。这一小块天空里，相邻像素本来就很接近。做完两次换算，取整后，两张色卡常常连最后一位都一样。最后把选区缩成 1 × 1，随便点哪儿，两种算法都该给出同一个颜色。</p>
+<p>这里做的是一次等权的区域平均，边缘只算落在图里的像素。为免浏览器先替我缩一次，取色器按站内缩略图的固有尺寸读入，再从那份数据上框选。不同解码器的结果可能略有差异。演示里的数字不能直接拿来预测某个浏览器缩放整幅照片时的结果，重采样用的滤波器和权重也会影响成图。</p>
+<p>还有一个容易忽略的地方。那片蓝天能让两种算法看起来都对。给取色器留一张测试图，我会先留下那块难看的黑白棋盘。</p></div>
+      </div>
+      
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86#entries"># 图像处理</a><a href="/tech/?tag=sRGB#entries"># sRGB</a><a href="/tech/?tag=%E7%BA%BF%E6%80%A7%E5%85%89#entries"># 线性光</a><a href="/tech/?tag=%E9%99%8D%E9%87%87%E6%A0%B7#entries"># 降采样</a><a href="/tech/?tag=Canvas#entries"># Canvas</a><a href="/tech/?tag=%E5%83%8F%E7%B4%A0#entries"># 像素</a></div>
+      </div>
+      
+        <div class="path-turn" role="navigation" aria-label="同主题阅读">
+          <div class="path-caption">
+            <a href="/#topic-photos"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>旧照与随笔<span> · 主题目录</span></a>
+            <span>02 / 09</span>
+          </div>
+          <div class="path-neighbors">
+              <a class="turn-left" href="/posts/blue-picks/">
+                <small><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一篇</small><strong>给博客挑一种蓝</strong>
+              </a>
+              <a class="turn-right" href="/life/ten-seconds/">
+                <small><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>接着读</small><strong>片头曲放了两个小时</strong>
+              </a></div>
+        </div>
+      
+    <section class="comments" id="comments" data-post="light-average" data-url="https://124.221.220.86/api/comments/light-average">
+      <div class="thread-head">
+        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="分享你的想法…"></textarea></label>
+        <p>昵称和留言经作者审核后公开。请勿填写联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+    </section>
+      
+    </article></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/blue-picks/">
+          <img src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>给博客挑一种蓝</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/light-average/">
+          <img src="/assets/projector.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>一半黑，一半白，缩成一格怎么是 188？</strong>
+            <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/sky-plus/">
+          <img src="/assets/contrails.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>抬头，又是一个加号</strong>
+            <small>生活日志 · <time datetime="2026-12-26">2026.12.26</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜索文章、实验、作品…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>
