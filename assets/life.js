@@ -177,7 +177,11 @@
         const view=inStory(day)?story:null, from=day.dataset.source.includes(source)?source:"";
         a.setAttribute("href",day.hidden?address(day.id,view,from).href:"#"+day.id);
       }
-      for(const y of years)y.link.hidden=y.el.hidden=y.days.every(item=>item.hidden);
+      for(const y of years){
+        y.link.hidden=y.el.hidden=y.days.every(item=>item.hidden);
+        // A year caption can describe a different day from the one left in view.
+        y.caption.hidden=!!source && y.days.some(item=>inStory(item)&&item.hidden);
+      }
       shown=sorted(years).filter(y=>!y.el.hidden);
       jump.replaceChildren(...shown.map(y=>{
         const size=y.days.filter(d=>!d.hidden).length;
@@ -185,7 +189,9 @@
       }));
       current?.link.removeAttribute("aria-current");
       current=null;
-      counter.textContent=chronology.filter(el=>!el.hidden).length+" 则";
+      const visible=chronology.filter(el=>!el.hidden).length;
+      const total=story?story.dates.size:chronology.length;
+      counter.textContent=visible+(visible===total?"":" / "+total)+" 则";
       if(story)root.dataset.storyActive=story.key;
       else delete root.dataset.storyActive;
       $(".timeline-imprint a",root).href=address().href;

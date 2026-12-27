@@ -636,6 +636,54 @@ function addExperimentLink(root, fields, valid, restore, current) {
   const homePosts=$("#posts.latest");
   if(homePosts) readingPaths(homePosts);
 
+  // A history entry can come back with one column where there used to be three.
+  // Keep the place on this entry only. Leave new links and other tabs alone.
+  function returnToCard() {
+    const selector = ".log-card > a[href], .cards > .card > a[href]";
+    const save = value => {
+      try {
+        const state = {...history.state};
+        if (value) state.returnCard = value;
+        else delete state.returnCard;
+        history.replaceState(state, "");
+      } catch { /* Native history still works in restricted browsing modes. */ }
+    };
+    document.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const link = event.target.closest(selector);
+      if (!link || link.target || link.hasAttribute("download") || link.origin !== location.origin) return;
+      const rect = link.getBoundingClientRect();
+      if (!rect.height || rect.bottom <= 0 || rect.top >= innerHeight) return;
+      save({path:link.pathname, hash:location.hash, top:Math.round(rect.top), width:innerWidth,
+            height:innerHeight, keyboard:event.detail === 0});
+    });
+    addEventListener("pageshow", event => {
+      const mark = history.state?.returnCard;
+      if (!mark) return;
+      save(null);
+      if (!event.persisted && performance.getEntriesByType?.("navigation")?.[0]?.type !== "back_forward") return;
+      if (mark.hash !== location.hash) return;
+      // Allow the native scroll restoration and the active category to settle.
+      let moved = false;
+      const stop = () => { moved = true; };
+      const inputs = ["pointerdown", "wheel", "keydown", "touchstart"];
+      for (const name of inputs) addEventListener(name,stop,{passive:true,once:true});
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        for (const name of inputs) removeEventListener(name,stop);
+        if (moved || location.hash !== mark.hash || $("dialog[open]")) return;
+        const card = $$(selector).find(a => a.pathname === mark.path && a.getClientRects().length);
+        if (!card) return;
+        const box = card.getBoundingClientRect();
+        if (mark.keyboard && document.activeElement === document.body) card.focus({preventScroll:true});
+        const goal = Math.max(12, Math.min(mark.top * innerHeight / mark.height, innerHeight * .48));
+        if (innerWidth === mark.width && Math.abs(box.top - mark.top) < 32 &&
+            box.bottom > 80 && box.top < innerHeight - 80) return;
+        if (Math.abs(box.top - goal) > 8) scrollBy({top:box.top - goal,behavior:"instant"});
+      }));
+    });
+  }
+  if ($(".cards, .journal-list")) returnToCard();
+
   if ($("#print")) $("#print").onclick = () => window.print();
   root.dataset.ui = "ready";
 
