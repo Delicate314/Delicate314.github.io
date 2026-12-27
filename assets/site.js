@@ -606,7 +606,9 @@ function addExperimentLink(root, fields, valid, restore, current) {
       if(active>=0 || picked) align();
     }
     switcher.addEventListener("click",e=>click(e,last));
-    filters.forEach(btn=>btn.addEventListener("click",()=>{
+    // When scripts are slow or unavailable the same buttons open the static lists.
+    filters.forEach(btn=>btn.addEventListener("click",event=>{
+      event.preventDefault();
       const top=header.getBoundingClientRect().top;
       choose(-1,btn.dataset.filter);
       move(btn.id?"#"+btn.id:"#posts");

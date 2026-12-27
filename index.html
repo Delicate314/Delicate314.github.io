@@ -61,11 +61,11 @@
   },true);
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=617ff3d01c">
-  <link rel="stylesheet" href="/assets/folio.css?v=4757dcecae">
-  <script src="/assets/site.js?v=f6338ec64a" defer></script>
+  <link rel="stylesheet" href="/assets/folio.css?v=53bd235017">
+  <script src="/assets/site.js?v=a95ba805c2" defer></script>
   <script src="/assets/scenes.js?v=6fbacfc55c" defer></script>
 </head>
-<body class="home" data-release="1848bf76cf93334d9d6a" data-revision="f50df433dc" data-search-revision="f16044f518">
+<body class="home" data-release="67c03ef4443631716f1f" data-revision="17fb35454b" data-search-revision="f16044f518">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -114,13 +114,12 @@
     <section id="posts" class="wrap latest" aria-labelledby="post-title">
       <div class="section-head">
         <h2 id="post-title" aria-live="polite" aria-atomic="true"><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg><span>最新文章</span><small id="home-log-count" hidden>22 篇</small></h2>
-        <div class="filters" role="group" aria-label="筛选文章分类">
+        <form class="filters" aria-label="筛选文章分类" action="/#posts" method="get">
           <button data-filter="all" aria-pressed="true">全部</button>
-          <button id="posts-tech" data-filter="tech" aria-pressed="false" aria-label="技术博客">技术<span>博客</span></button>
-          <button id="posts-life" data-filter="life" aria-controls="home-journal" aria-pressed="false" aria-label="生活日志">生活<span>日志</span></button>
-          <noscript><a href="/life/#entries">生活日志</a></noscript>
+          <button id="posts-tech" data-filter="tech" formaction="/tech/#entries" aria-pressed="false" aria-label="技术博客">技术<span>博客</span></button>
+          <button id="posts-life" data-filter="life" aria-controls="home-journal" formaction="/life/#entries" aria-pressed="false" aria-label="生活日志">生活<span>日志</span></button>
           <a href="#topics" class="topic-switch" aria-label="按主题读"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><span>按主题读</span><b>主题</b></a>
-        </div>
+        </form>
       </div>
       <div id="home-journal" class="log-grid" hidden>
         <template>

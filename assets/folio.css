@@ -521,7 +521,7 @@ html[data-motion=off] { scroll-behavior: auto }
 
 /* If a script does not arrive, links, all experiments and the RSS URL still work. */
 @media screen {
-  html:not([data-ui]) :is(.bar .actions,.section-head .filters,#print),
+  html:not([data-ui]) :is(.bar .actions,#print),
   html:not([data-reader]) :is(#copy,.timeline .filters) { visibility: hidden }
   html:not([data-reader]) .contents { position: static }
 }
@@ -1897,7 +1897,6 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 }
 .topic-switch b,.path-picker b { display: none; font-weight: inherit }
 .latest .topic-switch:hover,.latest .topic-switch[aria-current] { background: var(--tint); color: var(--aqua) }
-:root:not([data-ui]) .latest .filters button { display: none }
 .latest .section-head { scroll-margin-top: 13px; flex-wrap:wrap }
 .path-book { 
   --edge: color-mix(in srgb, var(--accent) 19%, var(--border));

@@ -136,6 +136,7 @@
   });
   reload.addEventListener("click",load);
   count();
+  section.querySelector("#thread-help")?.setAttribute("hidden","");
   reload.hidden = false;
   if (write) {
     write.hidden = false;
