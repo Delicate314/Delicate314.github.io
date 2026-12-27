@@ -364,6 +364,29 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 #reply .btn .icon { width: 16px }
 #reply p { font-size: 13px }
 #thread article time { font-size: 12px }
+#thread article { overflow-wrap: anywhere }
+/* A folded note at the end of a diary. Keep the reading order stable as replies arrive. */
+.diary-mail { max-width:1000px; margin-top:clamp(36px,5vw,64px); padding:24px 0; scroll-margin-top:24px }
+.diary-mail .thread-head { gap:clamp(7px,2vw,16px) }
+.diary-mail h2 { font-size:20px; gap:9px; line-height:1.25; letter-spacing:.05em }
+.diary-mail h2 .icon { width:23px; height:23px; transform:rotate(-9deg) }
+.diary-mail .subtle { margin-left:auto; min-width:44px; min-height:44px }
+.diary-mail .subtle:hover,.diary-mail .subtle:focus-visible { color:var(--accent) }
+.write-note {
+  min-height:44px; white-space:nowrap; gap:7px; border-radius:30px;
+  padding:0 17px; color:var(--accent); background:var(--tint); font-size:15px; font-weight:580;
+}
+.write-note .icon { width:16px; height:16px }
+.write-note:hover,.write-note[aria-expanded=true] { background:var(--panel-high); color:var(--fg) }
+.diary-mail :is(#reply,#thread) { max-width:750px; margin-inline:auto }
+.diary-mail #thread article:last-child { border-bottom:0; padding-bottom:0 }
+.diary-mail #thread:not(:empty) { margin-bottom:0 }
+.diary-mail + .entry-more { margin-top:0 }
+body:has(.warm-water) .diary-mail { max-width:766px }
+@media (max-width:360px) {
+  .diary-mail h2 { gap:6px; font-size:18px }
+  .diary-mail .write-note { padding-inline:12px }
+}
 @media (max-width: 560px) {
   .submit-row { align-items: flex-start; flex-direction: column; gap: 0 }
   #feedback:not(:empty) { margin-top: 14px }

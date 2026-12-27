@@ -60,12 +60,13 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=c5d38d304b">
+  <link rel="stylesheet" href="/assets/site.css?v=31b7301445">
   <link rel="stylesheet" href="/assets/folio.css?v=4757dcecae">
   <script src="/assets/site.js?v=395b2f3053" defer></script>
   <link rel="stylesheet" href="/assets/life.css?v=f8ea8d9e77"><script defer src="/assets/life.js?v=0b1d3a8bc9"></script>
+  <script defer src="/assets/comments.js?v=c81b4502cb"></script>
 </head>
-<body class="inner life-entry" data-revision="f770433270" data-search-revision="f16044f518">
+<body class="inner life-entry" data-revision="52c8019d04" data-search-revision="f16044f518">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -100,6 +101,27 @@
       <div class="kitchen-copy"><p>说起吃饭，我最拿手的可能还是排版。</p><p>去年过年发了个<a href="/life/moments/#day-20250131" title="2025.01.31 · 微信朋友圈" aria-label="九宫格，读 2025.01.31 · 微信朋友圈">九宫格</a>。有水，有楼，还有路上遇到的一只猫。正中间那个位置，我留给了一碗面。</p><p>今年七月，吃上了<a href="/life/moments/#day-20260704" title="2026.07.04 · 微信朋友圈" aria-label="自己种的小番茄，读 2026.07.04 · 微信朋友圈">自己种的小番茄</a>。要是只发第二张照片，手心里躺着几颗红的，看起来我还挺会种。</p><p>一共种了二十一棵，活了两棵。</p><p><a href="/life/moments/#day-20260830" title="2026.08.30 · 微信朋友圈" aria-label="八月三十号，读 2026.08.30 · 微信朋友圈">八月三十号</a>，我头一回做了三个菜。一只碗在上，两只盘子在下，摆了个「品」字。我把手机举高，给它们仨拍了张合影。</p><p>那天我数的是菜。今天再看这个「品」字，第一反应居然是，得洗仨。</p><p>还没算锅。</p><p>可惜是八月。</p></div>
       <div class="signed"><span lang="en">Rudy Chaplin</span></div>
     </article>
+    
+    <section class="comments wrap diary-mail" id="comments" data-post="life--warm-water" data-url="https://124.221.220.86/api/comments/life--warm-water" aria-labelledby="thread-title">
+      <div class="thread-head">
+        <h2 id="thread-title"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7M3 18l6-6m12 6-6-6"/></svg> 留言<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新</button>
+        <button class="write-note" id="write-note" type="button" aria-controls="reply" aria-expanded="false" hidden><svg class="icon i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 15 12-12c2-2 7 3 5 5L9 20l-7 2 2-7Zm0 0 5 5m5-15 5 5M3 19l2 2"/></svg><span>写两句</span></button>
+      </div>
+      
+      <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="洗碗和做饭，非挑一样的话，你选哪个？"></textarea></label>
+        <p>我审核通过后，昵称和留言会一起公开。别留下联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+      <div id="thread" aria-live="polite"></div>
+    </section>
     <nav class="wrap entry-more" aria-label="继续阅读">
       <a class="entry-top" href="/life/#entries"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg> 全部日志</a>
       <a class="entry-next" href="/life/november/">

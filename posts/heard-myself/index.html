@@ -60,13 +60,13 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=c5d38d304b">
+  <link rel="stylesheet" href="/assets/site.css?v=31b7301445">
   <link rel="stylesheet" href="/assets/folio.css?v=4757dcecae">
   <script src="/assets/site.js?v=395b2f3053" defer></script>
   <script src="/assets/reading.js?v=e565921e7d" defer></script>
-  <script defer src="/assets/comments.js?v=5502f96ca0"></script>
+  <script defer src="/assets/comments.js?v=c81b4502cb"></script>
 </head>
-<body class="inner" data-revision="f770433270" data-search-revision="f16044f518">
+<body class="inner" data-revision="52c8019d04" data-search-revision="f16044f518">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -158,10 +158,11 @@
               </a></div>
         </div>
       
-    <section class="comments" id="comments" data-post="heard-myself" data-url="https://124.221.220.86/api/comments/heard-myself">
+    <section class="comments" id="comments" data-post="heard-myself" data-url="https://124.221.220.86/api/comments/heard-myself" aria-labelledby="thread-title">
       <div class="thread-head">
-        <h2><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <h2 id="thread-title"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
         <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+        
       </div>
       <div id="thread" aria-live="polite"></div>
       <noscript><p>启用 JavaScript 后可以查看和提交评论。</p></noscript>
@@ -175,6 +176,7 @@
           <div id="feedback" role="status"></div>
         </div>
       </form>
+      
     </section>
       
     </article></main>

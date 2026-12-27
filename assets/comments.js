@@ -11,6 +11,9 @@
   const feedback = section.querySelector("#feedback");
   const counter = section.querySelector("#length");
   const content = form.elements.body;
+  const write = section.querySelector("#write-note");
+  const refreshText = reload.textContent;
+  let watcher;
 
   async function request(options = {}) {
     const controller = new AbortController();
@@ -50,6 +53,8 @@
   }
 
   async function load() {
+    watcher?.disconnect();
+    watcher = null;
     if (reload.disabled) return;
     reload.disabled = true;
     reload.textContent = "加载中…";
@@ -62,7 +67,7 @@
       thread.replaceChildren(fragment);
       total.textContent = items.length ? String(items.length) : "";
       if (!items.length) thread.textContent = "";
-      reload.textContent = "刷新评论";
+      reload.textContent = refreshText;
     } catch {
       if (!thread.children.length) thread.textContent = "评论暂时无法加载，请稍后重试。";
       reload.textContent = "重试";
@@ -71,6 +76,25 @@
     }
   }
 
+  // The soft keyboard may resize the visible area after focus was granted.
+  const viewport = window.visualViewport || window;
+  let frame = 0;
+  function revealField() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const field = document.activeElement;
+      if (form.hidden || (field !== content && field !== form.elements.name)) return;
+      const view = window.visualViewport;
+      if (view && view.scale > 1.05) return;
+      const top = view?.offsetTop || 0, height = view?.height || innerHeight;
+      const box = field.getBoundingClientRect();
+      if (box.height + 16 > height) return;
+      if (box.top < top + 8 || box.bottom > top + height - 8) {
+        scrollBy({top:box.top - top - (height - box.height) / 3, behavior:"instant"});
+      }
+    });
+  }
+  viewport.addEventListener("resize", revealField);
   function count() { counter.textContent = content.value.length + " / 1200"; }
   content.addEventListener("input", count);
   form.addEventListener("submit", async event => {
@@ -112,6 +136,31 @@
   });
   reload.addEventListener("click",load);
   count();
-  reload.hidden = form.hidden = false;
-  load();
+  reload.hidden = false;
+  if (write) {
+    write.hidden = false;
+    write.addEventListener("click", () => {
+      if (watcher) load();
+      form.hidden = !form.hidden;
+      write.setAttribute("aria-expanded", String(!form.hidden));
+      write.querySelector("span").textContent = form.hidden ? "写两句" : "收起";
+      if (!form.hidden) {
+        const next = form.elements.name.value.trim() ? content : form.elements.name;
+        next.focus({preventScroll:true});
+        form.scrollIntoView({block:"nearest", behavior:"instant"});
+        revealField();
+      }
+    });
+  } else {
+    form.hidden = false;
+  }
+  // Long diaries can be browsed without ever reaching the conversation.
+  if (write && location.hash !== "#comments" && "IntersectionObserver" in window) {
+    watcher = new IntersectionObserver(entries => {
+      if (watcher && entries.some(entry => entry.isIntersecting)) load();
+    }, {rootMargin:"360px 0px"});
+    watcher.observe(section);
+  } else {
+    load();
+  }
 })();
