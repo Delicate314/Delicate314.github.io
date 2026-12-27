@@ -79,11 +79,28 @@
       setChapter(isSmall || image.dataset.key === "sakura-breeze" ? null : image);
       sync();
     }
-    function choose(index) {
+    // Keep the chosen art with this history entry, even after a cold Back.
+    // A newly opened link still uses ?cover= or the original first picture.
+    let choice = pictures.findIndex(img => img.dataset.key === history.state?.coverChoice);
+    function keepChoice() {
+      if (choice < 0) return;
+      const key = pictures[choice].dataset.key;
+      try {
+        if (history.state?.coverChoice !== key)
+          history.replaceState({...history.state, coverChoice:key}, "");
+      } catch { /* The gallery still works if history writes are blocked. */ }
+    }
+    // Native links such as “浏览文章” create a fresh entry without state.
+    addEventListener("hashchange", keepChoice);
+    function choose(index, manual = true) {
       const button = buttons[index], next = pictures[index], small = $("img",button);
       if (index === pending && button.dataset.fetch === "loading") return;
       cancelPending();
       pending = index;
+      if (manual) {
+        choice = index;
+        keepChoice();
+      }
       select(thumbs,button);
       title.textContent = next.dataset.name;
       let timer;
@@ -178,8 +195,9 @@
     });
     tools.hidden = false;
     const deepLink = new URLSearchParams(location.search).get("cover");
-    const index = pictures.findIndex(img => img.dataset.key === (deepLink === "bay" ? "miku-bay" : deepLink));
-    if (index > 0) Promise.resolve().then(() => choose(index));
+    const index = choice >= 0 ? choice :
+      pictures.findIndex(img => img.dataset.key === (deepLink === "bay" ? "miku-bay" : deepLink));
+    if (index > 0) Promise.resolve().then(() => choose(index, false));
   }
 
   // The weather canvas and the portrait share the same frame clock.
