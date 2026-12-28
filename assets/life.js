@@ -28,6 +28,19 @@
           part!=="entries" && item.dataset.kind!==part;
         if(!item.hidden)count++;
       }
+      // The shelf and the chronological entries share filters. Never leave
+      // an empty heading, blank row or jump to a group hidden by a filter.
+      for (const section of all(".log-group",group)) {
+        const n=all("[data-kind]:not([hidden])",section).length;
+        section.hidden=n===0;
+        $("[data-quantity]",section).textContent=String(n).padStart(2,"0");
+        for (const grid of all(".feature-posters,.feature-shelf",section)) {
+          const visible=all("[data-kind]:not([hidden])",grid).length;
+          grid.hidden=visible===0;
+          grid.dataset.size=String(visible);
+        }
+      }
+      for(const a of all(".log-jump",group)) a.hidden=!!tag||part!=="entries";
       $("#log-count",group).textContent=String(count).padStart(2,"0");
       tagView.hidden=!tag;
       $("span",tagView).textContent=!tag ? "" : count ? "# "+tag : "没有找到对应标签的日志。";

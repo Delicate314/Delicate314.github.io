@@ -643,6 +643,13 @@ function addExperimentLink(root, fields, valid, restore, current) {
     }
     function fromLocation() {
       const hash=location.hash;
+      // /#life-stories and /#life-features can arrive before the template
+      // exists in the DOM. Mount the same catalogue as the Life filter.
+      if (journal && (hash==="#life-features" || hash==="#life-stories")) {
+        choose(-1,"life");
+        $(hash,journal)?.scrollIntoView({block:"start",behavior:"instant"});
+        return;
+      }
       const active=hash==="#topics"?0:tabs.findIndex(a=>a.hash===hash);
       const picked=filters.find(btn=>btn.id && "#"+btn.id===hash);
       choose(active,picked?.dataset.filter);
