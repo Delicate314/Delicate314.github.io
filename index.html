@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -65,7 +65,7 @@
   <script src="/assets/site.js?v=5e958d5a36" defer></script>
   <script src="/assets/scenes.js?v=b7792dfa2f" defer></script>
 </head>
-<body class="home" data-release="cffb7e617490f379c509" data-revision="c58845f58f" data-search-revision="f16044f518">
+<body class="home" data-release="468c964afa3c4db5ba1b" data-revision="f456daea98" data-search-revision="f16044f518">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -113,7 +113,7 @@
     </section>
     <section id="posts" class="wrap latest" aria-labelledby="post-title">
       <div class="section-head">
-        <h2 id="post-title" aria-live="polite" aria-atomic="true"><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg><span>最新文章</span><small id="home-log-count" hidden>22 篇</small></h2>
+        <h2 id="post-title" aria-live="polite" aria-atomic="true"><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg><span>最新文章</span><small id="home-log-count" hidden>23 篇</small></h2>
         <form class="filters" aria-label="筛选文章分类" action="/#posts" method="get">
           <button data-filter="all" aria-pressed="true">全部</button>
           <button id="posts-tech" data-filter="tech" formaction="/tech/#entries" aria-pressed="false" aria-label="技术博客">技术<span>博客</span></button>
@@ -147,242 +147,254 @@
           </div>
         </a>
       </article>
+      <article class="log-card" data-kind="collections" data-tags="[&quot;打游戏&quot;, &quot;Steam&quot;, &quot;年度回顾&quot;]"
+               data-entry="steam">
+        <a href="/life/steam/" aria-labelledby="heading-3" aria-describedby="excerpt-3">
+          <div class="log-cover"><img src="/assets/game-window.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-body" data-phrases>
+            <div class="log-when"><span>Steam 年度回顾</span><small>2022 — 2026</small></div>
+            <h3 id="heading-3">今年，帕鲁挤掉了 CS</h3>
+            <p id="excerpt-3">前四年，Steam 年报第一名都是 CS。到了第五年，翻完前三名也没找到它。</p>
+            <div class="log-action">翻游戏年报 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+          </div>
+        </a>
+      </article>
       <article class="log-card" data-kind="collections" data-tags="[&quot;随笔&quot;, &quot;同月同日&quot;, &quot;朋友圈&quot;, &quot;QQ 说说&quot;]"
                data-entry="same-day">
-        <a href="/life/same-day/" aria-labelledby="heading-3" aria-describedby="excerpt-3">
+        <a href="/life/same-day/" aria-labelledby="heading-4" aria-describedby="excerpt-4">
           <div class="log-cover"><img srcset="/assets/card-folded-year-30a672d6d4-560.webp?v=bbcbf87dd4 560w, /assets/card-folded-year-30a672d6d4-960.webp?v=5a921591a8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/folded-year.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>同月同日</span><small>17 组 · 36 天</small></div>
-            <h3 id="heading-3">把年份盖住</h3>
-            <p id="excerpt-3">两个六月二十九日，螺丝刀都在手边。我把年份盖住，又找到了三次八月三日。</p>
+            <h3 id="heading-4">把年份盖住</h3>
+            <p id="excerpt-4">两个六月二十九日，螺丝刀都在手边。我把年份盖住，又找到了三次八月三日。</p>
             <div class="log-action">翻开台历 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="essays" data-tags="[&quot;随笔&quot;, &quot;洗碗&quot;, &quot;温水&quot;, &quot;吃饭&quot;, &quot;小番茄&quot;, &quot;厨房&quot;, &quot;说说&quot;, &quot;朋友圈&quot;]"
                data-entry="warm-water">
-        <a href="/life/warm-water/" aria-labelledby="heading-4" aria-describedby="excerpt-4">
+        <a href="/life/warm-water/" aria-labelledby="heading-5" aria-describedby="excerpt-5">
           <div class="log-cover"><img srcset="/assets/card-porcelain-6afc5d7cd9-560.webp?v=90226cc78d 560w, /assets/card-porcelain-6afc5d7cd9-960.webp?v=1f94af7223 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/porcelain.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>生活随笔</span><small>2026.12</small></div>
-            <h3 id="heading-4">我居然夸过洗碗</h3>
-            <p id="excerpt-4">我去看了眼日期。一月二十七号。哦，怪不得。</p>
+            <h3 id="heading-5">我居然夸过洗碗</h3>
+            <p id="excerpt-5">我去看了眼日期。一月二十七号。哦，怪不得。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="essays" data-tags="[]"
                data-entry="november">
-        <a href="/life/november/" aria-labelledby="heading-5" aria-describedby="excerpt-5">
+        <a href="/life/november/" aria-labelledby="heading-6" aria-describedby="excerpt-6">
           <div class="log-cover"><img src="/assets/frame-canopy-85caff67cc.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>生活随笔</span><small>2021 / 2026</small></div>
-            <h3 id="heading-5">两个十一月</h3>
-            <p id="excerpt-5">当时想的是《怦然心动》里爬树的朱莉，镜头倒是对着地上的叶子。</p>
+            <h3 id="heading-6">两个十一月</h3>
+            <p id="excerpt-6">当时想的是《怦然心动》里爬树的朱莉，镜头倒是对着地上的叶子。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="listening" data-tags="[]"
                data-entry="music">
-        <a href="/life/music/" aria-labelledby="heading-6" aria-describedby="excerpt-6">
+        <a href="/life/music/" aria-labelledby="heading-7" aria-describedby="excerpt-7">
           <div class="log-cover"><img src="/assets/frame-guitar-df520d4d37.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>琴边</span><small>弹唱手记</small></div>
-            <h3 id="heading-6">两小时，三分二十三秒</h3>
-            <p id="excerpt-6">《天天》练了两个小时，弹得有点乱，高音还漏气。还是发了，练习记录嘛。</p>
+            <h3 id="heading-7">两小时，三分二十三秒</h3>
+            <p id="excerpt-7">《天天》练了两个小时，弹得有点乱，高音还漏气。还是发了，练习记录嘛。</p>
             <div class="log-action">翻开练琴记录 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="listening" data-tags="[]"
                data-entry="2026">
-        <a href="/life/2026/" aria-labelledby="heading-7" aria-describedby="excerpt-7">
+        <a href="/life/2026/" aria-labelledby="heading-8" aria-describedby="excerpt-8">
           <div class="log-cover"><img srcset="/assets/card-tape-window-60294cced7-560.webp?v=f7f4ecb27e 560w, /assets/card-tape-window-60294cced7-960.webp?v=f70830763b 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/tape-window.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>网易云听歌报告</span><small>2026</small></div>
-            <h3 id="heading-7">刚好，314 天</h3>
-            <p id="excerpt-7">今年听了 4,625 首歌。听歌天数正好是 314，跟我的网址撞上了。</p>
+            <h3 id="heading-8">刚好，314 天</h3>
+            <p id="excerpt-8">今年听了 4,625 首歌。听歌天数正好是 314，跟我的网址撞上了。</p>
             <div class="log-action">翻开年报 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="images" data-tags="[]"
                data-entry="films">
-        <a href="/life/films/" aria-labelledby="heading-8" aria-describedby="excerpt-8">
+        <a href="/life/films/" aria-labelledby="heading-9" aria-describedby="excerpt-9">
           <div class="log-cover"><img src="/assets/film-letter.webp?v=f0d1ca0101" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>影像作品</span><small>2022 — 2026</small></div>
-            <h3 id="heading-8">后来，我把像素放大了</h3>
-            <p id="excerpt-8">2024 年还嫌照片像素差。两年后做动画，生怕别人看不清那两颗星。</p>
+            <h3 id="heading-9">后来，我把像素放大了</h3>
+            <p id="excerpt-9">2024 年还嫌照片像素差。两年后做动画，生怕别人看不清那两颗星。</p>
             <div class="log-action">看三部作品 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="diaries" data-tags="[&quot;随笔&quot;, &quot;摄影&quot;, &quot;取色&quot;, &quot;蓝色&quot;, &quot;朋友圈&quot;, &quot;QQ 说说&quot;]"
                data-entry="blue-picks">
-        <a href="/posts/blue-picks/" aria-labelledby="heading-9" aria-describedby="excerpt-9">
+        <a href="/posts/blue-picks/" aria-labelledby="heading-10" aria-describedby="excerpt-10">
           <div class="log-cover"><img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/swatches.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>日记</span><small>2026.12.27</small></div>
-            <h3 id="heading-9">给博客挑一种蓝</h3>
-            <p id="excerpt-9">我想从相册里挑一种蓝。最容易取色的那张，偏偏要把当时最想拍的东西全躲开。</p>
+            <h3 id="heading-10">给博客挑一种蓝</h3>
+            <p id="excerpt-10">我想从相册里挑一种蓝。最容易取色的那张，偏偏要把当时最想拍的东西全躲开。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="diaries" data-tags="[&quot;随笔&quot;, &quot;校园&quot;, &quot;朋友圈&quot;, &quot;QQ 说说&quot;]"
                data-entry="sky-plus">
-        <a href="/posts/sky-plus/" aria-labelledby="heading-10" aria-describedby="excerpt-10">
+        <a href="/posts/sky-plus/" aria-labelledby="heading-11" aria-describedby="excerpt-11">
           <div class="log-cover"><img srcset="/assets/card-contrails-974e683685-560.webp?v=4389e9d6b2 560w, /assets/card-contrails-974e683685-960.webp?v=d13bc21f12 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/contrails.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>日记</span><small>2026.12.26</small></div>
-            <h3 id="heading-10">抬头，又是一个加号</h3>
-            <p id="excerpt-10">那天我在空间里写了五门课，用掉四个加号。第五个，拍在了朋友圈里。</p>
+            <h3 id="heading-11">抬头，又是一个加号</h3>
+            <p id="excerpt-11">那天我在空间里写了五门课，用掉四个加号。第五个，拍在了朋友圈里。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="diaries" data-tags="[&quot;随笔&quot;, &quot;听歌&quot;, &quot;Taylor Swift&quot;, &quot;电影&quot;]"
                data-entry="heard-myself">
-        <a href="/posts/heard-myself/" aria-labelledby="heading-11" aria-describedby="excerpt-11">
+        <a href="/posts/heard-myself/" aria-labelledby="heading-12" aria-describedby="excerpt-12">
           <div class="log-cover"><img src="/assets/cinema.webp?v=9247d78654" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>日记</span><small>2026.12.26</small></div>
-            <h3 id="heading-11">电影院这么响，我怎么还能听见自己？</h3>
-            <p id="excerpt-11">一张唱片，一台 DVD 机，一套音响。高中熄灯以后，三大件加在一起，也没一支点读笔好用。</p>
+            <h3 id="heading-12">电影院这么响，我怎么还能听见自己？</h3>
+            <p id="excerpt-12">一张唱片，一台 DVD 机，一套音响。高中熄灯以后，三大件加在一起，也没一支点读笔好用。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="diaries" data-tags="[&quot;随笔&quot;, &quot;博客&quot;]"
                data-entry="first-page">
-        <a href="/posts/first-page/" aria-labelledby="heading-12" aria-describedby="excerpt-12">
+        <a href="/posts/first-page/" aria-labelledby="heading-13" aria-describedby="excerpt-13">
           <div class="log-cover"><img srcset="/assets/card-desk-b068fda8b8-560.webp?v=d3495597cb 560w, /assets/card-desk-b068fda8b8-960.webp?v=060d75587d 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/desk.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>日记</span><small>2026.12.21</small></div>
-            <h3 id="heading-12">把第一篇日志留给这片夜空</h3>
-            <p id="excerpt-12">山坡上，一人一猫并排坐着。这个博客的第一页，就从山脚下那片湖写起。</p>
+            <h3 id="heading-13">把第一篇日志留给这片夜空</h3>
+            <p id="excerpt-13">山坡上，一人一猫并排坐着。这个博客的第一页，就从山脚下那片湖写起。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="essays" data-tags="[]"
                data-entry="night-train">
-        <a href="/life/night-train/" aria-labelledby="heading-13" aria-describedby="excerpt-13">
+        <a href="/life/night-train/" aria-labelledby="heading-14" aria-describedby="excerpt-14">
           <div class="log-cover"><img src="/assets/night-train.webp?v=0f39a674b9" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>生活随笔</span><small>2023.12.31</small></div>
-            <h3 id="heading-13">耳机里还有一列火车</h3>
-            <p id="excerpt-13">我听的那版《You Are In Love》，底下还有绿皮火车咣当咣当的声音。</p>
+            <h3 id="heading-14">耳机里还有一列火车</h3>
+            <p id="excerpt-14">我听的那版《You Are In Love》，底下还有绿皮火车咣当咣当的声音。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="images" data-tags="[]"
                data-entry="album">
-        <a href="/life/album/" aria-labelledby="heading-14" aria-describedby="excerpt-14">
+        <a href="/life/album/" aria-labelledby="heading-15" aria-describedby="excerpt-15">
           <div class="log-cover"><img src="/assets/frame-water-1a85210119.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>相册</span><small>2020 — 2026</small></div>
-            <h3 id="heading-14">照片背面</h3>
-            <p id="excerpt-14">十三个日子，十六张旧图。给每一张的背面补几句话。</p>
+            <h3 id="heading-15">照片背面</h3>
+            <p id="excerpt-15">十三个日子，十六张旧图。给每一张的背面补几句话。</p>
             <div class="log-action">翻相册 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="listening" data-tags="[]"
                data-entry="likes">
-        <a href="/life/likes/" aria-labelledby="heading-15" aria-describedby="excerpt-15">
+        <a href="/life/likes/" aria-labelledby="heading-16" aria-describedby="excerpt-16">
           <div class="log-cover"><div class="record-covers" aria-hidden="true"><img src="/assets/lp-cheer.webp" loading="lazy" decoding="async" width="180" height="180" alt=""><img src="/assets/lp-xmy.webp" loading="lazy" decoding="async" width="180" height="180" alt=""><img src="/assets/lp-swift.webp" loading="lazy" decoding="async" width="180" height="180" alt=""></div></div>
           <div class="log-body">
             <div class="log-when"><span>红心唱片架</span><small>2026.12</small></div>
-            <h3 id="heading-15">把红心拼成一片晚霞</h3>
-            <p id="excerpt-15">《China-X》我收了三个版本。《普通朋友》也能凑够三个，得算上我自己唱的。</p>
+            <h3 id="heading-16">把红心拼成一片晚霞</h3>
+            <p id="excerpt-16">《China-X》我收了三个版本。《普通朋友》也能凑够三个，得算上我自己唱的。</p>
             <div class="log-action">翻唱片 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="essays" data-tags="[]"
                data-entry="first-chord">
-        <a href="/life/first-chord/" aria-labelledby="heading-16" aria-describedby="excerpt-16">
+        <a href="/life/first-chord/" aria-labelledby="heading-17" aria-describedby="excerpt-17">
           <div class="log-cover"><img src="/assets/first-chord.webp?v=a3d9730c66" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>生活随笔</span><small>2023.05.18</small></div>
-            <h3 id="heading-16">后来，弹《普通朋友》的人换成了我</h3>
-            <p id="excerpt-16">当时我给自己估了个工期，少说也要几个月。还真让我给估准了。</p>
+            <h3 id="heading-17">后来，弹《普通朋友》的人换成了我</h3>
+            <p id="excerpt-17">当时我给自己估了个工期，少说也要几个月。还真让我给估准了。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="essays" data-tags="[]"
                data-entry="subway">
-        <a href="/life/subway/" aria-labelledby="heading-17" aria-describedby="excerpt-17">
+        <a href="/life/subway/" aria-labelledby="heading-18" aria-describedby="excerpt-18">
           <div class="log-cover"><img src="/assets/subway.webp?v=147c60bcda" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>生活随笔</span><small>2023.10.04</small></div>
-            <h3 id="heading-17">三十秒，半个小时</h3>
-            <p id="excerpt-17">我在外面转了快半个小时，突然想起来，我还可以再问一个人啊。</p>
+            <h3 id="heading-18">三十秒，半个小时</h3>
+            <p id="excerpt-18">我在外面转了快半个小时，突然想起来，我还可以再问一个人啊。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="essays" data-tags="[]"
                data-entry="not-moon">
-        <a href="/life/not-moon/" aria-labelledby="heading-18" aria-describedby="excerpt-18">
+        <a href="/life/not-moon/" aria-labelledby="heading-19" aria-describedby="excerpt-19">
           <div class="log-cover"><img src="/assets/not-moon.webp?v=d84d865462" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>生活随笔</span><small>2022.04.01</small></div>
-            <h3 id="heading-18">四月一日，拍到一轮飞机</h3>
-            <p id="excerpt-18">偏偏是愚人节。一连拍了三张，直到最后一张，天上那点光才圆了。</p>
+            <h3 id="heading-19">四月一日，拍到一轮飞机</h3>
+            <p id="excerpt-19">偏偏是愚人节。一连拍了三张，直到最后一张，天上那点光才圆了。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="images" data-tags="[]"
                data-entry="starry">
-        <a href="/life/starry/" aria-labelledby="heading-19" aria-describedby="excerpt-19">
+        <a href="/life/starry/" aria-labelledby="heading-20" aria-describedby="excerpt-20">
           <div class="log-cover"><img srcset="/assets/card-night-e160853a52-560.webp?v=8f570de56a 560w, /assets/card-night-e160853a52-960.webp?v=a38f607c22 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/night.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>互动手记</span><small>2024.07</small></div>
-            <h3 id="heading-19">一千像素的夜空</h3>
-            <p id="excerpt-19">两年前给写作工具画的星空。背景一直往上走，走到最后，底下漏了一截。</p>
+            <h3 id="heading-20">一千像素的夜空</h3>
+            <p id="excerpt-20">两年前给写作工具画的星空。背景一直往上走，走到最后，底下漏了一截。</p>
             <div class="log-action">拨动星空 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="essays" data-tags="[]"
                data-entry="preface">
-        <a href="/life/preface/" aria-labelledby="heading-20" aria-describedby="excerpt-20">
+        <a href="/life/preface/" aria-labelledby="heading-21" aria-describedby="excerpt-21">
           <div class="log-cover"><img src="/assets/preface.webp?v=b3ba09fdcd" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>生活随笔</span><small>2023.06.09</small></div>
-            <h3 id="heading-20">第十六周，想起了第一页</h3>
-            <p id="excerpt-20">一本书从头读到尾，最有用的一页，最后才翻到。</p>
+            <h3 id="heading-21">第十六周，想起了第一页</h3>
+            <p id="excerpt-21">一本书从头读到尾，最有用的一页，最后才翻到。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="essays" data-tags="[]"
                data-entry="ten-seconds">
-        <a href="/life/ten-seconds/" aria-labelledby="heading-21" aria-describedby="excerpt-21">
+        <a href="/life/ten-seconds/" aria-labelledby="heading-22" aria-describedby="excerpt-22">
           <div class="log-cover"><img src="/assets/ten-seconds.webp?v=cd2591d2ac" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>生活随笔</span><small>2020.12.26</small></div>
-            <h3 id="heading-21">片头曲放了两个小时</h3>
-            <p id="excerpt-21">两小时单曲循环。留给答题卡的时间，就剩下最后十秒。</p>
+            <h3 id="heading-22">片头曲放了两个小时</h3>
+            <p id="excerpt-22">两小时单曲循环。留给答题卡的时间，就剩下最后十秒。</p>
             <div class="log-action">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>
       </article>
       <article class="log-card" data-kind="collections" data-tags="[]"
                data-entry="booklet">
-        <a href="/life/booklet/" aria-labelledby="heading-22" aria-describedby="excerpt-22">
+        <a href="/life/booklet/" aria-labelledby="heading-23" aria-describedby="excerpt-23">
           <div class="log-cover"><img src="/assets/essay-book.webp?v=a055beb337" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>照片小册</span><small>2026.12</small></div>
-            <h3 id="heading-22">从考场到夜车</h3>
-            <p id="excerpt-22">头一页在考场，末一页坐夜车回学校。翻到最后才发现，又该考试了。</p>
+            <h3 id="heading-23">从考场到夜车</h3>
+            <p id="excerpt-23">头一页在考场，末一页坐夜车回学校。翻到最后才发现，又该考试了。</p>
             <div class="log-action">查看小册 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
           </div>
         </a>

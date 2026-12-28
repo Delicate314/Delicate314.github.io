@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -65,7 +65,7 @@
   <script src="/assets/site.js?v=5e958d5a36" defer></script>
   <script src="/assets/scenes.js?v=b7792dfa2f" defer></script><script src="/assets/notes.js?v=bafb6d4313" defer></script>
 </head>
-<body class="inner illustrated" data-revision="c58845f58f" data-search-revision="f16044f518">
+<body class="inner illustrated" data-revision="f456daea98" data-search-revision="f16044f518">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">

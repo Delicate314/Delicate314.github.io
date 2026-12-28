@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>今年，帕鲁挤掉了 CS · Delicate314</title>
+  <meta name="description" content="前四年，Steam 年报第一名都是 CS。到了第五年，翻完前三名也没找到它。">
+  <meta property="og:title" content="今年，帕鲁挤掉了 CS · Delicate314">
+  <meta property="og:description" content="前四年，Steam 年报第一名都是 CS。到了第五年，翻完前三名也没找到它。">
+  <meta property="og:url" content="https://delicate314.github.io/life/steam/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://delicate314.github.io/assets/game-window.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"今年，帕鲁挤掉了 CS · Delicate314","description":"前四年，Steam 年报第一名都是 CS。到了第五年，翻完前三名也没找到它。","url":"https://delicate314.github.io/life/steam/","image":"https://delicate314.github.io/assets/game-window.webp","@type":"CollectionPage","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]}}</script>
+  <link rel="canonical" href="https://delicate314.github.io/life/steam/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    // The page can arrive at a CDN edge before its two smaller card images.
+    // Drop the candidates only once. The unchanged src still names the full cover.
+    if (el instanceof HTMLImageElement && el.getAttribute("srcset")?.startsWith("/assets/card-")
+        && el.getAttribute("src")?.startsWith("/assets/")) {
+      el.removeAttribute("srcset");
+      el.removeAttribute("sizes");
+      return;
+    }
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=242ac1525e">
+  <link rel="stylesheet" href="/assets/folio.css?v=4ad93eb4ef">
+  <script src="/assets/site.js?v=5e958d5a36" defer></script>
+  <link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=70726f9161"></script><link rel="stylesheet" href="/assets/replay.css?v=93f395078d"><script defer src="/assets/replay.js?v=432bfd7012"></script>
+  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+</head>
+<body class="inner life-entry" data-revision="f456daea98" data-search-revision="f16044f518">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/">技术博客</a><a href="/life/" aria-current="page">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <nav class="wrap entry-crumb" aria-label="日志导航">
+      <a href="/life/#entries"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>生活日志</a><span>/</span>
+      <a href="/life/#collections">旧日记录</a>
+      <button type="button" id="link-entry" hidden><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span>复制链接</span></button>
+    </nav>
+    
+    <article class="wrap replay" id="steam" aria-labelledby="replay-title">
+      <div class="replay-intro">
+        <div class="replay-night">
+          <img src="/assets/game-window.webp" width="1140" height="660" fetchpriority="high"
+               alt="窗外的海面上，夕阳还剩一半。蓝猫坐在手柄旁边，看一列小火车过桥。">
+          <i></i><i></i><i></i>
+        </div>
+        <div class="replay-lead">
+          <div class="replay-kicker">
+            <svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20" fill="currentColor"><path fill-rule="evenodd" d="M5 2h6v2h4V2h6v2h2v4h2v9h-5v-2h-2v-2H8v2H6v2H1V8h2V4h2Zm1 4v2H4v2h2v2h2v-2h2V8H8V6Zm13 0v2h2V6Zm-3 3v2h2V9Z"/></svg>
+            STEAM REPLAY <span>2022 — 2026</span>
+          </div>
+          <h1 id="replay-title">今年，帕鲁挤掉了 CS</h1>
+          <p>连着四年，Steam 年报第一行都是 CS。今年看到第三名，怎么还没轮到它？</p>
+        </div>
+      </div>
+      <div class="replay-reader">
+      <nav class="replay-years" aria-label="选择年份，数字为 CS 占全年游戏时间的比例">
+        <a href="#replay-2022" aria-controls="replay-2022"><strong>2022</strong><small>CS 46%</small></a><a href="#replay-2023" aria-controls="replay-2023"><strong>2023</strong><small>CS 45%</small></a><a href="#replay-2024" aria-controls="replay-2024"><strong>2024</strong><small>CS 45%</small></a><a href="#replay-2025" aria-controls="replay-2025"><strong>2025</strong><small>CS 21%</small></a><a href="#replay-2026" aria-controls="replay-2026"><strong>2026</strong><small>CS 9%</small></a>
+      </nav>
+      <section class="replay-page" id="replay-2026" aria-labelledby="replay-2026-title" data-focus="replay-2026-palworld">
+      <div class="replay-letter">
+        <div class="replay-side">
+          <h2 id="replay-2026-title"><span>2026</span>就这么一个八月</h2>
+          <dl><div><dt>玩过</dt><dd>36 款</dd></div><div><dt>新玩</dt><dd>15 款</dd></div><div><dt>成就</dt><dd>332 个</dd></div><div><dt>手柄</dt><dd>36%</dd></div></dl>
+        </div>
+        <div class="replay-story"><p>七月，《幻兽帕鲁》只占了我游戏时间的 2%。八月，75%。九月再往后，连它的影子都找不到了。就这么一阵，够它拿个全年第一。</p><p>要论谁更像「再来一把」，我投《杀戮尖塔》。它占了全年游戏时间的 13%，比帕鲁少一点。再看 Steam 记下的游戏会话，帕鲁 36 次，爬塔 109 次。</p></div>
+      </div>
+      <div class="replay-data">
+        <div class="replay-games">
+          <div class="replay-columns"><span>选游戏看月份</span><span>会话</span><span>全年占比</span></div>
+          <nav aria-label="2026 年的游戏"><a href="#replay-2026-palworld" aria-controls="replay-2026-palworld" aria-label="幻兽帕鲁，全年占比 16%，36 次会话，查看月度分布"><span>幻兽帕鲁</span><small>36 次</small><b>16%</b></a><a href="#replay-2026-spire" aria-controls="replay-2026-spire" aria-label="杀戮尖塔，全年占比 13%，109 次会话，查看月度分布"><span>杀戮尖塔</span><small>109 次</small><b>13%</b></a><a href="#replay-2026-blade" aria-controls="replay-2026-blade" aria-label="影之刃零，全年占比 10%，45 次会话，查看月度分布"><span>影之刃零</span><small>45 次</small><b>10%</b></a><a href="#replay-2026-kingdom" aria-controls="replay-2026-kingdom" aria-label="天国：拯救 2，全年占比 9%，49 次会话，查看月度分布"><span>天国：拯救 2</span><small>49 次</small><b>9%</b></a><a href="#replay-2026-cs" aria-controls="replay-2026-cs" aria-label="CS，全年占比 9%，184 次会话，查看月度分布"><span>CS</span><small>184 次</small><b>9%</b></a></nav>
+        </div>
+        <div class="replay-plots" aria-live="polite" aria-atomic="true">
+          <figure class="replay-plot" id="replay-2026-palworld" aria-labelledby="replay-2026-palworld-caption">
+        <figcaption id="replay-2026-palworld-caption"><strong>幻兽帕鲁</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li class="absent" aria-label="1 月，无记录" title="1 月，无记录"><i style="--level:0%"><b>·</b></i><span>1</span></li><li class="absent" aria-label="2 月，无记录" title="2 月，无记录"><i style="--level:0%"><b>·</b></i><span>2</span></li><li class="absent" aria-label="3 月，无记录" title="3 月，无记录"><i style="--level:0%"><b>·</b></i><span>3</span></li><li class="absent" aria-label="4 月，无记录" title="4 月，无记录"><i style="--level:0%"><b>·</b></i><span>4</span></li><li class="absent" aria-label="5 月，无记录" title="5 月，无记录"><i style="--level:0%"><b>·</b></i><span>5</span></li><li class="absent" aria-label="6 月，无记录" title="6 月，无记录"><i style="--level:0%"><b>·</b></i><span>6</span></li><li aria-label="7 月，2%" title="7 月，2%"><i style="--level:2%"><b>2</b></i><span>7</span></li><li class="peak" aria-label="8 月，75%" title="8 月，75%"><i style="--level:75%"><b>75</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li class="absent" aria-label="10 月，无记录" title="10 月，无记录"><i style="--level:0%"><b>·</b></i><span>10</span></li><li class="absent" aria-label="11 月，无记录" title="11 月，无记录"><i style="--level:0%"><b>·</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2026 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2026-spire" aria-labelledby="replay-2026-spire-caption">
+        <figcaption id="replay-2026-spire-caption"><strong>杀戮尖塔</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li aria-label="1 月，2%" title="1 月，2%"><i style="--level:2%"><b>2</b></i><span>1</span></li><li class="absent" aria-label="2 月，无记录" title="2 月，无记录"><i style="--level:0%"><b>·</b></i><span>2</span></li><li class="peak" aria-label="3 月，47%" title="3 月，47%"><i style="--level:47%"><b>47</b></i><span>3</span></li><li class="peak" aria-label="4 月，47%" title="4 月，47%"><i style="--level:47%"><b>47</b></i><span>4</span></li><li aria-label="5 月，20%" title="5 月，20%"><i style="--level:20%"><b>20</b></i><span>5</span></li><li class="absent" aria-label="6 月，无记录" title="6 月，无记录"><i style="--level:0%"><b>·</b></i><span>6</span></li><li class="absent" aria-label="7 月，无记录" title="7 月，无记录"><i style="--level:0%"><b>·</b></i><span>7</span></li><li class="absent" aria-label="8 月，无记录" title="8 月，无记录"><i style="--level:0%"><b>·</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li class="absent" aria-label="10 月，无记录" title="10 月，无记录"><i style="--level:0%"><b>·</b></i><span>10</span></li><li class="absent" aria-label="11 月，无记录" title="11 月，无记录"><i style="--level:0%"><b>·</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2026 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2026-blade" aria-labelledby="replay-2026-blade-caption">
+        <figcaption id="replay-2026-blade-caption"><strong>影之刃零</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li class="absent" aria-label="1 月，无记录" title="1 月，无记录"><i style="--level:0%"><b>·</b></i><span>1</span></li><li class="absent" aria-label="2 月，无记录" title="2 月，无记录"><i style="--level:0%"><b>·</b></i><span>2</span></li><li class="absent" aria-label="3 月，无记录" title="3 月，无记录"><i style="--level:0%"><b>·</b></i><span>3</span></li><li class="absent" aria-label="4 月，无记录" title="4 月，无记录"><i style="--level:0%"><b>·</b></i><span>4</span></li><li class="absent" aria-label="5 月，无记录" title="5 月，无记录"><i style="--level:0%"><b>·</b></i><span>5</span></li><li class="absent" aria-label="6 月，无记录" title="6 月，无记录"><i style="--level:0%"><b>·</b></i><span>6</span></li><li class="absent" aria-label="7 月，无记录" title="7 月，无记录"><i style="--level:0%"><b>·</b></i><span>7</span></li><li class="absent" aria-label="8 月，无记录" title="8 月，无记录"><i style="--level:0%"><b>·</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li aria-label="10 月，23%" title="10 月，23%"><i style="--level:23%"><b>23</b></i><span>10</span></li><li class="peak" aria-label="11 月，77%" title="11 月，77%"><i style="--level:77%"><b>77</b></i><span>11</span></li><li aria-label="12 月，60%" title="12 月，60%"><i style="--level:60%"><b>60</b></i><span>12</span></li></ol>
+        <small>2026 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2026-kingdom" aria-labelledby="replay-2026-kingdom-caption">
+        <figcaption id="replay-2026-kingdom-caption"><strong>天国：拯救 2</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li class="absent" aria-label="1 月，无记录" title="1 月，无记录"><i style="--level:0%"><b>·</b></i><span>1</span></li><li class="peak" aria-label="2 月，87%" title="2 月，87%"><i style="--level:87%"><b>87</b></i><span>2</span></li><li aria-label="3 月，32%" title="3 月，32%"><i style="--level:32%"><b>32</b></i><span>3</span></li><li aria-label="4 月，19%" title="4 月，19%"><i style="--level:19%"><b>19</b></i><span>4</span></li><li aria-label="5 月，2%" title="5 月，2%"><i style="--level:2%"><b>2</b></i><span>5</span></li><li class="absent" aria-label="6 月，无记录" title="6 月，无记录"><i style="--level:0%"><b>·</b></i><span>6</span></li><li class="absent" aria-label="7 月，无记录" title="7 月，无记录"><i style="--level:0%"><b>·</b></i><span>7</span></li><li class="absent" aria-label="8 月，无记录" title="8 月，无记录"><i style="--level:0%"><b>·</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li class="absent" aria-label="10 月，无记录" title="10 月，无记录"><i style="--level:0%"><b>·</b></i><span>10</span></li><li class="absent" aria-label="11 月，无记录" title="11 月，无记录"><i style="--level:0%"><b>·</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2026 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2026-cs" aria-labelledby="replay-2026-cs-caption">
+        <figcaption id="replay-2026-cs-caption"><strong>CS</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li aria-label="1 月，10%" title="1 月，10%"><i style="--level:10%"><b>10</b></i><span>1</span></li><li class="absent" aria-label="2 月，无记录" title="2 月，无记录"><i style="--level:0%"><b>·</b></i><span>2</span></li><li class="absent" aria-label="3 月，无记录" title="3 月，无记录"><i style="--level:0%"><b>·</b></i><span>3</span></li><li class="absent" aria-label="4 月，无记录" title="4 月，无记录"><i style="--level:0%"><b>·</b></i><span>4</span></li><li class="absent" aria-label="5 月，无记录" title="5 月，无记录"><i style="--level:0%"><b>·</b></i><span>5</span></li><li aria-label="6 月，1%" title="6 月，1%"><i style="--level:1%"><b>1</b></i><span>6</span></li><li aria-label="7 月，4%" title="7 月，4%"><i style="--level:4%"><b>4</b></i><span>7</span></li><li aria-label="8 月，13%" title="8 月，13%"><i style="--level:13%"><b>13</b></i><span>8</span></li><li aria-label="9 月，30%" title="9 月，30%"><i style="--level:30%"><b>30</b></i><span>9</span></li><li class="peak" aria-label="10 月，44%" title="10 月，44%"><i style="--level:44%"><b>44</b></i><span>10</span></li><li aria-label="11 月，17%" title="11 月，17%"><i style="--level:17%"><b>17</b></i><span>11</span></li><li aria-label="12 月，4%" title="12 月，4%"><i style="--level:4%"><b>4</b></i><span>12</span></li></ol>
+        <small>2026 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure>
+        </div>
+      </div>
+    </section><section class="replay-page" id="replay-2025" aria-labelledby="replay-2025-title" data-focus="replay-2025-ace">
+      <div class="replay-letter">
+        <div class="replay-side">
+          <h2 id="replay-2025-title"><span>2025</span>这个暑假，忙着出庭</h2>
+          <dl><div><dt>玩过</dt><dd>34 款</dd></div><div><dt>新玩</dt><dd>20 款</dd></div><div><dt>成就</dt><dd>345 个</dd></div><div><dt>手柄</dt><dd>29%</dd></div></dl>
+        </div>
+        <div class="replay-story"><p>二月和三月，我还在《女神异闻录 5》里当怪盗。六月一到，换了份差事，给人当律师。</p><p>《逆转裁判》连着三个月排第一。六月 47%，七月 46%，八月干脆玩到了 68%。CS 还是全年第一，份额却从去年的 45% 掉到了 21%。</p></div>
+      </div>
+      <div class="replay-data">
+        <div class="replay-games">
+          <div class="replay-columns"><span>选游戏看月份</span><span>会话</span><span>全年占比</span></div>
+          <nav aria-label="2025 年的游戏"><a href="#replay-2025-cs" aria-controls="replay-2025-cs" aria-label="CS，全年占比 21%，370 次会话，查看月度分布"><span>CS</span><small>370 次</small><b>21%</b></a><a href="#replay-2025-ace" aria-controls="replay-2025-ace" aria-label="逆转裁判 123，全年占比 12%，69 次会话，查看月度分布"><span>逆转裁判 123</span><small>69 次</small><b>12%</b></a><a href="#replay-2025-persona" aria-controls="replay-2025-persona" aria-label="女神异闻录 5 皇家版，全年占比 10%，31 次会话，查看月度分布"><span>女神异闻录 5 皇家版</span><small>31 次</small><b>10%</b></a></nav>
+        </div>
+        <div class="replay-plots" aria-live="polite" aria-atomic="true">
+          <figure class="replay-plot" id="replay-2025-cs" aria-labelledby="replay-2025-cs-caption">
+        <figcaption id="replay-2025-cs-caption"><strong>CS</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li aria-label="1 月，40%" title="1 月，40%"><i style="--level:40%"><b>40</b></i><span>1</span></li><li aria-label="2 月，25%" title="2 月，25%"><i style="--level:25%"><b>25</b></i><span>2</span></li><li class="peak" aria-label="3 月，43%" title="3 月，43%"><i style="--level:43%"><b>43</b></i><span>3</span></li><li aria-label="4 月，39%" title="4 月，39%"><i style="--level:39%"><b>39</b></i><span>4</span></li><li aria-label="5 月，25%" title="5 月，25%"><i style="--level:25%"><b>25</b></i><span>5</span></li><li aria-label="6 月，19%" title="6 月，19%"><i style="--level:19%"><b>19</b></i><span>6</span></li><li aria-label="7 月，不足 1%" title="7 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>7</span></li><li aria-label="8 月，5%" title="8 月，5%"><i style="--level:5%"><b>5</b></i><span>8</span></li><li aria-label="9 月，7%" title="9 月，7%"><i style="--level:7%"><b>7</b></i><span>9</span></li><li aria-label="10 月，5%" title="10 月，5%"><i style="--level:5%"><b>5</b></i><span>10</span></li><li aria-label="11 月，14%" title="11 月，14%"><i style="--level:14%"><b>14</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2025 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2025-ace" aria-labelledby="replay-2025-ace-caption">
+        <figcaption id="replay-2025-ace-caption"><strong>逆转裁判 123</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li class="absent" aria-label="1 月，无记录" title="1 月，无记录"><i style="--level:0%"><b>·</b></i><span>1</span></li><li class="absent" aria-label="2 月，无记录" title="2 月，无记录"><i style="--level:0%"><b>·</b></i><span>2</span></li><li class="absent" aria-label="3 月，无记录" title="3 月，无记录"><i style="--level:0%"><b>·</b></i><span>3</span></li><li class="absent" aria-label="4 月，无记录" title="4 月，无记录"><i style="--level:0%"><b>·</b></i><span>4</span></li><li class="absent" aria-label="5 月，无记录" title="5 月，无记录"><i style="--level:0%"><b>·</b></i><span>5</span></li><li aria-label="6 月，47%" title="6 月，47%"><i style="--level:47%"><b>47</b></i><span>6</span></li><li aria-label="7 月，46%" title="7 月，46%"><i style="--level:46%"><b>46</b></i><span>7</span></li><li class="peak" aria-label="8 月，68%" title="8 月，68%"><i style="--level:68%"><b>68</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li class="absent" aria-label="10 月，无记录" title="10 月，无记录"><i style="--level:0%"><b>·</b></i><span>10</span></li><li class="absent" aria-label="11 月，无记录" title="11 月，无记录"><i style="--level:0%"><b>·</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2025 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2025-persona" aria-labelledby="replay-2025-persona-caption">
+        <figcaption id="replay-2025-persona-caption"><strong>女神异闻录 5 皇家版</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li aria-label="1 月，不足 1%" title="1 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>1</span></li><li class="peak" aria-label="2 月，65%" title="2 月，65%"><i style="--level:65%"><b>65</b></i><span>2</span></li><li aria-label="3 月，43%" title="3 月，43%"><i style="--level:43%"><b>43</b></i><span>3</span></li><li class="absent" aria-label="4 月，无记录" title="4 月，无记录"><i style="--level:0%"><b>·</b></i><span>4</span></li><li class="absent" aria-label="5 月，无记录" title="5 月，无记录"><i style="--level:0%"><b>·</b></i><span>5</span></li><li class="absent" aria-label="6 月，无记录" title="6 月，无记录"><i style="--level:0%"><b>·</b></i><span>6</span></li><li class="absent" aria-label="7 月，无记录" title="7 月，无记录"><i style="--level:0%"><b>·</b></i><span>7</span></li><li class="absent" aria-label="8 月，无记录" title="8 月，无记录"><i style="--level:0%"><b>·</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li class="absent" aria-label="10 月，无记录" title="10 月，无记录"><i style="--level:0%"><b>·</b></i><span>10</span></li><li class="absent" aria-label="11 月，无记录" title="11 月，无记录"><i style="--level:0%"><b>·</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2025 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure>
+        </div>
+      </div>
+    </section><section class="replay-page" id="replay-2024" aria-labelledby="replay-2024-title" data-focus="replay-2024-valley">
+      <div class="replay-letter">
+        <div class="replay-side">
+          <h2 id="replay-2024-title"><span>2024</span>从交界地搬去了星露谷</h2>
+          <dl><div><dt>玩过</dt><dd>31 款</dd></div><div><dt>新玩</dt><dd>7 款</dd></div><div><dt>成就</dt><dd>291 个</dd></div><div><dt>手柄</dt><dd>23%</dd></div></dl>
+        </div>
+        <div class="replay-story"><p>六月还在交界地，七月就种起了地。把两张表挨着看，《艾尔登法环》从 70% 掉到 1%，《星露谷物语》一下就占了 41%。</p><p>还有个巧合。翻到这年六月的朋友圈，我又在拆电脑。一看日期，怎么又是 6 月 29 号？</p><a class="replay-note" href="/life/moments/#day-20240629"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg> 2024.06.29　一年后的朋友圈 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="replay-data">
+        <div class="replay-games">
+          <div class="replay-columns"><span>选游戏看月份</span><span>会话</span><span>全年占比</span></div>
+          <nav aria-label="2024 年的游戏"><a href="#replay-2024-cs" aria-controls="replay-2024-cs" aria-label="CS，全年占比 45%，474 次会话，查看月度分布"><span>CS</span><small>474 次</small><b>45%</b></a><a href="#replay-2024-elden" aria-controls="replay-2024-elden" aria-label="艾尔登法环，全年占比 9%，55 次会话，查看月度分布"><span>艾尔登法环</span><small>55 次</small><b>9%</b></a><a href="#replay-2024-valley" aria-controls="replay-2024-valley" aria-label="星露谷物语，全年占比 8%，78 次会话，查看月度分布"><span>星露谷物语</span><small>78 次</small><b>8%</b></a></nav>
+        </div>
+        <div class="replay-plots" aria-live="polite" aria-atomic="true">
+          <figure class="replay-plot" id="replay-2024-cs" aria-labelledby="replay-2024-cs-caption">
+        <figcaption id="replay-2024-cs-caption"><strong>CS</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li aria-label="1 月，33%" title="1 月，33%"><i style="--level:33%"><b>33</b></i><span>1</span></li><li aria-label="2 月，59%" title="2 月，59%"><i style="--level:59%"><b>59</b></i><span>2</span></li><li aria-label="3 月，56%" title="3 月，56%"><i style="--level:56%"><b>56</b></i><span>3</span></li><li aria-label="4 月，65%" title="4 月，65%"><i style="--level:65%"><b>65</b></i><span>4</span></li><li aria-label="5 月，64%" title="5 月，64%"><i style="--level:64%"><b>64</b></i><span>5</span></li><li aria-label="6 月，9%" title="6 月，9%"><i style="--level:9%"><b>9</b></i><span>6</span></li><li aria-label="7 月，26%" title="7 月，26%"><i style="--level:26%"><b>26</b></i><span>7</span></li><li aria-label="8 月，14%" title="8 月，14%"><i style="--level:14%"><b>14</b></i><span>8</span></li><li class="peak" aria-label="9 月，100%" title="9 月，100%"><i style="--level:100%"><b>100</b></i><span>9</span></li><li class="peak" aria-label="10 月，100%" title="10 月，100%"><i style="--level:100%"><b>100</b></i><span>10</span></li><li class="peak" aria-label="11 月，100%" title="11 月，100%"><i style="--level:100%"><b>100</b></i><span>11</span></li><li class="peak" aria-label="12 月，100%" title="12 月，100%"><i style="--level:100%"><b>100</b></i><span>12</span></li></ol>
+        <small>2024 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2024-elden" aria-labelledby="replay-2024-elden-caption">
+        <figcaption id="replay-2024-elden-caption"><strong>艾尔登法环</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li aria-label="1 月，不足 1%" title="1 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>1</span></li><li aria-label="2 月，3%" title="2 月，3%"><i style="--level:3%"><b>3</b></i><span>2</span></li><li aria-label="3 月，不足 1%" title="3 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>3</span></li><li class="absent" aria-label="4 月，无记录" title="4 月，无记录"><i style="--level:0%"><b>·</b></i><span>4</span></li><li aria-label="5 月，19%" title="5 月，19%"><i style="--level:19%"><b>19</b></i><span>5</span></li><li class="peak" aria-label="6 月，70%" title="6 月，70%"><i style="--level:70%"><b>70</b></i><span>6</span></li><li aria-label="7 月，1%" title="7 月，1%"><i style="--level:1%"><b>1</b></i><span>7</span></li><li class="absent" aria-label="8 月，无记录" title="8 月，无记录"><i style="--level:0%"><b>·</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li class="absent" aria-label="10 月，无记录" title="10 月，无记录"><i style="--level:0%"><b>·</b></i><span>10</span></li><li class="absent" aria-label="11 月，无记录" title="11 月，无记录"><i style="--level:0%"><b>·</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2024 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2024-valley" aria-labelledby="replay-2024-valley-caption">
+        <figcaption id="replay-2024-valley-caption"><strong>星露谷物语</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li aria-label="1 月，21%" title="1 月，21%"><i style="--level:21%"><b>21</b></i><span>1</span></li><li aria-label="2 月，3%" title="2 月，3%"><i style="--level:3%"><b>3</b></i><span>2</span></li><li class="absent" aria-label="3 月，无记录" title="3 月，无记录"><i style="--level:0%"><b>·</b></i><span>3</span></li><li aria-label="4 月，1%" title="4 月，1%"><i style="--level:1%"><b>1</b></i><span>4</span></li><li aria-label="5 月，2%" title="5 月，2%"><i style="--level:2%"><b>2</b></i><span>5</span></li><li class="absent" aria-label="6 月，无记录" title="6 月，无记录"><i style="--level:0%"><b>·</b></i><span>6</span></li><li class="peak" aria-label="7 月，41%" title="7 月，41%"><i style="--level:41%"><b>41</b></i><span>7</span></li><li aria-label="8 月，7%" title="8 月，7%"><i style="--level:7%"><b>7</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li class="absent" aria-label="10 月，无记录" title="10 月，无记录"><i style="--level:0%"><b>·</b></i><span>10</span></li><li aria-label="11 月，不足 1%" title="11 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2024 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure>
+        </div>
+      </div>
+    </section><section class="replay-page" id="replay-2023" aria-labelledby="replay-2023-title" data-focus="replay-2023-cs">
+      <div class="replay-letter">
+        <div class="replay-side">
+          <h2 id="replay-2023-title"><span>2023</span>六月，我把电脑拆了两遍</h2>
+          <dl><div><dt>玩过</dt><dd>45 款</dd></div><div><dt>新玩</dt><dd>23 款</dd></div><div><dt>成就</dt><dd>541 个</dd></div><div><dt>手柄</dt><dd>21%</dd></div></dl>
+        </div>
+        <div class="replay-story"><p>那个月，打 CS 占了我游戏时间的 74%。还有件事 Steam 没记上，我在说说里记了。</p><p>电脑两年没清灰了。拆开，清完，装回去，一开机显卡就八十度。只好再拆一遍，换硅脂。第二回装好，打起游戏来才七十多度。</p><a class="replay-note" href="/life/moments/#day-20230629"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg> 2023.06.29　那天的说说 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="replay-data">
+        <div class="replay-games">
+          <div class="replay-columns"><span>选游戏看月份</span><span>会话</span><span>全年占比</span></div>
+          <nav aria-label="2023 年的游戏"><a href="#replay-2023-cs" aria-controls="replay-2023-cs" aria-label="CS，全年占比 45%，782 次会话，查看月度分布"><span>CS</span><small>782 次</small><b>45%</b></a><a href="#replay-2023-baldur" aria-controls="replay-2023-baldur" aria-label="博德之门 3，全年占比 14%，98 次会话，查看月度分布"><span>博德之门 3</span><small>98 次</small><b>14%</b></a><a href="#replay-2023-sekiro" aria-controls="replay-2023-sekiro" aria-label="只狼，全年占比 7%，64 次会话，查看月度分布"><span>只狼</span><small>64 次</small><b>7%</b></a></nav>
+        </div>
+        <div class="replay-plots" aria-live="polite" aria-atomic="true">
+          <figure class="replay-plot" id="replay-2023-cs" aria-labelledby="replay-2023-cs-caption">
+        <figcaption id="replay-2023-cs-caption"><strong>CS</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li aria-label="1 月，78%" title="1 月，78%"><i style="--level:78%"><b>78</b></i><span>1</span></li><li aria-label="2 月，27%" title="2 月，27%"><i style="--level:27%"><b>27</b></i><span>2</span></li><li aria-label="3 月，8%" title="3 月，8%"><i style="--level:8%"><b>8</b></i><span>3</span></li><li aria-label="4 月，11%" title="4 月，11%"><i style="--level:11%"><b>11</b></i><span>4</span></li><li class="peak" aria-label="5 月，93%" title="5 月，93%"><i style="--level:93%"><b>93</b></i><span>5</span></li><li aria-label="6 月，74%" title="6 月，74%"><i style="--level:74%"><b>74</b></i><span>6</span></li><li aria-label="7 月，47%" title="7 月，47%"><i style="--level:47%"><b>47</b></i><span>7</span></li><li aria-label="8 月，27%" title="8 月，27%"><i style="--level:27%"><b>27</b></i><span>8</span></li><li aria-label="9 月，29%" title="9 月，29%"><i style="--level:29%"><b>29</b></i><span>9</span></li><li aria-label="10 月，70%" title="10 月，70%"><i style="--level:70%"><b>70</b></i><span>10</span></li><li aria-label="11 月，62%" title="11 月，62%"><i style="--level:62%"><b>62</b></i><span>11</span></li><li aria-label="12 月，69%" title="12 月，69%"><i style="--level:69%"><b>69</b></i><span>12</span></li></ol>
+        <small>2023 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2023-baldur" aria-labelledby="replay-2023-baldur-caption">
+        <figcaption id="replay-2023-baldur-caption"><strong>博德之门 3</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li class="absent" aria-label="1 月，无记录" title="1 月，无记录"><i style="--level:0%"><b>·</b></i><span>1</span></li><li class="absent" aria-label="2 月，无记录" title="2 月，无记录"><i style="--level:0%"><b>·</b></i><span>2</span></li><li class="absent" aria-label="3 月，无记录" title="3 月，无记录"><i style="--level:0%"><b>·</b></i><span>3</span></li><li class="absent" aria-label="4 月，无记录" title="4 月，无记录"><i style="--level:0%"><b>·</b></i><span>4</span></li><li class="absent" aria-label="5 月，无记录" title="5 月，无记录"><i style="--level:0%"><b>·</b></i><span>5</span></li><li class="absent" aria-label="6 月，无记录" title="6 月，无记录"><i style="--level:0%"><b>·</b></i><span>6</span></li><li class="absent" aria-label="7 月，无记录" title="7 月，无记录"><i style="--level:0%"><b>·</b></i><span>7</span></li><li class="peak" aria-label="8 月，54%" title="8 月，54%"><i style="--level:54%"><b>54</b></i><span>8</span></li><li aria-label="9 月，23%" title="9 月，23%"><i style="--level:23%"><b>23</b></i><span>9</span></li><li aria-label="10 月，不足 1%" title="10 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>10</span></li><li class="absent" aria-label="11 月，无记录" title="11 月，无记录"><i style="--level:0%"><b>·</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2023 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2023-sekiro" aria-labelledby="replay-2023-sekiro-caption">
+        <figcaption id="replay-2023-sekiro-caption"><strong>只狼</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li class="absent" aria-label="1 月，无记录" title="1 月，无记录"><i style="--level:0%"><b>·</b></i><span>1</span></li><li aria-label="2 月，3%" title="2 月，3%"><i style="--level:3%"><b>3</b></i><span>2</span></li><li class="peak" aria-label="3 月，64%" title="3 月，64%"><i style="--level:64%"><b>64</b></i><span>3</span></li><li aria-label="4 月，34%" title="4 月，34%"><i style="--level:34%"><b>34</b></i><span>4</span></li><li class="absent" aria-label="5 月，无记录" title="5 月，无记录"><i style="--level:0%"><b>·</b></i><span>5</span></li><li class="absent" aria-label="6 月，无记录" title="6 月，无记录"><i style="--level:0%"><b>·</b></i><span>6</span></li><li aria-label="7 月，不足 1%" title="7 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>7</span></li><li class="absent" aria-label="8 月，无记录" title="8 月，无记录"><i style="--level:0%"><b>·</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li class="absent" aria-label="10 月，无记录" title="10 月，无记录"><i style="--level:0%"><b>·</b></i><span>10</span></li><li class="absent" aria-label="11 月，无记录" title="11 月，无记录"><i style="--level:0%"><b>·</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2023 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure>
+        </div>
+      </div>
+    </section><section class="replay-page" id="replay-2022" aria-labelledby="replay-2022-title" data-focus="replay-2022-elden">
+      <div class="replay-letter">
+        <div class="replay-side">
+          <h2 id="replay-2022-title"><span>2022</span>三月在交界地，五月在挖矿</h2>
+          <dl><div><dt>玩过</dt><dd>49 款</dd></div><div><dt>新玩</dt><dd>33 款</dd></div><div><dt>成就</dt><dd>489 个</dd></div><div><dt>手柄</dt><dd>19%</dd></div></dl>
+        </div>
+        <div class="replay-story"><p>光看年报，CS 占了 46%。单拎三月出来看，CS 只剩下 1%，《艾尔登法环》倒是占了 91%。</p><p>到了五月，我又一头扎进《泰拉瑞亚》里。CS 得等到暑假，七月那根柱子才一下子蹿到 80%。</p></div>
+      </div>
+      <div class="replay-data">
+        <div class="replay-games">
+          <div class="replay-columns"><span>选游戏看月份</span><span>会话</span><span>全年占比</span></div>
+          <nav aria-label="2022 年的游戏"><a href="#replay-2022-cs" aria-controls="replay-2022-cs" aria-label="CS，全年占比 46%，884 次会话，查看月度分布"><span>CS</span><small>884 次</small><b>46%</b></a><a href="#replay-2022-elden" aria-controls="replay-2022-elden" aria-label="艾尔登法环，全年占比 12%，106 次会话，查看月度分布"><span>艾尔登法环</span><small>106 次</small><b>12%</b></a><a href="#replay-2022-terraria" aria-controls="replay-2022-terraria" aria-label="泰拉瑞亚，全年占比 10%，101 次会话，查看月度分布"><span>泰拉瑞亚</span><small>101 次</small><b>10%</b></a></nav>
+        </div>
+        <div class="replay-plots" aria-live="polite" aria-atomic="true">
+          <figure class="replay-plot" id="replay-2022-cs" aria-labelledby="replay-2022-cs-caption">
+        <figcaption id="replay-2022-cs-caption"><strong>CS</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li aria-label="1 月，11%" title="1 月，11%"><i style="--level:11%"><b>11</b></i><span>1</span></li><li aria-label="2 月，5%" title="2 月，5%"><i style="--level:5%"><b>5</b></i><span>2</span></li><li aria-label="3 月，1%" title="3 月，1%"><i style="--level:1%"><b>1</b></i><span>3</span></li><li aria-label="4 月，47%" title="4 月，47%"><i style="--level:47%"><b>47</b></i><span>4</span></li><li aria-label="5 月，15%" title="5 月，15%"><i style="--level:15%"><b>15</b></i><span>5</span></li><li aria-label="6 月，67%" title="6 月，67%"><i style="--level:67%"><b>67</b></i><span>6</span></li><li class="peak" aria-label="7 月，80%" title="7 月，80%"><i style="--level:80%"><b>80</b></i><span>7</span></li><li aria-label="8 月，66%" title="8 月，66%"><i style="--level:66%"><b>66</b></i><span>8</span></li><li aria-label="9 月，52%" title="9 月，52%"><i style="--level:52%"><b>52</b></i><span>9</span></li><li aria-label="10 月，54%" title="10 月，54%"><i style="--level:54%"><b>54</b></i><span>10</span></li><li aria-label="11 月，51%" title="11 月，51%"><i style="--level:51%"><b>51</b></i><span>11</span></li><li aria-label="12 月，58%" title="12 月，58%"><i style="--level:58%"><b>58</b></i><span>12</span></li></ol>
+        <small>2022 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2022-elden" aria-labelledby="replay-2022-elden-caption">
+        <figcaption id="replay-2022-elden-caption"><strong>艾尔登法环</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li class="absent" aria-label="1 月，无记录" title="1 月，无记录"><i style="--level:0%"><b>·</b></i><span>1</span></li><li class="absent" aria-label="2 月，无记录" title="2 月，无记录"><i style="--level:0%"><b>·</b></i><span>2</span></li><li class="peak" aria-label="3 月，91%" title="3 月，91%"><i style="--level:91%"><b>91</b></i><span>3</span></li><li aria-label="4 月，8%" title="4 月，8%"><i style="--level:8%"><b>8</b></i><span>4</span></li><li aria-label="5 月，不足 1%" title="5 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>5</span></li><li class="absent" aria-label="6 月，无记录" title="6 月，无记录"><i style="--level:0%"><b>·</b></i><span>6</span></li><li aria-label="7 月，不足 1%" title="7 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>7</span></li><li class="absent" aria-label="8 月，无记录" title="8 月，无记录"><i style="--level:0%"><b>·</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li class="absent" aria-label="10 月，无记录" title="10 月，无记录"><i style="--level:0%"><b>·</b></i><span>10</span></li><li aria-label="11 月，8%" title="11 月，8%"><i style="--level:8%"><b>8</b></i><span>11</span></li><li aria-label="12 月，22%" title="12 月，22%"><i style="--level:22%"><b>22</b></i><span>12</span></li></ol>
+        <small>2022 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure><figure class="replay-plot" id="replay-2022-terraria" aria-labelledby="replay-2022-terraria-caption">
+        <figcaption id="replay-2022-terraria-caption"><strong>泰拉瑞亚</strong><span>占当月游戏时间（%）</span></figcaption>
+        <ol aria-label="一月至十二月"><li aria-label="1 月，不足 1%" title="1 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>1</span></li><li aria-label="2 月，5%" title="2 月，5%"><i style="--level:5%"><b>5</b></i><span>2</span></li><li class="absent" aria-label="3 月，无记录" title="3 月，无记录"><i style="--level:0%"><b>·</b></i><span>3</span></li><li aria-label="4 月，不足 1%" title="4 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>4</span></li><li class="peak" aria-label="5 月，78%" title="5 月，78%"><i style="--level:78%"><b>78</b></i><span>5</span></li><li aria-label="6 月，29%" title="6 月，29%"><i style="--level:29%"><b>29</b></i><span>6</span></li><li aria-label="7 月，3%" title="7 月，3%"><i style="--level:3%"><b>3</b></i><span>7</span></li><li class="absent" aria-label="8 月，无记录" title="8 月，无记录"><i style="--level:0%"><b>·</b></i><span>8</span></li><li class="absent" aria-label="9 月，无记录" title="9 月，无记录"><i style="--level:0%"><b>·</b></i><span>9</span></li><li aria-label="10 月，不足 1%" title="10 月，不足 1%"><i style="--level:0.5%"><b>&lt;1</b></i><span>10</span></li><li aria-label="11 月，2%" title="11 月，2%"><i style="--level:2%"><b>2</b></i><span>11</span></li><li class="absent" aria-label="12 月，无记录" title="12 月，无记录"><i style="--level:0%"><b>·</b></i><span>12</span></li></ol>
+        <small>2022 年<span>· 未列出　 &lt;1 不足 1%</span></small>
+      </figure>
+        </div>
+      </div>
+    </section>
+      </div>
+      <div class="replay-after">
+        <h2>还差两个</h2>
+        <p>从第一张年报往后翻，手柄占的时间一年比一年多。19%、21%、23%、29%，再到今年的 36%。照这个势头，哪年能过半？</p>
+        <p>又顺手把五年的成就加了一遍。<strong>1,998 个。</strong>怎么偏偏就差两个啊。</p>
+        <details class="replay-ledger">
+        <summary>把这五年放在一起看</summary>
+        <table aria-label="五年游戏记录">
+          <thead><tr><th scope="col">年份</th><th scope="col">玩过</th><th scope="col">新玩</th><th scope="col">成就</th><th scope="col">手柄</th></tr></thead>
+          <tbody><tr><th scope="row">2022</th><td>49</td><td>33</td><td>489</td><td>19%</td></tr><tr><th scope="row">2023</th><td>45</td><td>23</td><td>541</td><td>21%</td></tr><tr><th scope="row">2024</th><td>31</td><td>7</td><td>291</td><td>23%</td></tr><tr><th scope="row">2025</th><td>34</td><td>20</td><td>345</td><td>29%</td></tr><tr><th scope="row">2026</th><td>36</td><td>15</td><td>332</td><td>36%</td></tr></tbody>
+        </table>
+        <p>「新玩」是当年第一次玩的游戏款数，手柄一栏是用手柄玩的时间占比。</p>
+      </details>
+        <a href="/life/2026/"><svg class="icon i-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M12 18.5a6.5 6.5 0 0 0 6.5-6.5"/></svg> 同一年，耳机里在放什么？<svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <details class="replay-source">
+        <summary>这些数字是怎么算的？</summary>
+        <p>来自我的五份 Steam 年度回顾。每份统计当年 1 月 1 日到 12 月 14 日（GMT），不含离线时间。游戏名按常用中文名简写，历年的《反恐精英》统一写作 CS。</p>
+        <p>选的是每年玩得比较久的几款。全年占比的分母是这一年的游戏时间，柱状图的分母是各月的游戏时间。回顾里的百分比有取整。会话按 Steam 的记录计数，一次会话里可以打好几局。</p>
+      </details>
+    </article>
+    
+    <section class="comments wrap diary-mail" id="comments" data-post="life--steam" data-url="https://124.221.220.86/api/comments/life--steam" aria-labelledby="thread-title">
+      <div class="thread-head">
+        <h2 id="thread-title"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7M3 18l6-6m12 6-6-6"/></svg> 留言<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新</button>
+        <button class="write-note" id="write-note" type="button" aria-controls="reply" aria-expanded="false" hidden><svg class="icon i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 15 12-12c2-2 7 3 5 5L9 20l-7 2 2-7Zm0 0 5 5m5-15 5 5M3 19l2 2"/></svg><span>写两句</span></button>
+      </div>
+      
+      <p id="thread-help">留言区还没加载好。请稍后刷新，或检查浏览器是否允许 JavaScript。</p>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="今年你玩得最久的是哪款游戏？"></textarea></label>
+        <p>我审核通过后，昵称和留言会一起公开。别留下联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+      <div id="thread" aria-live="polite"></div>
+    </section>
+    <nav class="wrap entry-more" aria-label="继续阅读">
+      <a class="entry-top" href="/life/#entries"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg> 全部日志</a>
+      <a class="entry-next" href="/life/same-day/">
+        <small>下一篇 · 同月同日</small><span>把年份盖住 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>
+    </nav></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/three-days/">
+          <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>小面挺好吃，顺便帮我看看网页</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/window-center/">
+          <img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, 76px" src="/assets/harbor-rooms.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>同样亮了十五扇窗，怎么漏掉了一整块？</strong>
+            <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/blue-picks/">
+          <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, 76px" src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>给博客挑一种蓝</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜文章、歌名或日期…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <p id="search-count" role="status"></p>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

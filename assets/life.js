@@ -84,6 +84,7 @@
     addEventListener("hashchange",reset);
     addEventListener("popstate",reset);
     button.addEventListener('foldchange',reset);
+    button.addEventListener('replaychange',reset);
     // Hiding the input on blur moves the next button between touchstart and click.
     document.addEventListener("click",e=>{
       if(!input.hidden&&e.target!==input&&!button.contains(e.target))reset();
