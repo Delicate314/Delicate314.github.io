@@ -253,7 +253,6 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 .resume .page-lead { border-bottom: 1px solid var(--border) }
 .skills,.tags { gap: 9px; margin-top: 20px; flex-wrap: wrap; color: var(--copy); font-size: 13px }
 .skills span { padding: 4px 11px; border-radius: 6px; background: var(--panel-high); font-family: var(--mono) }
-#print { position: absolute; right: 0; top: 69px }
 .resume section { margin-top: 45px }
 .resume h2,.comments h2 { margin-bottom: 18px; font-size: 24px }
 .entry { display: grid; grid-template-columns: 218px 1fr; padding: 22px 0; border-bottom: 1px solid var(--border); gap: 10px }
@@ -467,7 +466,6 @@ body:has(.warm-water) .diary-mail { max-width:766px }
   .resume section { margin-top: 29px }
   .resume h2 { margin-bottom: 5px; font-size: 22px }
   .resume li,.entry p { font-size: 15px }
-  #print { top: 40px }
   .reading { margin-top: 30px }
   .prose { font-size: 16px; letter-spacing: 0 }
   .prose td,.prose th { padding: 7px 9px }
@@ -714,12 +712,11 @@ html:not([data-scroll-ready]),html[data-motion=off] { scroll-behavior: auto }
     position: absolute; inset: auto 0 22px; margin-inline: auto; width: var(--size);
     display: flex; gap: 10px; justify-content: flex-end; align-items: center;
   }
-  .profile #print,.profile #motion {
+  .profile #motion {
     position: static; border: 1px solid #b5dcff4f; color: #eff7ff;
     background: #031530a8; backdrop-filter: blur(8px);
   }
-  .profile #print { height: 35px; padding: 0 13px; border-radius: 20px; font-size: 13px }
-  .profile-controls :is(#print,#motion):hover { background: #153b68; border-color: #91c9ff }
+  .profile-controls #motion:hover { background: #153b68; border-color: #91c9ff }
   .lake-sky {
     position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1;
     mask-image: linear-gradient(transparent var(--mast-height),#000 calc(var(--mast-height) + 130px));
@@ -792,7 +789,6 @@ html:not([data-scroll-ready]),html[data-motion=off] { scroll-behavior: auto }
   .beacon-sky #sky { mask-image: none }
   .profile .beacon-sky::after { background: linear-gradient(0deg,#061124,transparent 5%) }
   .profile-controls { inset: calc(var(--bar) + 21px) 0 auto; gap: 7px }
-  .profile #print { height: 32px; font-size: 12px; padding: 0 10px }
   .lake-sky .shore { object-position: 15% bottom }
   .profile footer { margin-top: 98px; padding: 24px 0 11px }
   .lake-sky::before { mask-image: linear-gradient(90deg,black,transparent 7%,transparent 93%,black) }
@@ -806,7 +802,7 @@ html:not([data-scroll-ready]),html[data-motion=off] { scroll-behavior: auto }
   :root, :root[data-theme=light] { color-scheme: light; --size: 100%; --fg: #121421; --accent: #174570; --copy: #292e38; --dim:#4e525e; --bg:white; --blue:#164d78; --border:#ddd; --panel-high:#f3f3f3 }
   * { animation: none !important; transition: none !important }
   body,.inner { display: block; background: white; font-size: 10pt }
-  .skip,.bar,footer,#print,.comments,.subtle,.also,#progress,.eyebrow,.wide,.related { display: none }
+  .skip,.bar,footer,.comments,.subtle,.also,#progress,.eyebrow,.wide,.related { display: none }
   .resume .page-lead br { display: none }
   .resume p { letter-spacing: -.01em }
   .entry { display: grid; grid-template-columns: 98pt 1fr; gap: 6px; padding: 1.8pt 0; break-inside: avoid }
@@ -995,12 +991,16 @@ html:not([data-scroll-ready]),html[data-motion=off] { scroll-behavior: auto }
     color:#f4f8ff; font-size:13px; font-weight:540; letter-spacing:.11em;
     text-shadow:0 1px 5px #021432,0 0 9px #04152e;
   }
-  .chapter-tools #motion,.chapter-tools #print {
+  .chapter-tools #motion,.chapter-tools #download-resume {
     pointer-events:auto; position:static; width:38px; height:38px; background:#04163294; border:1px solid #d2eeff55;
     color:#fff; backdrop-filter:blur(9px); transition:background .2s,border-color .2s;
   }
-  .chapter-tools #print { width:auto; margin-right:auto; padding:0 14px }
-  .chapter-tools :is(#print,#motion):hover { background:#0c315ecc; border-color:#b3e4ffb8 }
+  .chapter-tools #download-resume {
+    display:inline-flex; width:auto; height:44px; margin-right:auto; padding:0 16px; border-radius:24px;
+    font-size:14px; font-weight:550; gap:8px; text-decoration:none; white-space:nowrap;
+  }
+  .chapter-tools #download-resume:focus-visible { outline:3px solid #a4f6ed; outline-offset:4px }
+  .chapter-tools :is(#download-resume,#motion):hover { background:#0c315ecc; border-color:#b3e4ffb8 }
   .illustrated .archive { margin-top:clamp(32px,3.3vw,56px) }
   .illustrated footer { text-shadow:none }
   .chapter-life .chapter-tools { bottom:4.2% }
@@ -1045,7 +1045,8 @@ html:not([data-scroll-ready]),html[data-motion=off] { scroll-behavior: auto }
   .chapter .eyebrow .icon { width:18px; height:18px }
   .chapter .eyebrow::after { width:32px }
   .chapter .chapter-tools { bottom:auto; top:calc(var(--scene-h) - 3px); gap:9px }
-  .chapter-tools #print { margin:0; font-size:12px; padding:0 11px; height:34px }
+  .chapter-about .chapter-tools { top:calc(var(--scene-h) - 7px) }
+  .chapter-tools #download-resume { margin:0; font-size:13px; padding:0 12px }
   .chapter-tools span { font-size:12px }
   .chapter-about .chapter-tools span { display:none }
   .chapter-about .skills { margin-top:13px }

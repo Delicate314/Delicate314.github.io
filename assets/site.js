@@ -729,7 +729,6 @@ function addExperimentLink(root, fields, valid, restore, current) {
   }
   if ($(".cards, .journal-list")) returnToCard();
 
-  if ($("#print")) $("#print").onclick = () => window.print();
   root.dataset.ui = "ready";
 
   const chosen = $(".chosen-tag"), tag = new URL(location.href).searchParams.get("tag");

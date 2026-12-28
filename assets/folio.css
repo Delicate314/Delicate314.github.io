@@ -423,10 +423,15 @@ html[data-motion=off] { scroll-behavior: auto }
   .reading :is(input,button,a,textarea):focus-visible { scroll-margin-block: 80px }
 }
 @media (max-width:620px) {
-  .profile-way { display: grid; grid-template-columns: 1fr; gap: 5px }
-  .profile-way > div:first-child { display: grid; grid-template-columns: repeat(3,1fr); gap: 0 }
-  .profile-way a { padding: 9px 0 }
-  .profile-way .profile-links { border-top: 1px solid var(--border); gap: 23px; margin-top: 3px }
+  .resume .profile-way { display:grid; justify-content:stretch; grid-template-columns: minmax(0,1fr); gap:8px; padding-bottom:3px }
+  .profile-way > div:first-child { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+  .profile-way > div:first-child a {
+    display:grid; place-items:center; min-height:44px; font-size:14px;
+    background:var(--tint); border:1px solid var(--border); border-radius:10px;
+  }
+  .profile-way > div:first-child a:is(:hover,:focus-visible,:active) { border-color:var(--accent); color:var(--accent) }
+  .profile-way .profile-links { justify-content:center; gap:12%; padding-block:1px }
+  .profile-way .profile-links a { min-height:44px; padding-inline:9px }
 }
 
 @media (max-aspect-ratio: 4/5) {
@@ -521,7 +526,7 @@ html[data-motion=off] { scroll-behavior: auto }
 
 /* If a script does not arrive, links, all experiments and the RSS URL still work. */
 @media screen {
-  html:not([data-ui]) :is(.bar .actions,#print),
+  html:not([data-ui]) .bar .actions,
   html:not([data-reader]) :is(#copy,.timeline .filters) { visibility: hidden }
   html:not([data-reader]) .contents { position: static }
 }
@@ -2332,7 +2337,13 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
   display:flex; justify-content:space-between; align-items:center; gap:clamp(28px,5vw,72px);
   font-size:clamp(15px,1.15vw,17px); line-height:1.95; color:var(--copy);
 }
-.aside-photo { width:min(var(--size),930px); padding:0 8px 0 0; margin:38px auto 0 }
+.resume .off-hours { margin-top:50px; scroll-margin-top:32px }
+.off-hours > p { max-width:46em; color:var(--copy); line-height:1.9; text-wrap:pretty }
+.off-hours > p + p { margin-top:8px }
+.off-hours > p a { color:var(--accent); text-underline-offset:.25em; text-decoration:underline; text-decoration-thickness:1px }
+.off-hours > p a:hover { color:var(--aqua) }
+.aside-photo { width:100%; padding:0 8px 0 0; margin:28px auto 0 }
+.model-task .checks { font-size:14px; color:var(--dim) }
 .aside-photo p:first-child { color:var(--fg) }
 .aside-photo p+p,.bowl p+p { margin-top:7px }
 .aside-photo a,.bowl p a { color:var(--accent) }
@@ -2377,7 +2388,7 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
   :root:not([data-motion=off]) .noodle-steam path:nth-child(3) { animation-delay:-3.3s }
   @keyframes steam-line { 0%,100% { opacity:.13; transform:translateY(2px) } 45% { opacity:.95 } 90% { opacity:0; transform:translateY(-5px) } }
 }
-@media print { .bowl,.aside-photo { display:none!important } }
+@media print { .bowl,.off-hours { display:none!important } }
 
 /* A short diary about three days in July. Keep a little room around the one-letter log. */
 .lake-post.noodle-post img { object-position:49% 50% }
