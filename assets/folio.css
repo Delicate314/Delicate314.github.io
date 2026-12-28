@@ -162,6 +162,49 @@ footer a { min-height: 36px }
   .contribution .op-benchmark p { margin-inline: 10px }
 }
 @media print { .op-benchmark { display: none !important } }
+/* Keep each public result with its entrant and point to the exact event tab. */
+@media screen {
+  .resume .honor-row {
+    display: grid; grid-template-columns: minmax(0,1fr) auto;
+    align-items: baseline; gap: 0 16px; scroll-margin-top: 24px;
+  }
+  .honor-part { display: inline-block; max-width: 100% }
+  .honor-kind { margin-right: 7px; font-size: .94em; color: var(--dim) }
+  .honor-row:target { background: linear-gradient(90deg,transparent,var(--tint),transparent) }
+  .resume .honor-row small {
+    grid-column: 1/-1; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0 14px; line-height: 1.7; margin: 1px 0 -7px;
+  }
+  .honor-entrant { display: inline-flex; align-items: center; white-space: nowrap; color: var(--copy) }
+  .honor-entrant::before { content: ""; border-left: 1px solid var(--border); height: 1em; margin-right: 14px }
+  .honor-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-left: auto }
+  .honor-links a { min-height: 38px; white-space: nowrap }
+}
+@media screen and (max-width: 760px) {
+  .resume .honor-row { column-gap: 10px }
+  .resume .honor-row small { margin: 3px 0 -9px; column-gap: 10px }
+  .honor-track { flex-basis: 100%; overflow-wrap: anywhere }
+  .honor-entrant::before { display: none }
+  .honor-links { gap: 0 14px }
+  .honor-links a { min-height: 44px }
+}
+@media screen and (max-width: 365px) {
+  .resume .honor-row small { column-gap: 6px }
+  .honor-kind { margin-right: 5px }
+  .honor-links { gap: 0 9px }
+}
+@media screen and (max-width: 340px) {
+  #award-long-context .honor-track .honor-part { display: block }
+  #award-long-context .honor-dot { display: none }
+  #award-annual .honor-track { flex-basis: auto }
+  #award-annual .honor-entrant::before { display: inline-block; margin-right: 6px }
+  #award-annual .honor-links { flex-basis: 100%; justify-content: flex-end }
+}
+@media print {
+  .honor-links, .honor-entrant { display: none }
+  .resume .honor-row small { order: 1; margin-left: 0 }
+  .honor-row strong { order: 2; margin-left: auto }
+}
 /* Season results stay on the website and out of the résumé print layout. */
 .season-results { margin:34px 0 0; scroll-margin-top:26px }
 .season-results h3 { margin:0; font-size:19px; font-weight:610; line-height:1.55; color:var(--fg) }
