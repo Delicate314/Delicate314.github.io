@@ -136,6 +136,32 @@ footer a { min-height: 36px }
 .project-row p { margin-top: 9px }
 .cann-label { margin: 36px 0 12px; color: var(--aqua); font-size: 17px; scroll-margin-top: 25px }
 #awards a { display: inline-flex; align-items: center; gap: 4px }
+.profile .page-lead p .focus-term { display: inline; white-space: nowrap }
+.op-benchmark {
+  margin-top: 14px; border-left: 2px solid var(--flare); border-radius: 0 10px 10px 0;
+  background: linear-gradient(95deg,var(--tint),transparent);
+  font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.op-benchmark summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px;
+  padding: 12px 14px; color: var(--copy); line-height: 1.75; -webkit-tap-highlight-color: var(--tint);
+}
+.op-stat { display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.op-stat strong { color: var(--aqua); font: 650 21px/1.3 var(--mono); letter-spacing: -.04em }
+.op-toggle { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--accent); font-size: 13px }
+.op-toggle .icon { width: 16px; height: 16px }
+.op-result { flex-basis: 100%; overflow-wrap: anywhere; text-wrap: pretty }
+.op-benchmark summary:hover .op-toggle { text-decoration: underline; text-underline-offset: 4px }
+.contribution .op-benchmark p { margin: 0 14px; font-size: 14px; text-wrap: pretty }
+.op-benchmark summary + p { border-top: 1px solid var(--border); color: var(--fg); padding: 10px 0 4px }
+.op-benchmark p:last-child { padding-bottom: 12px }
+@media (max-width: 410px) {
+  .op-benchmark summary { padding: 11px 10px; column-gap: 6px }
+  .op-stat { gap: 6px; font-size: 13px }
+  .op-stat strong { font-size: 18px }
+  .contribution .op-benchmark p { margin-inline: 10px }
+}
+@media print { .op-benchmark { display: none !important } }
 /* Season results stay on the website and out of the résumé print layout. */
 .season-results { margin:34px 0 0; scroll-margin-top:26px }
 .season-results h3 { margin:0; font-size:19px; font-weight:610; line-height:1.55; color:var(--fg) }

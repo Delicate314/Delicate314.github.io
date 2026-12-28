@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#061124">
   <title>关于我 · Delicate314</title>
-  <meta name="description" content="西安交通大学软件工程硕士生，昇腾社区开发者。我做 AI Infra 研究，写推理算子，想让大模型更快地给出第一个字。">
+  <meta name="description" content="西安交通大学软件工程硕士生，昇腾社区开发者。我做 AI Infra 研究，优化大模型的推理算子和请求调度。我关心首 Token 时延、单请求解码速度和并发吞吐量。">
   <meta property="og:title" content="关于我 · Delicate314">
-  <meta property="og:description" content="西安交通大学软件工程硕士生，昇腾社区开发者。我做 AI Infra 研究，写推理算子，想让大模型更快地给出第一个字。">
+  <meta property="og:description" content="西安交通大学软件工程硕士生，昇腾社区开发者。我做 AI Infra 研究，优化大模型的推理算子和请求调度。我关心首 Token 时延、单请求解码速度和并发吞吐量。">
   <meta property="og:url" content="https://delicate314.github.io/about/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://delicate314.github.io/assets/shutter-blue.webp">
@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="author" content="张辰菁">
   
-  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"关于我 · Delicate314","description":"西安交通大学软件工程硕士生，昇腾社区开发者。我做 AI Infra 研究，写推理算子，想让大模型更快地给出第一个字。","url":"https://delicate314.github.io/about/","image":"https://delicate314.github.io/assets/shutter-blue.webp","@type":"ProfilePage","mainEntity":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"关于我 · Delicate314","description":"西安交通大学软件工程硕士生，昇腾社区开发者。我做 AI Infra 研究，优化大模型的推理算子和请求调度。我关心首 Token 时延、单请求解码速度和并发吞吐量。","url":"https://delicate314.github.io/about/","image":"https://delicate314.github.io/assets/shutter-blue.webp","@type":"ProfilePage","mainEntity":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]}}</script>
   <link rel="canonical" href="https://delicate314.github.io/about/">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
@@ -61,11 +61,11 @@
   },true);
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=242ac1525e">
-  <link rel="stylesheet" href="/assets/folio.css?v=6ff0aecd36">
+  <link rel="stylesheet" href="/assets/folio.css?v=c2752f4cef">
   <script src="/assets/site.js?v=08b40d864f" defer></script>
   <script src="/assets/scenes.js?v=b7792dfa2f" defer></script>
 </head>
-<body class="inner profile illustrated" data-revision="4812e0f32e" data-search-revision="f16044f518">
+<body class="inner profile illustrated" data-revision="4178ffcad3" data-search-revision="f16044f518">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -98,7 +98,7 @@
         <div class="page-lead">
           <div class="eyebrow"><svg class="icon i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2.5C4.5 12 19.5 12 19.5 18.5V21"/></svg> ABOUT ME</div>
           <h1>张辰菁 <small lang="en">Rudy Chaplin</small></h1>
-          <p><span>西安交通大学软件工程硕士生，昇腾社区开发者。</span><span>我做 AI Infra 研究，写推理算子，想让大模型更快地给出第一个字。</span></p>
+          <p><span>西安交通大学软件工程硕士生，昇腾社区开发者。</span><span>我做 <span class="focus-term">AI Infra 研究</span>，优化大模型的<span class="focus-term">推理算子</span>和<span class="focus-term">请求调度</span>。我关心<span class="focus-term">首 Token 时延</span>、<span class="focus-term">单请求解码速度</span>和<span class="focus-term">并发吞吐量</span>。</span></p>
           <div class="skills"><span>C++</span><span>Python</span><span>Triton-Ascend</span><span>Ascend C</span><span>CATLASS</span><span>vLLM-Ascend</span></div></div>
       </div>
       <div class="wrap chapter-tools">
@@ -207,6 +207,16 @@
           <h3>稀疏乘积归约与反向求导</h3>
           <p>我在昇腾 950PR 上实现了 aclSparseScatterReduce_prod 及一阶反向。用前缀积和后缀积求梯度，输入含零时也无需做除法。</p>
           <p class="checks">前向支持 9 种数据类型，反向支持 4 种浮点类型。原生接口和 Torch 接口各通过 1000 组精度测试。</p>
+          
+          <details class="op-benchmark">
+            <summary>
+              <span class="op-stat"><strong>2.407×</strong> 加速比中位数</span>
+              <span class="op-toggle">测试口径 <svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+              <span class="op-result">前向 203 项、反向 138 项全部达标，其中 283 项快于 PyTorch CUDA 基线。</span>
+            </summary>
+            <p>前向加速比的中位数为 2.446×，反向为 2.352×。</p>
+            <p>基线采用 PyTorch 的 scatter_reduce 乘积归约和自动求导。昇腾 950PR 上每项预热 10 次，计时 30 次。每项分别取 GPU 和昇腾的内核耗时中位数，用前者除以后者，再取 341 个比值的中位数。单项验收门槛为 0.3×。</p>
+          </details>
           <a class="read-note paper-link" href="/posts/zero-product/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> 乘积是 0，梯度怎么会是 6？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
       </div>
@@ -219,7 +229,17 @@
         <div>
           <h3>批量矩阵乘法的实现与调优</h3>
           <p>我在 Atlas A2/A3 上实现了 aclblasSgemmBatched（FP32）和 aclblasHgemmBatched（FP16）。根据矩阵形状、对齐和并行度选择计算路径，复用 L1 数据，必要时沿 K 维拆分计算（Split-K）。</p>
-          <p class="checks">这项任务的 1000 组精度用例和 200 组性能用例均达到验收要求。</p>
+          <p class="checks">1000 组精度测试全部通过。</p>
+          
+          <details class="op-benchmark">
+            <summary>
+              <span class="op-stat"><strong>3.2499×</strong> 平均加速比</span>
+              <span class="op-toggle">测试口径 <svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+              <span class="op-result">昇腾 910B3 上的 200 组测试全部达标，176 组快于 A100 上的 cuBLAS。</span>
+            </summary>
+            <p>FP32 和 FP16 各测 100 组，平均加速比分别为 4.6681× 和 1.8318×。</p>
+            <p>昇腾端用 msprof op 预热 5 次，取随后 10 次的平均内核耗时。逐组用 cuBLAS 耗时除以昇腾耗时，再取算术平均。单组验收门槛为 0.8×。</p>
+          </details>
           <a class="read-note paper-link" href="/posts/column-stride/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> lda 填了合法的值，矩阵怎么还会乘错？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
       </div>
@@ -233,6 +253,16 @@
           <h3>按索引选行的矩阵乘法</h3>
           <p>我在昇腾 950 上实现了 MatmulGatherScatter，把按索引选行、矩阵乘法和写回融合到一个内核中，输出矩阵其余行保持为零。</p>
           <p class="checks">全局内存中无需为选出的行和乘法结果分配中间张量。随代码一并提交了运行样例和自动化测试。</p>
+          
+          <details class="op-benchmark">
+            <summary>
+              <span class="op-stat"><strong>1.406×</strong> 平均加速比</span>
+              <span class="op-toggle">测试口径 <svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+              <span class="op-result">评审前在昇腾 950PR 上测了 180 组，都不慢于分步实现，其中 135 组达到或超过 1.2×。</span>
+            </summary>
+            <p>以 M=400、J=128、N=256、K=2048 为例，融合后耗时从 18.893 μs 降到 12.394 μs。</p>
+            <p>基线分步完成清零、选行、矩阵乘法和写回。融合算子用 msprof op 预热 20 次后计时。逐组用基线耗时除以融合算子耗时，再取算术平均。代码按评审意见调整后，未全量复测这 180 组。</p>
+          </details>
           <a class="read-note paper-link" href="/posts/untouched-rows/"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg> 只算三行，为什么还要验另外两行？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
       </div>
