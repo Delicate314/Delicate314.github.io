@@ -47,7 +47,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|boats|erqa|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|sweeps|snippets|offsets|cluster|boats|erqa|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -93,9 +93,9 @@
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
   <link rel="stylesheet" href="/assets/sketches.css?v=3d76920427">
   <script src="/assets/site.js?v=1098672aed" defer></script>
-  <script src="/assets/scenes.js?v=109f4ba3b0" defer></script><script src="/assets/shelf.js?v=af7c6bf5d9" defer></script>
+  <script src="/assets/scenes.js?v=109f4ba3b0" defer></script><script src="/assets/shelf.js?v=5e09f76405" defer></script>
 <link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9"></head>
-<body class="home" data-release="0669295af00fc1361bdc" data-revision="9731e03ec0" data-search-revision="d4dca16581">
+<body class="home" data-release="444a8e18a7b0146df84a" data-revision="6342e56ccf" data-search-revision="00e5aaf571">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -677,7 +677,7 @@
         <div class="cover"><img srcset="/assets/card-glider-4857f8f5a0-560.webp?v=24fda8a0fb 560w, /assets/card-glider-4857f8f5a0-960.webp?v=7919605439 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/glider.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
         <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
         <div class="card-copy" data-phrases>
-          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读</div>
+          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>16 分钟阅读</div>
           <h3>只看单请求这一行，我会选 3</h3>
           <p>每轮多猜 3 个 Token，单请求解码从每秒 160.39 个涨到 242.63 个。还好下面有一行 256。</p>
           <span class="lead-link">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
@@ -815,7 +815,7 @@
             </a></li>
             <li><a href="/posts/paper-planes/">
               <span class="page-no" aria-hidden="true">02</span>
-              <span><small>技术 · 6 分钟</small><strong>一次多猜几个 Token，会更快吗？</strong></span>
+              <span><small>技术 · 16 分钟</small><strong>一次多猜几个 Token，会更快吗？</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
             <li><a href="/posts/batch-cliff/">

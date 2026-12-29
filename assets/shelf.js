@@ -24,7 +24,14 @@
   // A saved run is independent of the article bookmark. Store only public
   // labels and the numbers accepted by its existing copy-link validator.
   const RUNS="314-examples-v1", stages=new Map();
-  const SINGLE_IDS=new Set(["estimate","pace","starry"]);
+  // Saved charts are available from the directory as well as from an article.
+  const charts=new Map([
+    ["decode-window",["/posts/batch-cliff/",[1,8,16,32,64,128,192,256]]],
+    ["prefill-window",["/posts/batch-cliff/",[2048,4096,8192,16384,32768]]],
+    ["pro-decode",["/posts/paper-planes/",[1,8,32,64,96,128,256,304,384,448]]],
+    ["pro-prefill",["/posts/paper-planes/",[128,2048,8192]]]
+  ]);
+  const SINGLE_IDS=new Set(["estimate","pace","starry",...charts.keys()]);
   const listModes=node("div"),modes=[node("button"),node("button")];
   listModes.className="shelf-switch";
   listModes.hidden=true;
@@ -45,11 +52,13 @@
   const validRun=m=>m && typeof m.path==="string" &&
     (m.key==="estimate"?m.path==="/tech/":m.key==="starry"?m.path==="/life/starry/":
       goodPath(m.path)&&m.path.startsWith("/posts/")) &&
-    typeof m.key==="string" && /^[a-z]{2,24}$/.test(m.key) &&
+    typeof m.key==="string" &&
     typeof m.name==="string" && m.name.length>0 && m.name.length<=250 &&
     typeof m.label==="string" && m.label.length<=300 &&
-    Array.isArray(m.values) && m.values.length>=2 && m.values.length<=5 &&
-    m.values.every(x=>Number.isInteger(x)&&Math.abs(x)<=9999);
+    Array.isArray(m.values) && (charts.has(m.key)?
+      m.path===charts.get(m.key)[0] && m.values.length===1 && charts.get(m.key)[1].includes(m.values[0]):
+      /^[a-z]{2,24}$/.test(m.key) && m.values.length>=2 && m.values.length<=5 &&
+        m.values.every(x=>Number.isInteger(x)&&Math.abs(x)<=9999));
   const runLink=m=>m.path+"?"+m.key+"="+m.values.join(".")+"#"+m.key+(SINGLE_IDS.has(m.key)?"":"-demo");
   const itemKey=(m,run)=>run?runLink(m):m.path;
   function readRuns(){

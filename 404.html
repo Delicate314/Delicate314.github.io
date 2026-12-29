@@ -47,7 +47,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|boats|erqa|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|sweeps|snippets|offsets|cluster|boats|erqa|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -72,7 +72,7 @@
   <script src="/assets/site.js?v=1098672aed" defer></script>
   <link rel="stylesheet" href="/assets/lost.css?v=1215a458dd"><script defer src="/assets/lost.js?v=b0bd043ea1"></script>
 </head>
-<body class="inner" data-revision="9731e03ec0" data-search-revision="d4dca16581">
+<body class="inner" data-revision="6342e56ccf" data-search-revision="00e5aaf571">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">

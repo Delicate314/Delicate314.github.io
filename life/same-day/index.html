@@ -47,7 +47,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|boats|erqa|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|sweeps|snippets|offsets|cluster|boats|erqa|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -70,10 +70,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
   <script src="/assets/site.js?v=1098672aed" defer></script>
-  <link rel="stylesheet" href="/assets/life.css?v=0e2f38dfe2"><script defer src="/assets/life.js?v=02cd06c714"></script><link rel="stylesheet" href="/assets/folds.css?v=7718d872e8"><script defer src="/assets/folds.js?v=3f76ed4ba1"></script><script src="/assets/shelf.js?v=af7c6bf5d9" defer></script>
-  <script defer src="/assets/comments.js?v=8630ccd7be"></script>
+  <link rel="stylesheet" href="/assets/life.css?v=0e2f38dfe2"><script defer src="/assets/life.js?v=02cd06c714"></script><link rel="stylesheet" href="/assets/folds.css?v=7718d872e8"><script defer src="/assets/folds.js?v=3f76ed4ba1"></script><script src="/assets/shelf.js?v=5e09f76405" defer></script>
+  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner life-entry" data-revision="9731e03ec0" data-search-revision="d4dca16581">
+<body class="inner life-entry" data-revision="6342e56ccf" data-search-revision="00e5aaf571">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">

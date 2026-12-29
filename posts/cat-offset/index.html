@@ -47,7 +47,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|boats|erqa|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|sweeps|snippets|offsets|cluster|boats|erqa|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -71,10 +71,10 @@
   <link rel="stylesheet" href="/assets/reading.css?v=ef4af5510f">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
   <script src="/assets/site.js?v=1098672aed" defer></script>
-  <script src="/assets/reading.js?v=71cad991fd" defer></script><script src="/assets/shelf.js?v=af7c6bf5d9" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/offsets.css?v=2505974d0b"><script defer src="/assets/offsets.js?v=04a908b796"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=8630ccd7be"></script>
+  <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=5e09f76405" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/offsets.css?v=2505974d0b"><script defer src="/assets/offsets.js?v=04a908b796"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner" data-revision="9731e03ec0" data-search-revision="d4dca16581">
+<body class="inner" data-revision="6342e56ccf" data-search-revision="00e5aaf571">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -240,7 +240,7 @@
       <a class="also" href="/posts/batch-cliff/"><small>继续阅读</small><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
     </article>
     <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="45.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/CST+AQUTazQQC64TCK6AXVh5kXQC6kA866AQT1B7QQD+qqqr+AAHKCdAABrTpW6+AEvcmHIQDCw6TbuAQDtqNqQCLEhTfEALmWYZTwDXnYSHOAGozk5ogBbcrHbWAYseW54wAWrlen+AJlsbdqQBi/aXPUAEpmYUSQBXWZJMuAevsbwwAAGKpWUmABPnialwC6ObwCSAPq5K6WQC+7TTPsAAFx7TEQD+xno6uAQSlX7EAC65YpPyAXTGftmwC6034NyAQV5nrWgD+Oxz5WAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-            data-topic="tech" data-minutes="6" data-script-src="/assets/postcard.js?v=c9f9c2b1d2"
+            data-topic="tech" data-minutes="6" data-script-src="/assets/postcard.js?v=e08791346e"
             data-style-href="/assets/postcard.css?v=03ec3f6510">
       <header class="postcard-top">
         <h2 id="postcard-title">分享卡片</h2>
@@ -364,11 +364,18 @@
         <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
       </div>
     </template>
-    <script id="trial-link">// Share only the numeric settings of one demonstration. Never forward the current query.
+    <script id="trial-link">// Multiple experiments may share an article. QR and print use the last one the reader changed.
+function currentArticleExperiment() {
+  const active=document.querySelector(".prose .trial-share[data-current]");
+  return (active||document.querySelector(".prose .trial-share"))?.trial;
+}
+
+// Share only the numeric settings of one demonstration. Never forward the current query.
 function addExperimentLink(root, fields, valid, restore, current, repaint) {
   const template=document.getElementById("experiment-copy");
   if (!template) return;
   const key=root.id.replace(/-demo$/, "");
+  const sweep=fields===1 && /^(?:pro-(?:decode|prefill)|decode-window|prefill-window)$/.test(key) && root.matches("figure.point-sweep");
   function describe([a,b,c,d,e]) {
     switch(key) {
       case "estimate": {
@@ -393,6 +400,10 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
         return (order?order.textContent:a+" 只")+" · "+(c?"第 "+c+" 步":"开始前");
       }
       case "offset": return "换行 "+a+" 个 · 吉他 "+b+" 把 · "+(c?"计入":"跳过")+"换行 · "+(d?"UTF-16":"码点");
+      case "pro-decode": return "RTX PRO 6000 · "+a+" 并发 · 单条解码和整批吞吐";
+      case "pro-prefill": return "RTX PRO 6000 · 目标 "+a+" 个 Token · 实际长度和首段时间";
+      case "decode-window": return "B300 · 发起 "+a+" 个请求 · 解码日志和整批吞吐";
+      case "prefill-window": return "B300 · 输入 "+a+" 个 Token · 单发耗时和每条分摊";
       case "trace": return "A"+a+" 和 A"+b+" · "+c+" 并发 · "+["总吞吐","整批用时","平均首字","首字 P95"][d];
       case "windows": {
         const mask=a+b*256,side=c+" × "+c+" 窗口";
@@ -431,10 +442,22 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
   const panel=template.content.firstElementChild.cloneNode(true);
   const action=panel.querySelector("button"), label=action.querySelector("span");
   const note=panel.querySelector(".trial-notice");
+  if(sweep){
+    label.textContent="复制这档";
+    action.title="复制当前选中读数的链接";
+    panel.setAttribute("role","group");
+    panel.setAttribute("aria-label",root.querySelector("figcaption strong").textContent+"，保存和分享");
+  }
+  const activate=()=>{
+    if(panel.hasAttribute("data-current"))return;
+    document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
+    panel.setAttribute("data-current","");
+  };
   const lengths=Array.isArray(fields)?fields:[fields];
   const isValid=values=>lengths.includes(values.length) && values.every(Number.isSafeInteger) && valid(values);
   const decode=value=>{
-    if(!/^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value))return null;
+    if(sweep && !/^[1-9]\d{0,4}$/.test(value))return null;
+    if(!sweep && !/^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value))return null;
     const values=value.split(".").map(Number);
     return isValid(values)?values:null;
   };
@@ -457,17 +480,19 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
   }
   const host=root.querySelector(".estimate-controls,[data-trial-host]") || root;
   host.append(panel);
+  if(location.hash==="#"+root.id)activate();
   // The very same canonical path is used by the copy button, print, comments
   // and explicit saved experiments. Never read unrelated query parameters.
   {
     const prefix=location.pathname+"?"+key+"=", end="#"+root.id;
     const path=values=>prefix+values.join(".")+end;
     panel.trial={
-      key, root, describe,
+      key, root, describe, sweep,
       recall(text){
         const values=this.parse(text);
         if(!values)return false;
         reset();
+        activate();
         restore(values);
         if(repaint)repaint();
         note.textContent="已恢复这组设置";
@@ -495,9 +520,16 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
   };
   for (const type of ["input","change","click"]) {
     root.addEventListener(type,event=>{
+      activate();
       if(!panel.contains(event.target)) reset();
     });
   }
+  root.addEventListener("keydown",event=>{
+    if(event.defaultPrevented&&["Home","End","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key)){
+      activate();
+      reset();
+    }
+  });
   action.addEventListener("click", async()=>{
     reset();
     const link=address();
@@ -508,7 +540,7 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
     try {
       await navigator.clipboard.writeText(link);
       if (link!==address()) return;
-      label.textContent="演示链接已复制";
+      label.textContent=sweep?"已复制":"演示链接已复制";
       timer=setTimeout(reset,2200);
     } catch {
       if(link!==address())return;

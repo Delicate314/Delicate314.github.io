@@ -74,7 +74,10 @@
     back.type="button";
     back.className="trial-return";
     back.textContent="回到演示";
-    origin.querySelector(".trial-attach span").textContent=write?"更新到留言":"更新到评论";
+    for(const panel of panels){
+      const button=panel.querySelector(".trial-attach span");
+      button.textContent=panel===origin?(write?"更新到留言":"更新到评论"):(write?"带到留言":"带到评论");
+    }
     back.addEventListener("click",()=>{
       const demo=origin.trial.root;
       if(!demo.hasAttribute("tabindex"))demo.tabIndex=-1;

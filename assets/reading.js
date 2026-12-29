@@ -15,12 +15,12 @@
       // the PDF keeps a web link. URLSearchParams reads the same numbers.
       const same=url.hash && url.origin===location.origin &&
         url.pathname===location.pathname && url.search===location.search;
-      paperLink.href=same ? url.origin+url.pathname+url.search.replace(".","%2E")+url.hash : url.href;
+      paperLink.href=same ? url.origin+url.pathname+url.search.replace(/[.-]/,s=>s==="."?"%2E":"%2D")+url.hash : url.href;
       paperLink.textContent=url.host+url.pathname+url.search+url.hash;
     };
     window.addEventListener("beforeprint",()=>{
       show(original);
-      const trial=$(".prose .trial-share")?.trial;
+      const trial=typeof currentArticleExperiment==="function"&&currentArticleExperiment();
       if (!trial) return;
       const path=trial.snapshot();
       if (!path || !trial.parse(path)) return;

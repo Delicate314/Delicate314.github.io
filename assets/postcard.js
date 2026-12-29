@@ -85,6 +85,9 @@
     }
     return lines;
   }
+  // Preserve a four-module white border. A 53-module code now has six
+  // pixels per module before the image is scaled down for a phone.
+  const chartQr={x:724,y:1104,size:320};
   function layout(ctx,run) {
     let heading,pt;
     for(pt=72;pt>=30;pt-=2){
@@ -94,7 +97,7 @@
     }
     heading=balance(ctx,title,heading,true);
     const h=Math.round(pt*1.26);
-    const remaining=397-heading.length*h-23;
+    const remaining=(run?375:397)-heading.length*h-23;
     let paragraph,px;
     const body=run?run.label:lead, min=run?26:32;
     for(px=39;px>=min;px--){
@@ -115,8 +118,9 @@
   function code(ctx,grid) {
     // Integer modules, including a four-module quiet zone inside the white paper.
     const width=grid?grid.length:n;
-    const step=Math.floor((grid?280:240)/width), half=Math.floor(width*step/2);
-    const left=(grid?891:906)-half,top=(grid?1285:1276)-half;
+    const step=Math.floor((grid?chartQr.size:240)/width), half=Math.floor(width*step/2);
+    const left=(grid?chartQr.x+chartQr.size/2:906)-half;
+    const top=(grid?chartQr.y+chartQr.size/2:1276)-half;
     ctx.save();
     ctx.fillStyle="#09182b";
     for(let y=0;y<width;y++)for(let x=0;x<width;x++){
@@ -182,7 +186,7 @@
     ctx.lineWidth=2;ctx.strokeStyle=c.line;curve(50,115,980,490,19);ctx.stroke();
     const {heading,pt,h:line,paragraph,px,step}=layout(ctx,run);
     const used=heading.length*line+paragraph.length*step+23;
-    const offset=Math.max(0,Math.round((397-used)*.27));
+    const offset=Math.max(0,Math.round(((run?375:397)-used)*.27));
     // Editorial labels and real article text, independent of comments and search state.
     text(topic,60,662+offset,font(600,30),c.ink);
     ctx.fillStyle=c.line;ctx.fillRect(207,661+offset,64,2);
@@ -198,14 +202,14 @@
     }
     ctx.save();
     ctx.setLineDash([7,10]);ctx.lineWidth=2;ctx.strokeStyle=c.line;
-    ctx.beginPath();ctx.moveTo(54,1131);ctx.lineTo(1026,1131);ctx.stroke();ctx.restore();
+    ctx.beginPath();ctx.moveTo(54,1131);ctx.lineTo(grid?chartQr.x-28:1026,1131);ctx.stroke();ctx.restore();
     seafront(ctx,c);
     text("张辰菁",58,1215,font(600,43),c.text);
     text("Rudy Chaplin",221,1215,'italic 42px Georgia, "Times New Roman", serif',c.ink);
     text(canonical.hostname,61,1280,font(400,28,mono),c.copy);
     text(run?"扫码试试这组参数":"扫码阅读原文",61,1332,font(500,27),c.label);
     ctx.fillStyle="#fff";
-    if(grid)curve(751,1145,280,280,22);
+    if(grid)curve(chartQr.x,chartQr.y,chartQr.size,chartQr.size,22);
     else curve(781,1151,250,250,20);
     ctx.fill();
     code(ctx,grid);
@@ -223,21 +227,26 @@
   attach.setAttribute("aria-controls",preview.id);
   hint.setAttribute("aria-hidden","true");
   option.hidden=true;
-  option.append(attach,"附上这组参数",hint);
+  const prompt=document.createTextNode("附上这组参数");
+  option.append(attach,prompt,hint);
   proof.after(option);
 
   function selectedRun(){
-    const trial=document.querySelector(".prose .trial-share")?.trial;
-    if(!trial||canonical.origin!=="https://delicate314.github.io"||
-       !/^[a-z]{2,24}$/.test(trial.key))return null;
+    const trial=typeof currentArticleExperiment==="function"&&currentArticleExperiment();
+    if(!trial||canonical.origin!=="https://delicate314.github.io")return null;
+    const sweep=trial.sweep && /^(?:pro-(?:decode|prefill)|decode-window|prefill-window)$/.test(trial.key);
+    if(!sweep&&!/^[a-z]{2,24}$/.test(trial.key))return null;
     const href=trial.snapshot(), values=href&&trial.parse(href);
-    if(!Array.isArray(values)||values.length<2||values.length>5||
-       !values.every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=9999))return null;
-    const key=trial.key, id=key==="pace"?key:key+"-demo";
+    if(!Array.isArray(values))return null;
+    if(sweep){
+      if(values.length!==1||!Number.isSafeInteger(values[0])||values[0]<1||values[0]>32768)return null;
+    }else if(values.length<2||values.length>5||!values.every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=9999))return null;
+    const key=trial.key, id=sweep||key==="pace"?key:key+"-demo";
     const path=canonical.pathname+"?"+key+"="+values.join(".")+"#"+id;
     if(href!==path||trial.root.id!==id)return null;
     const label=space(trial.describe(values));
-    return label&&label.length<=300?{href:canonical.origin+path,label}:null;
+    const short=sweep?values[0]+(key.includes("prefill")?" Token":" 并发"):"";
+    return label&&label.length<=300?{href:canonical.origin+path,label,short}:null;
   }
 
   // Same-origin, opt-in only. A failed module must not result in an image
@@ -343,6 +352,7 @@
     try{currentRun=selectedRun();}catch{currentRun=null;}
     option.hidden=!currentRun;
     option.title=currentRun?.label||"";
+    prompt.textContent=currentRun?.short?"附上 "+currentRun.short:"附上这组参数";
     modal.classList.toggle("has-run",!!currentRun);
     attach.checked=false;
     draw();
