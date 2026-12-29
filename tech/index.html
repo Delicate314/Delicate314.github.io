@@ -102,9 +102,9 @@
     setTimeout(show,3500);
     document.documentElement.dataset.pickingView="";
   })();
-  </script><link rel="stylesheet" href="/assets/archive.css?v=a8139c9a6c"><script src="/assets/archive.js?v=e04faf9eb4" defer></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
+  </script><link rel="stylesheet" href="/assets/archive.css?v=1fd043c21e"><script src="/assets/archive.js?v=e04faf9eb4" defer></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
 <link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9"></head>
-<body class="inner illustrated" data-revision="b7fb311107" data-search-revision="21bd716e59">
+<body class="inner illustrated" data-revision="28ee04a9ac" data-search-revision="21bd716e59">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -141,7 +141,7 @@
     <section class="wrap archive" aria-label="技术博客文章列表">
       <div class="archive-head" id="entries">
         <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>22</small></h2>
-        <div class="note-index" role="navigation" aria-label="技术博客专题"><a href="#notebook"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>合订本</a><a href="#timing-workbook"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>复算表</a><a href="#lab"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>算子实验</a><a href="#two-machines"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>调试小记</a></div>
+        <div class="note-index" role="navigation" aria-label="技术博客专题"><a href="#qwen4"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Qwen4</a><a href="#notebook"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>合订本</a><a href="#timing-workbook"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>复算表</a><a href="#lab"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>算子实验</a><a href="#two-machines"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>调试小记</a></div>
       </div>
       
       <div class="tech-controls" hidden>
@@ -779,6 +779,63 @@
       
     </section>
     
+    <section id="qwen4" class="wrap qw-series" aria-labelledby="qw-title">
+      <div class="qw-head">
+        <div class="qw-eyebrow">Qwen4-35B-A3B <span>5 篇 · 14 个演示</span></div>
+        <h2 id="qw-title">Qwen4 推理笔记</h2>
+        <p>如果只给我看一行跑分，我会先问一句，谁掐的表？</p>
+        <p>先从 B300 上的 256 个请求说起。再翻翻 RTX PRO 6000 的旧记录，看看计时从哪儿算起，又在哪儿停下。</p>
+        <div class="qw-actions"><a class="qw-save" href="/assets/qwen4-field-notes-dca7b68.zip" download="Qwen4-推理笔记与演示.zip"><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>下载这五篇 <small>ZIP · 1.7 MB</small></a><a href="#timing-workbook">打开复算表 ↓</a></div>
+        <div class="qw-help">解压后用浏览器打开 <code>index.html</code>，五篇文章、14 个演示、13 份 CSV 和复算表都能离线用。</div>
+        <a class="qw-raw" href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/tree/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results">原始记录 · dca7b68 ↗</a>
+      </div>
+      <ol role="list">
+        <li id="note-batch-cliff">
+          <a class="qw-read" href="/posts/batch-cliff/">
+            <span class="qw-thumb"><img src="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5" width="560" height="300" alt="" loading="lazy" decoding="async"></span>
+            <span class="qw-label"><b>01</b>B300 · 看并发</span>
+            <strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
+          </a>
+          <p>我发了 256 个请求，拿整卡吞吐除以单条速度，却只算出了 75.74。</p>
+          <div class="qw-examples" role="group" aria-label="32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？ 交互演示"><a href="/posts/batch-cliff/?trace=4.8.64.1#trace-demo">重看那 11 秒</a><a href="/posts/batch-cliff/?decode-window=256#decode-window">256 个请求</a><a href="/posts/batch-cliff/?prefill-window=4096#prefill-window">读 4096 个 Token</a><a href="/posts/batch-cliff/?ppl=50.80#ppl-demo">复算困惑度</a><a href="/posts/batch-cliff/?schema=2.0#schema-demo">检查 JSON</a></div>
+        </li>
+        <li id="note-paper-planes">
+          <a class="qw-read" href="/posts/paper-planes/">
+            <span class="qw-thumb"><img src="/assets/card-glider-4857f8f5a0-560.webp?v=24fda8a0fb" width="560" height="300" alt="" loading="lazy" decoding="async"></span>
+            <span class="qw-label"><b>02</b>RTX PRO 6000 · 选配置</span>
+            <strong>一次多猜几个 Token，会更快吗？</strong>
+          </a>
+          <p>平均每条的解码速度降了 3.31 Token/s，整批反倒提前了近 17 秒。</p>
+          <div class="qw-examples" role="group" aria-label="一次多猜几个 Token，会更快吗？ 交互演示"><a href="/posts/paper-planes/?mtp=256.2.1500#mtp-demo">多猜两个</a><a href="/posts/paper-planes/?pro-decode=256.170000.3500#pro-decode">首段 P95 限在 1.7 秒</a><a href="/posts/paper-planes/?pro-prefill=2048#pro-prefill">读 2048 个 Token</a><a href="/posts/paper-planes/?pro-flight=64.420#pro-flight">给 SGLang 划条线</a></div>
+        </li>
+        <li id="note-slow-beat">
+          <a class="qw-read" href="/posts/slow-beat/">
+            <span class="qw-thumb"><img src="/assets/card-metronome-58403eb96a-560.webp?v=dc0b373a16" width="560" height="300" alt="" loading="lazy" decoding="async"></span>
+            <span class="qw-label"><b>03</b>B300 · 读日志</span>
+            <strong>哪一步跑了 5.01 毫秒？</strong>
+          </a>
+          <p>我把模拟里的第六步拖到 14.01 毫秒。日志里那个 5.01 怎么还没变？</p>
+          <div class="qw-examples" role="group" aria-label="哪一步跑了 5.01 毫秒？ 交互演示"><a href="/posts/slow-beat/?pulse=6.1401#pulse-demo">拨一拨节拍器</a></div>
+        </li>
+        <li id="note-two-needles">
+          <a class="qw-read" href="/posts/two-needles/">
+            <span class="qw-thumb"><img src="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e" width="560" height="300" alt="" loading="lazy" decoding="async"></span>
+            <span class="qw-label"><b>04</b>B300 · 算利用率</span>
+            <strong>没动过的 17.54%</strong>
+          </a>
+          <p>按整批吞吐排，O3b 赢。换成服务端峰值，第一名就成了 O8b。</p>
+          <div class="qw-examples" role="group" aria-label="没动过的 17.54% 交互演示"><a href="/posts/two-needles/?meters=0.1.0.0#meters-demo">分开看两根表针</a><a href="/posts/two-needles/?traffic=2.1#traffic-demo">固定字节数再算一次</a></div>
+        </li>
+        <li id="note-late-papers">
+          <a class="qw-read" href="/posts/late-papers/">
+            <span class="qw-thumb"><img src="/assets/card-exam-tray-a805983e55-560.webp?v=bf8e6ed192" width="560" height="300" alt="" loading="lazy" decoding="async"></span>
+            <span class="qw-label"><b>05</b>NVFP4 · 核对答案</span>
+            <strong>GPQA 那 32 道没答完的题</strong>
+          </a>
+          <p>多给了一次作答机会，答对的题多了 11 道。只看答完的那摞，正确率呢？</p>
+          <div class="qw-examples" role="group" aria-label="GPQA 那 32 道没答完的题 交互演示"><a href="/posts/late-papers/?grade=1.173#grade-demo">换个分母</a><a href="/posts/late-papers/?clips=0.8#clips-demo">视频题按帧数看</a></div>
+        </li></ol>
+    </section>
     <section class="wrap timing-workbook" id="timing-workbook" aria-labelledby="timing-title">
       <div class="timing-copy">
         <div><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 51 组实测 · 4 张工作表</div>
