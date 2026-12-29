@@ -27,6 +27,10 @@
   let attachment = null, preview;
   function describe(key, [a,b,c,d,e]) {
     switch(key) {
+      case "cluster": {
+        const order=document.querySelector('#cluster-order option[value="'+a+'.'+b+'"]');
+        return (order?order.textContent:a+" 只")+" · "+(c?"第 "+c+" 步":"开始前");
+      }
       case "offset": return "换行 "+a+" 个 · 吉他 "+b+" 把 · "+(c?"计入":"跳过")+"换行 · "+(d?"UTF-16":"码点");
       case "trace": return "A"+a+" 和 A"+b+" · "+c+" 并发 · "+["总吞吐","整批用时","平均首字","首字 P95"][d];
       case "windows": return ((a+b*256).toString(2).split("1").length-1)+" 扇窗亮着 · "+c+" × "+c+" 窗口";

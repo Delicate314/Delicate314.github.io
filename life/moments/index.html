@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -65,9 +65,9 @@
   <link rel="stylesheet" href="/assets/folio.css?v=150019bd85">
   <script src="/assets/site.js?v=3ecabe4218" defer></script>
   <link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=d76ac735e8"></script><link rel="stylesheet" href="/assets/date-index.css?v=823f2b3d59"><script defer src="/assets/date-index.js?v=2d13ae9b3f"></script><script src="/assets/shelf.js?v=0c6cca7f66" defer></script>
-  <script defer src="/assets/comments.js?v=7434122312"></script>
+  <script defer src="/assets/comments.js?v=9447dc5064"></script>
 </head>
-<body class="inner life-entry" data-revision="bcf4bc1bf0" data-search-revision="ced50c1975">
+<body class="inner life-entry" data-revision="a807ee7149" data-search-revision="3f365f9257">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -2195,6 +2195,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/noise-label/">
+          <img srcset="/assets/card-fireflies-dd999529d1-560.webp?v=4ec7c2cc97 560w, /assets/card-fireflies-dd999529d1-960.webp?v=6282c18a33 960w" sizes="auto, 76px" src="/assets/fireflies.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>只换个顺序，怎么多出两个噪声点？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/cat-offset/">
           <img srcset="/assets/card-ruler-dc90553780-560.webp?v=bd5159511d 560w, /assets/card-ruler-dc90553780-960.webp?v=ab497dec62 960w" sizes="auto, 76px" src="/assets/ruler.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>搜的是「蓝猫」，为什么圈出了「有只」？</strong>
@@ -2205,12 +2211,6 @@
           <img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, 76px" src="/assets/bench.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>我都要走了，健身房才上新</strong>
             <small>生活日志 · <time datetime="2026-12-29">2026.12.29</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/batch-cliff/">
-          <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, 76px" src="/assets/traces.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
-            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>
