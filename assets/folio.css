@@ -1866,15 +1866,17 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 }
 .trial-share .trial-notice { margin-right:auto; color:var(--dim) }
 .trial-share .trial-notice:empty { display:none }
-.trial-share button.trial-copy {
+.trial-share button:is(.trial-copy,.trial-attach) {
   display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:38px; font-size:13px;
   padding:0 2px; font-weight:450; color:var(--accent); letter-spacing:0;
 }
 .trial-share button .icon { width:15px; height:15px }
+.trial-share .trial-attach { white-space:nowrap }
 .trial-share button:hover { color:var(--fg) }
 :is(.product-study,.article-lab) .trial-share .trial-notice { color:#bcd4ec }
-:is(.product-study,.article-lab) .trial-share .trial-copy { color:#a3d8ff }
-:is(.product-study,.article-lab) .trial-share .trial-copy:hover { color:white }
+:is(.product-study,.article-lab) .trial-share :is(.trial-copy,.trial-attach) { color:#a3d8ff }
+:is(.product-study,.article-lab) .trial-share .trial-attach { color:#96efdd }
+:is(.product-study,.article-lab) .trial-share :is(.trial-copy,.trial-attach):hover { color:white }
 .trial-share input[readonly] {
   display:block; width:100%; flex-basis:100%; min-width:0; font:14px/1.6 var(--mono);
   border:1px solid var(--accent); background:var(--panel-high); color:var(--fg); padding:5px; border-radius:6px;
@@ -1883,7 +1885,7 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 .trial-share button:focus-visible { outline:2px solid currentColor; outline-offset:2px; border-radius:5px }
 @media(max-width:420px){
   .trial-share { gap:0 6px; margin-top:3px }
-  .trial-share button.trial-copy { font-size:12px }
+  .trial-share button:is(.trial-copy,.trial-attach) { font-size:12px; min-height:44px }
 }
 @media print {
   .trial-share { display:none!important }

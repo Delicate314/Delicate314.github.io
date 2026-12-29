@@ -8,6 +8,11 @@ function addExperimentLink(root, fields, valid, restore, current) {
   const action=panel.querySelector("button"), label=action.querySelector("span");
   const note=panel.querySelector(".trial-notice");
   const isValid=values=>values.length===fields && values.every(Number.isSafeInteger) && valid(values);
+  const decode=value=>{
+    if(!/^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value))return null;
+    const values=value.split(".").map(Number);
+    return isValid(values)?values:null;
+  };
   const address=()=>{
     const settings=current();
     if(!isValid(settings))return "";
@@ -17,10 +22,8 @@ function addExperimentLink(root, fields, valid, restore, current) {
     return link.href;
   };
   if (location.hash==="#"+root.id && params.length) {
-    const value=params[0];
-    const values=params.length===1 && /^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value)
-      ? value.split(".").map(Number) : [];
-    if(isValid(values)){
+    const values=params.length===1 && decode(params[0]);
+    if(values){
       restore(values);
       note.textContent="已载入链接中的设置";
     } else {
@@ -29,6 +32,25 @@ function addExperimentLink(root, fields, valid, restore, current) {
   }
   const host=root.querySelector(".estimate-controls,[data-trial-host]") || root;
   host.append(panel);
+  // The same validator owns both copied links and optional comment attachments.
+  // Only paths built here are eligible. Never include the page's other query values.
+  if(document.getElementById("comments")){
+    const prefix=location.pathname+"?"+key+"=", end="#"+root.id;
+    const path=values=>prefix+values.join(".")+end;
+    panel.trial={
+      key, root,
+      snapshot:()=>{
+        const values=current();
+        return isValid(values)?path(values):"";
+      },
+      parse:text=>{
+        if(!text.startsWith(prefix)||!text.endsWith(end))return null;
+        const values=decode(text.slice(prefix.length,-end.length));
+        return values&&path(values)===text?values:null;
+      }
+    };
+    panel.dispatchEvent(new Event("trialready",{bubbles:true}));
+  }
   const initial=label.textContent;
   let timer, fallback;
   const reset=()=>{

@@ -779,7 +779,7 @@
     ([decis,layered])=>{ speeds[layered?0:1].click(); holdAt(decis/10); },
     ()=>[Math.round(seconds*10),Number(separated)]);
   note.addEventListener("click",e=>{
-    if(e.target.closest(".trial-copy"))holdAt(Math.round(seconds*10)/10);
+    if(e.target.closest(".trial-copy,.trial-attach"))holdAt(Math.round(seconds*10)/10);
   },true);
   updateClock();
   new IntersectionObserver(([entry]) => {

@@ -426,7 +426,7 @@
       if(play.hidden&&handle){ stop(); draw(); }
     };
     const pause=()=>{ if(handle){stop();draw();} };
-    root.addEventListener("click",e=>{if(e.target.closest(".trial-copy"))pause();},true);
+    root.addEventListener("click",e=>{if(e.target.closest(".trial-copy,.trial-attach"))pause();},true);
     addEventListener("beforeprint",pause);
     document.addEventListener("visibilitychange",()=>{ if(document.hidden)pause(); });
     addEventListener("pagehide",pause);

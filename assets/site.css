@@ -402,6 +402,21 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 #reply p { font-size: 13px }
 #thread article time { font-size: 12px }
 #thread article { overflow-wrap: anywhere }
+#thread-status:empty { display:none }
+#thread-status { color:var(--dim) }
+#length.too-long { color:var(--fg); font-weight:650; text-decoration:underline wavy #e67b74 }
+.trial-preview { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:8px; row-gap:4px; padding:10px 13px 3px; margin-top:12px; background:var(--bg); border:1px solid var(--border); border-radius:12px }
+.trial-preview button { color:var(--accent); font-size:14px; align-self:start; min-width:44px; min-height:44px }
+.trial-preview .trial-remove { justify-self:end }
+.trial-preview .trial-return { font-size:13px }
+.trial-preview small { align-self:center; color:var(--dim); font-size:13px }
+.comments .trial-replay { display:flex; align-items:flex-start; justify-content:center; flex-direction:column; gap:1px; min-height:44px; font-size:14px; line-height:1.6; overflow-wrap:anywhere }
+.comments .trial-replay span { font-size:13px; color:var(--accent) }
+.comments .trial-replay b { color:var(--fg); font-weight:550 }
+.comments .trial-replay:is(:hover,:focus-visible) span { text-decoration:underline; text-underline-offset:3px }
+#thread .trial-replay { width:fit-content; max-width:100%; margin-top:9px; padding:8px 16px; border:1px solid var(--border); background:var(--tint); border-radius:11px }
+#thread .trial-replay + .author-reply { margin-top:13px }
+.comments #reply :is(button,a):focus-visible,.comments .trial-replay:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px }
 /* A folded note at the end of a diary. Keep the reading order stable as replies arrive. */
 .diary-mail { max-width:1000px; margin-top:clamp(36px,5vw,64px); padding:24px 0; scroll-margin-top:24px }
 .diary-mail .thread-head { gap:clamp(7px,2vw,16px) }
