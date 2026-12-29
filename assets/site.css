@@ -144,6 +144,27 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 #search-results a:hover,#search-results a:focus { background: var(--panel-high); color: var(--accent) }
 #search-results small { display: block; color: var(--dim); margin-top: 5px }
 #search-results p { font-size: 14px; color: var(--dim) }
+/* Keep the three addresses selectable even before JavaScript arrives. */
+footer.wrap { position:relative }
+#rss-fallback summary { display:flex; align-items:center; gap:6px; min-height:36px; list-style:none; cursor:pointer }
+#rss-fallback summary:hover,#rss-fallback[open] summary { color:var(--accent) }
+#rss-fallback>div {
+  position:absolute; inset:auto 0 calc(100% - 8px) auto; z-index:10; color:var(--fg);
+  background:var(--paper); box-shadow:0 12px 52px #030f3070; border:1px solid var(--border);
+  border-radius:16px; padding:15px; width:min(406px,100%); max-height:60vh; overflow:auto;
+}
+#rss-fallback p { font-weight:550; line-height:1.6; margin-bottom:9px }
+#rss-fallback label { display:flex; align-items:center; gap:9px; min-height:42px; color:var(--copy) }
+#rss-fallback input {
+  flex:1; min-width:0; cursor:text; color:var(--blue); background:var(--bg); border:0;
+  border-radius:7px; padding:7px; font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  user-select:all; -webkit-user-select:all;
+}
+@media (max-width:380px) {
+  #rss-fallback label { display:grid; gap:2px; margin-top:8px }
+  #rss-fallback input { width:100% }
+}
+
 /* RSS subscription */
 #rss-panel {
   --inset: clamp(17px,4.5vw,26px);
@@ -176,7 +197,24 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 }
 #rss-close:hover { background: #123563; color: white }
 #rss-close:focus-visible { outline: 2px solid #aaddff; outline-offset: 2px }
-.rss-body { padding: 22px var(--inset) 14px }
+.rss-body { padding: 17px var(--inset) 14px }
+.rss-choices {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin-bottom:13px;
+  border-radius:14px; padding:4px; background:var(--bg); border:1px solid var(--border);
+}
+.rss-choices button {
+  display:flex; align-items:center; justify-content:center; gap:7px; border-radius:10px;
+  min-height:41px; font-size:14px; font-weight:550; color:var(--copy);
+}
+.rss-choices button span { font:12px/1.4 var(--mono); color:var(--dim) }
+.rss-choices button:hover { color:var(--accent) }
+.rss-choices button[aria-pressed=true] { background:#a2eee6; color:#092740 }
+.rss-choices [aria-pressed=true] span { color:inherit }
+.rss-choices button:focus-visible { outline-offset:1px }
+[data-theme=light] .rss-choices button[aria-pressed=true] { background:#145ea5; color:#fff }
+#rss-journal { border-top:1px solid var(--border); margin-top:10px; padding:12px 0 1px; font-size:13px; color:var(--dim) }
+#rss-journal a { color:var(--blue); margin:0 .2em; font-weight:600 }
+#rss-journal a:hover { text-decoration:underline }
 .rss-source {
   display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px;
   border-radius: 12px; border: 1px solid var(--border); background: var(--bg);
@@ -220,6 +258,8 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 .rss-latest a:hover { background: var(--panel-high); color: var(--accent) }
 .rss-latest a:hover .icon { color: var(--accent); transform: translateX(3px) }
 @media (max-width: 465px) {
+  .rss-choices { margin-bottom:10px }
+  .rss-choices button { min-height:38px; gap:5px }
   #rss-intro { font-size: 13px }
   #rss-close { top: 8px; right: 8px }
   .rss-body { padding-block: 16px 10px }
@@ -243,6 +283,22 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
   .rss-readers a { font-size: 12px }
   .rss-latest a { grid-template-columns: 56px minmax(0,1fr); gap: 9px }
   .rss-latest .icon { display: none }
+}
+@media (max-width:310px) {
+  #rss-panel { --inset:12px }
+  #rss-address,#rss-fallback input { font-size:12px; letter-spacing:-.018em }
+  #rss-fallback>div { padding-inline:10px }
+  .rss-choices button { font-size:13px; gap:4px }
+  .rss-readers { gap:4px }
+  .rss-readers a { font-size:11.5px }
+  .rss-readers .icon { display:none }
+}
+@media (max-height:540px) {
+  .rss-banner { min-height:96px; padding-block:14px; gap:4px }
+  #rss-title { font-size:20px }
+  #rss-intro { font-size:13px; line-height:1.55 }
+  .rss-body { padding-block:10px }
+  .rss-choices { margin-bottom:8px }
 }
 @media print { #rss-panel { display: none } }
 /* Archive and resume */
@@ -678,7 +734,7 @@ footer a { min-height: 36px }
   footer { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px }
   footer .profile-links { grid-area: 1 / 1; gap: 14px }
   footer .copyright { grid-area: 2 / 1 }
-  footer #rss-open { grid-area: 1 / 2; justify-self: end }
+  footer #rss-open,footer #rss-fallback { grid-area: 1 / 2; justify-self: end }
   footer .backtop { grid-area: 2 / 2; justify-self: end }
 }
 

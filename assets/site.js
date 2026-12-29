@@ -553,6 +553,9 @@ function addExperimentLink(root, fields, valid, restore, current) {
   const rss = $("#rss-panel");
   if (rss && typeof rss.showModal === "function") {
     const address = $("#rss-address"), copy = $("#rss-copy"), feedback = $("#rss-feedback");
+    const trigger=$("#rss-open"), basic=$("#rss-fallback");
+    const choices=$$(".rss-choices button",rss), latest=$$("[data-feed-item]",rss);
+    const names={all:"最新文章",tech:"最新技术文章",life:"最近的日记"};
     let resetTimer, copyVersion = 0;
     function resetCopy() {
       copyVersion++;
@@ -561,15 +564,58 @@ function addExperimentLink(root, fields, valid, restore, current) {
       $("span",copy).textContent = "复制地址";
       feedback.textContent = "";
     }
-    // Keep the feed URL available to readers and the browser's Copy Link command.
-    $("#rss-open").onclick = e => {
+    function choose(button) {
+      resetCopy();
+      const {rss:kind,feed}=button.dataset;
+      choices.forEach(b=>b.setAttribute("aria-pressed",String(button===b)));
+      address.value=feed;
+      address.setAttribute("aria-label",button.firstChild.textContent+"的 RSS 订阅地址");
+      $("#rss-feedly").href="https://feedly.com/i/subscription/"+encodeURIComponent("feed/"+feed);
+      $("#rss-inoreader").href="https://www.inoreader.com/?add_feed="+encodeURIComponent(feed);
+      let shown=0;
+      latest.forEach(link=>{
+        const include=shown<3 && (kind==="all" || link.dataset.feedItem===kind);
+        link.hidden=!include;
+        if(include)shown++;
+      });
+      $("#rss-heading").textContent=shown?names[kind]:"这里还没有文章";
+      $("#rss-journal").hidden=kind!=="life";
+    }
+    choices.forEach((button,i)=>{
+      button.onclick=()=>choose(button);
+      button.onkeydown=e=>{
+        if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+        const n=choices.length;
+        const to={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
+        if(!Number.isInteger(to))return;
+        e.preventDefault();
+        choices[to].focus();
+        choose(choices[to]);
+      };
+    });
+    // Keep the existing link for readers using the browser's Copy Link command.
+    trigger.onclick = e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      resetCopy();
+      if(choices.length)choose(choices[0]);else resetCopy();
       rss.showModal();
       rss.scrollTop = 0;
     };
     $("#rss-close").onclick = () => rss.close();
+    rss.addEventListener("close",resetCopy);
+    function enhance() {
+      // Do not hide a selection the reader made while this script was loading.
+      if(basic.open)return;
+      const focused=basic.contains(document.activeElement);
+      basic.hidden=true;
+      trigger.hidden=false;
+      if(focused)trigger.focus({preventScroll:true});
+      basic.removeEventListener("toggle",enhance);
+    }
+    if(basic&&choices.length) {
+      basic.addEventListener("toggle",enhance);
+      enhance();
+    }
     address.onclick = () => address.select();
     copy.onclick = async () => {
       resetCopy();
