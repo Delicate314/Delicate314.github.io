@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|traces|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -83,11 +83,11 @@
   })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
-  <link rel="stylesheet" href="/assets/folio.css?v=5dc5aeede2">
+  <link rel="stylesheet" href="/assets/folio.css?v=b65cbd8ce6">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
   <script src="/assets/scenes.js?v=69b683cf56" defer></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
 </head>
-<body class="home" data-release="0c8ee8f0a8eeb043274a" data-revision="0fe972bff3" data-search-revision="aa40877ea4">
+<body class="home" data-release="5f181a740f1116f4dd2f" data-revision="db17689698" data-search-revision="c68be5993f">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -438,6 +438,18 @@
         </section></template>
       </div>
       <div class="cards">
+    <article class="card" data-type="tech" data-tags="[&quot;B300&quot;, &quot;SGLang&quot;, &quot;推理加速&quot;, &quot;并发&quot;, &quot;CUDA Graph&quot;, &quot;TTFT&quot;]">
+      <a href="/posts/batch-cliff/">
+        <div class="cover"><img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/traces.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
+        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <div class="card-copy" data-phrases>
+          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-29">2026.12.29</time><i></i>6 分钟阅读</div>
+          <h3>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</h3>
+          <p>只看 32 并发，两种配置的吞吐差不到 1%。往右再看一列，一组已经跑完，另一组还有人在等第一个字。</p>
+          <span class="lead-link">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </article>
     <article class="card" data-type="life" data-tags="[&quot;朋友圈&quot;, &quot;说说&quot;, &quot;小面&quot;, &quot;写网页&quot;, &quot;xjtu_writer&quot;]">
       <a href="/posts/three-days/">
         <div class="cover"><img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/xiaomian.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
@@ -704,13 +716,18 @@
               <span><small>技术 · 6 分钟</small><strong>一次多猜几个 Token，会更快吗？</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
-            <li><a href="/posts/gdn-sync/">
+            <li><a href="/posts/batch-cliff/">
               <span class="page-no" aria-hidden="true">03</span>
+              <span><small>技术 · 6 分钟</small><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong></span>
+              <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a></li>
+            <li><a href="/posts/gdn-sync/">
+              <span class="page-no" aria-hidden="true">04</span>
               <span><small>技术 · 3 分钟</small><strong>GDN 算子里，谁在等谁？</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li>
             <li><a href="/tech/#estimate">
-              <span class="page-no" aria-hidden="true">04</span>
+              <span class="page-no" aria-hidden="true">05</span>
               <span><small>交互试算</small><strong>整次请求能省多少时间？</strong></span>
               <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </a></li></ol>
@@ -1011,6 +1028,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/batch-cliff/">
+          <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, 76px" src="/assets/traces.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/three-days/">
           <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>小面挺好吃，顺便帮我看看网页</strong>
@@ -1021,12 +1044,6 @@
           <img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, 76px" src="/assets/harbor-rooms.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>同样亮了十五扇窗，怎么漏掉了一整块？</strong>
             <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/blue-picks/">
-          <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, 76px" src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>给博客挑一种蓝</strong>
-            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>

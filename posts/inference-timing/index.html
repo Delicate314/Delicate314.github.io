@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|traces|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -62,12 +62,12 @@
   </script>
   
   <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
-  <link rel="stylesheet" href="/assets/folio.css?v=5dc5aeede2">
+  <link rel="stylesheet" href="/assets/folio.css?v=b65cbd8ce6">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
   <script src="/assets/reading.js?v=e565921e7d" defer></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
   <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="0fe972bff3" data-search-revision="aa40877ea4">
+<body class="inner" data-revision="db17689698" data-search-revision="c68be5993f">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -193,7 +193,7 @@
         <div class="path-turn" role="navigation" aria-label="同主题阅读">
           <div class="path-caption">
             <a href="/#topic-timing"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>推理计时<span> · 主题目录</span></a>
-            <span>01 / 04</span>
+            <span>01 / 05</span>
           </div>
           <div class="path-neighbors">
               <a class="turn-right" href="/posts/paper-planes/">
@@ -248,6 +248,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/batch-cliff/">
+          <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, 76px" src="/assets/traces.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/three-days/">
           <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>小面挺好吃，顺便帮我看看网页</strong>
@@ -258,12 +264,6 @@
           <img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, 76px" src="/assets/harbor-rooms.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>同样亮了十五扇窗，怎么漏掉了一整块？</strong>
             <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/blue-picks/">
-          <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, 76px" src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>给博客挑一种蓝</strong>
-            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>

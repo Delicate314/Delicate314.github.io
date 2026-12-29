@@ -1674,8 +1674,7 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 .quick-title { display:flex; align-items:center; gap:12px; font-size:15px; letter-spacing:.09em; color:#d9efff }
 .quick-title .icon { width:16px; color:#8dbde5 }
 .demo-links {
-  display:grid; flex:1; min-width:0;
-  grid-template-columns:repeat(auto-fit,minmax(min(12.5%,82px),1fr));
+  display:flex; flex:1; min-width:0; flex-wrap:wrap; justify-content:center; row-gap:4px;
 }
 .demo-links a {
   position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
@@ -1688,7 +1687,6 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 .demo-links a:hover,.demo-links a:focus-visible { background:#3e98ff20; color:#fff }
 .demo-links a:focus-visible { outline:2px solid #87e8ff; outline-offset:-1px }
 .demo-links svg { flex:none; color:#8fddff; width:58px; height:34px }
-.demo-links:has(a:nth-child(9)) { grid-template-columns:repeat(9,minmax(0,1fr)) }
 .demo-links [data-try="stars-demo"] svg { color:#b4c0ff }
 .demo-links [data-try="mtp-demo"] svg { color:#a6d4ff }
 .demo-links [data-try="estimate"] svg { color:#9be8dd }
@@ -1718,130 +1716,41 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 }
 @keyframes arriving { from { clip-path:inset(0 74% 0 0) } to { clip-path:inset(0) } }
 @keyframes threading { from { stroke-dasharray:52; stroke-dashoffset:52 } to { stroke-dasharray:52; stroke-dashoffset:0 } }
-@media (max-width:900px) {
-  .quick-start { padding-inline:15px; gap:8px }
-  .quick-title { font-size:14px; gap:7px; letter-spacing:.03em }
-  .demo-links a { font-size:13px; gap:5px }
-}
-@media(max-width:970px) {
-  .demo-links:has(> a:nth-child(9)) a { font-size:clamp(12px,1.56vw,13px); padding-inline:1px; gap:4px }
-  .demo-links:has(> a:nth-child(9)) svg { max-width:88% }
-  .quick-start { display:block; padding:10px 10px 9px }
-  .quick-title { justify-content:center; font-size:12px; letter-spacing:.11em; margin-bottom:3px; color:#b5d5f8 }
-  .quick-title::after,.quick-title::before { content:""; width:22px; height:1px; background:#87bbf680 }
-  .quick-title .icon { display:none }
-}
-@media (max-width:675px) {
-  .quick-start { margin:3px auto 19px; padding:9px 8px 8px }
-  .demo-links { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:3px }
-  .demo-links svg { width:51px; height:30px }
-  .demo-links a { min-height:63px; padding:6px 0; gap:3px }
-  .demo-links:has(> a:nth-child(7)) { grid-template-columns:repeat(4,minmax(0,1fr)) }
-  .demo-links:has(> a:nth-child(9)) { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  .demo-links:has(> a:nth-child(9)) a { font-size:13px }
-  .demo-links:not(:has(> a:nth-child(7))) a:nth-child(3n+1)::before,
-  .demo-links:has(> a:nth-child(9)) a:nth-child(3n+1)::before,
-  .demo-links:has(> a:nth-child(7)):not(:has(> a:nth-child(9))) a:nth-child(4n+1)::before { display:none }
-}
-@media (max-width:350px) {
-  .quick-start { padding-inline:4px }
-  .demo-links a,.demo-links:has(> a:nth-child(9)) a { font-size:12px }
-}
-@media (forced-colors:active) {
-  .demo-links svg,.demo-links svg *[stroke] { stroke:LinkText }
-  .demo-links svg *[fill]:not([fill=none]) { fill:LinkText }
-}
-/* Ten distinct examples fit one desktop row, two rows of five, or 3 + 3 + 4. */
-.demo-links:has(> a:nth-child(10)) { grid-template-columns:repeat(10,minmax(0,1fr)) }
+.demo-links a { min-width:0; flex:0 0 12.5% }
+.demo-links a:nth-child(8n+1)::before { display:none }
+.demo-links svg { max-width:90% }
 .demo-links [data-try="tile-demo"] svg { color:#83d4ff }
-@media(max-width:1110px) {
-  .demo-links:has(> a:nth-child(10)) a { padding-inline:1px; font-size:13px }
-}
-@media(max-width:829px) {
-  .demo-links:has(> a:nth-child(10)) { grid-template-columns:repeat(5,minmax(0,1fr)); row-gap:4px }
-  .demo-links:has(> a:nth-child(10)) a { min-height:64px; padding-block:5px }
-  .demo-links:has(> a:nth-child(10)) a:nth-child(n+2)::before { display:block }
-  .demo-links:has(> a:nth-child(10)) a:nth-child(6)::before { display:none }
-}
-@media(max-width:438px) {
-  .demo-links:has(> a:nth-child(10)) { grid-template-columns:repeat(12,minmax(0,1fr)) }
-  .demo-links:has(> a:nth-child(10)) a { grid-column:span 4 }
-  .demo-links:has(> a:nth-child(10)) a:nth-child(n+7) { grid-column:span 3 }
-  .demo-links:has(> a:nth-child(10)) a:nth-child(6)::before { display:block }
-  .demo-links:has(> a:nth-child(10)) a:is(:nth-child(4),:nth-child(7))::before { display:none }
-}
-@media(max-width:350px) {
-  .demo-links:has(> a:nth-child(10)) a { font-size:12px }
-}
-/* Eleven links. Use equal cells with a centered last row down to 280px. */
-.demo-links:has(> a:nth-child(11)) { grid-template-columns:repeat(11,minmax(0,1fr)) }
 .demo-links [data-try="streak-demo"] svg { color:#ffdb96 }
-@media(max-width:960px) {
-  .demo-links:has(> a:nth-child(11)) { grid-template-columns:repeat(12,minmax(0,1fr)); row-gap:4px }
-  .demo-links:has(> a:nth-child(11)) a:nth-child(n) { grid-column:span 2; min-height:64px; padding-block:5px }
-  .demo-links:has(> a:nth-child(11)) a:nth-child(7) { grid-column:2 / span 2 }
-  .demo-links:has(> a:nth-child(11)) a:nth-child(n+2)::before { display:block }
-  .demo-links:has(> a:nth-child(11)) a:nth-child(7)::before { display:none }
-}
-@media(max-width:540px) {
-  .demo-links:has(> a:nth-child(11)) a:nth-child(n) { grid-column:span 3 }
-  .demo-links:has(> a:nth-child(11)) a:nth-child(n+9) { grid-column:span 4 }
-  .demo-links:has(> a:nth-child(11)) a:is(:nth-child(4),:nth-child(7))::before { display:block }
-  .demo-links:has(> a:nth-child(11)) a:is(:nth-child(5),:nth-child(9))::before { display:none }
-}
-/* Twelve entries. Keep 6, 4 or 3 full cells across on small screens. */
-.demo-links:has(> a:nth-child(12)) { grid-template-columns:repeat(12,minmax(0,1fr)) }
 .demo-links [data-try="tide-demo"] svg { color:#89dbf1 }
-@media screen and (prefers-reduced-motion:no-preference) {
-  :root:not([data-motion=off]) [data-try="tide-demo"] .tide-jump { transition:transform .4s ease }
-  :root:not([data-motion=off]) [data-try="tide-demo"]:is(:hover,:focus-visible) .tide-jump { transform:translateX(17px) }
-  :root:not([data-motion=off]) [data-try="tide-demo"]:is(:hover,:focus-visible) .tide-jump+.tide-jump { transform:translateX(-17px) }
-}
-@media(min-width:961px) and (max-width:1100px) {
-  .demo-links:has(> a:nth-child(12)) a { font-size:12px }
-}
-@media(max-width:960px) {
-  .demo-links:has(> a:nth-child(12)) a:nth-child(n) { grid-column:span 2 }
-}
-@media(max-width:540px) {
-  .demo-links:has(> a:nth-child(12)) a:nth-child(n) { grid-column:span 3 }
-}
-@media(max-width:340px) {
-  .demo-links:has(> a:nth-child(12)) a:nth-child(n) { grid-column:span 4 }
-  .demo-links:has(> a:nth-child(12)) a:is(:nth-child(5),:nth-child(9))::before { display:block }
-  .demo-links:has(> a:nth-child(12)) a:nth-child(3n+1)::before { display:none }
-}
-/* Thirteen demos. Order stays the same on screen, in the DOM and on the keyboard. */
-.demo-links:has(> a:nth-child(13)) { grid-template-columns:repeat(13,minmax(0,1fr)) }
 .demo-links [data-try="crate-demo"] svg { color:#ffc87c }
 @media screen and (prefers-reduced-motion:no-preference) {
-  :root:not([data-motion=off]) [data-try="crate-demo"] .crate-spin { transition:transform .35s }
-  :root:not([data-motion=off]) [data-try="crate-demo"]:is(:hover,:focus-visible) .crate-spin { transform:translateY(-4px) }
+  :root:not([data-motion=off]) .demo-links a:is(:hover,:focus-visible) {
+    & .tide-jump { transform:translateX(17px) }
+    & .tide-jump+.tide-jump { transform:translateX(-17px) }
+    & .crate-spin { transform:translateY(-4px) }
+    & .trace-cue { transform:translate(15px,-1px) }
+  }
 }
-@media(min-width:961px) and (max-width:1140px) {
-  .quick-start:has(a:nth-child(13)) { gap:11px; padding-inline:14px }
-  .demo-links:has(> a:nth-child(13)) a { padding-inline:1px; font-size:12px }
-  .demo-links:has(> a:nth-child(13)) svg { max-width:85% }
+@media(max-width:970px) {
+  .quick-start { display:block; padding:10px 10px 9px }
+  .quick-title { justify-content:center; font-size:13px; letter-spacing:.09em; margin-bottom:4px; color:#b5d5f8 }
+  .quick-title::after,.quick-title::before { content:""; width:22px; height:1px; background:#87bbf680 }
+  .quick-title .icon { display:none }
+  .demo-links a { font-size:13px; padding:6px 2px; gap:4px; min-height:66px }
 }
-@media(max-width:960px) {
-  .demo-links:has(> a:nth-child(13)) { grid-template-columns:repeat(14,minmax(0,1fr)) }
-  .demo-links:has(> a:nth-child(13)) a:nth-child(8) { grid-column:2 / span 2 }
-  .demo-links:has(> a:nth-child(13)) a:nth-child(n+2)::before { display:block }
-  .demo-links:has(> a:nth-child(13)) a:nth-child(8)::before { display:none }
+@media(max-width:700px) {
+  .quick-start { margin:3px auto 19px; padding:9px 8px 8px }
+  .demo-links svg { width:50px; height:30px }
+  .demo-links a { flex-basis:25%; min-height:62px; padding:6px 0; gap:3px }
+  .demo-links a:nth-child(4n+1)::before { display:none }
 }
-@media(max-width:540px) {
-  .demo-links:has(> a:nth-child(13)) { grid-template-columns:repeat(20,minmax(0,1fr)) }
-  .demo-links:has(> a:nth-child(13)) a:nth-child(n) { grid-column:span 4; font-size:12px }
-  .demo-links:has(> a:nth-child(13)) a:nth-child(n+6) { grid-column:span 5 }
-  .demo-links:has(> a:nth-child(13)) a:nth-child(n+2)::before { display:block }
-  .demo-links:has(> a:nth-child(13)) a:is(:nth-child(6),:nth-child(10))::before { display:none }
+@media(max-width:350px) {
+  .quick-start { padding-inline:4px }
+  .demo-links a { font-size:12px }
 }
-@media(max-width:351px) {
-  .demo-links:has(> a:nth-child(13)) { grid-template-columns:repeat(12,minmax(0,1fr)) }
-  .demo-links:has(> a:nth-child(13)) a:nth-child(n) { grid-column:span 3 }
-  .demo-links:has(> a:nth-child(13)) a:nth-child(n+5) { grid-column:span 4 }
-  .demo-links:has(> a:nth-child(13)) a:nth-child(n+2)::before { display:block }
-  .demo-links:has(> a:nth-child(13)) a:is(:nth-child(5),:nth-child(8),:nth-child(11))::before { display:none }
+@media(forced-colors:active) {
+  .demo-links svg,.demo-links svg *[stroke] { stroke:LinkText }
+  .demo-links svg *[fill]:not([fill=none]) { fill:LinkText }
 }
 @media print { .quick-start { display:none } }
 /* Live, unit-labelled examples. The default diagrams also read without scripts. */

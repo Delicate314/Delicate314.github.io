@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|traces|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -83,11 +83,11 @@
   })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
-  <link rel="stylesheet" href="/assets/folio.css?v=5dc5aeede2">
+  <link rel="stylesheet" href="/assets/folio.css?v=b65cbd8ce6">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
   <script src="/assets/scenes.js?v=69b683cf56" defer></script><script src="/assets/notes.js?v=bafb6d4313" defer></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
 </head>
-<body class="inner illustrated" data-revision="0fe972bff3" data-search-revision="aa40877ea4">
+<body class="inner illustrated" data-revision="db17689698" data-search-revision="c68be5993f">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -123,7 +123,7 @@
     </div>
     <section class="wrap archive" aria-label="技术博客文章列表">
       <div class="archive-head" id="entries">
-        <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>14</small></h2>
+        <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>15</small></h2>
         <div class="note-index" role="navigation" aria-label="技术博客专题"><a href="#lab"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>算子实验</a><a href="#two-machines"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>调试小记</a></div>
       </div>
       <div class="chosen-tag" hidden><span role="status"></span><a href="/tech/#entries">查看全部 <svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a></div>
@@ -162,6 +162,17 @@
       </g>
       <path d="M24 6v6m-3-3 3 3 3-3" stroke="#ffd381"/></svg>
           <span>推理计时</span>
+        </a>
+        <a href="/posts/batch-cliff/#trace-demo" data-try="trace-demo" aria-label="并发压测，对照 B300 的吞吐与首字等待">
+          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="4" width="62" height="34" rx="5" fill="#0b213b" stroke="#6f9dc1"/>
+      <path d="M13 21h45m-23-13v26" stroke="#6891a9" opacity=".6" stroke-width="1"/>
+      <path d="M12 29l12-6 9-4 11-4 16-5" stroke="#81ebda" stroke-width="2.5"/>
+      <path d="M12 30l12-6 9-3 11 6 16 4" stroke="#ffbf83" stroke-dasharray="4 3" stroke-width="2.5"/>
+      <g class="trace-cue"><circle cx="44" cy="15" r="3" fill="#81ebda" stroke="none"/>
+        <circle cx="44" cy="27" r="3" fill="#ffbf83" stroke="none"/></g></svg>
+          <span>并发压测</span>
         </a>
         <a href="/posts/paper-planes/#mtp-demo" data-try="mtp-demo" aria-label="预测长度，选并发数和首 Token 等待上限">
           <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
@@ -306,6 +317,18 @@
         </a></div>
       </div>
       <div class="cards">
+    <article class="card" data-type="tech" data-tags="[&quot;B300&quot;, &quot;SGLang&quot;, &quot;推理加速&quot;, &quot;并发&quot;, &quot;CUDA Graph&quot;, &quot;TTFT&quot;]">
+      <a href="/posts/batch-cliff/">
+        <div class="cover"><img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/traces.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
+        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <div class="card-copy" data-phrases>
+          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-29">2026.12.29</time><i></i>6 分钟阅读</div>
+          <h3>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</h3>
+          <p>只看 32 并发，两种配置的吞吐差不到 1%。往右再看一列，一组已经跑完，另一组还有人在等第一个字。</p>
+          <span class="read-link">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </article>
     <article class="card" data-type="tech" data-tags="[&quot;图像处理&quot;, &quot;DataMate&quot;, &quot;掩码&quot;, &quot;切块&quot;, &quot;坐标映射&quot;, &quot;Python&quot;]">
       <a href="/posts/window-center/">
         <div class="cover"><img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/harbor-rooms.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
@@ -640,6 +663,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/batch-cliff/">
+          <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, 76px" src="/assets/traces.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/three-days/">
           <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>小面挺好吃，顺便帮我看看网页</strong>
@@ -650,12 +679,6 @@
           <img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, 76px" src="/assets/harbor-rooms.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>同样亮了十五扇窗，怎么漏掉了一整块？</strong>
             <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/blue-picks/">
-          <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, 76px" src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>给博客挑一种蓝</strong>
-            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？ · Delicate314</title>
+  <meta name="description" content="只看 32 并发，两种配置的吞吐差不到 1%。往右再看一列，一组已经跑完，另一组还有人在等第一个字。">
+  <meta property="og:title" content="32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？ · Delicate314">
+  <meta property="og:description" content="只看 32 并发，两种配置的吞吐差不到 1%。往右再看一列，一组已经跑完，另一组还有人在等第一个字。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/batch-cliff/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/traces.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？ · Delicate314","description":"只看 32 并发，两种配置的吞吐差不到 1%。往右再看一列，一组已经跑完，另一组还有人在等第一个字。","url":"https://delicate314.github.io/posts/batch-cliff/","image":"https://delicate314.github.io/assets/traces.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？","datePublished":"2026-12-29","keywords":["B300","SGLang","推理加速","并发","CUDA Graph","TTFT"],"mainEntityOfPage":"https://delicate314.github.io/posts/batch-cliff/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/batch-cliff/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    // The page can arrive at a CDN edge before its two smaller card images.
+    // Drop the candidates only once. The unchanged src still names the full cover.
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
+        && el.getAttribute("src")?.startsWith("/assets/")) {
+      el.removeAttribute("srcset");
+      el.removeAttribute("sizes");
+      return;
+    }
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|traces|folds|replay)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  
+  <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
+  <link rel="stylesheet" href="/assets/folio.css?v=b65cbd8ce6">
+  <script src="/assets/site.js?v=65a16cd6af" defer></script>
+  <script src="/assets/reading.js?v=e565921e7d" defer></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=192409b69a"><script defer src="/assets/labs.js?v=3e43b5c843"></script><link rel="stylesheet" href="/assets/traces.css?v=dd38ec0c60"><script defer src="/assets/traces.js?v=acbae33db6"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+</head>
+<body class="inner" data-revision="db17689698" data-search-revision="c68be5993f">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button type="button" class="icon-btn" id="shelf-open" aria-haspopup="dialog" aria-controls="shelf" aria-label="我的书签" title="我的书签" hidden><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading" data-phrases>
+        <a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+        <h1>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</h1>
+        <div class="meta"><time datetime="2026-12-29">2026.12.29</time><i></i>6 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <img class="wide" src="/assets/traces.webp" alt="海港窗前，蓝猫望着示波器上逐渐分开的两条曲线，一条青色，一条橙色。" fetchpriority="high">
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E5%85%88%E7%AE%97%E7%AE%97%E8%BF%99%E5%8D%81%E4%B8%80%E7%A7%92">先算算这十一秒</a><a class="level-2" href="#%E6%8A%8A%E4%B8%A4%E6%9D%A1%E7%BA%BF%E6%94%BE%E5%88%B0%E4%B8%80%E8%B5%B7">把两条线放到一起</a><a class="level-2" href="#%E4%B8%89%E4%B8%AA%E6%95%B0%E5%AD%97%E4%B8%89%E4%B8%AA%E5%9C%B0%E6%96%B9">三个数字，三个地方</a><a class="level-2" href="#%E4%B8%8B%E4%B8%80%E5%BC%A0%E8%A1%A8%E6%88%91%E6%83%B3%E5%A4%9A%E7%95%99%E5%93%AA%E5%87%A0%E5%88%97">下一张表，我想多留哪几列</a><a class="level-2" href="#%E6%95%B0%E6%8D%AE%E5%92%8C%E7%AE%97%E6%B3%95">数据和算法</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>先别看 64 那一列。</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th style="text-align: right;">16 个请求</th>
+<th style="text-align: right;">32 个请求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A4</td>
+<td style="text-align: right;">3614.8</td>
+<td style="text-align: right;">5785.4</td>
+</tr>
+<tr>
+<td>A8</td>
+<td style="text-align: right;">3699.8</td>
+<td style="text-align: right;">5738.2</td>
+</tr>
+</tbody>
+</table>
+<p>表里是每秒总共输出的 Token 数。16 个请求时 A8 稍快，32 个时又是 A4 靠前。要是平时最多同时来 32 个请求，我大概会说，差不多，先别折腾了。</p>
+<p>现在把右边那一列还给它。</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th style="text-align: right;">64 个请求</th>
+<th style="text-align: right;">整批用时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A4</td>
+<td style="text-align: right;">1484.9 Token/s</td>
+<td style="text-align: right;">11.034 秒</td>
+</tr>
+<tr>
+<td>A8</td>
+<td style="text-align: right;">7867.1 Token/s</td>
+<td style="text-align: right;">2.083 秒</td>
+</tr>
+</tbody>
+</table>
+<p>这一列，够我把前面那句「差不多」收回去好几次了。</p>
+<h2 id="先算算这十一秒">先算算这十一秒</h2>
+<p>这次用一张 B300 跑 Qwen4-35B-A3B 的 NVFP4 版本。压测脚本从一组短问题里轮流取题，一口气发出一批请求，每个请求生成 256 个 Token。等最后一个也收完，再停表。整批结束前，先跑完的请求不会补位。</p>
+<p>A4 跑 32 个请求，用了 1.416 秒。要是把它原样跑两遍，按这一次的速度估算，合起来大约 2.83 秒。</p>
+<p>可把这两批合成一批发出去，实际花了 11.034 秒。生成的总量还是 16,384 个 Token。拿它除以 11.034，约等于每秒 1485 个。和 32 并发时的 5785.4 相比，吞吐掉了 <strong>74.3%</strong>。</p>
+<p>把 32 跑两遍只是笔算，这张表里没有连续两批的计时。真要把同时来的 64 个请求分两批，后面那 32 个还没开始跑，就先等了一秒多。</p>
+<h2 id="把两条线放到一起">把两条线放到一起</h2>
+<p>图里默认拿 A4 和 A8 对照。先点 32，再点 64，看橙色虚线往哪儿走。把「总吞吐」切到「首字 P95」，就知道排在后面的请求等了多久。</p>
+
+    <figure class="article-lab traces" id="trace-demo" aria-labelledby="trace-title" data-runs="{&quot;3&quot;:[&quot;marlin&quot;,32,48,[[1,464.5,0.551,61.52,61.52],[8,1701.6,1.204,184.28,195.57],[16,2570.0,1.594,194.72,200.58],[32,4452.7,1.84,162.06,164.05],[64,1257.5,13.029,3188.3,10183.56]]],&quot;4&quot;:[&quot;flashinfer_trtllm&quot;,32,48,[[1,621.9,0.412,55.63,55.63],[8,2205.3,0.929,107.1,108.19],[16,3614.8,1.133,120.46,121.54],[32,5785.4,1.416,136.94,138.75],[64,1484.9,11.034,1880.08,8901.07]]],&quot;5&quot;:[&quot;flashinfer_cutlass&quot;,32,48,[[1,438.3,0.584,59.18,59.18],[8,2053.8,0.997,117.32,118.47],[16,3271.0,1.252,129.36,130.51],[32,4993.3,1.641,149.44,151.25],[64,1549.2,10.576,1737.71,5511.12]]],&quot;6&quot;:[&quot;flashinfer_cutedsl&quot;,32,48,[[1,531.8,0.481,56.8,56.8],[8,2327.4,0.88,108.31,109.4],[16,3748.9,1.093,123.34,124.3],[32,5673.2,1.444,141.8,143.53],[64,1217.2,13.46,2235.18,9498.53]]],&quot;7&quot;:[&quot;auto&quot;,128,48,[[1,504.5,0.507,56.31,56.31],[8,2386.5,0.858,106.61,107.69],[16,3657.5,1.12,119.42,120.63],[32,5720.5,1.432,141.39,143.15],[64,5861.0,2.795,448.13,1644.3],[96,6605.8,3.72,975.92,2273.01],[128,6608.7,4.958,1556.39,3639.93]]],&quot;8&quot;:[&quot;flashinfer_trtllm&quot;,128,128,[[1,598.4,0.428,58.68,58.68],[8,2461.2,0.832,110.38,111.59],[16,3699.8,1.107,117.03,118.12],[32,5738.2,1.428,137.36,139.16],[64,7867.1,2.083,203.69,208.94],[96,9102.6,2.7,249.01,309.31],[128,10129.7,3.235,257.67,276.1]]],&quot;9&quot;:[&quot;flashinfer_cutedsl&quot;,128,128,[[1,614.6,0.417,57.25,57.25],[8,2455.5,0.834,107.53,108.64],[16,3992.5,1.026,125.41,126.48],[32,5760.9,1.422,148.32,150.22],[64,8007.6,2.046,198.17,203.53],[96,9254.1,2.656,233.85,244.29],[128,10430.1,3.142,245.99,264.03]]]}">
+      <figcaption><strong id="trace-title"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>单卡并发压测</strong><span>B300 · NVFP4</span></figcaption>
+      <div class="trace-tabs" role="group" aria-label="图表指标" hidden><button type="button" data-metric="0" aria-pressed="true">总吞吐</button><button type="button" data-metric="1" aria-pressed="false">整批用时</button><button type="button" data-metric="2" aria-pressed="false">平均首字</button><button type="button" data-metric="3" aria-pressed="false">首字 P95</button></div>
+      <div class="trace-frame">
+        <div class="trace-scale"><span id="trace-unit">总吞吐 · Token/s</span>
+          <span id="trace-load">64 个请求</span></div>
+        <div class="trace-screen" aria-hidden="true">
+          <div class="trace-grid">
+            <div class="trace-y"><span>12k</span><span>9k</span><span>6k</span><span>3k</span><span>0</span></div>
+            <div class="trace-x"><span>1</span><span>32</span><span>64</span><span>96</span><span>128</span></div>
+            <div class="trace-cursor" style="left:50%"></div>
+            <div class="trace-path trace-a">
+        <svg preserveAspectRatio="none" viewBox="0 0 100 100">
+          <polyline points="0.781,94.817 6.250,81.623 12.500,69.877 25.000,51.788 50.000,87.626" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+        </svg><i data-c="1" style="left:0.781%;top:94.817%"></i><i data-c="8" style="left:6.250%;top:81.623%"></i><i data-c="16" style="left:12.500%;top:69.877%"></i><i data-c="32" style="left:25.000%;top:51.788%"></i><i data-c="64" style="left:50.000%;top:87.626%"></i>
+      </div><div class="trace-path trace-b">
+        <svg preserveAspectRatio="none" viewBox="0 0 100 100">
+          <polyline points="0.781,95.013 6.250,79.490 12.500,69.168 25.000,52.182 50.000,34.441 75.000,24.145 100.000,15.586" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+        </svg><i data-c="1" style="left:0.781%;top:95.013%"></i><i data-c="8" style="left:6.250%;top:79.490%"></i><i data-c="16" style="left:12.500%;top:69.168%"></i><i data-c="32" style="left:25.000%;top:52.182%"></i><i data-c="64" style="left:50.000%;top:34.441%"></i><i data-c="96" style="left:75.000%;top:24.145%"></i><i data-c="128" style="left:100.000%;top:15.586%"></i>
+      </div>
+          </div>
+        </div>
+        <div class="trace-channels">
+        <div class="trace-channel trace-a">
+          <label><i aria-hidden="true"></i><select aria-label="选择橙色虚线配置" disabled><option value="3">A3 · Marlin</option><option value="4" selected>A4 · TRT-LLM</option><option value="5">A5 · CUTLASS</option><option value="6">A6 · CuTe DSL</option><option value="7">A7 · 自动</option><option value="8">A8 · TRT-LLM</option><option value="9">A9 · CuTe DSL</option></select></label>
+          <span class="trace-limit">图上限 32 · 运行 48</span>
+          <strong>1,484.9</strong>
+        </div>
+        <div class="trace-channel trace-b">
+          <label><i aria-hidden="true"></i><select aria-label="选择青色实线配置" disabled><option value="3">A3 · Marlin</option><option value="4">A4 · TRT-LLM</option><option value="5">A5 · CUTLASS</option><option value="6">A6 · CuTe DSL</option><option value="7">A7 · 自动</option><option value="8" selected>A8 · TRT-LLM</option><option value="9">A9 · CuTe DSL</option></select></label>
+          <span class="trace-limit">图上限 128 · 运行 128</span>
+          <strong>7,867.1</strong>
+        </div></div>
+      </div>
+      <div class="trace-steps" role="group" aria-label="同时发出的请求数" hidden><button type="button" data-requests="1" aria-pressed="false">1</button><button type="button" data-requests="8" aria-pressed="false">8</button><button type="button" data-requests="16" aria-pressed="false">16</button><button type="button" data-requests="32" aria-pressed="false">32</button><button type="button" data-requests="64" aria-pressed="true">64</button><button type="button" data-requests="96" aria-pressed="false">96</button><button type="button" data-requests="128" aria-pressed="false">128</button></div>
+      <div role="status" aria-atomic="true">
+        <span id="trace-values"></span>
+        <p id="trace-readout">64 个请求一起发，A8 的总吞吐是 A4 的 5.30 倍。</p>
+      </div>
+      <p class="trace-key">每个点是一批请求。连线用来对照，空白处没有实测值。图上限指解码图的最大批大小，运行指服务端同时运行的请求数上限。</p>
+      
+      <details class="trace-data">
+        <summary>查看 41 组实测数据</summary>
+        <p>吞吐单位为 Token/s，整批用时为秒。平均值和 P95 都指首个 Token 的等待时间，单位为毫秒。<span class="trace-hint">左右滑动可查看全部指标。</span></p>
+        <button type="button" class="trace-download" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>下载 CSV</button>
+        <table aria-label="B300 单卡实验的全部已选数据">
+          <thead><tr><th>配置</th><th>并发</th><th>吞吐</th><th>用时</th><th>平均</th><th>P95</th></tr></thead>
+          <tbody><tr><th scope="row">A3</th><td>1</td><td>464.5</td><td>0.551</td><td>61.52</td><td>61.52</td></tr><tr><th scope="row">A3</th><td>8</td><td>1701.6</td><td>1.204</td><td>184.28</td><td>195.57</td></tr><tr><th scope="row">A3</th><td>16</td><td>2570.0</td><td>1.594</td><td>194.72</td><td>200.58</td></tr><tr><th scope="row">A3</th><td>32</td><td>4452.7</td><td>1.840</td><td>162.06</td><td>164.05</td></tr><tr><th scope="row">A3</th><td>64</td><td>1257.5</td><td>13.029</td><td>3188.30</td><td>10183.56</td></tr><tr><th scope="row">A4</th><td>1</td><td>621.9</td><td>0.412</td><td>55.63</td><td>55.63</td></tr><tr><th scope="row">A4</th><td>8</td><td>2205.3</td><td>0.929</td><td>107.10</td><td>108.19</td></tr><tr><th scope="row">A4</th><td>16</td><td>3614.8</td><td>1.133</td><td>120.46</td><td>121.54</td></tr><tr><th scope="row">A4</th><td>32</td><td>5785.4</td><td>1.416</td><td>136.94</td><td>138.75</td></tr><tr><th scope="row">A4</th><td>64</td><td>1484.9</td><td>11.034</td><td>1880.08</td><td>8901.07</td></tr><tr><th scope="row">A5</th><td>1</td><td>438.3</td><td>0.584</td><td>59.18</td><td>59.18</td></tr><tr><th scope="row">A5</th><td>8</td><td>2053.8</td><td>0.997</td><td>117.32</td><td>118.47</td></tr><tr><th scope="row">A5</th><td>16</td><td>3271.0</td><td>1.252</td><td>129.36</td><td>130.51</td></tr><tr><th scope="row">A5</th><td>32</td><td>4993.3</td><td>1.641</td><td>149.44</td><td>151.25</td></tr><tr><th scope="row">A5</th><td>64</td><td>1549.2</td><td>10.576</td><td>1737.71</td><td>5511.12</td></tr><tr><th scope="row">A6</th><td>1</td><td>531.8</td><td>0.481</td><td>56.80</td><td>56.80</td></tr><tr><th scope="row">A6</th><td>8</td><td>2327.4</td><td>0.880</td><td>108.31</td><td>109.40</td></tr><tr><th scope="row">A6</th><td>16</td><td>3748.9</td><td>1.093</td><td>123.34</td><td>124.30</td></tr><tr><th scope="row">A6</th><td>32</td><td>5673.2</td><td>1.444</td><td>141.80</td><td>143.53</td></tr><tr><th scope="row">A6</th><td>64</td><td>1217.2</td><td>13.460</td><td>2235.18</td><td>9498.53</td></tr><tr><th scope="row">A7</th><td>1</td><td>504.5</td><td>0.507</td><td>56.31</td><td>56.31</td></tr><tr><th scope="row">A7</th><td>8</td><td>2386.5</td><td>0.858</td><td>106.61</td><td>107.69</td></tr><tr><th scope="row">A7</th><td>16</td><td>3657.5</td><td>1.120</td><td>119.42</td><td>120.63</td></tr><tr><th scope="row">A7</th><td>32</td><td>5720.5</td><td>1.432</td><td>141.39</td><td>143.15</td></tr><tr><th scope="row">A7</th><td>64</td><td>5861.0</td><td>2.795</td><td>448.13</td><td>1644.30</td></tr><tr><th scope="row">A7</th><td>96</td><td>6605.8</td><td>3.720</td><td>975.92</td><td>2273.01</td></tr><tr><th scope="row">A7</th><td>128</td><td>6608.7</td><td>4.958</td><td>1556.39</td><td>3639.93</td></tr><tr><th scope="row">A8</th><td>1</td><td>598.4</td><td>0.428</td><td>58.68</td><td>58.68</td></tr><tr><th scope="row">A8</th><td>8</td><td>2461.2</td><td>0.832</td><td>110.38</td><td>111.59</td></tr><tr><th scope="row">A8</th><td>16</td><td>3699.8</td><td>1.107</td><td>117.03</td><td>118.12</td></tr><tr><th scope="row">A8</th><td>32</td><td>5738.2</td><td>1.428</td><td>137.36</td><td>139.16</td></tr><tr><th scope="row">A8</th><td>64</td><td>7867.1</td><td>2.083</td><td>203.69</td><td>208.94</td></tr><tr><th scope="row">A8</th><td>96</td><td>9102.6</td><td>2.700</td><td>249.01</td><td>309.31</td></tr><tr><th scope="row">A8</th><td>128</td><td>10129.7</td><td>3.235</td><td>257.67</td><td>276.10</td></tr><tr><th scope="row">A9</th><td>1</td><td>614.6</td><td>0.417</td><td>57.25</td><td>57.25</td></tr><tr><th scope="row">A9</th><td>8</td><td>2455.5</td><td>0.834</td><td>107.53</td><td>108.64</td></tr><tr><th scope="row">A9</th><td>16</td><td>3992.5</td><td>1.026</td><td>125.41</td><td>126.48</td></tr><tr><th scope="row">A9</th><td>32</td><td>5760.9</td><td>1.422</td><td>148.32</td><td>150.22</td></tr><tr><th scope="row">A9</th><td>64</td><td>8007.6</td><td>2.046</td><td>198.17</td><td>203.53</td></tr><tr><th scope="row">A9</th><td>96</td><td>9254.1</td><td>2.656</td><td>233.85</td><td>244.29</td></tr><tr><th scope="row">A9</th><td>128</td><td>10430.1</td><td>3.142</td><td>245.99</td><td>264.03</td></tr></tbody>
+        </table>
+      </details>
+      <div data-trial-host></div>
+    </figure>
+
+<p>64 并发时，A4 平均等 1.88 秒才看到第一个 Token，P95 却到了 <strong>8.90 秒</strong>。这时候，A8 那一批早在第 2.083 秒就全部结束了。</p>
+<p>这里的首字是个简称。脚本从客户端发请求前开始计时，等流里第一次出现推理内容或正文就停。要是你关心聊天窗口什么时候出现第一行正式回答，还得把这两种输出拆开记。</p>
+<h2 id="三个数字三个地方">三个数字，三个地方</h2>
+<p>A4 和 A8 都用 SGLang，MoE 后端也都选了 <code>flashinfer_trtllm</code>。翻启动参数时，有三个数容易看串。</p>
+<ul>
+<li><strong>64</strong> 是客户端同时发出的请求数。</li>
+<li><strong>48</strong> 是 A4 服务端记录的运行请求数上限。A8 把它提到了 128。</li>
+<li><strong>32</strong> 是 A4 解码阶段的 CUDA Graph 批大小上限。A8 用的是 128。</li>
+</ul>
+<p>所以，客户端一次发了 64 个请求，并不能推出某一次解码刚好算了 64 行。光看吞吐曲线，也看不到哪一轮用了图、哪一轮走了别的执行路径。</p>
+<p>还有一组 A7，图上限已经调到 128，运行请求上限仍是 48。64 并发时，它测到 5861.0 Token/s。再从 96 加到 128，吞吐只从 6605.8 变成 6608.7，平均首字等待却从 976 毫秒涨到了 1556 毫秒。</p>
+<p>多出来的 32 个请求，只换来每秒多生成 2.9 个 Token。等第一个字，平均要多花 580 毫秒。</p>
+<h2 id="下一张表我想多留哪几列">下一张表，我想多留哪几列</h2>
+<p>A4 到 A8 同时改了两个上限。A7 的后端选项又是自动选择。要把每个改动的作用单独算出来，我还缺一张表。</p>
+<p>我会固定后端，把图上限的 32、128 和运行请求上限的 48、128 交叉起来。客户端在 32 和 48 的前后各多测几个点。每轮再留三样东西，实际运行的请求数、排队数、有没有用到 CUDA Graph。</p>
+<p>最想补的是 33 和 49。手头这张表从 32 一步跳到 64，把两个上限都跨过去了。</p>
+<h2 id="数据和算法">数据和算法</h2>
+<p>选了<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/daf260085d5d22d0e8ee21563e5efdcf6cae98a7/docs/B300_SM103_REPORT.md" rel="noopener noreferrer">这次 B300 实验</a>里都测过 64 并发的 A3 到 A9，共 41 个配置与并发组合。每个点取<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/tree/daf260085d5d22d0e8ee21563e5efdcf6cae98a7/results/b300" rel="noopener noreferrer">原始记录</a>里的一批结果。这里没有重复测量的误差条，32 并发那不到 1% 的差距，不足以分出稳定的高下。</p>
+<p><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/daf260085d5d22d0e8ee21563e5efdcf6cae98a7/scripts/run_b300_matrix.py" rel="noopener noreferrer">启动脚本</a>列出每组参数。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/daf260085d5d22d0e8ee21563e5efdcf6cae98a7/scripts/bench_b300_suite.py" rel="noopener noreferrer">压测脚本</a>用这一批的总输出量除以整批耗时，表里保留原始吞吐读数。用已经四舍五入到毫秒的用时反推，末位会有点出入。</p>
+<p>P95 沿用这份脚本的写法。把有效的首字用时从小到大排好，取下标 <code>floor(0.95 × (n − 1))</code>，下标从 0 开始。假如有 64 个有效值，就取排在第 60 的那个。上一篇<a href="/posts/paper-planes/" rel="noopener noreferrer">纸飞机实验</a>用的取位方式略有不同，拿两张表并排看时要留意。</p></div>
+      </div>
+      
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=B300#entries"># B300</a><a href="/tech/?tag=SGLang#entries"># SGLang</a><a href="/tech/?tag=%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F#entries"># 推理加速</a><a href="/tech/?tag=%E5%B9%B6%E5%8F%91#entries"># 并发</a><a href="/tech/?tag=CUDA%20Graph#entries"># CUDA Graph</a><a href="/tech/?tag=TTFT#entries"># TTFT</a></div>
+      </div>
+      
+        <div class="path-turn" role="navigation" aria-label="同主题阅读">
+          <div class="path-caption">
+            <a href="/#topic-timing"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>推理计时<span> · 主题目录</span></a>
+            <span>03 / 05</span>
+          </div>
+          <div class="path-neighbors">
+              <a class="turn-left" href="/posts/paper-planes/">
+                <small><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一篇</small><strong>一次多猜几个 Token，会更快吗？</strong>
+              </a>
+              <a class="turn-right" href="/posts/gdn-sync/">
+                <small><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>接着读</small><strong>GDN 算子里，谁在等谁？</strong>
+              </a></div>
+        </div>
+      
+    <section class="comments" id="comments" data-post="batch-cliff" data-url="https://124.221.220.86/api/comments/batch-cliff" aria-labelledby="thread-title">
+      <div class="thread-head">
+        <h2 id="thread-title"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+        
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <p id="thread-help">留言区还没加载好。请稍后刷新，或检查浏览器是否允许 JavaScript。</p>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="想跟我说点什么？"></textarea></label>
+        <p>我审核通过后，昵称和留言会一起公开。别留下联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+      
+    </section>
+      
+    </article></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/batch-cliff/">
+          <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, 76px" src="/assets/traces.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/three-days/">
+          <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>小面挺好吃，顺便帮我看看网页</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/window-center/">
+          <img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, 76px" src="/assets/harbor-rooms.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>同样亮了十五扇窗，怎么漏掉了一整块？</strong>
+            <small>技术博客 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/posts/batch-cliff/" data-name="32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？" data-kind="技术博客" data-stops="">
+    <div class="shelf-heading">
+      <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
+        <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
+      <button type="button" class="icon-btn" id="shelf-close" aria-label="关闭书签" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="shelf-inner">
+      <button type="button" id="shelf-add" hidden>
+        <span><small>这页还没夹书签</small><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong></span>
+        <b><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>夹书签</b>
+      </button>
+      <div id="shelf-empty" hidden>
+        <div class="shelf-night" aria-hidden="true"><img src="/assets/cat.svg" width="42" height="39" alt=""></div>
+        <strong>下一次，从这里接着读。</strong>
+        <p>读文章或翻日志时，点「夹书签」就能把它留在这儿。</p>
+        <a href="/tech/#entries">逛逛技术博客</a><a href="/life/#entries">翻翻生活日志</a>
+      </div>
+      <ol id="shelf-list"></ol>
+    </div>
+    <div id="shelf-note" hidden><span role="status"></span><button type="button" hidden>撤销</button></div>
+  </dialog>
+  <div id="shelf-tip" role="status"></div>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜文章、歌名或日期…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <div class="search-notice">
+      <p id="search-count" role="status"></p>
+      <button type="button" id="search-again" hidden>重试</button>
+    </div>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>
