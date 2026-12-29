@@ -82,12 +82,12 @@
     root.dataset.covers = "nearby";
   })();
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=c61eba19ae">
+  <link rel="stylesheet" href="/assets/site.css?v=7dc6eefc0f">
   <link rel="stylesheet" href="/assets/folio.css?v=347e3a0fa6">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
-  <script src="/assets/scenes.js?v=69b683cf56" defer></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
+  <script src="/assets/scenes.js?v=765ea6689d" defer></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
 </head>
-<body class="home" data-release="753d744bac69064cfe71" data-revision="18bb332d6c" data-search-revision="c68be5993f">
+<body class="home" data-release="a95975465d316139e99c" data-revision="a5dd953fe7" data-search-revision="c68be5993f">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -126,11 +126,21 @@
         </div>
       </div>
       <dialog id="gallery-view" aria-label="封面原图">
+        <div class="art-window" tabindex="-1">
+          <div class="art-surface"></div>
+        </div>
+        <div class="art-caption" aria-live="polite" aria-atomic="true">
+          <span id="art-count"></span><b id="art-name"></b>
+        </div>
         <button class="icon-btn" aria-label="关闭插画" id="close-art"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
         <div class="switcher">
           <button data-step="-1" aria-label="上一张封面"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
           <button id="art-motion" aria-label="暂停动效" title="暂停动效"><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 5.8v12.4m8-12.4v12.4" stroke-width="3.2"/></svg><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg></button>
           <button data-step="1" aria-label="下一张封面"><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <button id="art-size" aria-label="放大插画" aria-describedby="art-tip">
+            <svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg><svg class="icon i-zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7"/></svg><span>放大</span>
+          </button>
+          <span id="art-tip">左右滑动切换封面</span>
         </div>
       </dialog>
     </section>

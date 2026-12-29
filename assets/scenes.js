@@ -12,7 +12,7 @@
   function select(group, button) {
     for (const btn of $$("button",group)) btn.setAttribute("aria-pressed", String(btn === button));
   }
-  const dialog = $("#searchbox"), rss = $("#rss-panel"), nav = $("#nav");
+  const nav = $("#nav");
   const canvas = $("#sky");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -24,12 +24,22 @@
   // A tap presents the already loaded thumbnail. Only the last requested full
   // image may replace it. A slow or unsupported decode must not gate the UI.
   const gallery = $("#gallery-view");
-  let previewing = false;
+  const artFrame = $(".art-surface") || gallery;
+  let previewing = false, enlarged = false, layoutView = () => {};
+  const imageReady = image => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0;
+  // Bypass a cached failed response only when the reader explicitly retries.
+  const recoveryURL = image => {
+    const url = new URL(image.dataset.full || image.src,location.href);
+    url.searchParams.set("retry",String(++attempts));
+    return url.href;
+  };
+  let attempts = 0;
   if (gallery) {
     const hero = $(".hero"), pictures = $$(".wallpaper", hero), tools = $(".cover-tools");
     const title = $("#scene-name"), thumbs = $(".thumbnails", tools);
     const buttons = $$(".mini", thumbs);
     const full = new Image();
+    full.draggable = false;
     const preview = new Image();
     const status = document.createElement("span");
     status.className = "cover-feedback";
@@ -48,9 +58,86 @@
     $(".switcher",gallery).append(retry);
     preview.hidden = true;
     canvas.before(preview);
-    gallery.prepend(full);
+    artFrame.prepend(full);
     let visibleImage = pictures[0], pending = 0;
     let cancelPending = () => {};
+    const pane = $(".art-window",gallery), zoom = $("#art-size");
+    function caption() {
+      if (!zoom) return;
+      $("#art-name").textContent = pictures[pending].dataset.name;
+      const number = n => String(n).padStart(2,"0");
+      $("#art-count").textContent = number(pending+1)+" / "+number(pictures.length);
+    }
+    if (pane && zoom) {
+      // The plate, weather and portrait occupy the same scrollable surface.
+      // This keeps coordinates aligned during a drag, including after rotation.
+      let pan, moved = false, viewport;
+      function trackCenter() {
+        if (!enlarged || !viewport || viewport.w !== pane.clientWidth || viewport.h !== pane.clientHeight) return;
+        const {w,h,padX,padY,iw,ih} = viewport;
+        viewport.cx = (pane.scrollLeft+w/2-padX)/iw;
+        viewport.cy = (pane.scrollTop+h/2-padY)/ih;
+      }
+      pane.addEventListener("scroll",trackCenter,{passive:true});
+      layoutView = (reset = false) => {
+        const w = pane.clientWidth, h = pane.clientHeight;
+        if (!w || !h) return;
+        const ratio = 1672/941;
+        const fit = Math.min(w,h*ratio);
+        const detail = Math.min(fit*3.1,Math.max(fit*1.82,h*ratio*.74));
+        const x = enlarged ? Math.max(w,Math.round(detail)) : w;
+        const y = enlarged ? Math.max(h,Math.round(detail/ratio)) : h;
+        if (!reset && viewport?.w === w && viewport.h === h) return;
+        const {cx=.655,cy=.5} = !reset && viewport || {};
+        const iw = Math.min(x,y*ratio), ih = iw/ratio;
+        const padX = (x-iw)/2, padY = (y-ih)/2;
+        viewport = {w,h,iw,ih,padX,padY};
+        artFrame.style.width = enlarged ? x+"px" : "";
+        artFrame.style.height = enlarged ? y+"px" : "";
+        pane.scrollLeft = enlarged ? padX+iw*cx-w/2 : 0;
+        pane.scrollTop = enlarged ? padY+ih*cy-h/2 : 0;
+        trackCenter();
+      };
+      function setEnlarged(value) {
+        enlarged = value;
+        pan = null;
+        gallery.classList.toggle("enlarged",value);
+        $("span",zoom).textContent = value ? "全图" : "放大";
+        zoom.title = value ? "查看完整插画" : "放大插画";
+        zoom.setAttribute("aria-label",zoom.title);
+        $("#art-tip").textContent = value ? "拖动查看细节" : "左右滑动切换封面";
+        if (!gallery.open) return;
+        layoutView(true);
+        if (ctx) size();
+      }
+      zoom.onclick = () => setEnlarged(!enlarged);
+      pane.addEventListener("pointerdown", e => {
+        moved = false;
+        if (!enlarged || !e.isPrimary || e.pointerType === "touch" || e.button !== 0) return;
+        pan = {id:e.pointerId,x:e.clientX,y:e.clientY,left:pane.scrollLeft,top:pane.scrollTop};
+        pane.setPointerCapture(e.pointerId);
+      });
+      pane.addEventListener("pointermove", e => {
+        if (!pan || pan.id !== e.pointerId) return;
+        const dx = pan.x-e.clientX, dy = pan.y-e.clientY;
+        if (!moved && Math.abs(dx)+Math.abs(dy) < 4) return;
+        moved = true;
+        pane.scrollLeft = pan.left+dx;
+        pane.scrollTop = pan.top+dy;
+      });
+      pane.addEventListener("lostpointercapture", () => {pan=null;});
+      pane.addEventListener("click", e => {if (moved) e.stopPropagation();});
+      gallery.addEventListener("keydown", e => {
+        if (!enlarged || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+        const shifts = {ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+        const delta = shifts[e.key];
+        if (!Array.isArray(delta)) return;
+        e.preventDefault();
+        pane.scrollBy(delta[0]*pane.clientWidth*.28,delta[1]*pane.clientHeight*.28);
+      });
+      gallery.addEventListener("close", () => setEnlarged(false));
+      if (!ctx) new ResizeObserver(() => layoutView()).observe(pane);
+    }
     retry.onclick = () => {
       $("#close-art").focus({preventScroll:true});
       choose(pending);
@@ -60,10 +147,11 @@
       retry.hidden = !gallery.open || !failed;
       status.hidden = !status.textContent || !retry.hidden;
     }
-    const ready = image => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0;
     function view() {
-      full.src = visibleImage.src;
+      full.hidden = !visibleImage.hasAttribute("src");
+      if (!full.hidden && full.src !== visibleImage.src) full.src = visibleImage.src;
       full.alt = visibleImage.alt;
+      caption();
     }
     function display(image, isSmall) {
       if (!isSmall && visibleImage === image && !previewing) return;
@@ -95,6 +183,7 @@
     function choose(index, manual = true) {
       const button = buttons[index], next = pictures[index], small = $("img",button);
       if (index === pending && button.dataset.fetch === "loading") return;
+      const again = manual && index === pending && ["failed","slow"].includes(button.dataset.fetch);
       cancelPending();
       pending = index;
       if (manual) {
@@ -103,6 +192,10 @@
       }
       select(thumbs,button);
       title.textContent = next.dataset.name;
+      if (gallery.open) {
+        caption();
+        if (enlarged) layoutView(true);
+      }
       let timer;
       const report = (state, message) => {
         if (state) button.dataset.fetch = state;
@@ -113,14 +206,15 @@
         feedback();
       };
       const presentSmall = () => {
-        if (!ready(small) || (visibleImage === preview && preview.dataset.key === next.dataset.key)) return;
+        if (!imageReady(small) || (visibleImage === preview && preview.dataset.key === next.dataset.key && preview.hasAttribute("src"))) return;
         preview.dataset.key = next.dataset.key;
         preview.src = small.currentSrc || small.src;
         preview.alt = next.alt;
         display(preview,true);
       };
       function done() {
-        if (!ready(next)) return failed();
+        if (!imageReady(next)) return failed();
+        if (small.complete && !small.naturalWidth && small.src !== next.src) small.src = next.src;
         cancelPending();
         display(next,false);
       }
@@ -138,10 +232,16 @@
         report("","");
         cancelPending = () => {};
       };
-      if (ready(next)) return done();
-      report("loading","正在加载高清图…");
-      if (ready(small)) presentSmall();
-      else small.addEventListener("load",presentSmall,{once:true});
+      if (imageReady(next)) return done();
+      report("loading",manual || index ? "正在加载高清图…" : "");
+      if (imageReady(small)) presentSmall();
+      else {
+        preview.dataset.key = next.dataset.key;
+        preview.removeAttribute("src");
+        preview.alt = next.alt;
+        display(preview,true);
+        small.addEventListener("load",presentSmall,{once:true});
+      }
       next.addEventListener("load",done);
       next.addEventListener("error",failed);
       timer = setTimeout(() => report("slow","高清图加载较慢 · 仍在等待"),8000);
@@ -149,15 +249,28 @@
       next.loading = "eager";
       // Explicitly assign the URL on demand. Some mobile engines defer a
       // hidden lazy image even after a change to the loading attribute.
-      if (!next.hasAttribute("src") || next.complete) next.src = next.dataset.full || next.src;
+      if (again || (next.complete && next.hasAttribute("src") && manual)) next.src = recoveryURL(next);
+      else if (!next.hasAttribute("src")) next.src = next.dataset.full;
+      else if (next.complete) failed();
     }
     const change = step => choose((pending + step + pictures.length) % pictures.length);
-    buttons.forEach((button,index) => { button.onclick = () => choose(index); });
+    buttons.forEach((button,index) => {
+      button.onclick = () => choose(index);
+      const tile = $("img",button);
+      const mark = () => {
+        if (imageReady(tile)) delete button.dataset.missing;
+        else button.dataset.missing = String(index+1).padStart(2,"0");
+      };
+      tile.addEventListener("load",mark);
+      tile.addEventListener("error",mark);
+      if (tile.complete) mark();
+    });
     for (const btn of $$("[data-step]",hero)) btn.onclick = () => change(+btn.dataset.step);
     document.addEventListener("keydown", e => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      if (e.altKey || e.metaKey || e.ctrlKey || e.isComposing || e.repeat ||
-          dialog.open || rss?.open || nav.classList.contains("open") ||
+      if (e.altKey || e.metaKey || e.ctrlKey || e.isComposing || e.repeat || e.defaultPrevented ||
+          $("dialog[open]:not(#gallery-view)") || nav.classList.contains("open") ||
+          e.target.closest?.("input,textarea,select,[contenteditable]") ||
           (!gallery.open && hero.getBoundingClientRect().bottom < innerHeight*.45)) return;
       e.preventDefault();
       change(e.key === "ArrowRight" ? 1 : -1);
@@ -165,10 +278,11 @@
     });
     let origin;
     hero.addEventListener("touchstart", e => {
-      origin = e.touches.length === 1 && !e.target.closest("a, button") ? e.touches[0] : null;
+      origin = !enlarged && e.touches.length === 1 && !e.target.closest("a, button") ? e.touches[0] : null;
     },{passive:true});
+    hero.addEventListener("touchcancel", () => { origin=null; },{passive:true});
     hero.addEventListener("touchend", e => {
-      if (!origin) return;
+      if (!origin || enlarged) return;
       const dx = e.changedTouches[0].clientX-origin.clientX;
       const dy = e.changedTouches[0].clientY-origin.clientY;
       origin = null;
@@ -178,6 +292,8 @@
       view();
       $(".switcher",gallery).append(status);
       gallery.showModal();
+      layoutView(true);
+      $("#close-art").focus({preventScroll:true});
       feedback();
       if (!ctx) return;
       full.after(canvas);
@@ -197,7 +313,7 @@
     const deepLink = new URLSearchParams(location.search).get("cover");
     const index = choice >= 0 ? choice :
       pictures.findIndex(img => img.dataset.key === (deepLink === "bay" ? "miku-bay" : deepLink));
-    if (index > 0) Promise.resolve().then(() => choose(index, false));
+    if (index > 0 || !imageReady(pictures[0])) Promise.resolve().then(() => choose(Math.max(0,index), false));
   }
 
   // The weather canvas and the portrait share the same frame clock.
@@ -205,6 +321,52 @@
   const paint = canvas.parentElement, beacon = canvas.dataset.scene === "beacon";
   let raf = 0, visible = true, last = 0, elapsed = 0, width, height;
   let active = root.dataset.motion ? root.dataset.motion === "on" : !reduced.matches;
+  if (chapter) {
+    const controls = $(".chapter-tools");
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "chapter-retry";
+    retry.textContent = "重试封面";
+    retry.hidden = true;
+    controls.append(retry);
+    let small, delay;
+    const thumbnail = () => {
+      if (imageReady(plate) || small) return;
+      small = new Image(240,135);
+      small.className = "wallpaper scene-preview";
+      small.dataset.key = plate.dataset.key;
+      small.alt = plate.alt;
+      small.hidden = true;
+      small.onload = () => { if (!imageReady(plate)) small.hidden = false; };
+      small.src = "/assets/"+plate.dataset.key+"-mini.webp";
+      plate.after(small);
+    };
+    function chapterLoaded() {
+      clearTimeout(delay);
+      plate.hidden = false;
+      if (small) small.hidden = true;
+      retry.hidden = true;
+      motion.hidden = !ctx;
+    }
+    function unavailable() {
+      clearTimeout(delay);
+      plate.hidden = true;
+      thumbnail();
+      retry.hidden = false;
+      retry.disabled = false;
+      retry.textContent = "重试封面";
+      motion.hidden = true;
+    }
+    retry.onclick = () => {
+      retry.disabled = true;
+      retry.textContent = "正在加载…";
+      plate.src = recoveryURL(plate);
+    };
+    plate.addEventListener("load",chapterLoaded);
+    plate.addEventListener("error",unavailable);
+    if (!plate.complete) delay = setTimeout(thumbnail,1300);
+    else if (!imageReady(plate)) unavailable();
+  }
   if (!ctx) {
     motion.hidden = true;
     if (gallery) $("#art-motion").hidden = true;
@@ -264,13 +426,15 @@
       if(layout)bar.style.setProperty("--cat-edge",edge+"px");
   }
   function size() {
-    const surface = gallery?.open ? gallery : paint;
+    if (gallery?.open) layoutView();
+    const surface = gallery?.open ? artFrame : paint;
     width = surface.clientWidth;
     height = surface.clientHeight;
     if (gallery || chapter) fitArt();
     const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(3600000 / Math.max(1,width*height)));
-    canvas.width = Math.round(width*dpr);
-    canvas.height = Math.round(height*dpr);
+    const cw = Math.round(width*dpr), ch = Math.round(height*dpr);
+    if (canvas.width !== cw) canvas.width = cw;
+    if (canvas.height !== ch) canvas.height = ch;
     ctx.setTransform(dpr,0,0,dpr,0,0);
     if (gallery) {
       syncPortrait();
@@ -563,10 +727,7 @@
   }
   async function prepareChapter() {
     const image = plate;
-    if (!image.complete) {
-      image.addEventListener("load",() => { if (plate === image) prepareChapter(); },{once:true});
-      return;
-    }
+    if (!image.complete) return;
     if (!image.naturalWidth || !image.naturalHeight) return;
     try { await image.decode?.(); } catch { return; }
     if (plate !== image) return;
@@ -2336,7 +2497,7 @@
     for (const b of [motion, $("#art-motion")]) {
       if (b) b.setAttribute("aria-label", b.title = active ? "暂停动效" : "开启动效");
     }
-    if (!previewing && active && (visible || gallery?.open) && !document.hidden && !dialog.open && !rss?.open && (!plate || chapterReady)) {
+    if (!previewing && active && (visible || gallery?.open) && !document.hidden && !$("dialog[open]:not(#gallery-view)") && (!plate || chapterReady)) {
       last = performance.now();
       raf = requestAnimationFrame(frame);
     }
@@ -2346,8 +2507,11 @@
   try { override = !!localStorage.getItem("314-motion"); } catch {}
   reduced.addEventListener("change", () => { if (!override) { active = !reduced.matches; sync(); } });
   document.addEventListener("visibilitychange",sync);
-  for (const modal of $$("dialog")) modal.addEventListener("toggle", sync);
-  motion.hidden = false;
+  // Dialog toggle events are missing on some mobile engines. Observe the
+  // reflected open attribute so the cover rests behind every reading panel.
+  const modalActivity = new MutationObserver(sync);
+  for (const modal of $$("dialog")) modalActivity.observe(modal,{attributes:true,attributeFilter:["open"]});
+  motion.hidden = !!chapter && plate.hidden;
   motion.onclick = () => {
     override = true;
     active = !active;
@@ -2357,5 +2521,8 @@
   if (gallery) $("#art-motion").onclick = motion.onclick;
   size();
   sync();
-  if (chapter) prepareChapter();
+  if (chapter) {
+    plate.addEventListener("load",prepareChapter);
+    if (plate.complete) prepareChapter();
+  }
 })();
