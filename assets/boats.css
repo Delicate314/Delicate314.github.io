@@ -58,6 +58,18 @@
 .boat-foot { margin-top:8px; padding-top:8px; border-top:1px solid var(--line) }
 .boats .boat-foot button { color:#b3e8ff; min-height:42px; padding:0 3px }
 .boat-foot svg { width:16px; height:16px }
+.boats .boat-book {
+  display:block; margin:10px 0 4px; padding:12px 16px;
+  border:1px solid #3c6383; border-radius:12px; background:#102d49;
+  color:var(--sea); text-decoration:none; font-size:14px; line-height:1.55
+}
+.boat-book-title { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; font-weight:650 }
+.boat-book-title .icon { width:17px; height:17px }
+.boat-book-title span { margin-left:auto; font:12px/1.5 var(--mono); color:#bcd8f6 }
+.boat-book-info { display:block; margin-top:4px; color:#d6e8fc; font-size:13px; text-wrap:pretty }
+.boats .boat-book:focus-visible { outline:3px solid var(--sea); outline-offset:2px }
+@media(hover:hover){ .boats .boat-book:hover { border-color:var(--sea); background:#133654 } }
+@media(max-width:410px){ .boats .boat-book { padding:11px 12px } }
 @media(max-width:740px) {
   .boat-toolbar label { width:100%; justify-content:space-between }
   .boat-toolbar select { min-width:0; width:min(70%,190px) }
@@ -85,6 +97,7 @@
   .boat-key input { width:16px;height:16px;flex-basis:16px }
 }
 @media print {
+  .boats .boat-book { display:none!important }
   .article-lab.boats { break-inside:auto; padding:4pt 9pt; border-radius:3pt }
   .boat-course { break-inside:avoid }
   .boat-toolbar label,.boat-key input,.boats .boat-foot,.boat-scoreline svg,.boat-item[data-selected=no] { display:none!important }
