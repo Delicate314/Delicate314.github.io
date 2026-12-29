@@ -1,0 +1,105 @@
+/* An open picture book at rest. One spread at a time when the controls work. */
+.cat-book { max-width:1000px; --frame:#0d203c; --line:#aacdec38; --shine:#abe8dc; margin-bottom:44px }
+.cat-book header { padding:0 0 clamp(22px,3vw,36px) }
+.cat-book h1 { font-size:clamp(30px,4vw,44px); font-weight:690; letter-spacing:-.045em; line-height:1.28 }
+.cat-book header p { font-size:clamp(15px,1.44vw,17px); color:var(--copy); margin-top:12px; text-wrap:pretty }
+.cat-gallery { position:relative; scroll-margin-top:20px }
+.cat-print { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(267px,1fr); align-items:center;
+  gap:clamp(20px,2.7vw,36px); scroll-margin-top:84px }
+.cat-book:not(.active) .cat-print { margin-bottom:42px }
+.cat-book:not(.active) .cat-print:target { outline:2px solid var(--accent); outline-offset:9px; border-radius:12px }
+[data-opening-album] .cat-book:not(.active) .cat-print:not(:target) { display:none }
+.cat-mat { width:100%; aspect-ratio:2; display:grid; align-items:center; background:#0b1a32; border-radius:17px;
+  box-shadow:0 16px 40px -20px var(--shadow); overflow:hidden }
+.cat-photo { position:relative; isolation:isolate; align-self:center; min-width:0 }
+.cat-photo>img { width:100%; display:block; color:#e4eeff; font-size:14px }
+.cat-photo[role=button] { cursor:zoom-in; user-select:none; -webkit-user-select:none; touch-action:pan-y pinch-zoom; -webkit-touch-callout:none }
+.cat-photo[role=button]:focus-visible { outline:3px solid var(--shine); outline-offset:-5px; border-radius:inherit }
+.cat-photo.has-glass { cursor:crosshair }
+.cat-glass { touch-action:none; cursor:grab; position:absolute; border-radius:50%; top:0; left:0; overflow:hidden; display:block;
+  box-shadow:0 0 0 3px #fffbeb,0 1px 1px 4px #071429a6,0 9px 24px #02143470 }
+.cat-glass::after { position:absolute; content:""; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 2px #051d4577,inset 1px 5px 14px #03112456 }
+.cat-glass img { width:auto; max-width:none; position:absolute; inset:0 auto auto 0; pointer-events:none }
+.cat-index { display:inline-flex; align-items:center; gap:10px; font:600 13px var(--mono); color:var(--aqua); letter-spacing:.12em }
+.cat-index::after { content:""; height:1px; width:46px; background:var(--aqua); opacity:.45 }
+.cat-print h2 { color:var(--fg); display:block; font-size:clamp(22px,2.1vw,27px); font-weight:650; letter-spacing:-.033em; margin:10px 0 }
+.cat-print figcaption p { color:var(--copy); font-size:16px; line-height:1.85; text-wrap:pretty }
+.cat-origin { display:block; margin-top:clamp(14px,1.9vw,26px); padding-top:15px; border-top:1px solid var(--border) }
+.cat-origin small { display:flex; gap:6px; align-items:center; color:var(--accent); font-size:13px; font-weight:560 }
+.cat-origin span { display:block; font-size:15px; margin-top:5px; line-height:1.6; color:var(--fg); text-wrap:pretty }
+.cat-origin:hover span { color:var(--accent); text-decoration:underline; text-underline-offset:.24em }
+.cat-toolbar,.cat-turn { display:flex; align-items:center; gap:12px }
+.cat-toolbar { justify-content:space-between; margin:0 0 15px }
+.cat-toolbar button { border-radius:24px; min-width:44px; min-height:44px; color:var(--fg); background:var(--panel); border:1px solid var(--border); font-weight:580; gap:7px; touch-action:manipulation }
+.cat-toolbar button .icon { width:18px; height:18px }
+#cat-focus { font-size:15px; color:var(--aqua); padding:0 17px }
+#cat-focus[aria-pressed=true] { background:var(--aqua); color:var(--bg) }
+#cat-focus[aria-pressed=false] svg:nth-child(2),#cat-focus[aria-pressed=true] svg:first-child { display:none }
+@media (hover:hover) { .cat-toolbar button:not(:disabled):hover { border-color:var(--aqua); color:var(--aqua) } }
+.cat-counter { color:var(--dim); font:500 14px var(--mono); font-variant-numeric:tabular-nums; text-align:center; min-width:66px }
+.cat-counter b { color:var(--fg); font-size:16px }
+.cat-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+/* A row of negatives. The number stays legible even if the miniature is offline. */
+.cat-strip {
+  display:flex; gap:10px; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain;
+  background:repeating-linear-gradient(to right,var(--line) 0 6px,transparent 6px 16px) 6px 6px/auto 4px repeat-x,
+             repeating-linear-gradient(to right,var(--line) 0 6px,transparent 6px 16px) 6px calc(100% - 6px)/auto 4px repeat-x,var(--frame);
+  scrollbar-width:thin; scrollbar-color:#7094bd #0d203c; border-radius:14px; margin-top:26px; padding:19px 14px; scroll-padding-inline:14px;
+  scroll-snap-type:x proximity; box-shadow:inset 0 0 0 1px #80aaff25
+}
+.cat-strip a { flex:0 0 clamp(89px,10.6vw,124px); display:block; position:relative; aspect-ratio:1.74;
+  border-radius:6px; scroll-snap-align:center; outline-offset:2px; background:#254569 }
+.cat-strip a[aria-current] { outline:2px solid var(--shine) }
+.cat-strip a:focus-visible { outline:3px solid white; outline-offset:3px }
+.cat-strip img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit; opacity:.72 }
+.cat-strip a:is([aria-current],:focus-visible,:hover) img { opacity:1 }
+.cat-strip a span { position:absolute; bottom:0; left:0; padding:2px 6px; border-radius:0 6px 0 5px; background:#03132cdf; color:white; font:520 12px/1.3 var(--mono) }
+.cat-strip a[aria-current] span { color:var(--frame); background:var(--shine); font-weight:700 }
+@media(min-width:1060px) {
+  .cat-gallery,.cat-print { scroll-margin-top:146px }
+  .cat-book header { padding-right:328px }
+  .cat-toolbar { position:absolute; right:0; bottom:calc(100% + 20px); gap:24px }
+  .cat-print figcaption { padding:6px 0 }
+  .cat-book.active figcaption { min-height:278px; display:flex; flex-direction:column; align-items:stretch }
+  .cat-book.active figcaption p { margin-bottom:18px }
+  .cat-book.active .cat-origin { margin-top:auto }
+}
+@media(max-width:935px) {
+  .cat-print { grid-template-columns:minmax(0,1.78fr) minmax(244px,1fr) }
+  .cat-print figcaption p,.cat-origin span { font-size:15px }
+}
+@media(max-width:800px) {
+  .cat-book { max-width:650px }
+  .cat-print { display:block; scroll-margin-top:78px }
+  .cat-book header { padding-bottom:18px }
+  .cat-book header p { margin-top:7px; line-height:1.65 }
+  .cat-mat { border-radius:13px }
+  .cat-print figcaption { padding-top:18px }
+  .cat-print h2 { font-size:21px; margin:0 0 7px }
+  .active .cat-index { display:none }
+  .cat-origin { display:flex; align-items:baseline; column-gap:11px; padding-top:12px; margin-top:13px }
+  .cat-origin span { margin:0; font-size:14px }
+  .cat-origin small { flex:none; font-size:13px; gap:4px }
+  .cat-toolbar { margin-bottom:12px }
+  .cat-strip { margin-top:18px }
+}
+@media(max-width:1059px) and (min-height:758px) {
+  .cat-gallery { scroll-margin-top:144px }
+  .cat-print { scroll-margin-top:198px }
+}
+@media(max-width:360px) {
+  #cat-focus { font-size:14px; padding:0 10px; gap:4px }
+  .cat-toolbar,.cat-turn { gap:4px }
+  .cat-counter { font-size:13px; min-width:49px; white-space:nowrap }
+  .cat-counter b { font-size:14px }
+  .cat-origin { display:block }
+  .cat-origin span { margin-top:3px }
+}
+@media print {
+  .cat-gallery .cat-print { display:grid!important; break-inside:avoid; margin-bottom:28px; gap:18px; grid-template-columns:1.2fr 1fr; align-items:start }
+  .cat-mat { box-shadow:none; background:transparent; overflow:visible }
+  .cat-gallery .cat-print figcaption { padding:0; min-height:0 }
+  .cat-index,.cat-strip,.cat-toolbar,.cat-glass,.cat-status { display:none!important }
+  .cat-print h2 { font-size:16px }
+  .cat-gallery .cat-print figcaption p,.cat-origin span { font-size:12px; margin:0 }
+}

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>封面里的蓝猫 · Delicate314</title>
+  <meta name="description" content="数到那张摆满底片的封面，我犯了难。只伸进来一只爪子，这张算不算？">
+  <meta property="og:title" content="封面里的蓝猫 · Delicate314">
+  <meta property="og:description" content="数到那张摆满底片的封面，我犯了难。只伸进来一只爪子，这张算不算？">
+  <meta property="og:url" content="https://delicate314.github.io/life/blue-cat/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://delicate314.github.io/assets/night.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"封面里的蓝猫 · Delicate314","description":"数到那张摆满底片的封面，我犯了难。只伸进来一只爪子，这张算不算？","url":"https://delicate314.github.io/life/blue-cat/","image":"https://delicate314.github.io/assets/night.webp","@type":"CollectionPage","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]}}</script>
+  <link rel="canonical" href="https://delicate314.github.io/life/blue-cat/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    // The page can arrive at a CDN edge before its two smaller card images.
+    // Drop the candidates only once. The unchanged src still names the full cover.
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
+        && el.getAttribute("src")?.startsWith("/assets/")) {
+      el.removeAttribute("srcset");
+      el.removeAttribute("sizes");
+      return;
+    }
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|catwalk|folds|replay)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  <script>
+  (() => {
+    const root = document.documentElement;
+    const show = () => { delete root.dataset.openingAlbum; };
+    document.addEventListener("DOMContentLoaded", show, {once:true});
+    setTimeout(show, 4000);
+    root.dataset.openingAlbum = "";
+  })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
+  <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
+  <script src="/assets/site.js?v=65a16cd6af" defer></script>
+  <link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=d76ac735e8"></script><link rel="stylesheet" href="/assets/catwalk.css?v=47f90fe5b4"><script defer src="/assets/catwalk.js?v=aecc3de3c0"></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+</head>
+<body class="inner life-entry" data-revision="ab58817610" data-search-revision="46d1f2917e">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/">技术博客</a><a href="/life/" aria-current="page">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button type="button" class="icon-btn" id="shelf-open" aria-haspopup="dialog" aria-controls="shelf" aria-label="我的书签" title="我的书签" hidden><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <nav class="wrap entry-crumb" aria-label="日志导航">
+      <a href="/life/#entries"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>生活日志</a><span>/</span>
+      <a href="/life/#images">影像</a>
+      <button type="button" id="link-entry" hidden><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span>复制链接</span></button>
+    </nav>
+    
+    <section class="wrap cat-book" id="blue-cat" aria-labelledby="cat-title">
+      <header>
+        <h1 id="cat-title">封面里的蓝猫</h1>
+        <p>数到那张摆满底片的封面，我犯了难。只伸进来一只爪子，这张算不算？</p>
+      </header>
+      <div class="cat-gallery" id="cat-gallery">
+        <div class="cat-toolbar" hidden>
+          <button type="button" id="cat-focus" aria-pressed="false"><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg><svg class="icon i-zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7"/></svg><span>找找猫</span></button>
+          <div class="cat-turn">
+            <button type="button" id="cat-prev" aria-label="上一张"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <span class="cat-counter"><b>01</b> / 14</span>
+            <button type="button" id="cat-next" aria-label="下一张"><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="cat-status" id="cat-status" role="status" aria-atomic="true"></div>
+        
+        <figure class="cat-print" id="cat-column-stride" data-x="94" data-y="21" aria-labelledby="cat-column-stride-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-lightbox-5ef9105f5e-560.webp?v=e1ede76c03 560w, /assets/card-lightbox-5ef9105f5e-960.webp?v=079e8d0bbe 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lightbox.webp" alt="灯箱上铺着三条底片。放大镜对着灯塔，右上角有一只灰爪子，刚好挨着晚霞那一格。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 01</span>
+            <h2 id="cat-column-stride-name">露一只爪子，也算出镜</h2>
+            <p>我把灯塔圈了起来，它挑的是右边那张晚霞。爪子再往里伸一点，底片上的太阳就该下山了。</p>
+            <a class="cat-origin" href="/posts/column-stride/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>lda 填了合法的值，矩阵怎么还会乘错？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-blue-picks" data-x="70" data-y="64" aria-labelledby="cat-blue-picks-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/swatches.webp" alt="金黄的树影映在蓝湖里。蓝猫正按着长椅上一排色卡里最深的那块。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 02</span>
+            <h2 id="cat-blue-picks-name">就要这块蓝</h2>
+            <p>我从照片里取了好几次色，它一爪子就挑好了。要是把爪子抬起来，我还能看一眼色号。</p>
+            <a class="cat-origin" href="/posts/blue-picks/"><small>生活日记 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>给博客挑一种蓝</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-untouched-rows" data-x="74" data-y="70" aria-labelledby="cat-untouched-rows-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-mailroom-4e1bafd199-560.webp?v=8c70d9b917 560w, /assets/card-mailroom-4e1bafd199-960.webp?v=ba03dced92 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/mailroom.webp" alt="海边有五格信箱，第一、三、五格各有一封信，蓝猫枕着爪子睡在右边。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 03</span>
+            <h2 id="cat-untouched-rows-name">今天有三封信</h2>
+            <p>一封，空一格，一封，再空一格，又一封。旁边这位睡得挺好，信箱还得我自己查。</p>
+            <a class="cat-origin" href="/posts/untouched-rows/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>只算三行，为什么还要验另外两行？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-tile-turn" data-x="58" data-y="72" aria-labelledby="cat-tile-turn-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-panes-ca3935ce48-560.webp?v=d3d5359117 560w, /assets/card-panes-ca3935ce48-960.webp?v=c7ae35ea82 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/panes.webp" alt="两扇彩窗一横一竖，蓝猫从右边探出爪子，去够桌上的蓝色方格。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 04</span>
+            <h2 id="cat-tile-turn-name">一扇窗能玩多久</h2>
+            <p>我在算，把横着的八块玻璃竖起来要多花多少时间。它在等桌上的光斑往前挪一点。</p>
+            <a class="cat-origin" href="/posts/tile-turn/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>把分块竖起来，矩阵乘法怎么慢了三成？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-paper-planes" data-x="29" data-y="52" aria-labelledby="cat-paper-planes-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-glider-4857f8f5a0-560.webp?v=24fda8a0fb 560w, /assets/card-glider-4857f8f5a0-960.webp?v=7919605439 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/glider.webp" alt="蓝猫扒着栏杆，三架大小不一的纸飞机顺着晚风飞向海面。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 05</span>
+            <h2 id="cat-paper-planes-name">没接住</h2>
+            <p>第一架飞出去，伸爪。第二架飞出去，抬头。到第三架，干脆趴在栏杆上看了。</p>
+            <a class="cat-origin" href="/posts/paper-planes/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>一次多猜几个 Token，会更快吗？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-rank-window" data-x="54" data-y="53" aria-labelledby="cat-rank-window-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-ticket-84a81c1143-560.webp?v=e24f8956ed 560w, /assets/card-ticket-84a81c1143-960.webp?v=aabc124600 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/ticket.webp" alt="海边的售票窗前，猫抬起前爪，碰了碰一排车票中间发光的票。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 06</span>
+            <h2 id="cat-rank-window-name">这张票先别收</h2>
+            <p>桌上一排车票，最亮的那张都快被它摁弯了。我倒是惦记着排在第六的那张。</p>
+            <a class="cat-origin" href="/posts/rank-window/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>排在第六，怎么进了 Top 4？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-two-crates" data-x="77" data-y="55" aria-labelledby="cat-two-crates-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-crates-ca2303db58-560.webp?v=4b3f2f422b 560w, /assets/card-crates-ca2303db58-960.webp?v=0e648ae278 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/crates.webp" alt="两箱唱片并排放在窗前。蓝猫从右边探头，爪子搭在箱沿上。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 07</span>
+            <h2 id="cat-two-crates-name">再翻一张</h2>
+            <p>左边那箱能看见黑胶，右边只露出唱片套。写这篇之前，我也以为看前面几张就够了。</p>
+            <a class="cat-origin" href="/posts/two-crates/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>两张单曲榜，能拼出年度歌手吗？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-zero-product" data-x="78" data-y="51" aria-labelledby="cat-zero-product-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-tubes-7cecd9def3-560.webp?v=0d04e6331e 560w, /assets/card-tubes-7cecd9def3-960.webp?v=1ed5bedd00 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/tubes.webp" alt="三只辉光管亮着 2、0、3，蓝猫在右边趴着看。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 08</span>
+            <h2 id="cat-zero-product-name">中间那只灯管没坏</h2>
+            <p>它亮着一个零。把那一位挡住，左右两边正好是 2 和 3。这篇文章的答案就藏在这里。</p>
+            <a class="cat-origin" href="/posts/zero-product/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>乘积是 0，梯度怎么会是 6？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-batch-cliff" data-x="68" data-y="54" aria-labelledby="cat-batch-cliff-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/traces.webp" alt="窗台上有一台示波器。黄线和蓝线在屏幕右端分开，蓝猫凑近屏幕。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 09</span>
+            <h2 id="cat-batch-cliff-name">盯住那条蓝线</h2>
+            <p>示波器上的线是画的。我真正盯着看了好几遍的，是把请求数从 32 加到 64 以后，那一列秒数。</p>
+            <a class="cat-origin" href="/posts/batch-cliff/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-error-pairs" data-x="34" data-y="70" aria-labelledby="cat-error-pairs-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-buoys-bbbbe653f4-560.webp?v=ea09d16417 560w, /assets/card-buoys-bbbbe653f4-960.webp?v=7e96fa195c 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/buoys.webp" alt="一橙一青两盏浮灯。左边的蓝猫趴在木码头上，前爪搭出了边。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 10</span>
+            <h2 id="cat-error-pairs-name">有一只脚悬着</h2>
+            <p>比起水里两盏灯差了多少，我更想知道，伸在码头外面那只爪子打算什么时候收回来。</p>
+            <a class="cat-origin" href="/posts/error-pairs/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>0.0117 大于 0.01，测试却通过了</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-window-center" data-x="21" data-y="62" aria-labelledby="cat-window-center-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/harbor-rooms.webp" alt="蓝猫背对着我们坐在水边。对岸小楼的第二排第三扇窗没有开灯。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 11</span>
+            <h2 id="cat-window-center-name">谁先找到那扇暗窗</h2>
+            <p>我得从上往下数到第二排，再从左往右数到第三格。它挑了个正对着楼的位置，视野比我好。</p>
+            <a class="cat-origin" href="/posts/window-center/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>同样亮了十五扇窗，怎么漏掉了一整块？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-joined-days" data-x="26" data-y="70" aria-labelledby="cat-joined-days-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-lamps-48397bf9a3-560.webp?v=b51bf93016 560w, /assets/card-lamps-48397bf9a3-960.webp?v=f963db6ee7 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lamps.webp" alt="蓝猫坐在绣球花旁边，面前飘着一点萤光，远处的桥灯映在水里。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 12</span>
+            <h2 id="cat-joined-days-name">桥下也有一座桥</h2>
+            <p>桥上的灯从这头一直连到那头，像我从五月听到六月的那串日子。猫只顾看鼻子前面那一盏。</p>
+            <a class="cat-origin" href="/posts/joined-days/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>连听了 41 天，按月一算怎么只剩 27 天？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-star-loop" data-x="55" data-y="66" aria-labelledby="cat-star-loop-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-lantern-79a322ad6d-560.webp?v=a06f2ca3f9 560w, /assets/card-lantern-79a322ad6d-960.webp?v=a1cb3e8e8a 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lantern.webp" alt="夜灯在桌面上投下一片星光。蓝猫低头，伸爪去碰最靠近它的那一点。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 13</span>
+            <h2 id="cat-star-loop-name">这颗星跑出来了</h2>
+            <p>灯罩上好几颗星，偏偏桌上这一颗招猫喜欢。离爪子只差那么一点点。</p>
+            <a class="cat-origin" href="/posts/star-loop/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>星空走了一千像素，怎么还差八十？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-first-page" data-x="81" data-y="72" aria-labelledby="cat-first-page-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-night-e160853a52-560.webp?v=8f570de56a 560w, /assets/card-night-e160853a52-960.webp?v=a38f607c22 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/night.webp" alt="一弯月亮挂在山间。穿橙色卫衣的人面朝湖面，右手边坐着一只小猫。"
+                   width="2042" height="770" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 14</span>
+            <h2 id="cat-first-page-name">一开始，它坐在我旁边</h2>
+            <p>翻回这个博客的第一篇日志。一人一猫坐在山坡上，谁也没看镜头。现在看，它那会儿可真小。</p>
+            <a class="cat-origin" href="/posts/first-page/"><small>生活日记 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>把第一篇日志留给这片夜空</span></a>
+          </figcaption>
+        </figure>
+        <nav class="cat-strip" aria-label="封面缩略图" hidden><a href="#cat-column-stride" aria-label="第 1 张，露一只爪子，也算出镜">
+      <img srcset="/assets/strip-5ef9105f5e.webp?v=460f6696ab 1x" src="/assets/lightbox.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">01</span>
+    </a><a href="#cat-blue-picks" aria-label="第 2 张，就要这块蓝">
+      <img srcset="/assets/strip-59115b196e.webp?v=4ce87feb3d 1x" src="/assets/swatches.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">02</span>
+    </a><a href="#cat-untouched-rows" aria-label="第 3 张，今天有三封信">
+      <img srcset="/assets/strip-4e1bafd199.webp?v=b57728de84 1x" src="/assets/mailroom.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">03</span>
+    </a><a href="#cat-tile-turn" aria-label="第 4 张，一扇窗能玩多久">
+      <img srcset="/assets/strip-ca3935ce48.webp?v=c93a5679dd 1x" src="/assets/panes.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">04</span>
+    </a><a href="#cat-paper-planes" aria-label="第 5 张，没接住">
+      <img srcset="/assets/strip-4857f8f5a0.webp?v=7f2d0f8b8a 1x" src="/assets/glider.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">05</span>
+    </a><a href="#cat-rank-window" aria-label="第 6 张，这张票先别收">
+      <img srcset="/assets/strip-84a81c1143.webp?v=2e1e1d4a79 1x" src="/assets/ticket.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">06</span>
+    </a><a href="#cat-two-crates" aria-label="第 7 张，再翻一张">
+      <img srcset="/assets/strip-ca2303db58.webp?v=cc2c5cd496 1x" src="/assets/crates.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">07</span>
+    </a><a href="#cat-zero-product" aria-label="第 8 张，中间那只灯管没坏">
+      <img srcset="/assets/strip-7cecd9def3.webp?v=fd073e4055 1x" src="/assets/tubes.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">08</span>
+    </a><a href="#cat-batch-cliff" aria-label="第 9 张，盯住那条蓝线">
+      <img srcset="/assets/strip-ff506da9f0.webp?v=96639b2059 1x" src="/assets/traces.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">09</span>
+    </a><a href="#cat-error-pairs" aria-label="第 10 张，有一只脚悬着">
+      <img srcset="/assets/strip-bbbbe653f4.webp?v=3d9bfdada7 1x" src="/assets/buoys.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">10</span>
+    </a><a href="#cat-window-center" aria-label="第 11 张，谁先找到那扇暗窗">
+      <img srcset="/assets/strip-64d465267c.webp?v=be2d675092 1x" src="/assets/harbor-rooms.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">11</span>
+    </a><a href="#cat-joined-days" aria-label="第 12 张，桥下也有一座桥">
+      <img srcset="/assets/strip-48397bf9a3.webp?v=c7541a3b37 1x" src="/assets/lamps.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">12</span>
+    </a><a href="#cat-star-loop" aria-label="第 13 张，这颗星跑出来了">
+      <img srcset="/assets/strip-79a322ad6d.webp?v=e4469d83d8 1x" src="/assets/lantern.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">13</span>
+    </a><a href="#cat-first-page" aria-label="第 14 张，一开始，它坐在我旁边">
+      <img srcset="/assets/strip-e160853a52.webp?v=6e624e40ba 1x" src="/assets/night.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">14</span>
+    </a></nav>
+      </div>
+    </section>
+    
+    <section class="comments wrap diary-mail" id="comments" data-post="life--blue-cat" data-url="https://124.221.220.86/api/comments/life--blue-cat" aria-labelledby="thread-title">
+      <div class="thread-head">
+        <h2 id="thread-title"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7M3 18l6-6m12 6-6-6"/></svg> 留言<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新</button>
+        <button class="write-note" id="write-note" type="button" aria-controls="reply" aria-expanded="false" hidden><svg class="icon i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 15 12-12c2-2 7 3 5 5L9 20l-7 2 2-7Zm0 0 5 5m5-15 5 5M3 19l2 2"/></svg><span>写两句</span></button>
+      </div>
+      
+      <p id="thread-help">留言区还没加载好。请稍后刷新，或检查浏览器是否允许 JavaScript。</p>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="想跟我说点什么？"></textarea></label>
+        <p>我审核通过后，昵称和留言会一起公开。别留下联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+      <div id="thread" aria-live="polite"></div>
+    </section>
+    <nav class="wrap entry-more" aria-label="继续阅读">
+      <a class="entry-top" href="/life/#entries"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg> 全部日志</a>
+      <a class="entry-next" href="/life/starry/">
+        <small>下一篇 · 互动手记</small><span>一千像素的夜空 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+      </a>
+    </nav></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/last-set/">
+          <img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, 76px" src="/assets/bench.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>我都要走了，健身房才上新</strong>
+            <small>生活日志 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/batch-cliff/">
+          <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, 76px" src="/assets/traces.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/three-days/">
+          <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>小面挺好吃，顺便帮我看看网页</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/life/blue-cat/" data-name="封面里的蓝猫" data-kind="封面画册" data-stops="{&quot;cat-column-stride&quot;:&quot;露一只爪子，也算出镜&quot;,&quot;cat-blue-picks&quot;:&quot;就要这块蓝&quot;,&quot;cat-untouched-rows&quot;:&quot;今天有三封信&quot;,&quot;cat-tile-turn&quot;:&quot;一扇窗能玩多久&quot;,&quot;cat-paper-planes&quot;:&quot;没接住&quot;,&quot;cat-rank-window&quot;:&quot;这张票先别收&quot;,&quot;cat-two-crates&quot;:&quot;再翻一张&quot;,&quot;cat-zero-product&quot;:&quot;中间那只灯管没坏&quot;,&quot;cat-batch-cliff&quot;:&quot;盯住那条蓝线&quot;,&quot;cat-error-pairs&quot;:&quot;有一只脚悬着&quot;,&quot;cat-window-center&quot;:&quot;谁先找到那扇暗窗&quot;,&quot;cat-joined-days&quot;:&quot;桥下也有一座桥&quot;,&quot;cat-star-loop&quot;:&quot;这颗星跑出来了&quot;,&quot;cat-first-page&quot;:&quot;一开始，它坐在我旁边&quot;}">
+    <div class="shelf-heading">
+      <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
+        <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
+      <button type="button" class="icon-btn" id="shelf-close" aria-label="关闭书签" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="shelf-inner">
+      <button type="button" id="shelf-add" hidden>
+        <span><small>这页还没夹书签</small><strong>封面里的蓝猫</strong></span>
+        <b><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>夹书签</b>
+      </button>
+      <div id="shelf-empty" hidden>
+        <div class="shelf-night" aria-hidden="true"><img src="/assets/cat.svg" width="42" height="39" alt=""></div>
+        <strong>下一次，从这里接着读。</strong>
+        <p>读文章或翻日志时，点「夹书签」就能把它留在这儿。</p>
+        <a href="/tech/#entries">逛逛技术博客</a><a href="/life/#entries">翻翻生活日志</a>
+      </div>
+      <ol id="shelf-list"></ol>
+    </div>
+    <div id="shelf-note" hidden><span role="status"></span><button type="button" hidden>撤销</button></div>
+  </dialog>
+  <div id="shelf-tip" role="status"></div>
+  
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜文章、歌名或日期…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <div class="search-notice">
+      <p id="search-count" role="status"></p>
+      <button type="button" id="search-again" hidden>重试</button>
+    </div>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

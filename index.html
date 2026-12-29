@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|catwalk|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -83,11 +83,11 @@
   })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
-  <link rel="stylesheet" href="/assets/folio.css?v=347e3a0fa6">
+  <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
-  <script src="/assets/scenes.js?v=765ea6689d" defer></script><script src="/assets/shelf.js?v=af1036d02f" defer></script>
+  <script src="/assets/scenes.js?v=765ea6689d" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
 </head>
-<body class="home" data-release="54c28d96c96901599d77" data-revision="ca164af738" data-search-revision="46d1f2917e">
+<body class="home" data-release="4e224698dc66cfa86c4f" data-revision="ab58817610" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -146,7 +146,7 @@
     </section>
     <section id="posts" class="wrap latest" aria-labelledby="post-title">
       <div class="section-head">
-        <h2 id="post-title" aria-live="polite" aria-atomic="true"><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg><span>最新文章</span><small id="home-log-count" hidden>24</small></h2>
+        <h2 id="post-title" aria-live="polite" aria-atomic="true"><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 3h3v5h2v2h4v3h-4v2h-2v5H8v-5H6v-2H2v-3h4V8h2zM18 1h2v3h3v2h-3v3h-2V6h-3V4h3zm0 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></svg><span>最新文章</span><small id="home-log-count" hidden>25</small></h2>
         <form class="filters" aria-label="筛选文章分类" action="/#posts" method="get">
           <button data-filter="all" aria-pressed="true">全部</button>
           <button id="posts-tech" data-filter="tech" formaction="/tech/#entries" aria-pressed="false" aria-label="技术博客">技术<span>博客</span></button>
@@ -158,7 +158,7 @@
         <template>
         <section class="log-group" id="life-features" aria-labelledby="group-features">
           <div class="log-heading">
-            <h2 id="group-features"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>生活专题<small data-quantity>09</small></h2>
+            <h2 id="group-features"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>生活专题<small data-quantity>10</small></h2>
             <a class="log-jump" href="#life-stories">日记与随笔 <svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           </div>
           <div class="feature-posters">
@@ -266,6 +266,18 @@
           <div class="feature-copy">
             <h3 id="subject-films">影像作品</h3>
             <p id="feature-films">3 部短片</p>
+          </div>
+          <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </article>
+      <article class="log-card" data-kind="images" data-tags="[&quot;插画&quot;, &quot;找猫&quot;, &quot;蓝猫&quot;]"
+               data-entry="blue-cat" data-format="shelf">
+        <a href="/life/blue-cat/" aria-labelledby="subject-blue-cat" aria-describedby="feature-blue-cat">
+          <div class="log-cover"><img srcset="/assets/strip-e160853a52.webp?v=6e624e40ba 1x" src="/assets/night.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          
+          <div class="feature-copy">
+            <h3 id="subject-blue-cat">封面里的蓝猫</h3>
+            <p id="feature-blue-cat">露一只爪子，也算出镜</p>
           </div>
           <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>

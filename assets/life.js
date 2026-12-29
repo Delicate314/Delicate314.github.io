@@ -97,6 +97,7 @@
     addEventListener("hashchange",reset);
     addEventListener("popstate",reset);
     button.addEventListener('foldchange',reset);
+    button.addEventListener('catchange',reset);
     button.addEventListener('replaychange',reset);
     // Hiding the input on blur moves the next button between touchstart and click.
     document.addEventListener("click",e=>{
@@ -301,7 +302,13 @@
   if($(".journal-list"))catalogue($(".journal-list"));
   if($("#link-entry")&&!$("#moments")) {
     const desk=$("#same-day");
-    if(!desk)share($("#link-entry"));
+    if($("#blue-cat"))share($("#link-entry"),()=>{
+      const url=new URL(location.pathname,location.origin);
+      const page=$("#blue-cat.active .cat-print:not([hidden])") || target()?.closest(".cat-print");
+      if(page)url.hash=page.id;
+      return url;
+    });
+    else if(!desk)share($("#link-entry"));
     else share($("#link-entry"),()=>{
       const url=new URL(location.pathname,location.origin);
       const page=$(".fold-sheet:not([hidden])",desk);

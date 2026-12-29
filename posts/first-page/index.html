@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|catwalk|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -62,12 +62,12 @@
   </script>
   
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
-  <link rel="stylesheet" href="/assets/folio.css?v=347e3a0fa6">
+  <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
-  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=af1036d02f" defer></script>
+  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
   <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="ca164af738" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="ab58817610" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -100,7 +100,7 @@
       
       
           <figure class="lake-post">
-            <img srcset="/assets/card-night-e160853a52-560.webp?v=8f570de56a 560w, /assets/card-night-e160853a52-960.webp?v=a38f607c22 960w, /assets/card-night-e160853a52-1200.webp?v=a447f0a457 1200w, /assets/night.webp?v=e160853a52 2042w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/night.webp" width="2042" height="770" alt="橙色卫衣的背影和蓝猫并肩望着夜空，山脚下的灯光映在湖面。" fetchpriority="high">
+            <a class="cover-window" href="/life/blue-cat/#cat-first-page" aria-label="在《封面里的蓝猫》中放大这张插画"><img srcset="/assets/card-night-e160853a52-560.webp?v=8f570de56a 560w, /assets/card-night-e160853a52-960.webp?v=a38f607c22 960w, /assets/card-night-e160853a52-1200.webp?v=a447f0a457 1200w, /assets/night.webp?v=e160853a52 2042w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/night.webp" width="2042" height="770" alt="橙色卫衣的背影和蓝猫并肩望着夜空，山脚下的灯光映在湖面。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
             <figcaption>写这篇日志时的首页 · 湖畔夜色 <a href="/life/starry/">一千像素的夜空 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></figcaption>
           </figure>
       <div class="text-frame">

@@ -85,7 +85,7 @@
         document.querySelectorAll("."+el.classList[0]+":not([hidden])").length===1)return section;
       const rect=el.getBoundingClientRect();
       if(!rect.width || !rect.height)continue;
-      if(el.matches(".keepsake,.fold-sheet,.replay-page,.selection,.take-note[open]")) {
+      if(el.matches(".keepsake,.fold-sheet,.replay-page,.cat-print,.selection,.take-note[open]")) {
         if(el.matches(".take-note") && (rect.top>innerHeight||rect.bottom<0))continue;
         selected=section;
         if(location.hash==="#"+el.id)return selected;
@@ -106,7 +106,7 @@
     if(!here)return;
     // A normal link starts with the first slide (or this month's calendar).
     // A fresh visit must not replace the reader's deliberate choice.
-    if(!location.hash && (scrollY<=1 || here.el.matches(".keepsake,.replay-page,.selection,.fold-sheet")))return;
+    if(!location.hash && (scrollY<=1 || here.el.matches(".keepsake,.replay-page,.cat-print,.selection,.fold-sheet")))return;
     const existing=saved();
     if(!existing||existing.spot===here.spot)return;
     read();
@@ -249,7 +249,7 @@
       if(!article && "MutationObserver" in window) {
         const changed=new MutationObserver(moved);
         for(const {el} of sections) {
-          if(el.matches(".keepsake,.fold-sheet,.replay-page,.selection,.take-note"))
+          if(el.matches(".keepsake,.fold-sheet,.replay-page,.cat-print,.selection,.take-note"))
             changed.observe(el,{attributes:true,attributeFilter:["hidden","open","class"]});
         }
       }

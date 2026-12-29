@@ -17,7 +17,7 @@
   <meta name="author" content="张辰菁">
   <script>
     (() => {
-      const links = {"night-train":"/life/night-train/","subway":"/life/subway/","not-moon":"/life/not-moon/","first-chord":"/life/first-chord/","ten-seconds":"/life/ten-seconds/","preface":"/life/preface/","november":"/life/november/","likes":"/life/likes/","music":"/life/music/","films":"/life/films/","starry":"/life/starry/","booklet":"/life/booklet/","moments":"/life/moments/","same-day":"/life/same-day/","steam":"/life/steam/","warm-water":"/life/warm-water/","liked-all":"/life/likes/#liked-all","liked-swift":"/life/likes/#liked-swift","liked-tao":"/life/likes/#liked-tao","liked-xmy":"/life/likes/#liked-xmy","liked-fong":"/life/likes/#liked-fong","liked-eason":"/life/likes/#liked-eason","liked-chen-li":"/life/likes/#liked-chen-li","liked-cheer":"/life/likes/#liked-cheer","liked-vae":"/life/likes/#liked-vae","liked-miku":"/life/likes/#liked-miku","bicycle":"/life/music/#bicycle","liner":"/life/music/#liner","take-too-clever":"/life/music/#take-too-clever","take-after-17":"/life/music/#take-after-17","take-twenty-three":"/life/music/#take-twenty-three","take-wonder":"/life/music/#take-wonder","take-friends":"/life/music/#take-friends","take-everyday":"/life/music/#take-everyday","film-letter":"/life/films/#film-letter","film-prints":"/life/films/#film-prints","film-campus":"/life/films/#film-campus"};
+      const links = {"night-train":"/life/night-train/","subway":"/life/subway/","not-moon":"/life/not-moon/","first-chord":"/life/first-chord/","ten-seconds":"/life/ten-seconds/","preface":"/life/preface/","november":"/life/november/","likes":"/life/likes/","music":"/life/music/","films":"/life/films/","starry":"/life/starry/","booklet":"/life/booklet/","moments":"/life/moments/","same-day":"/life/same-day/","steam":"/life/steam/","warm-water":"/life/warm-water/","blue-cat":"/life/blue-cat/","liked-all":"/life/likes/#liked-all","liked-swift":"/life/likes/#liked-swift","liked-tao":"/life/likes/#liked-tao","liked-xmy":"/life/likes/#liked-xmy","liked-fong":"/life/likes/#liked-fong","liked-eason":"/life/likes/#liked-eason","liked-chen-li":"/life/likes/#liked-chen-li","liked-cheer":"/life/likes/#liked-cheer","liked-vae":"/life/likes/#liked-vae","liked-miku":"/life/likes/#liked-miku","bicycle":"/life/music/#bicycle","liner":"/life/music/#liner","take-too-clever":"/life/music/#take-too-clever","take-after-17":"/life/music/#take-after-17","take-twenty-three":"/life/music/#take-twenty-three","take-wonder":"/life/music/#take-wonder","take-friends":"/life/music/#take-friends","take-everyday":"/life/music/#take-everyday","film-letter":"/life/films/#film-letter","film-prints":"/life/films/#film-prints","film-campus":"/life/films/#film-campus"};
       function visit() {
         let key;
         try { key = decodeURIComponent(location.hash.slice(1)); } catch { return; }
@@ -52,7 +52,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|catwalk|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -98,11 +98,11 @@
   })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
-  <link rel="stylesheet" href="/assets/folio.css?v=347e3a0fa6">
+  <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
-  <script src="/assets/scenes.js?v=765ea6689d" defer></script><link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=5944d9ced0"></script><script src="/assets/shelf.js?v=af1036d02f" defer></script>
+  <script src="/assets/scenes.js?v=765ea6689d" defer></script><link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=d76ac735e8"></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
 </head>
-<body class="inner illustrated life-shelf" data-revision="ca164af738" data-search-revision="46d1f2917e">
+<body class="inner illustrated life-shelf" data-revision="ab58817610" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -137,14 +137,14 @@
     </div>
     <section class="wrap journal-list" aria-labelledby="journal-name">
       <div class="journal-head" id="entries">
-        <h2 id="journal-name">日志 <small id="log-count" aria-live="polite">24</small></h2>
+        <h2 id="journal-name">日志 <small id="log-count" aria-live="polite">25</small></h2>
         <nav class="journal-tabs" aria-label="按日志类型筛选" hidden><a href="#entries" data-show="entries" aria-controls="log-index">全部</a><a href="#essays" data-show="essays" aria-controls="log-index" id="essays">随笔</a><a href="#diaries" data-show="diaries" aria-controls="log-index" id="diaries">日记</a><a href="#listening" data-show="listening" aria-controls="log-index" id="listening">音乐</a><a href="#images" data-show="images" aria-controls="log-index" id="images">影像</a><a href="#collections" data-show="collections" aria-controls="log-index" id="collections">旧日记录</a></nav>
       </div>
       <div class="life-tag" hidden><span role="status"></span><a href="/life/#entries">查看全部 <svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a></div>
       <div id="log-index" class="log-grid">
         <section class="log-group" id="life-features" aria-labelledby="group-features">
           <div class="log-heading">
-            <h2 id="group-features"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>生活专题<small data-quantity>09</small></h2>
+            <h2 id="group-features"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>生活专题<small data-quantity>10</small></h2>
             <a class="log-jump" href="#life-stories">日记与随笔 <svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           </div>
           <div class="feature-posters">
@@ -252,6 +252,18 @@
           <div class="feature-copy">
             <h3 id="subject-films">影像作品</h3>
             <p id="feature-films">3 部短片</p>
+          </div>
+          <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </article>
+      <article class="log-card" data-kind="images" data-tags="[&quot;插画&quot;, &quot;找猫&quot;, &quot;蓝猫&quot;]"
+               data-entry="blue-cat" data-format="shelf">
+        <a href="/life/blue-cat/" aria-labelledby="subject-blue-cat" aria-describedby="feature-blue-cat">
+          <div class="log-cover"><img srcset="/assets/strip-e160853a52.webp?v=6e624e40ba 1x" src="/assets/night.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          
+          <div class="feature-copy">
+            <h3 id="subject-blue-cat">封面里的蓝猫</h3>
+            <p id="feature-blue-cat">露一只爪子，也算出镜</p>
           </div>
           <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>

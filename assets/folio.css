@@ -2276,6 +2276,20 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 .feature-shelf p { font-size:13px; color:var(--dim) }
 .feature-shelf a>.icon { color:var(--accent); opacity:.85; width:17px; height:17px }
 .feature-shelf [data-entry=booklet] img { transform:rotate(-8deg) scale(.9) }
+.feature-shelf [data-entry=blue-cat] img { object-position:88% 63% }
+.feature-shelf:is(:not([data-size]),[data-size="7"]) [data-entry=blue-cat] { grid-column:1/-1 }
+.feature-shelf:is(:not([data-size]),[data-size="7"]) [data-entry=blue-cat] a {
+  grid-template-columns:clamp(80px,20vw,182px) minmax(0,1fr) auto; padding:9px 16px 9px 9px; gap:clamp(12px,2vw,25px)
+}
+.feature-shelf:is(:not([data-size]),[data-size="7"]) [data-entry=blue-cat] .log-cover { aspect-ratio:2.5; min-height:53px }
+@media(min-width:761px) {
+  .feature-shelf:is(:not([data-size]),[data-size="7"]) [data-entry=blue-cat] .feature-copy { display:flex; align-items:center; gap:20px }
+  .feature-shelf:is(:not([data-size]),[data-size="7"]) [data-entry=blue-cat] p { margin:0; font-size:14px }
+}
+@media(max-width:940px) {
+  .feature-shelf[data-size="3"] [data-entry=blue-cat] { grid-column:1/-1 }
+}
+.feature-shelf [data-entry=blue-cat] p { text-wrap:balance }
 .feature-posters[data-size="2"],.feature-shelf[data-size="2"] { grid-template-columns:repeat(2,minmax(0,1fr)) }
 .feature-posters[data-size="1"],.feature-shelf[data-size="1"] { grid-template-columns:1fr }
 .feature-posters[data-size="1"] [data-format=poster]>a { min-height:clamp(215px,22vw,286px) }
@@ -2554,6 +2568,16 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 
 /* A short diary about three days in July. Keep a little room around the one-letter log. */
 .lake-post.noodle-post img { object-position:49% 50% }
+.cover-window,.lake-post .cover-window { display:block; position:relative; border-radius:16px; isolation:isolate }
+.cover-window>span { position:absolute; right:12px; bottom:12px; display:inline-flex; gap:5px; align-items:center;
+  font-size:13px; font-weight:550; line-height:1.4; padding:7px 11px; border:1px solid #fff3;
+  border-radius:24px; color:#f8fcff; background:#051831db; box-shadow:0 1px 5px #071e3c33 }
+.lake-post .cover-window>span { right:auto; left:12px }
+.cover-window:focus-visible>span,.cover-window:hover>span { color:#051831; background:#b7f5ec }
+@media(hover:hover) and (pointer:fine) {
+  .cover-window:not(:hover):not(:focus-visible)>span { opacity:0 }
+}
+@media print { .cover-window>span { display:none } }
 /* Keep a Chinese phrase on one line when it fits. Let long unspaced titles break. */
 .post-heading h1,.card h3,.log-body h3 {
   overflow-wrap:anywhere; text-wrap:balance;
