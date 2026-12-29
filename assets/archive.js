@@ -6,6 +6,110 @@
   const controls=root?.querySelector(".tech-controls");
   if(!controls || root.dataset.view)return;
 
+  // Use the real links in both views, including when the page is opened at
+  // #demos. A scroll container keeps every anchor reachable by touch or Tab.
+  function makeStrip(box,links) {
+    const track=box?.querySelector(".demo-links"), title=box?.querySelector(".quick-title");
+    if(!track||!title||links.length<=8||getComputedStyle(track).getPropertyValue("--shelf-size").trim()==="")return ()=>{};
+    const bar=document.createElement("div");
+    bar.className="quick-actions";
+    const range=document.createElement("span");
+    range.className="quick-range";
+    range.setAttribute("role","status");
+    range.setAttribute("aria-atomic","true");
+    track.id="try-choices";
+    const button=(part,label)=>{
+      const el=document.createElement("button");
+      el.type="button";el.className="quick-"+part;
+      el.setAttribute("aria-controls",track.id);
+      el.setAttribute("aria-label",label);
+      bar.append(el);
+      return el;
+    };
+    const prev=button("prev","上一组演示"), next=button("next","下一组演示");
+    const toggle=button("expand","展开全部演示");
+    title.append(range,bar);
+
+    // Lead with one experiment per subject. Reorder actual nodes for the
+    // same swipe and keyboard order. Exact filters use the editorial order.
+    const lead=[links[0],...["product-demo","stars-demo","streak-demo"].map(key=>links.find(x=>x.dataset.try===key))].filter(Boolean);
+    const mixed=Array.from(new Set([...lead,...links]));
+    let entries=[],expanded=false,first=0,mix=false,requested=-1,stamp=0;
+    const size=()=>parseInt(getComputedStyle(track).getPropertyValue("--shelf-size"),10)||4;
+    const active=()=>box.dataset.shelf==="row";
+    const left=()=>Math.round(track.scrollLeft/(track.clientWidth||1)*size());
+    function status() {
+      if(!box.dataset.shelf)return;
+      const n=entries.length,k=size();
+      if(!expanded)first=Math.max(0,Math.min(n-k,left()));
+      const s=expanded?n+" 个":(first+1)+"–"+Math.min(first+k,n)+" / "+n;
+      if(s!==range.textContent)range.textContent=s;
+      prev.setAttribute("aria-disabled",String(first<=0));
+      next.setAttribute("aria-disabled",String(first+k>=n));
+    }
+    function go(pos,animate=false) {
+      if(!active())return;
+      const count=size(),target=Math.max(0,Math.min(pos,entries.length-count));
+      const smooth=animate && document.documentElement.dataset.motion!=="off" &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      requested=smooth?target:-1;
+      track.scrollTo({left:track.clientWidth*target/count,behavior:smooth?"smooth":"instant"});
+      clearTimeout(stamp);
+      if(smooth)stamp=setTimeout(()=>{requested=-1;status()},480);
+      else status();
+    }
+    function show(full) {
+      expanded=full;
+      box.dataset.shelf=full?"full":"row";
+      toggle.setAttribute("aria-expanded",String(full));
+      toggle.setAttribute("aria-label",full?"收起演示":"展开全部 "+entries.length+" 个演示");
+      toggle.textContent=full?"收起":"展开";
+      if(full){requested=-1;status()}
+      else go(first);
+    }
+    function turn(delta){
+      if(!active())return;
+      const base=requested<0?left():requested;
+      const k=size();
+      // The final window may be shorter than a full advance. Returning
+      // from 26–29 should restore 25–28 rather than cutting across pages.
+      const page=delta<0?Math.ceil(base/k)-1:Math.floor(base/k)+1;
+      go(page*k,true);
+    }
+    prev.addEventListener("click",()=>turn(-1));
+    next.addEventListener("click",()=>turn(1));
+    toggle.addEventListener("click",()=>show(!expanded));
+    track.addEventListener("scroll",()=>{if(active())status()},{passive:true});
+    track.addEventListener("scrollend",()=>{if(requested===left())requested=-1});
+    track.addEventListener("pointerdown",()=>{requested=-1},{passive:true});
+    track.addEventListener("keydown",e=>{
+      if(!active()||e.altKey||e.ctrlKey||e.shiftKey||e.metaKey)return;
+      const i=entries.indexOf(e.target.closest("a"));
+      if(i<0)return;
+      const target={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:entries.length-1}[e.key];
+      if(!Number.isInteger(target))return;
+      e.preventDefault();
+      if(entries[target])entries[target].focus();
+    });
+    track.addEventListener("focusin",e=>{
+      if(!active())return;
+      const i=entries.indexOf(e.target.closest("a")),k=size(),a=left();
+      if(i>=0&&(i<a||i>=a+k))go(i<a?i:i-k+1);
+    });
+    if("ResizeObserver" in window)new ResizeObserver(()=>{
+      if(active())go(Math.min(first,entries.length-size()));
+    }).observe(track);
+    return function update(total,all,full) {
+      const order=all?mixed:links;
+      if(mix!==all){track.append(...order);mix=all}
+      first=0;
+      requested=-1;
+      entries=order.filter(a=>!a.hidden);
+      if(total>8&&!box.hidden)show(full);
+      else {delete box.dataset.shelf;expanded=false}
+    };
+  }
+
   function setup() {
     const tabs=Array.from(controls.querySelectorAll("[data-topic]"));
     const toggle=controls.querySelector(".tech-toggle"), heading=root.querySelector("#entries");
@@ -66,6 +170,7 @@
       if(list)u.searchParams.set("view","list");
       return u.pathname+u.search+"#entries";
     }
+    const updateStrip=makeStrip(demos,links);
     let last="";
     function render(announce=false) {
       // Direct links to the original demo shelf always reveal the whole shelf.
@@ -73,7 +178,8 @@
       const tag=query.get("tag")||"";
       const active=tag?null:tabs.find(a=>a.dataset.topic===query.get("topic"))||tabs[0];
       const topic=active?.dataset.topic||"all", list=query.get("view")==="list";
-      const identity=link(topic,tag,list);
+      const full=location.hash==="#demos";
+      const identity=full?"#demos":link(topic,tag,list);
       if(identity===last)return;
       last=identity;
       root.dataset.view=list?"list":"cards";
@@ -107,6 +213,7 @@
       if(demos) {
         demos.hidden=list||applicable===0;
         demos.dataset.count=String(applicable);
+        updateStrip(applicable,topic==="all"&&!tag,full);
       }
       if(announce)status.textContent=(tag||active.firstChild.textContent)+"，"+visible+" 篇文章，"+(list?"列表":"卡片")+"视图。";
     }

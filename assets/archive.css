@@ -440,3 +440,82 @@
   .timing-copy h2 { font-size:20px }
 }
 @media print { .timing-workbook { display:none } }
+
+/* A short rail above the reading list, with the full grid at /tech/#demos. */
+.quick-range,.quick-actions { display:none }
+@media screen {
+  .demo-links { --shelf-size:8 }
+  .archive .quick-start[data-shelf],.archive[data-topic=tag] .chosen-tag:not([hidden]) + .quick-start[data-shelf] {
+    display:block; padding:4px 12px 12px; margin:0 0 24px; overflow:hidden;
+    background-image:radial-gradient(ellipse 60% 120% at 5% 0,#27528a82,transparent),
+      linear-gradient(90deg,#9acbff09 1px,transparent 1px),linear-gradient(#9acbff09 1px,transparent 1px);
+  }
+  .archive .quick-start[data-shelf][hidden] { display:none }
+  .quick-start[data-shelf] .quick-title {
+    margin:0 5px 4px; gap:12px; letter-spacing:0; font-size:15px; font-weight:580;
+    justify-content:flex-start; color:#e8f4ff; border-bottom:1px solid #bed4ff24;
+  }
+  [data-shelf] .quick-title :is(.icon),[data-shelf] .quick-title::before,[data-shelf] .quick-title::after { display:none }
+  [data-shelf] .quick-range {
+    display:block; white-space:nowrap; font:500 13px/1.4 var(--mono,monospace);
+    color:#abc7e2; font-variant-numeric:tabular-nums;
+  }
+  [data-shelf] .quick-actions { display:flex; align-items:center; margin-left:auto }
+  .quick-actions button {
+    display:inline-flex; align-items:center; justify-content:center; height:42px; min-width:42px; border-radius:8px;
+    gap:10px; color:#cce6fc; font-size:14px; line-height:1.35; font-weight:500;
+  }
+  .quick-actions button:focus-visible { outline:2px solid #87e8ff; outline-offset:-2px }
+  .quick-actions button::after {
+    content:""; width:8px; height:8px; border:solid currentColor; border-width:0 1.7px 1.7px 0;
+    transform:rotate(-45deg); margin-right:4px
+  }
+  .quick-actions .quick-prev::after { transform:rotate(135deg); margin:0 0 0 4px }
+  .quick-actions button[aria-disabled=true] { color:#738caa; cursor:default }
+  .quick-actions .quick-expand { color:#8aeee0; padding:0 6px 0 12px; position:relative; margin-left:5px }
+  .quick-actions .quick-expand::after { width:7px; height:7px; transform:rotate(45deg); margin:0 1px 3px 0 }
+  [data-shelf=row] .quick-expand::before {
+    content:""; position:absolute; left:-4px; top:13px; height:16px; border-left:1px solid #b7d5ff47;
+  }
+  [data-shelf=full] .quick-expand::after { transform:rotate(225deg); margin:4px 1px 0 0 }
+  [data-shelf=full] :is(.quick-prev,.quick-next) { display:none }
+  .archive .quick-start[data-shelf] .demo-links a {
+    flex:0 0 calc(100% / var(--shelf-size)); min-width:0; max-width:none;
+  }
+  [data-shelf=row] .demo-links {
+    flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; scroll-snap-type:x mandatory;
+    justify-content:flex-start; scroll-behavior:auto; overscroll-behavior-inline:contain;
+  }
+  [data-shelf=row] .demo-links::-webkit-scrollbar { display:none }
+  [data-shelf=row] .demo-links a { scroll-snap-align:start }
+  .archive .quick-start[data-shelf] .demo-links a::before { display:none }
+  .quick-start[data-shelf] .demo-links a:focus-visible { outline-offset:-3px }
+}
+@media screen and (hover:hover) {
+  .quick-actions button:hover:not([aria-disabled=true]) { color:#fff; background:#82bdff18 }
+}
+@media screen and (max-width:935px) {
+  .demo-links { --shelf-size:6 }
+}
+@media screen and (max-width:698px) {
+  .demo-links { --shelf-size:4 }
+  .archive .quick-start[data-shelf],.archive[data-topic=tag] .chosen-tag:not([hidden]) + .quick-start[data-shelf] {
+    padding:1px 6px 7px; margin-bottom:18px;
+  }
+  .quick-start[data-shelf] .quick-title { margin:0 4px 3px; font-size:14px; gap:9px }
+  [data-shelf] .quick-range { font-size:12px }
+  .quick-actions button { height:44px; min-width:42px; font-size:13px }
+}
+@media screen and (max-width:370px) {
+  .quick-start[data-shelf] .quick-title { margin:0 1px 3px; font-size:13px; gap:6px }
+  [data-shelf] .quick-range { font-size:11px; letter-spacing:-.3px }
+  .quick-actions button { min-width:37px }
+  .quick-actions .quick-expand { padding-inline:7px 3px; margin-left:3px; gap:6px }
+}
+@media screen and (max-width:314px) {
+  .demo-links { --shelf-size:3 }
+  [data-shelf] .quick-range { display:none }
+}
+@media(forced-colors:active) {
+  .quick-actions button[aria-disabled=true] { color:GrayText }
+}
