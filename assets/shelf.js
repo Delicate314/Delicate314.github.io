@@ -21,6 +21,127 @@
     if(copy)el.textContent=copy;
     return el;
   };
+  // A saved run is independent of the article bookmark. Store only public
+  // labels and the numbers accepted by its existing copy-link validator.
+  const RUNS="314-examples-v1", stages=new Map();
+  const SINGLE_IDS=new Set(["estimate","pace","starry"]);
+  const listModes=node("div"),modes=[node("button"),node("button")];
+  listModes.className="shelf-switch";
+  listModes.hidden=true;
+  listModes.setAttribute("role","group");
+  listModes.setAttribute("aria-label","书签类型");
+  for(const [i,button] of modes.entries()){
+    button.type="button";
+    button.setAttribute("aria-controls","shelf-list");
+    button.addEventListener("click",()=>{
+      showingRuns=Boolean(i);
+      render();
+      $(".shelf-inner").scrollTop=0;
+    });
+    listModes.append(button);
+  }
+  $(".shelf-inner").before(listModes);
+  let runs=[],showingRuns=false,runError=false;
+  const validRun=m=>m && typeof m.path==="string" &&
+    (m.key==="estimate"?m.path==="/tech/":m.key==="starry"?m.path==="/life/starry/":
+      goodPath(m.path)&&m.path.startsWith("/posts/")) &&
+    typeof m.key==="string" && /^[a-z]{2,24}$/.test(m.key) &&
+    typeof m.name==="string" && m.name.length>0 && m.name.length<=250 &&
+    typeof m.label==="string" && m.label.length<=300 &&
+    Array.isArray(m.values) && m.values.length>=2 && m.values.length<=5 &&
+    m.values.every(x=>Number.isInteger(x)&&Math.abs(x)<=9999);
+  const runLink=m=>m.path+"?"+m.key+"="+m.values.join(".")+"#"+m.key+(SINGLE_IDS.has(m.key)?"":"-demo");
+  const itemKey=(m,run)=>run?runLink(m):m.path;
+  function readRuns(){
+    try{
+      const items=JSON.parse(localStorage.getItem(RUNS)||"[]");
+      if(!Array.isArray(items))throw Error();
+      runs=items.filter(validRun);
+      runError=false;
+    }catch{runError=true}
+  }
+  function storeRuns(items){
+    try{
+      if(runError)throw Error();
+      localStorage.setItem(RUNS,JSON.stringify(items));
+      runs=items;
+      return true;
+    }catch{
+      feedback("浏览器没有保存这组设置，可以复制演示链接。");
+      runError=true;
+      return false;
+    }
+  }
+  function keep(trial){
+    const here=trial.snapshot(), values=trial.parse(here);
+    const entry=values&&{path:path||"/tech/",key:trial.key,values,
+      name:name||"三次算子实验",label:trial.describe(values)};
+    if(!validRun(entry)||runLink(entry)!==here)return feedback("请重新选择一组参数。");
+    readRuns();
+    if(runs.some(m=>runLink(m)===here)){
+      open(true,here);
+      feedback("这组设置已经在书签里了。");
+      return;
+    }
+    if(!storeRuns([entry,...runs]))return;
+    showingRuns=true;
+    removed=null;
+    buttons();
+    feedback("已存入「我的书签」里的演示，仅本机可见。");
+  }
+  function connect(panel){
+    const trial=panel.trial;
+    if(!trial||stages.has(trial.key))return;
+    if(!path && (location.pathname!=="/tech/"||trial.key!=="estimate"))return;
+    stages.set(trial.key,trial);
+    const b=node("button");
+    b.type="button";
+    b.className="trial-pin";
+    b.title="把当前演示存入这个浏览器的书签";
+    b.setAttribute("aria-label","存这组设置到本机书签");
+    b.append(launch.querySelector("svg").cloneNode(true),node("span","存这组"));
+    b.addEventListener("click",()=>keep(trial));
+    panel.querySelector(".trial-copy").after(b);
+  }
+  // A normal navigation would discard a half-written comment. Reuse the live
+  // controls on this page, including when the address is already identical.
+  function recall(event,m){
+    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const trial=stages.get(m.key),href=runLink(m);
+    if(!trial||!trial.parse(href))return;
+    const before=trial.snapshot();
+    if(!trial.recall(href))return;
+    event.preventDefault();
+    dialog.close();
+    // The controls can already match a saved example while the address
+    // still describes the example we came from. Keep archive filters on
+    // this device only. The bookmark and the copy button stay canonical.
+    const next=new URL(href,location.origin);
+    if(trial.key==="estimate"){
+      const query=new URLSearchParams(location.search);
+      for(const k of ["topic","tag","view"])if(query.has(k))next.searchParams.set(k,query.get(k));
+    }
+    if(before&&(before!==href||location.href!==next.href)){
+      try{
+        if(before===href&&location.hash===next.hash){
+          history.replaceState({...history.state,localExample:href},"",next.href);
+        }else{
+          history.replaceState({...history.state,localExample:before},"");
+          history.pushState({localExample:href},"",next.href);
+        }
+      }catch{/* Retain the working controls on browsers with restricted history. */}
+    }
+    trial.root.tabIndex=-1;
+    trial.root.focus({preventScroll:true});
+    trial.root.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  window.addEventListener("popstate",e=>{
+    const href=e.state?.localExample;
+    if(typeof href==="string")for(const trial of stages.values())if(trial.recall(href))break;
+  });
+  document.addEventListener("trialready",e=>connect(e.target));
+  for(const panel of all(".trial-share"))connect(panel);
+
   let marks=[],removed=null,failed=false,flashTimer,scrollTimer,dirty=false;
   const saved=()=>marks.find(m=>m.path===path);
   function read() {
@@ -139,9 +260,10 @@
     scrollTimer=setTimeout(checkpoint,300);
   }
   function buttons() {
-    launch.title=marks.length?"我的书签（"+marks.length+"）":"我的书签";
+    const count=marks.length+runs.length;
+    launch.title=count?"我的书签（"+count+"）":"我的书签";
     launch.setAttribute("aria-label",launch.title);
-    launch.classList.toggle("has-marks",marks.length>0);
+    launch.classList.toggle("has-marks",count>0);
     const marked=!!saved();
     for(const el of pins) {
       el.classList.toggle("is-marked",marked);
@@ -155,82 +277,108 @@
   function insert() {
     read();
     if(!path||!goodPath(path)||!name)return;
-    if(saved())return open();
+    if(saved())return open(false);
     const current={name,path,kind};
     const section=position();
     if(section) Object.assign(current,{spot:section.spot,label:section.label});
     if(!write([current,...marks]))return;
+    showingRuns=false;
     removed=null;
     buttons();
     if(dialog.open){render();list.querySelector("a").focus({preventScroll:true});}
     feedback("已夹书签，点右上角的书签接着读。");
   }
-  function remove(mark) {
-    read();
-    const i=marks.findIndex(m=>m.path===mark.path);
-    if(i<0)return render();
-    const found=marks[i];
-    if(!write(marks.filter(m=>m.path!==mark.path)))return;
-    removed={mark:found,i};
+  function remove(mark,isRun){
+    if(isRun)readRuns();else read();
+    const entries=isRun?runs:marks;
+    const index=entries.findIndex(m=>itemKey(m,isRun)===itemKey(mark,isRun));
+    if(index<0)return render();
+    const next=entries.slice();
+    const [found]=next.splice(index,1);
+    if(!(isRun?storeRuns(next):write(next)))return;
+    removed={mark:found,index,isRun};
     buttons();
     render();
-    feedback("已取下这枚书签。");
+    feedback(isRun?"已取下这组演示。":"已取下这枚书签。");
     undo.focus({preventScroll:true});
   }
   undo.addEventListener("click",()=>{
     if(!removed)return;
-    const {mark,i}=removed;
-    read();
-    const next=marks.slice();
-    if(!next.some(m=>m.path===mark.path))next.splice(i,0,mark);
-    if(!write(next))return;
+    const {mark,index,isRun}=removed;
+    if(isRun)readRuns();else read();
+    const next=(isRun?runs:marks).slice();
+    const match=m=>itemKey(m,isRun)===itemKey(mark,isRun);
+    if(!next.some(match))next.splice(index,0,mark);
+    if(!(isRun?storeRuns(next):write(next)))return;
     removed=null;
+    showingRuns=isRun;
     buttons();
     render();
-    feedback("已放回书签。");
-    list.children[marks.findIndex(m=>m.path===mark.path)]?.querySelector("a").focus();
+    feedback(isRun?"已放回这组演示。":"已放回书签。");
+    list.children[next.findIndex(match)]?.querySelector("a").focus();
   });
-  function render() {
-    add.hidden=!path||!!saved();
-    empty.hidden=!!path||!!marks.length;
+  const info=$("#shelf-info"),originalHint=info.textContent;
+  function render(){
+    if(!runs.length)showingRuns=false;
+    listModes.hidden=!runs.length;
+    info.textContent=showingRuns?"保存在这个浏览器里，点开就能回到当时的设置。":originalHint;
+    modes[0].textContent="阅读位置 "+marks.length;
+    modes[1].textContent="演示参数 "+runs.length;
+    for(const [i,button]of modes.entries())button.setAttribute("aria-pressed",String(Boolean(i)===showingRuns));
+    add.hidden=showingRuns||!path||!!saved();
+    empty.hidden=showingRuns||!!path||!!marks.length;
     list.replaceChildren();
-    for(const mark of marks) {
-      const li=node("li"), a=node("a"), x=node("button");
-      const caption=node("small",mark.kind);
-      if(mark.kind==="技术博客")li.classList.add("shelf-tech");
+    const inRuns=showingRuns;
+    for(const mark of inRuns?runs:marks){
+      const li=node("li"),a=node("a"),x=node("button");
+      const caption=node("small",inRuns?"演示":mark.kind);
+      if(inRuns)li.classList.add("shelf-run");
+      else if(mark.kind==="技术博客")li.classList.add("shelf-tech");
       else if(mark.kind==="琴边"||mark.kind.includes("听歌")||mark.kind.includes("唱片"))li.classList.add("shelf-music");
-      if(mark.path===path) {
+      if(mark.path===location.pathname) {
         li.classList.add("shelf-current");
         caption.append(" · 当前页");
       }
-      a.href=mark.path+(mark.spot?"#"+encodeURIComponent(mark.spot):"");
-      a.append(caption,node("strong",mark.name));
-      if(mark.spot)a.append(node("span",mark.label));
+      if(inRuns){
+        a.href=runLink(mark);
+        a.append(caption,node("strong",mark.label),node("span",mark.name));
+        if(mark.path===location.pathname)a.addEventListener("click",e=>recall(e,mark));
+      }else{
+        a.href=mark.path+(mark.spot?"#"+encodeURIComponent(mark.spot):"");
+        a.append(caption,node("strong",mark.name));
+        if(mark.spot)a.append(node("span",mark.label));
+      }
       x.type="button";
       x.textContent="取下";
-      x.setAttribute("aria-label","取下《"+mark.name+"》的书签");
-      x.addEventListener("click",()=>remove(mark));
+      x.setAttribute("aria-label",inRuns?"取下《"+mark.name+"》的演示，"+mark.label:"取下《"+mark.name+"》的书签");
+      x.addEventListener("click",()=>remove(mark,inRuns));
       li.append(a,x);
       list.append(li);
     }
   }
-  function open() {
+  function open(chooseRuns,focusLink){
     checkpoint();
     read();
+    readRuns();
+    showingRuns=chooseRuns??(showingRuns||!marks.length);
     buttons();
     render();
     tip.textContent="";
     removed=null;
     if(!dialog.open)dialog.showModal();
-    feedback(failed?unavailable:"");
+    feedback((showingRuns?runError:failed)?unavailable:"");
     $(".shelf-inner").scrollTop=0;
-    const home=list.querySelector(".shelf-current");
-    if(home)home.scrollIntoView({block:"nearest",behavior:"instant"});
+    const home=focusLink?all("#shelf-list a").find(a=>a.getAttribute("href")===focusLink):list.querySelector(".shelf-current");
+    if(home){
+      home.scrollIntoView({block:"nearest",behavior:"instant"});
+      if(focusLink)home.focus({preventScroll:true});
+    }
   }
   function refresh() {
     dirty=false;
     clearTimeout(scrollTimer);
     read();
+    readRuns();
     buttons();
     if(dialog.open) {
       const before=document.activeElement?.closest("#shelf-list li")?.querySelector("a")?.href;
@@ -273,9 +421,9 @@
       document.addEventListener("visibilitychange",()=>{if(document.hidden)checkpoint();});
     }
   }
-  window.addEventListener("storage",e=>{if(e.key===STORE||!e.key)refresh();});
+  window.addEventListener("storage",e=>{if(e.key===STORE||e.key===RUNS||!e.key)refresh();});
   window.addEventListener("pageshow",e=>{if(e.persisted)refresh();});
-  launch.addEventListener("click",open);
+  launch.addEventListener("click",()=>open());
   launch.hidden=false;
   add.addEventListener("click",insert);
   $("#shelf-close").addEventListener("click",()=>dialog.close());

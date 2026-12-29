@@ -45,6 +45,13 @@
   .runway .mtp-delta { display:block; margin-bottom:5px; line-height:1.2 }
   .mtp .mtp-save { font-size:12px }
 }
+@media screen and (max-width:460px) {
+  .mtp .trial-share:has(.trial-pin,.trial-attach) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); justify-items:stretch; column-gap:6px;
+  }
+  .mtp .trial-share .mtp-save { margin-right:0; min-height:44px }
+  .mtp .trial-share :is(.trial-notice,input) { grid-column:1/-1 }
+}
 .runway .wake { display:block; min-height:1px; background:#86b5ec23 }
 .runway .wake i {
   display:block; position:relative; height:3px; border-radius:20px; background:linear-gradient(90deg,transparent,var(--active));

@@ -43,7 +43,7 @@
   q("#tide-touch").onclick=()=>set(rows.map(r=>r.limit));
   q(".lab-reset").onclick=()=>set(rows.map(r=>Number(r.slider.defaultValue)));
   if(typeof addExperimentLink==="function") addExperimentLink(root,2,
-    values=>values.every(v=>v>=100 && v<=130),restore,read);
+    values=>values.every(v=>v>=100 && v<=130),restore,read,draw);
   draw();
   show(root);
 }]);

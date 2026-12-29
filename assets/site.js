@@ -1,8 +1,65 @@
 // Share only the numeric settings of one demonstration. Never forward the current query.
-function addExperimentLink(root, fields, valid, restore, current) {
+function addExperimentLink(root, fields, valid, restore, current, repaint) {
   const template=document.getElementById("experiment-copy");
   if (!template) return;
   const key=root.id.replace(/-demo$/, "");
+  function describe([a,b,c,d,e]) {
+    switch(key) {
+      case "estimate": {
+        const links=document.querySelectorAll(".bench-picks a");
+        return (links[a]?.textContent.trim()||"算子 "+(a+1))+" · 用时占比 "+b+"%";
+      }
+      case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];
+      case "boats": {
+        if(c!==undefined)return "B300 · 预填充 8K × 1，分块 257 × "+c;
+        const sets=document.querySelectorAll('.boat-course[data-device="'+a+'"] .boat-key span');
+        const rows=Array.from(sets).filter((_,i)=>b&(1<<i));
+        let names=rows.length<=2?rows.map(el=>el.textContent).join("、"):rows.length+" 组输入";
+        if(rows.length>2&&rows.length<sets.length){
+          const ids=Array.from(sets,(_,i)=>b&(1<<i)?i+1:"").filter(Boolean);
+          names+=" · 第 "+ids.join("、")+" 行";
+        }
+        return (a?"910B3":"B300")+" · "+names;
+      }
+      case "cluster": {
+        const order=document.querySelector('#cluster-order option[value="'+a+'.'+b+'"]');
+        return (order?order.textContent:a+" 只")+" · "+(c?"第 "+c+" 步":"开始前");
+      }
+      case "offset": return "换行 "+a+" 个 · 吉他 "+b+" 把 · "+(c?"计入":"跳过")+"换行 · "+(d?"UTF-16":"码点");
+      case "trace": return "A"+a+" 和 A"+b+" · "+c+" 并发 · "+["总吞吐","整批用时","平均首字","首字 P95"][d];
+      case "windows": {
+        const mask=a+b*256,side=c+" × "+c+" 窗口";
+        if(!mask)return "全部熄灯 · "+side;
+        if(mask===65535)return "十六扇窗全亮 · "+side+" · 第 "+(d+1)+" 块";
+        const lit=[],dark=[];
+        for(let i=0;i<16;i++)(mask&(1<<i)?lit:dark).push(i);
+        const few=lit.length>8?dark:lit;
+        const where=few.map(i=>(Math.floor(i/4)+1)+" 排 "+(i%4+1)+" 列").join("、");
+        return side+" · 第 "+(d+1)+" 块 · "+(few===dark?"暗窗":"亮窗")+"在 "+where;
+      }
+      case "linear": if (!a) return "棋盘上有 "+b+" 格白色";
+      // fall through to a sample from a photograph
+      case "swatch": return "照片 "+a+" · 坐标 ("+b+", "+c+") · "+d+" × "+d+" 取色";
+      case "crate": return "每箱取 "+a+" 首 · C 播了 "+b+" 次，F 播了 "+c+" 次";
+      case "tide": return "甲 "+(a/10000).toFixed(4)+" · 乙 "+(b/10000).toFixed(4);
+      case "streak": return a+" 月和 "+(a+1)+" 月 · 第 "+b+" 天后分段";
+      case "tile": return a+" × "+b+" 分块 · "+["一步","一个输出块","整次乘法"][c]+" · 列下标 "+d;
+      case "stars": return ["移动整层","只移背景","对齐周期"][a]+" · "+(b/10)+" 秒";
+      case "mtp": return a+" 并发 · 首字用"+["","平均值","P95","最长时间"][b]+(c?" · 上限 "+c+" ms":" · 不限时");
+      case "stride": return "第 "+(a+1)+" 组 · "+(b?"转置":"原样")+" · lda = "+c+" · 看 ["+Math.floor(d/3)+", "+d%3+"]";
+      case "gather": return "行下标 ["+[a,b,c].join(", ")+"] · "+["原来是 0","原来是 9","先清零"][d]+" · 看第 "+[a,b,c][e]+" 行";
+      case "rank": {
+        const scene=root.querySelector('[data-scene="'+a+'"]');
+        return (scene?.textContent.trim()||"第 "+(a+1)+" 组")+" · 窗口 "+b+" 张 · F 的分数 "+c;
+      }
+      case "product": return "因子 "+[a,b,c].join("、")+" · "+(d?"计入":"不计")+"原值 · 上游梯度 "+e;
+      case "sync": return "路径 A / B 后半段 "+a+" / "+b+" · "+(c?"A 要等 B":"独立计算")+" · "+(d?"分块通知":"全局同步");
+      case "pace": return c+" 个 Token · 首字 "+a+" ms"+(c>1?" · 后续 "+b+" ms"+(d?" · 中途停顿":""):"");
+      case "starry": return (a/10)+" 秒 · "+(b?"分层":"同速");
+      default: return "打开当时的演示";
+    }
+  }
+
   const params=new URLSearchParams(location.search).getAll(key);
   const panel=template.content.firstElementChild.cloneNode(true);
   const action=panel.querySelector("button"), label=action.querySelector("span");
@@ -33,13 +90,22 @@ function addExperimentLink(root, fields, valid, restore, current) {
   }
   const host=root.querySelector(".estimate-controls,[data-trial-host]") || root;
   host.append(panel);
-  // The same validator owns both copied links and optional comment attachments.
-  // Only paths built here are eligible. Never include the page's other query values.
-  if(document.getElementById("comments")){
+  // The very same canonical path is used by the copy button, print, comments
+  // and explicit saved experiments. Never read unrelated query parameters.
+  {
     const prefix=location.pathname+"?"+key+"=", end="#"+root.id;
     const path=values=>prefix+values.join(".")+end;
     panel.trial={
-      key, root,
+      key, root, describe,
+      recall(text){
+        const values=this.parse(text);
+        if(!values)return false;
+        reset();
+        restore(values);
+        if(repaint)repaint();
+        note.textContent="已恢复这组设置";
+        return true;
+      },
       snapshot:()=>{
         const values=current();
         return isValid(values)?path(values):"";

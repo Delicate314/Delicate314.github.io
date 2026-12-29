@@ -82,7 +82,7 @@
   if (typeof addExperimentLink==="function") addExperimentLink(root,4,
     ([b,t,ld,i])=>[0,1].includes(b) && [0,1].includes(t) && ld>=2 && ld<=4 && i>=0 && i<6,
     ([batch,trans,lda,i])=>{ Object.assign(state,{batch,trans,lda}); current=i; },
-    ()=>[state.batch,state.trans,state.lda,current]);
+    ()=>[state.batch,state.trans,state.lda,current],draw);
   show(root);
   draw();
 }]);

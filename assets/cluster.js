@@ -129,7 +129,7 @@
   get(".lab-reset").addEventListener("click",()=>{state=initial.slice();render()});
   const valid=([n,i,pos])=>orders.has(n+"."+i)&&pos>=0&&pos<=n;
   if(typeof addExperimentLink==="function")addExperimentLink(root,3,valid,
-    values=>{state=values.slice()},()=>state.slice());
+    values=>{state=values.slice()},()=>state.slice(),render);
   render();
   all(".lab-reset,.fly-controls,.fly-nav").forEach(el=>{el.hidden=false});
 })();

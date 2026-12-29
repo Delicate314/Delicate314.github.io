@@ -46,7 +46,7 @@
   if(typeof addExperimentLink==="function") addExperimentLink(root,4,
     ([h,w,s,x])=>((h===128 && w===256) || (h===256 && w===128)) && s>=0 && s<=2 && x>=0 && x<side,
     ([h,,s,x])=>{m=h;level=s;column.value=x;},
-    ()=>[m,m===128?256:128,level,+column.value]);
+    ()=>[m,m===128?256:128,level,+column.value],update);
   update();
   show(root);
 }]);

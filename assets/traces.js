@@ -175,7 +175,7 @@
   grid.addEventListener("lostpointercapture",()=>{drag=undefined;});
   if(typeof addExperimentLink==="function") addExperimentLink(root,4,valid,([a,b,n,index])=>{
     runs=[a,b]; c=n; m=index;
-  },()=>[...runs,c,m]);
+  },()=>[...runs,c,m],update);
   update();
   get(".trace-tabs").hidden=get(".trace-steps").hidden=false;
   root.classList.add("trace-ready");

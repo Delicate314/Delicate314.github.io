@@ -77,7 +77,7 @@
     ([c,stat,ms])=>Array.isArray(limits[c]) && stat>=1 && stat<=(c===1?1:3)
       && (!ms || limits[c].includes(ms)),
     ([c,stat,ms])=>{ Object.assign(state,{c,stat,limit:limits[c].indexOf(ms)+1}); },
-    ()=>[state.c,state.stat,limits[state.c][state.limit-1] || 0]);
+    ()=>[state.c,state.stat,limits[state.c][state.limit-1] || 0],update);
   // Connect only this article's exact shorthand table. Other drafts can reuse the lab.
   const table=root.closest("#article-content")?.querySelector("table");
   const entries=Array.from(table?.tBodies[0]?.rows || []);

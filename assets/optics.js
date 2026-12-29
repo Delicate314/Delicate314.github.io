@@ -325,7 +325,7 @@
       };
     }
     if(typeof addExperimentLink==="function"){
-      resetShare=addExperimentLink(root,4,validate,values=>{state=values;},()=>state);
+      resetShare=addExperimentLink(root,4,validate,values=>{state=values;},()=>state,()=>choose(state));
     }
     one(".opt-static").hidden=true;
     root.classList.add("opt-active");

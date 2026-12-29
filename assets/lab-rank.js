@@ -84,7 +84,7 @@
   if (typeof addExperimentLink==="function") addExperimentLink(root,3,
     ([s,w,f])=>s>=0 && s<presets.length && sizes.some(button=>Number(button.dataset.width)===w) && f>=40 && f<=99,
     ([s,w,f])=>{ scene=s; width=w; slider.value=f; },
-    ()=>[scene,width,+slider.value]);
+    ()=>[scene,width,+slider.value],render);
   render();
   show(root);
 }]);

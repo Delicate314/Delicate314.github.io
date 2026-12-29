@@ -83,7 +83,7 @@
   for (const button of take) button.onclick=()=>{perBox=Number(button.dataset.take);draw();};
   for (const button of presets) button.onclick=()=>{load(choices[Number(button.dataset.crateCase)]);draw();};
   if(typeof addExperimentLink==="function")addExperimentLink(root,3,
-    ([n,c,f])=>n>=1&&n<=3&&c>=1&&c<=12&&f>=1&&f<=12,load,values);
+    ([n,c,f])=>n>=1&&n<=3&&c>=1&&c<=12&&f>=1&&f<=12,load,values,draw);
   draw();
   show(root);
 }]);

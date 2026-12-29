@@ -75,7 +75,7 @@
   get(".lab-reset").addEventListener("click",()=>{state=initial.slice();render()});
   const valid=values=>values.every((v,i)=>v>=0&&v<=(i<2?2:1));
   if(typeof addExperimentLink==="function")
-    addExperimentLink(root,4,valid,values=>{state=values},()=>state);
+    addExperimentLink(root,4,valid,values=>{state=values},()=>state,render);
   render();
   all(".lab-reset,.offset-settings,.offset-switches,.lab-pills").forEach(el=>{el.hidden=false});
 })();

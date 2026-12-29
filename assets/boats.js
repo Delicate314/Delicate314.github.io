@@ -172,7 +172,7 @@
     change(0,1023);
   });
   if(typeof addExperimentLink==="function")addExperimentLink(root,[2,3],valid,
-    values=>{state=values},()=>state.slice());
+    values=>{state=values},()=>state.slice(),render);
   render();
   root.dataset.interactive="yes";
   opener.hidden=false;

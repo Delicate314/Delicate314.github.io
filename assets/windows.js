@@ -144,7 +144,7 @@
   if(typeof addExperimentLink==="function"){
     resetLink=addExperimentLink(root,4,validate,([lo,hi,s,i])=>{
       bits=lo+hi*256;side=s;index=i;
-    },packed);
+    },packed,draw);
   }
   draw();
   one(".win-live").hidden=false;

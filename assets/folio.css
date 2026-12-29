@@ -538,26 +538,39 @@ html[data-motion=off] { scroll-behavior: auto }
 }
 .trial-share .trial-notice { margin-right:auto; color:var(--dim) }
 .trial-share .trial-notice:empty { display:none }
-.trial-share button:is(.trial-copy,.trial-attach) {
+.trial-share button:is(.trial-copy,.trial-pin,.trial-attach) {
   display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:38px; font-size:13px;
   padding:0 2px; font-weight:450; color:var(--accent); letter-spacing:0;
 }
 .trial-share button .icon { width:15px; height:15px }
-.trial-share .trial-attach { white-space:nowrap }
+.trial-share :is(.trial-pin,.trial-attach) { white-space:nowrap }
+.trial-share .trial-pin { color:var(--accent) }
 .trial-share button:hover { color:var(--fg) }
 :is(.product-study,.article-lab) .trial-share .trial-notice { color:#bcd4ec }
-:is(.product-study,.article-lab) .trial-share :is(.trial-copy,.trial-attach) { color:#a3d8ff }
+:is(.product-study,.article-lab) .trial-share :is(.trial-copy,.trial-pin,.trial-attach) { color:#a3d8ff }
 :is(.product-study,.article-lab) .trial-share .trial-attach { color:#96efdd }
-:is(.product-study,.article-lab) .trial-share :is(.trial-copy,.trial-attach):hover { color:white }
+:is(.product-study,.article-lab) .trial-share .trial-pin { color:#ffe1b4 }
+:is(.product-study,.article-lab) .trial-share :is(.trial-copy,.trial-pin,.trial-attach):hover { color:white }
 .trial-share input[readonly] {
   display:block; width:100%; flex-basis:100%; min-width:0; font:14px/1.6 var(--mono);
   border:1px solid var(--accent); background:var(--panel-high); color:var(--fg); padding:5px; border-radius:6px;
   margin:4px 0 10px;
 }
 .trial-share button:focus-visible { outline:2px solid currentColor; outline-offset:2px; border-radius:5px }
-@media(max-width:420px){
+@media(max-width:540px){
+  .trial-share .trial-notice:not(:empty) { flex:1 0 100%; margin:4px 0 0 }
   .trial-share { gap:0 6px; margin-top:3px }
-  .trial-share button:is(.trial-copy,.trial-attach) { font-size:12px; min-height:44px }
+  .trial-share button:is(.trial-copy,.trial-pin,.trial-attach) { font-size:12px }
+}
+@media(max-width:540px), (pointer:coarse) {
+  .trial-share button:is(.trial-copy,.trial-pin,.trial-attach,.mtp-save) { min-height:44px; min-width:44px }
+}
+@media(max-width:357px){
+  .trial-share button:is(.trial-copy,.trial-pin,.trial-attach) { gap:3px; padding:0 1px }
+  .trial-share button .icon { width:13px; height:13px }
+}
+@media(max-width:320px){
+  .trial-share button .icon { display:none }
 }
 @media print {
   .trial-share { display:none!important }
@@ -928,6 +941,15 @@ html[data-motion=off] { scroll-behavior: auto }
   display:block; margin-block:3px; font-weight:580; font-size:16px; line-height:1.55; overflow-wrap:anywhere;
 }
 #shelf-add small,#shelf-list small { color:var(--accent); font-size:12px }
+.shelf-switch {
+  flex:none; display:flex; align-items:stretch; margin:10px 18px 0; gap:4px;
+  border-radius:13px; padding:3px; background:var(--tint);
+}
+.shelf-switch button { flex:1; font-size:14px; color:var(--copy); min-height:44px; border-radius:10px }
+.shelf-switch button[aria-pressed=true] {
+  background:var(--panel-high); color:var(--accent); font-weight:600; box-shadow:inset 0 0 0 1px var(--border)
+}
+.shelf-switch button:focus-visible { outline-offset:0 }
 #shelf-list { list-style:none; margin:0; padding:0 }
 #shelf-list li { position:relative; gap:10px; padding:0 7px 0 4px }
 #shelf-list li+li { border-top:1px solid var(--border) }
@@ -935,6 +957,8 @@ html[data-motion=off] { scroll-behavior: auto }
   content:""; width:10px; height:19px; margin-inline:5px 0; flex:none; align-self:flex-start;
   margin-top:19px; background:var(--blue); clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
 }
+#shelf-list li.shelf-run::before { background:var(--accent); height:15px; clip-path:polygon(5% 0,100% 50%,5% 100%) }
+#shelf-list li.shelf-run strong { font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
 #shelf-list li.shelf-music::before { background:#eaa8c5 }
 #shelf-list li.shelf-tech::before { background:var(--aqua) }
 #shelf-list li.shelf-current { background:linear-gradient(90deg,var(--tint),transparent); border-radius:10px }

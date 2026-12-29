@@ -70,7 +70,7 @@
   for(const button of presets)button.onclick=()=>{cut=boundaries()[Number(button.dataset.split)];draw();};
   if(typeof addExperimentLink==="function")addExperimentLink(root,2,
     ([m,k])=>m>=1 && m<months.length && k>=1 && k<months[m-1].length+months[m].length,
-    ([m,k])=>{month=m;cut=k;},()=>[month,cut]);
+    ([m,k])=>{month=m;cut=k;},()=>[month,cut],draw);
   draw();
   show(root);
 }]);

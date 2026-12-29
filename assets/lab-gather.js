@@ -82,7 +82,7 @@
     ([x,y,z,m,j])=>new Set([x,y,z]).size===3 && [x,y,z].every(n=>n>=0 && n<5)
       && m>=0 && m<=2 && j>=0 && j<=2,
     ([x,y,z,m,j])=>{ order=[x,y,z]; mode=m; active=j; },
-    ()=>[...order,mode,active]);
+    ()=>[...order,mode,active],draw);
   draw();
   show(root);
 }]);

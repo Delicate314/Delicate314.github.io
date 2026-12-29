@@ -25,43 +25,6 @@
   // still show the original path as ordinary text.
   const panels = new Set();
   let attachment = null, preview;
-  function describe(key, [a,b,c,d,e]) {
-    switch(key) {
-      case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];
-      case "boats": {
-        if(c!==undefined)return "B300 · 预填充 8K 1 次，分块 257 "+c+" 次";
-        const sets=document.querySelectorAll('.boat-course[data-device="'+a+'"] .boat-key span');
-        const rows=Array.from(sets).filter((_,i)=>b&(1<<i));
-        const names=rows.length<=2?rows.map(el=>el.textContent).join("、"):rows.length+" 组输入";
-        return (a?"910B3":"B300")+" · "+names;
-      }
-      case "cluster": {
-        const order=document.querySelector('#cluster-order option[value="'+a+'.'+b+'"]');
-        return (order?order.textContent:a+" 只")+" · "+(c?"第 "+c+" 步":"开始前");
-      }
-      case "offset": return "换行 "+a+" 个 · 吉他 "+b+" 把 · "+(c?"计入":"跳过")+"换行 · "+(d?"UTF-16":"码点");
-      case "trace": return "A"+a+" 和 A"+b+" · "+c+" 并发 · "+["总吞吐","整批用时","平均首字","首字 P95"][d];
-      case "windows": return ((a+b*256).toString(2).split("1").length-1)+" 扇窗亮着 · "+c+" × "+c+" 窗口";
-      case "linear": if (!a) return "棋盘上有 "+b+" 格白色";
-      // fall through to a sample from a photograph
-      case "swatch": return "照片 "+a+" · 坐标 ("+b+", "+c+") · "+d+" × "+d+" 取色";
-      case "crate": return "每箱取 "+a+" 首 · C 播了 "+b+" 次，F 播了 "+c+" 次";
-      case "tide": return "甲 "+(a/10000).toFixed(4)+" · 乙 "+(b/10000).toFixed(4);
-      case "streak": return a+" 月和 "+(a+1)+" 月 · 第 "+b+" 天后分段";
-      case "tile": return a+" × "+b+" 分块 · 列下标 "+d;
-      case "stars": return ["移动整层","只移背景","对齐周期"][a]+" · "+(b/10)+" 秒";
-      case "mtp": return a+" 并发 · 首字用"+["","平均值","P95","最长时间"][b]+(c?" · 上限 "+c+" ms":" · 不限时");
-      case "stride": return "第 "+(a+1)+" 组 · "+(b?"转置":"原样")+" · lda = "+c;
-      case "gather": return "行下标 ["+[a,b,c].join(", ")+"] · "+["原来是 0","原来是 9","先清零"][d];
-      case "rank": return "窗口 "+b+" 张 · F 的分数 "+c;
-      case "product": return "因子 "+[a,b,c].join("、")+" · "+(d?"计入":"不计")+"原值 · 上游梯度 "+e;
-      case "sync": return "路径 A / B 后半段 "+a+" / "+b+" · "+(d?"分块通知":"全局同步");
-      case "pace": return c+" 个 Token · 首字 "+a+" ms · 后续 "+b+" ms";
-      case "starry": return (a/10)+" 秒 · "+(b?"分层":"同速");
-      default: return "打开当时的演示";
-    }
-  }
-
   function replay(path) {
     for(const panel of panels){
       const values=panel.trial.parse(path);
@@ -74,7 +37,7 @@
       link.target="_blank";
       link.rel="noopener noreferrer";
       title.textContent="打开这组设置 ↗";
-      value.textContent=describe(panel.trial.key,values);
+      value.textContent=panel.trial.describe(values);
       link.title="在新标签页中打开演示";
       link.append(title,value);
       return link;

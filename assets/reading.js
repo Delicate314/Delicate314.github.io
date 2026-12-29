@@ -390,10 +390,13 @@
         && after%10===0 && n>=1 && n<=51 && (n>1 || !after)
         && (pause===0 || (pause===1 && n>2 && after>0)),
       ([first,after,n,pause])=>{
-        firstInput.value=first; genInput.value=n===1 ? genInput.defaultValue : after;
+        firstInput.value=first;
+        // Restoring a multi-token run after a single token must win over the old slider value.
+        genInput.disabled=false;
+        genInput.value=n===1 ? genInput.defaultValue : after;
         countInput.value=n; stall=!!pause;
       },
-      ()=>[+firstInput.value,+genInput.value,+countInput.value,+stall]);
+      ()=>[+firstInput.value,+genInput.value,+countInput.value,+stall],updateClock);
     updateClock();
     $$("[hidden]",pace).forEach(el=>{el.hidden=false;});
   }

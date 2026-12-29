@@ -123,7 +123,7 @@
   }
   reset.addEventListener("click",()=>go(43,0));
   if(typeof addExperimentLink==="function")addExperimentLink(root,2,valid,
-    values=>{state=values},()=>state.slice());
+    values=>{state=values},()=>state.slice(),render);
   render();
   root.dataset.interactive="yes";
   reset.hidden=get(".lab-pills").hidden=get(".erqa-compact").hidden=false;
