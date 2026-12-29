@@ -74,6 +74,15 @@
   function position() {
     if(article && $("#article-content")?.getBoundingClientRect().bottom<0)return;
     const cut=Math.max(104,innerHeight*.35);
+    if(path==="/life/2026/") {
+      const era=sections.find(s=>s.el.matches(".era-key[aria-current]"));
+      const notes=$("#tape-notes");
+      if(era&&notes) {
+        const frame=notes.getBoundingClientRect();
+        const picked=location.hash.startsWith("#year-")||notes.contains(document.activeElement);
+        if(frame.bottom>0&&(frame.top<cut||picked&&era.el.closest(".era-panel").getBoundingClientRect().top<innerHeight))return era;
+      }
+    }
     if(path==="/life/steam/") {
       const page=sections.find(s=>s.el.matches(".save-month.is-open"));
       if(page){
@@ -85,6 +94,7 @@
     for(const section of sections) {
       const {el}=section;
       if(el.hidden)continue;
+      if(el.matches(".era-key"))continue;
       if(el.matches("details:not([open])"))continue;
       // The album and record rack use display: contents. Their active wrapper
       // has no box even though the photograph or the liner notes are visible.
@@ -113,7 +123,7 @@
     if(!here)return;
     // A normal link starts with the first slide (or this month's calendar).
     // A fresh visit must not replace the reader's deliberate choice.
-    if(!location.hash && (scrollY<=1 || here.el.matches(".keepsake,.replay-page,.cat-print,.selection,.fold-sheet")))return;
+    if(!location.hash && (scrollY<=1 || here.el.matches(".keepsake,.replay-page,.cat-print,.selection,.fold-sheet,.era-key")))return;
     const existing=saved();
     if(!existing||existing.spot===here.spot)return;
     read();
@@ -247,6 +257,7 @@
     pin($(".post-tools")||$(".post-heading"),"first");
     pin($(".contents"),"at-contents");
     pin($(".entry-crumb"),"at-entry");
+    pin($(".tape-tools"),"at-tape");
     const copy=$("#link-entry");
     if(copy)copy.setAttribute("aria-label","复制日志链接");
     if(sections.length) {

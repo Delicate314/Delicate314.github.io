@@ -587,6 +587,41 @@
   const tracks = all(".pick-track");
   const mobile = matchMedia("(max-width: 760px)");
   const eras = all(".era-key");
+  const sides = all(".b-side");
+  const tray = byId("tape-notes");
+  const eraPanel = one(".era-panel");
+  const copyYear=byId("tape-copy");
+  const tapeUrl=byId("tape-url");
+  const notice=one(".tape-message");
+  let announce, copyId=0;
+  function clearNotice(){
+    clearTimeout(announce);
+    ++copyId;
+    notice.textContent="";
+    tapeUrl.hidden=true;
+  }
+  copyYear.addEventListener("click",async()=>{
+    clearNotice();
+    const id=copyId;
+    const year=byId("tape-count").textContent;
+    const uri=location.origin+location.pathname+"#year-"+year;
+    try {
+      await navigator.clipboard.writeText(uri);
+      if(id!==copyId)return;
+      notice.textContent=year+" 年的链接已复制";
+      announce=setTimeout(clearNotice,2500);
+    } catch {
+      if(id!==copyId)return;
+      notice.textContent="请手动复制 "+year+" 年的链接";
+      tapeUrl.value=uri;
+      tapeUrl.hidden=false;
+      tapeUrl.focus();tapeUrl.select();
+    }
+  });
+  tapeUrl.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){ clearNotice();copyYear.focus(); }
+  });
+  let reel = -1;
   const available = new Map();
   for (const link of [...tabs, ...tracks, ...eras]) available.set(link.hash, link);
   function chooseTrack(link) {
@@ -601,6 +636,21 @@
   }
   function chooseEra(era) {
     const year = one("strong",era).textContent;
+    const index = eras.indexOf(era);
+    sides.forEach(side=>{ side.hidden=side.dataset.tape!==year; });
+    byId("tape-count").textContent = year;
+    if(reel!==index) {
+      clearNotice();
+      if(reel!==-1&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&
+         document.documentElement.dataset.motion!=="off") {
+        const angle=index>reel ? 180 : -180;
+        for(const wheel of all(".b-deck i",sides[index])) {
+          wheel.animate?.([{transform:"rotate(0)"},{transform:"rotate("+angle+"deg)"}],
+            {duration:670,easing:"cubic-bezier(.25,.68,.28,1)"});
+        }
+      }
+      reel=index;
+    }
     const word = one(".era-word",era).textContent;
     const share = one(".era-pop",era).textContent;
     const hours = one(".era-meter b",era).textContent;
@@ -610,14 +660,64 @@
     byId("chosen-era").textContent = year+" 年 · "+hours+" 小时";
     byId("era-text").textContent = (word==="—"?"年报未列关键词":"关键词「"+word+"」")+"，欧美流行占曲风图的 "+share+"。下面四张唱片里，这年上墙的有 "+albums.join("、")+"。";
   }
+  // Let the selected bar and its note share the viewport on a short phone.
+  // A tap on a neighbouring year should not move the tray out from under the finger.
+  function frameYear(link,direct=false) {
+    const box=tray.getBoundingClientRect(), top=eraPanel.getBoundingClientRect().top;
+    const room=innerHeight-32;
+    if(direct&&box.bottom<=innerHeight-8&&link.getBoundingClientRect().top>=0)return;
+    if(box.bottom-top<=room-18) {
+      show(eraPanel);
+    } else if(box.bottom-link.getBoundingClientRect().top<=room) {
+      scrollBy({top:box.bottom-innerHeight+12,behavior:"instant"});
+    } else if(box.bottom-one(".era-readout").getBoundingClientRect().top<=room) {
+      scrollBy({top:one(".era-readout").getBoundingClientRect().top-20,behavior:"instant"});
+    } else {
+      show(tray);
+    }
+  }
+  // The controls change instantly. Coalesce the address bar while a key is
+  // held so a long rewind neither fills history nor exhausts its write quota.
+  let queuedYear, lastYear=-1000;
+  function setYearAddress(link,replace) {
+    clearTimeout(queuedYear);
+    const initial=location.href;
+    const commit=()=>{
+      if(initial!==location.href||!link.hasAttribute("aria-current"))return;
+      move(link.hash,replace);
+      lastYear=performance.now();
+    };
+    const wait=420-(performance.now()-lastYear);
+    if(wait<=0)commit();
+    else queuedYear=setTimeout(commit,wait);
+  }
+  function step(delta) {
+    const next=eras[(reel+eras.length+delta)%eras.length];
+    const before=tray.getBoundingClientRect().top;
+    chooseEra(next);
+    setYearAddress(next,location.hash.startsWith("#year-"));
+    const top=tray.getBoundingClientRect().top;
+    if(top<0)show(tray);
+    else if(Math.abs(top-before)>1)scrollBy({top:top-before,behavior:"instant"});
+  }
+  one(".tape-prev").addEventListener("click",()=>step(-1));
+  one(".tape-next").addEventListener("click",()=>step(1));
+  one(".tape-nav").addEventListener("keydown",event=>{
+    if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
+    if(!["ArrowLeft","ArrowRight"].includes(event.key))return;
+    event.preventDefault();
+    step(event.key==="ArrowLeft"?-1:1);
+  });
   function go(link, arrows=false, from=link) {
     const era = link.classList.contains("era-key");
     const direct = from===link;
-    move(link.hash,arrows);
     if (era) {
       chooseEra(link);
-      if (!direct) show(one(".era-panel"));
+      setYearAddress(link,arrows);
+      if(!arrows)frameYear(link,direct);
     } else {
+      clearTimeout(queuedYear);
+      move(link.hash,arrows);
       const chosen = chooseTrack(link);
       if (link.classList.contains("pick-track")) {
         const elem = mobile.matches ? chosen : byId("chart-nav");
@@ -642,14 +742,18 @@
   chooseTrack(tabs[0]);
   chooseEra(eras[eras.length-1]);
   one(".era-readout").hidden = false;
+  one(".tape-nav").hidden = false;
+  one(".tape-tools").hidden = false;
+  tray.classList.add("tape-ready");
   byId("charts").classList.add("chart-ready");
 
   function locate() {
+    clearTimeout(queuedYear);
     const link = available.get(location.hash);
     if (!link) return;
     if (link.classList.contains("era-key")) {
       chooseEra(link);
-      show(one(".era-panel"));
+      frameYear(link);
     } else {
       const chosen = chooseTrack(link);
       // The mobile tab strip can already be pinned while the first row is offscreen.
@@ -657,6 +761,19 @@
     }
   }
   window.addEventListener("hashchange",locate);
+  // Native fragment scrolling may run after the initial layout, when the
+  // ten notes have already collapsed to one. Never override a reader's move.
+  if(eras.some(link=>link.hash===location.hash)) {
+    const start=location.hash;
+    let userMoved=false;
+    const cancel=()=>{userMoved=true;};
+    const events=["pointerdown","keydown","touchstart","wheel"];
+    events.forEach(type=>addEventListener(type,cancel,{passive:true}));
+    addEventListener("pageshow",event=>requestAnimationFrame(()=>{
+      events.forEach(type=>removeEventListener(type,cancel));
+      if(!event.persisted&&!userMoved&&location.hash===start)locate();
+    }),{once:true});
+  }
   window.addEventListener("popstate",() => {
     restoreDay();
     // The browser may restore a scroll offset after the hash event.

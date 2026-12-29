@@ -597,6 +597,100 @@ body.music-year::before { content:none; background:none }
 .era-readout { display:flex; align-items:baseline; gap:10px 25px; margin-top:24px; flex-wrap:wrap }
 .era-readout b { color:var(--gold); font-weight:580; font-size:17px; white-space:nowrap }
 .era-readout p { font-size:15px; line-height:1.7 }
+/* Small paper labels above the reel windows. Full notes remain readable without script. */
+.tape-notes {
+  scroll-margin-block:16px; margin:27px 0 34px; --lace:#7693b8; --case:#172d46;
+  border-radius:22px; border:1px solid var(--thin); background:var(--slate); padding:20px clamp(17px,3vw,34px) 25px;
+  color:var(--copy); box-shadow:0 18px 40px -26px #0615316e;
+}
+.tape-head,.tape-nav,.b-links,.tape-notes .b-links a,.tape-head h3,.tape-nav button { display:flex; align-items:center }
+.tape-head { justify-content:space-between; flex-wrap:wrap; gap:9px 14px; border-bottom:1px solid var(--thin); padding-bottom:12px }
+.tape-notes .tape-head h3 { color:var(--fg); font-size:17px; font-weight:600; gap:9px; margin:0; line-height:1.55 }
+.tape-head h3 .icon { color:var(--gold); width:20px; height:20px }
+.tape-head h3 span { margin-left:-9px }
+.tape-nav { gap:5px }
+.tape-tools { display:flex; margin-left:auto }
+.tape-tools button { min-width:42px; min-height:44px; display:grid; place-items:center; color:var(--dim) }
+.tape-tools .shelf-pin span { display:none }
+.tape-tools button:hover { color:var(--accent) }
+.tape-tools .icon { width:18px; height:18px }
+.tape-message:not(:empty) { font-size:14px; color:var(--jade); text-align:right; margin-top:12px }
+#tape-url { color:var(--fg); font:14px/1.6 var(--mono); background:var(--bg); padding:7px 10px; border:1px solid var(--thin); border-radius:8px; display:block; width:100%; margin-top:5px }
+.tape-nav button { height:44px; width:44px; color:var(--accent); border:1px solid var(--thin);
+  background:var(--cloud); border-radius:50%; justify-content:center; padding:0 }
+.tape-nav button:hover { color:var(--bg); background:var(--accent) }
+.tape-nav .icon { width:19px; height:19px }
+#tape-count { min-width:54px; text-align:center; color:var(--fg); font:600 17px/1.15 var(--mono) }
+.tape-notes :is(button,a):focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.b-side { display:grid; grid-template-columns:minmax(0,31%) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,46px); padding-top:25px }
+.tape-notes:not(.tape-ready) .b-side + .b-side { margin-top:18px; border-top:1px solid var(--thin) }
+.b-when { color:var(--gold); letter-spacing:.03em; font-size:13px }
+.b-when time { font:520 14px/1.5 var(--mono) }
+.tape-notes .b-copy h3 { font:700 clamp(22px,2.5vw,29px)/1.4 var(--book); margin:6px 0 7px; color:var(--fg); text-wrap:balance }
+.tape-notes .b-copy p { margin:0; line-height:1.86; font-size:16px; max-width:37em; text-wrap:pretty }
+.b-links { flex-wrap:wrap; gap:0 clamp(10px,2vw,25px); margin:8px 0 -5px }
+.tape-notes .b-links a { font-size:14px; color:var(--accent); line-height:1.65; gap:5px; min-height:42px }
+.tape-notes .b-links a:hover { text-decoration:underline; text-underline-offset:4px }
+.b-links .icon { width:16px; height:16px }
+.b-cassette {
+  position:relative; width:100%; max-width:295px; justify-self:center; aspect-ratio:1.58;
+  border:1px solid #081429; border-radius:6%/9%; box-shadow:inset 0 1px 1px #ecf9ffac,inset 0 -3px 2px #020d20aa,0 9px 13px -6px #0106128a;
+  background:linear-gradient(158deg,#4c6680,var(--case) 55%,#102437); color:#142039; isolation:isolate;
+}
+.b-cassette::before {
+  --bolt:radial-gradient(circle at center,#11243b 15%,#97aec3 19%,#c2d0dd 38%,#081c31 44%,transparent 55%);
+  content:""; position:absolute; inset:3% 2%; background:var(--bolt) left top,var(--bolt) right top,var(--bolt) left bottom,var(--bolt) right bottom;
+  background-repeat:no-repeat; background-size:4% 6.32%;
+}
+.b-label { position:absolute; inset:7% 6.5% 30%; background:#d0e9ec; overflow:hidden; border-radius:5%/10%;
+  box-shadow:0 0 0 1px #081b30,0 1px 2px #f5eabf87 }
+.b-label::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#fdf0c414 10%,transparent 54%,#08203c24); box-shadow:inset 0 0 0 2px #fff8da8c }
+.b-label img { display:block; position:absolute; width:100%; height:100%; object-fit:cover }
+.b-label img.tape-painted { max-width:none; width:202%; height:202%; object-fit:fill; left:0; top:0 }
+.b-label img:is(.q1,.q3) { left:-102% }
+.b-label img:is(.q2,.q3) { top:-102% }
+.b-side[data-tape="2024"] img { object-position:50% 39% }
+.b-side[data-tape="2023"] img { object-position:50% 35% }
+.b-label b,.b-label span { position:absolute; z-index:1; padding:3% 4%; background:#fff8dd; line-height:1; font-family:var(--mono); font-weight:650; font-size:14px }
+.b-label b { top:9%; left:4%; border-radius:4px }
+.b-label span { right:0; bottom:24%; transform:rotate(-3deg); letter-spacing:.09em; padding:2.3% 4% }
+.b-deck { position:absolute; display:flex; align-items:center; justify-content:space-between; inset:57% 18% 21%; padding:0 2.2%;
+  background:linear-gradient(#06142a,#263348); box-shadow:0 0 0 2px #54677e,inset 0 2px 4px #0009; border-radius:20%/96% }
+.b-deck i { display:block; position:relative; width:17%; aspect-ratio:1; border-radius:50%; background:repeating-conic-gradient(#e5e8e5 0deg 19deg,#092038 19deg 60deg);
+  border:2px solid #d2d6d5; box-shadow:0 0 1px 2px #030e1d }
+.b-deck i::after { content:""; position:absolute; inset:19%; border-radius:50%; background:#0b1926; box-shadow:inset 1px 1px 1px #050910 }
+.b-deck em { width:49%; height:52%; border-radius:2px; box-shadow:inset 0 0 2px #04283d;
+  background:radial-gradient(circle at 0 50%,#654645 9%,transparent 10%),radial-gradient(circle at 100% 50%,#654645 11%,transparent 12%),
+  repeating-linear-gradient(90deg,#223d54ba 0 1px,transparent 1px 12%) center 25%/70% 28% no-repeat,linear-gradient(#98c2d2,#e9f7f4 80%,#885950 82%) }
+.b-ridge { position:absolute; inset:85% 15% 0; clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);
+ background:radial-gradient(circle at 13% 65%,#030e21 0 3%,transparent 3.8%),radial-gradient(circle at 87% 65%,#030e21 0 3%,transparent 3.8%),repeating-linear-gradient(#08172f40 0 1px,transparent 2px 3px),#394f64; border-top:1px solid #aac3da88 }
+@media (max-width:760px) {
+  .tape-notes { padding:14px 17px 21px; margin:16px 0 25px }
+  .b-side { grid-template-columns:minmax(0,35%) minmax(0,1fr); gap:20px; padding-top:17px }
+  .tape-notes .b-copy p { font-size:15px; line-height:1.75 }
+  .tape-notes .b-links a { font-size:13px }
+  .b-label b,.b-label span { font-size:12px }
+}
+@media(max-width:619px) {
+  .b-side { display:block }
+  .b-cassette { width:77%; max-width:210px; margin:0 auto 16px }
+  .tape-notes .tape-head h3 { font-size:15px }
+  .tape-head h3 span { display:none }
+  .tape-head { column-gap:5px }
+  .tape-nav { gap:0 }
+  #tape-count { min-width:46px; font-size:15px }
+  .tape-notes .b-copy h3 { margin-top:4px }
+}
+@media(max-width:405px) {
+  .tape-notes { padding:12px 14px 18px }
+  .tape-tools button { min-width:37px }
+  .tape-head h3 .icon { display:none }
+}
+@media(max-width:348px) {
+  .tape-notes .tape-head h3 { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  .tape-tools { margin:0 }
+}
+@media print { .tape-notes { display:none } }
 .music-wall { margin-top:clamp(45px,6vw,90px) }
 .music-wall>p,.mix-outro p { max-width:45em }
 .wall-score { margin:32px 0 20px; display:grid; gap:7px }
@@ -638,8 +732,8 @@ body.music-year::before { content:none; background:none }
 @media(max-width:760px) {
   .era-panel { padding-block:18px }
   .era-keys { grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px 3px }
-  .era-key { padding:5px 3px 9px }
-  .era-meter { height:116px }
+  .era-key { padding:5px 3px 9px; scroll-margin-top:2px }
+  .era-meter { height:101px }
   .era-key strong,.era-meter b { font-size:14px }
   .era-word { font-size:13px; margin:1px 0 }
   .era-pop { font-size:11px }
