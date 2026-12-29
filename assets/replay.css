@@ -190,6 +190,9 @@
 .replay-letter h2 span { color:var(--rp-accent); display:block; font:600 14px/1.5 var(--mono); letter-spacing:.1em; margin:0 0 7px }
 .replay-side dl { display:flex; gap:12px; justify-content:space-between; margin-top:25px; max-width:324px; white-space:nowrap }
 .replay-side dt { font-size:13px; line-height:1.6; color:var(--dim) }
+@media screen {
+  :root:not([data-theme=light]) .replay-side dt { color:#e3efff; text-shadow:0 1px 4px #031127 }
+}
 .replay-side dd { font-size:clamp(15px,1.65vw,18px); line-height:1.55; font-weight:570; color:var(--fg); margin-top:3px }
 .replay-story,.replay-after { color:var(--copy); font-size:clamp(16px,1.5vw,17px); line-height:1.96; text-wrap:pretty }
 .replay-story p+p,.replay-after p+p { margin-top:.66em }

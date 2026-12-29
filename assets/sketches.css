@@ -19,7 +19,7 @@
   .note-index { gap: 0 16px; width: 100% }
   .note-index .icon { width: 15px; height: 15px }
   .to-autumn img { width: 78%; object-position: 54% center }
-  .to-autumn::before { background: linear-gradient(90deg,#071931 22%,#071934bb 39%,transparent 69%) }
+  .to-autumn::before { background: linear-gradient(90deg,#071931 22%,#071934b5 44%,#07193485 56%,transparent 76%) }
   .to-films::before { background: linear-gradient(90deg,#081730 30%,#0b193ace 48%,#09224929 100%) }
   .to-films p { max-width: 8em }
   .archive-head .note-index a { min-height: 40px }
@@ -88,7 +88,7 @@
 .runtime .icon { width: 11px; height: 11px; display: block }
 .film-info { display: flex; gap: 10px; align-items: baseline; margin-top: 17px; font-size: 13px; color: var(--aqua) }
 .film-info time { font: 12px/1.4 var(--mono); color: var(--dim) }
-.cinema .film h2 { font-size: clamp(17px,1.5vw,20px); letter-spacing:normal; margin: 7px 0; transition: color .3s }
+.cinema .film h2 { display:block; font-size: clamp(17px,1.5vw,20px); letter-spacing:normal; margin: 7px 0; transition: color .3s }
 .film .i-out { width: .8em; height: .8em; color: var(--accent); vertical-align: 0; margin-left: 2px }
 .film p { font-size: 14px; line-height: 1.75; color: var(--copy); text-wrap: pretty }
 .film-fine { margin-top: 24px }

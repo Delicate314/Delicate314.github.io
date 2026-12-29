@@ -125,14 +125,32 @@ function addExperimentLink(root, fields, valid, restore, current) {
   paintTheme();
 
   const menu = $("#menu"), nav = $("#nav");
+  const narrowNav = window.matchMedia("(max-width: 760px)");
+  const actions = menu.closest(".actions");
   function toggleNav(open) {
     menu.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("open",open);
   }
+  function arrangeNav() {
+    // On narrow screens Tab should reach the links right after the disclosure.
+    // Keep one navigation landmark, in visual order, without intercepting Tab.
+    const focused = document.activeElement;
+    const onLink = nav.contains(focused);
+    if (narrowNav.matches) {
+      if (actions.nextElementSibling !== nav) actions.after(nav);
+    } else if (actions.previousElementSibling !== nav) actions.before(nav);
+    toggleNav(narrowNav.matches && onLink);
+    if (onLink) focused.focus({preventScroll:true});
+    else if (!narrowNav.matches && focused === menu)
+      ($("a[aria-current]",nav) || $("a",nav)).focus({preventScroll:true});
+  }
+  arrangeNav();
   menu.onclick = () => toggleNav(!nav.classList.contains("open"));
   document.addEventListener("click", e => { if (!menu.contains(e.target)) toggleNav(false); });
-  document.addEventListener("focusin", e => { if (!e.target.closest(".bar")) toggleNav(false); });
-  window.matchMedia("(max-width: 760px)").addEventListener("change", () => toggleNav(false));
+  document.addEventListener("focusin", e => {
+    if (!menu.contains(e.target) && !nav.contains(e.target)) toggleNav(false);
+  });
+  narrowNav.addEventListener("change", arrangeNav);
 
   const dialog = $("#searchbox"), input = $("input",dialog), list = $("#search-results");
   const count = $("#search-count"), clearQuery=$("#reset-search");

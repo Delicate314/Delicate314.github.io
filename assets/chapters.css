@@ -475,7 +475,7 @@
 }
 .route::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid #a0d4ff35; pointer-events: none }
 .route h3 { margin: 16px 0 6px; font-size: clamp(23px,1.9vw,34px); letter-spacing: -.025em }
-.route p { font-size: 15px; color: #d1e7ff; text-wrap: balance }
+.route p { font-size: 15px; color: #e3f1ff; text-shadow:0 1px 5px #04162ec2; text-wrap: balance }
 .route p span { display: inline-block }
 .route .note-label,.route-go { color: #a5f6f1 }
 .route-go { font-size: 14px; margin-top: 29px; gap: 8px }
@@ -537,7 +537,7 @@
 /* The title alone names each link; the full photo and text remain tappable. */
 .log-card h3 a::after { content:""; position:absolute; inset:0; z-index:1; border-radius:inherit }
 .log-card h3 a:focus-visible { outline:none }
-.log-card h3 a:focus-visible::after { outline:3px solid #79baff; outline-offset:-4px; border-radius:13px }
+.log-card h3 a:focus-visible::after { outline:3px solid var(--focus-ring); outline-offset:-4px; border-radius:13px }
 .log-card>.log-face { position:relative; display:flex; flex-direction:column; height:100%; border-radius:inherit }
 .log-card:focus-within { border-color:var(--accent) }
 .log-cover { aspect-ratio:1.86; overflow:hidden; position:relative; margin:-1px -1px 0; background:#132542; border-radius:20px 20px 0 0 }

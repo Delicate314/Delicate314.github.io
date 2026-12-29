@@ -69,7 +69,6 @@
   user-select:none; -webkit-user-select:none; text-indent:0;
 }
 .code-row:not(:has(.line-number))::before,.line-number::before { content:attr(data-n) }
-.snippet .line-number::before,.code-row:not(:has(.line-number))::before { opacity:.88 }
 .snippet .line-number:hover,.snippet .line-number:focus-visible,.snippet .code-row:target .line-number {
   color:var(--editor-use); background:var(--editor-control); text-decoration:none
 }

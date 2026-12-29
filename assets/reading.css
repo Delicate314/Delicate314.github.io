@@ -90,8 +90,8 @@
   content:""; position:absolute; inset:0; background:linear-gradient(133deg,transparent 20%,#fff1 21%,#fff0 42%,#fff1 90%,transparent);
 }
 .bulb span { position:absolute; left:13px; top:7px; font:italic 18px/1.4 Georgia,serif; color:var(--label) }
-.bulb b { font:500 49px/1.2 var(--mono); letter-spacing:-.09em; padding-right:.05em; color:#ffd6a1;
-  text-shadow:0 0 3px #ff8b39,0 0 10px #ff8b39cf,0 0 24px #ff7f1e96 }
+.bulb b { font:500 49px/1.2 var(--mono); letter-spacing:-.09em; padding-right:.05em; color:#ffe5bc;
+  text-shadow:0 0 3px #ff8b3996,0 0 10px #ff8b39a8,0 0 24px #ff7f1e96 }
 .tube-cell input[type=range] {
   display:block; cursor:pointer; width:94%; min-height:40px; margin:2px auto; accent-color:var(--wire);
 }

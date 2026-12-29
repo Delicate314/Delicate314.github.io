@@ -107,7 +107,10 @@
 #sky-play { right: 22px; width: 42px; height: 42px }
 #sky-play .icon { display: block; width: 18px; height: 18px }
 #sky-play[data-playing=true] .i-play,#sky-play[data-playing=false] .i-pause { display: none }
-#star-speed { position: absolute; left: 166px; top: 33px; font: 12px/1.4 var(--mono); text-shadow: 0 2px 6px #001030; color: #dcf5ff }
+#star-speed {
+  position:absolute; left:166px; top:33px; font:12px/1.4 var(--mono); color:#effaff;
+  background:#061934b8; box-shadow:0 0 0 5px #061934b8; border-radius:4px;
+}
 .orbit-scale {
   position: absolute; display: flex; align-items: center; gap: 17px; bottom: 12px;
   font-size: 13px; left: 25px; right: 25px; color: #dcedff;

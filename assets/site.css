@@ -7,6 +7,7 @@
   --fg: #f6f7ff;
   --copy: #c3cbdf;
   --dim: #99a4bf;
+  --focus-ring: #92d2ff;
   --border: #ffffff18;
   --accent: #77c4ff;
   --tint: #77c4ff17;
@@ -23,7 +24,8 @@
   --panel-high: #e6f1ff;
   --fg: #151c36;
   --copy: #3b4564;
-  --dim: #606b89;
+  --dim: #4c5978;
+  --focus-ring: #075890;
   --border: #27315120;
   --accent: #075c9f;
   --tint: #399fff26;
@@ -47,7 +49,9 @@ a,button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: t
 button,input,textarea { color: inherit; font: inherit }
 button { display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; padding: 0; cursor: pointer }
 button:disabled { cursor: wait; opacity: .65 }
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible { outline: 3px solid #79baff; outline-offset: 4px }
+/* Covers and labs stay dark in both reading themes. */
+.home .bar,.illustrated .bar,.hero,.chapter,.article-lab,.sky-study,.product-study,.replay-lead,.feature-posters { --focus-ring:#a4edff }
+:is(button,a,input,textarea,select,summary):focus-visible { outline:3px solid var(--focus-ring); outline-offset:4px }
 img { display: block; max-width: 100%; height: auto }
 [hidden] { display: none !important }
 .voice-copy {
@@ -527,6 +531,7 @@ body:has(.warm-water) .diary-mail { max-width:766px }
   .separator { display: none }
   header nav { position: absolute; display: none; flex-direction: column; inset: calc(100% - 4px) 0 auto; transform: none; gap: 2px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 8px; color: var(--fg); box-shadow: 0 14px 44px #0004; z-index: 2 }
   header nav.open { display: flex; animation: rise .22s both }
+  [data-theme=light] header nav.open { --focus-ring:#075890 }
   header nav a { padding: 11px 16px; border-radius: 10px }
   header nav a::after { display: none }
   header nav a[aria-current], header nav a:hover { background: var(--tint); color: var(--blue) }
@@ -707,8 +712,7 @@ html:not([data-scroll-ready]),html[data-motion=off] { scroll-behavior: auto }
 
 /* Shared reading styles, notebooks and journal features. */
 :root { --aqua: #8be9e0; --ink: #08192f; --paper: #0c1d36; --flare: #87befe }
-:root[data-theme=light] { --aqua: #08746e; --ink: #fff; --paper: #f9fcff; --flare: #2462ab }
-summary:focus-visible { outline: 3px solid #79baff; outline-offset: 4px }
+:root[data-theme=light] { --aqua: #00645f; --ink: #fff; --paper: #f9fcff; --flare: #2462ab }
 summary { cursor: pointer; list-style: none }
 summary::-webkit-details-marker { display: none }
 summary .i-chevron { margin-left: auto; transition: transform .25s }
