@@ -205,15 +205,20 @@
   }
 
   function readingHit(record,query) {
-    const {fields,rows}=record.readings;
-    const key=record.path.split("#")[1];
-    if(!/^(?:decode-window|prefill-window|pro-decode|pro-prefill)$/.test(key)||
-       !Array.isArray(fields)||!Array.isArray(rows)||!fields.every(f=>Array.isArray(f)&&f.length===2))return;
-    const decode=key.includes("decode"), unit=decode?"请求":"Token";
-    const titlePart=record.title.split(" · ")[0];
+    const key=record.path.split("#")[1], steps=key==="pulse-demo";
+    const spec=steps?record.steps:record.readings;
+    if(!spec||!steps&&!/^(?:decode-window|prefill-window|pro-decode|pro-prefill)$/.test(key))return;
+    const {rows}=spec;
+    if(!Array.isArray(rows)||!Array.isArray(spec.fields)||!spec.fields.every(f=>
+      Array.isArray(f)&&f.length===(steps?3:2)&&f.every(s=>typeof s==="string")))return;
+    const fields=steps?spec.fields.map(([id,name,unit])=>[name,unit,id]):spec.fields;
+    const decode=steps||key.includes("decode"), unit=decode?"请求":"Token";
+    const titlePart=steps?"B300 解码节拍":record.title.split(" · ")[0];
     const subjectWords=clean(titlePart);
     const scope=clean((record.tags||[]).join(" "));
-    const labels=fields.map(([label])=>clean(label+(label.includes("首段")?" ttft":"")));
+    const keys={sps:"sps decode_avg_sps 步速 每秒步数",samples:"srv_samples 行数 采样行数",
+      avg:"decode_step_ms 平均每步",max:"decode_max_step_ms 行最大",accept:"measured_accept_len",wall:"wall_s 整批用时"};
+    const labels=fields.map(([label,,id])=>clean(label+" "+(steps?keys[id]||"":label.includes("首段")?"ttft":"")));
     const tests=[];
     for(const f of query.filters) {
       if(subjectWords.includes(f))continue;
@@ -228,12 +233,15 @@
     for(const row of rows) {
       if(!Array.isArray(row)||row.length!==fields.length+2||!/^[1-9]\d{0,4}$/.test(row[1]))continue;
       const [name,pick,...cells]=row;
+      if(steps&&(!/^(?:A9|O8b)$/.test(name)||cells.some(s=>!/^\d+(?:\.\d+)?$/.test(s))))continue;
       if(query.profiles.length&&!query.profiles.includes(clean(name)))continue;
       const columns=query.values.map(v=>{
         if((!v.unit||v.unit===unit)&&v.number===Number(pick))return -1;
         return valid.find(i=>(!v.unit||fields[i][1]===v.unit)&&v.number===Number(cells[i]));
       });
       if(columns.includes(undefined))continue;
+      // Without a metric, a bare request count still opens the main chart.
+      if(steps&&!tests.length&&columns.every(c=>c===-1))continue;
       const column=columns.find(i=>i!==-1)??valid[0];
       matches.push({name,pick,column,value:cells[column],byPick:columns.includes(-1)});
     }
@@ -244,7 +252,14 @@
     if(!matches.length || new Set(matches.map(r=>r.pick)).size!==1 ||
        !query.profiles.every(p=>matches.some(r=>clean(r.name)===p)))return;
     const {name,pick,column,value}=matches[0];
-    const [metric,suffix]=fields[column];
+    const [metric,suffix,field]=fields[column];
+    if(steps) {
+      if(matches.length!==1||!/^(?:samples|sps|avg|max|accept|wall)$/.test(field))return;
+      const cell="step-"+name.toLowerCase()+"-"+pick+"-"+field;
+      const title="B300 解码 · "+name+" · "+pick+" 个请求";
+      const line=metric+" "+value+(suffix?" "+suffix:"")+" · 查看这组记录";
+      return {cell,pick,title,line,values:[value]};
+    }
     const subject=decode ? (key==="decode-window"?pick+" 个请求":"并发 "+pick)
       : (key==="pro-prefill"?"目标 ":"输入 ")+pick+" Token"+(+pick%1024?"":" ("+(+pick/1024)+"K)");
     const title=titlePart+" · "+subject;
@@ -280,16 +295,21 @@
     }
     return best;
   }
-  function searchRow({record,days,mention,reading},words) {
+  function searchRow({record,days,mention,reading,shortcut},words) {
     const row=node("a"),badge=node("span"),title=node("strong"),line=node("small");
     const terms=mention ? [mention.token,...words] : words;
     const section=sectionFor(record,terms);
     row.href=record.path;
     row.dataset.path=record.path;
-    highlight(badge,record.label,words);
+    highlight(badge,shortcut ? record.label+" · "+record.shortcut : record.label,words);
     if(reading) {
-      row.search="?"+reading.key+"="+reading.pick;
-      row.dataset.reading=reading.key;
+      if(reading.cell) {
+        row.hash=reading.cell;
+        row.dataset.cell=reading.cell;
+      } else {
+        row.search="?"+reading.key+"="+reading.pick;
+        row.dataset.reading=reading.key;
+      }
       const labels=terms.filter(t=>!/^\d/.test(t));
       highlight(title,reading.title,[...labels,reading.pick]);
       highlight(line,reading.line,[...labels,...reading.values]);
@@ -345,11 +365,19 @@
     const {date,words}=readQuery(input.value);
     const searching=!!date||!!words.length;
     const query=!date&&readingQuery(input.value);
+    const stepQuery=!date&&readingQuery(clean(input.value)
+      .replace(/(\d)\s*(?:sps|steps?\/s|步\/秒)(?=\s|$)/g,"$1 sps")
+      .replace(/(\d)\s*行(?:日志)?(?=\s|$)/g,"$1 行数"));
+    // Card names accept full-width Latin letters and optional spaces. Apply
+    // the shortcut only to the entire phrase, preserving ordinary body search.
+    const compact=!date&&clean(input.value).replace(/\s+/g,"");
     const matches=[];
     const totals={all:0,tech:0,life:0,works:0,about:0};
     for(const record of records) {
-      const reading=query&&record.readings&&readingHit(record,query);
-      if(!reading&&!words.every(w=>record.key.includes(w))) continue;
+      const shortcut=compact&&typeof record.shortcut==="string"&&compact===clean(record.shortcut).replace(/\s+/g,"");
+      const filter=record.steps?stepQuery:query;
+      const reading=!shortcut&&filter&&(record.readings||record.steps)&&readingHit(record,filter);
+      if(!shortcut&&!reading&&!words.every(w=>record.key.includes(w))) continue;
       const days=date ? record.days.filter(d=>d.endsWith(date)) : null;
       const mention=days && !days.length && record.mentions.find(d=>d.key.endsWith(date));
       if(date && !days.length && !mention) continue;
@@ -360,8 +388,9 @@
         rank+=record.name.startsWith(w)?10:record.name.includes(w)?7:
           record.outline.includes(w)?5:record.heading.includes(w)?4:1;
       }
-      if(reading)rank+=80;
-      matches.push({record,rank,days,mention,reading});
+      if(shortcut)rank+=100;
+      else if(reading)rank+=80;
+      matches.push({record,rank,days,mention,reading,shortcut});
     }
     matches.sort((a,b)=>b.rank-a.rank);
     const [,label,choices]=groups.find(([key])=>key===scope);
@@ -549,6 +578,8 @@
           panel?.trial?.recall(row.pathname+row.search+row.hash);
         }
         dialog.close();
+        if(row.dataset.cell&&row.hash===location.hash)
+          document.getElementById(row.dataset.cell)?.dispatchEvent(new Event("stepfocus",{bubbles:true}));
       } else row.focus({preventScroll:true});
     }
     releasePick();

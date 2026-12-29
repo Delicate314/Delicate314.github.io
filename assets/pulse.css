@@ -110,7 +110,25 @@
 .prose .pulse-source tbody :is(tr:nth-child(4n+3),tr:nth-child(4n+4)) { background:var(--tint) }
 .prose .pulse-source tbody tr:nth-child(14) { background:none }
 .prose .pulse-source tbody tr:nth-child(13) { background:var(--tint) }
+@media screen {
+  .pulse-source tr[data-hit] td { color:var(--fg); font-weight:600 }
+  .pulse-source td[data-metric] { scroll-margin-block-start:min(28vh,180px) }
+  .prose .pulse-source td:target {
+    color:var(--accent); background:var(--tint);
+    outline:2px solid currentColor; outline-offset:-2px; border-radius:6px;
+  }
+  .prose .pulse-source tr[data-hit] td:target { padding-inline:7px }
+  .pulse-source td:target::before,
+  .pulse-source tr[data-hit] td:nth-child(2)::before {
+    content:attr(data-metric); display:block; font-size:11px; font-weight:500; line-height:1.4;
+  }
+  .pulse-source tr[data-hit] td:nth-child(2)::before { content:"请求"; color:var(--dim) }
+}
 @media screen and (max-width:815px) {
+  .pulse-source tr[data-hit] td[data-metric]:not(:target)::before {
+    content:attr(data-metric); display:block; font-size:11px; font-weight:500;
+    color:var(--dim); line-height:1.4;
+  }
   .pulse-source .pulse-columns {
     display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px;
     padding:3px; background:var(--panel-high); border-radius:12px; margin-bottom:10px;

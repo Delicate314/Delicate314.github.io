@@ -146,8 +146,22 @@
       setTimeout(()=>URL.revokeObjectURL(url),30000);
     });
   }
-  const reveal=()=>{if(location.hash==="#pulse-data")source.open=true};
-  reveal();window.addEventListener("hashchange",reveal);
+  // A search can land on a column hidden by the compact table. Select the
+  // matching pair before scrolling, including a second visit to the same cell.
+  function reveal(){
+    source.querySelector("[data-hit]")?.removeAttribute("data-hit");
+    if(location.hash==="#pulse-data"){source.open=true;return}
+    const cell=document.getElementById(location.hash.slice(1));
+    if(!cell?.matches("td[data-metric]")||!source.contains(cell))return;
+    source.open=true;
+    const col=cell.cellIndex;
+    choose(col<4?"speed":col<6?"duration":"batch");
+    cell.parentElement.setAttribute("data-hit","");
+    cell.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+  }
+  reveal();
+  window.addEventListener("hashchange",reveal);
+  source.addEventListener("stepfocus",reveal);
   let temporary=false;
   window.addEventListener("beforeprint",()=>{
     freeze();
