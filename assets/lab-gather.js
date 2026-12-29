@@ -26,7 +26,7 @@
       output[r] = gathered[j];
       picks[j].value = String(r);
       values(compact[j],gathered[j]);
-      compact[j].setAttribute("aria-label", letters[j] + "份结果 " + array(gathered[j]) + "，写回第 " + r + " 行");
+      one(compact[j],"[data-matrix-target]").textContent = "，写回 D 的第 " + r + " 行";
       compact[j].setAttribute("aria-pressed", String(j===active));
       many(root,'[data-trace="'+j+'"]').forEach(path => {
         const y = 25 + 50*r, v = 75 + 50*j;

@@ -70,7 +70,8 @@
     input.setAttribute("aria-label","日志链接，长按或复制");
     button.after(input);
     let timer, attempt=0;
-    label.setAttribute("role","status");
+    // Keep the visible text in the button name while announcing copy progress.
+    label.setAttribute("aria-live","polite");
     button.hidden=false;
     button.onclick=async()=>{
       const seq=++attempt;

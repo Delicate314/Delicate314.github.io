@@ -57,14 +57,16 @@
     for(const a of turns){
       const step=Number(a.dataset.foldTurn),k=at(i+step);
       a.href="#"+names[k];
-      a.setAttribute("aria-label",(step>0?"下一组":"上一组")+"，"+stamp(k)+"，"+title(k));
+      const footer=a.contains(nextLabel);
+      const action=footer?"接着读 · "+title(k):step>0?"下一组":"上一组";
+      a.setAttribute("aria-label",action+"，"+stamp(k)+(footer?"":"，"+title(k)));
       a.hidden=false;
     }
     const k=at(i+1);
     nextLabel.textContent="接着读 · "+title(k);
     number.textContent="第 "+(i+1)+" 组";
     number.hidden=false;
-    picker.setAttribute("aria-label","选择日期，当前为 "+stamp(i)+"，第 "+(i+1)+" 组，共 "+pages.length+" 组");
+    picker.setAttribute("aria-label","选日期，第 "+(i+1)+" 组，共 "+pages.length+" 组，当前为 "+stamp(i));
     nearby();
     if(previous!==current&&copy)copy.dispatchEvent(new Event("foldchange"));
     if(announce)info.textContent=stamp(i)+"，"+title(i)+"，第 "+(i+1)+" 组";

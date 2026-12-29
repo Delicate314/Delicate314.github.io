@@ -146,7 +146,7 @@
     for(const el of pins) {
       el.classList.toggle("is-marked",marked);
       el.lastElementChild.textContent=marked?"已夹书签":"夹书签";
-      el.title=marked?"查看这篇的书签":"夹书签，在这个浏览器记住读到的位置";
+      el.title=marked?"已夹书签，查看这篇的书签":"夹书签，在这个浏览器记住读到的位置";
       el.setAttribute("aria-label",el.title);
       if(marked)el.setAttribute("aria-haspopup","dialog");
       else el.removeAttribute("aria-haspopup");
@@ -258,8 +258,6 @@
     pin($(".contents"),"at-contents");
     pin($(".entry-crumb"),"at-entry");
     pin($(".tape-tools"),"at-tape");
-    const copy=$("#link-entry");
-    if(copy)copy.setAttribute("aria-label","复制日志链接");
     if(sections.length) {
       for(const step of ["scroll","hashchange","popstate","keyup","click","touchend","change"]) {
         window.addEventListener(step,moved,{passive:true});

@@ -372,7 +372,7 @@
     function flip(back) {
       book.classList.toggle("flipped",back);
       button.setAttribute("aria-expanded",String(back));
-      button.setAttribute("aria-label",back ? "翻回《单车》封面" : "翻到《单车》封底，阅读封面故事");
+      button.setAttribute("aria-label",back ? "翻回封面，查看《单车》" : "翻到背面，阅读《单车》的封面故事");
       $("span span",button).textContent = back ? "翻回封面" : "翻到背面";
       liner.setAttribute("aria-hidden",String(!back));
       $(".sleeve-face",book).setAttribute("aria-hidden",String(back));

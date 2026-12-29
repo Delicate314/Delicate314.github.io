@@ -63,14 +63,14 @@
   },true);
   </script>
   
-  <link rel="stylesheet" href="/assets/site.css?v=425d82730e">
+  <link rel="stylesheet" href="/assets/site.css?v=19ee50aeda">
   <link rel="stylesheet" href="/assets/reading.css?v=df3b4ac763">
-  <link rel="stylesheet" href="/assets/folio.css?v=4d007b1dfe">
-  <script src="/assets/site.js?v=913d383eba" defer></script>
-  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=0c6cca7f66" defer></script>
+  <link rel="stylesheet" href="/assets/folio.css?v=49f5943543">
+  <script src="/assets/site.js?v=55264ea9ce" defer></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
 <link rel="stylesheet" href="/assets/labs.css?v=a03e2d318e"><link rel="stylesheet" href="/assets/optics.css?v=60614a8d2e"><script defer src="/assets/optics.js?v=1c7a46ceda"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=9447dc5064"></script>
 </head>
-<body class="inner" data-revision="7c8c8414d3" data-search-revision="3f365f9257">
+<body class="inner" data-revision="ebd75a5311" data-search-revision="3f365f9257">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -233,7 +233,7 @@
 <p>这道题其实用了两把尺子。一把量文件里写的数，一把量这些数在理想显示条件下对应的光。要保住哪一种平均值，就把加法放到哪把尺子上做。</p>
 <h2 id="把加法挪个位置">把加法挪个位置</h2>
 <p>下面是可以直接运行的 Python。每次算一个通道，彩色照片的红、绿、蓝各算一次。转换曲线采用 <a href="https://www.w3.org/TR/css-color-4/#predefined-sRGB" rel="noopener noreferrer">W3C 的 sRGB 定义</a>。为了和上面的整数色号一致，非负数遇到半格向上取整。</p>
-<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">24 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">decode</span>(byte):
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">24 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">decode</span>(byte):
 </span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:4ch">    s = byte / <span class="c-num">255</span>
 </span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:4ch">    <span class="c-key">if</span> s &lt;= <span class="c-num">0.04045</span>:
 </span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:8ch">        <span class="c-key">return</span> s / <span class="c-num">12.92</span>

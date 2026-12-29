@@ -84,12 +84,12 @@
     root.dataset.covers = "nearby";
   })();
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=425d82730e">
-  <link rel="stylesheet" href="/assets/chapters.css?v=348aeafcb0">
-  <link rel="stylesheet" href="/assets/folio.css?v=4d007b1dfe">
-  <link rel="stylesheet" href="/assets/sketches.css?v=210fa47487">
-  <script src="/assets/site.js?v=913d383eba" defer></script>
-  <script src="/assets/scenes.js?v=765ea6689d" defer></script><script src="/assets/notes.js?v=f108da609c" defer></script><script>
+  <link rel="stylesheet" href="/assets/site.css?v=19ee50aeda">
+  <link rel="stylesheet" href="/assets/chapters.css?v=f9533b985f">
+  <link rel="stylesheet" href="/assets/folio.css?v=49f5943543">
+  <link rel="stylesheet" href="/assets/sketches.css?v=c15ab1a2ec">
+  <script src="/assets/site.js?v=55264ea9ce" defer></script>
+  <script src="/assets/scenes.js?v=765ea6689d" defer></script><script src="/assets/notes.js?v=93b3e40e5e" defer></script><script>
   (() => {
     const params=new URLSearchParams(location.search);
     if(location.hash==="#demos" || !(params.has("topic")||params.has("tag")||params.get("view")==="list"))return;
@@ -98,9 +98,9 @@
     setTimeout(show,3500);
     document.documentElement.dataset.pickingView="";
   })();
-  </script><link rel="stylesheet" href="/assets/archive.css?v=6036d93e5d"><script src="/assets/archive.js?v=b3a94720b1" defer></script><script src="/assets/shelf.js?v=0c6cca7f66" defer></script>
+  </script><link rel="stylesheet" href="/assets/archive.css?v=6036d93e5d"><script src="/assets/archive.js?v=b3a94720b1" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
 </head>
-<body class="inner illustrated" data-revision="7c8c8414d3" data-search-revision="3f365f9257">
+<body class="inner illustrated" data-revision="ebd75a5311" data-search-revision="3f365f9257">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -569,7 +569,7 @@
       <div class="note-label"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> BENCH NOTES</div>
       <div class="note-heading">
         <h2 id="lab-title">三次算子实验</h2>
-        <div class="bench-picks" aria-label="选择算子"><a href="#bench-gdn">GDN</a><a href="#bench-gemm">GEMM</a><a href="#bench-topk">TopK</a></div>
+        <div class="bench-picks" role="group" aria-label="选择算子"><a href="#bench-gdn">GDN</a><a href="#bench-gemm">GEMM</a><a href="#bench-topk">TopK</a></div>
       </div>
       <p class="note-deck">我在昇腾 910B1 上为 KLineage 做的三个样例。每组只比较相同输入下的设备耗时。</p>
       <div class="bench">

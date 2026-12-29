@@ -63,14 +63,14 @@
   },true);
   </script>
   
-  <link rel="stylesheet" href="/assets/site.css?v=425d82730e">
+  <link rel="stylesheet" href="/assets/site.css?v=19ee50aeda">
   <link rel="stylesheet" href="/assets/reading.css?v=df3b4ac763">
-  <link rel="stylesheet" href="/assets/folio.css?v=4d007b1dfe">
-  <script src="/assets/site.js?v=913d383eba" defer></script>
-  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=0c6cca7f66" defer></script>
+  <link rel="stylesheet" href="/assets/folio.css?v=49f5943543">
+  <script src="/assets/site.js?v=55264ea9ce" defer></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
 <link rel="stylesheet" href="/assets/labs.css?v=a03e2d318e"><link rel="stylesheet" href="/assets/cluster.css?v=350ddb6f7d"><script defer src="/assets/cluster.js?v=45d2df1f16"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=9447dc5064"></script>
 </head>
-<body class="inner" data-revision="7c8c8414d3" data-search-revision="3f365f9257">
+<body class="inner" data-revision="ebd75a5311" data-search-revision="3f365f9257">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -101,7 +101,7 @@
           <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
       </div>
       
-      <a class="cover-window" href="/life/blue-cat/#cat-noise-label" aria-label="在《封面里的蓝猫》中放大这张插画"><img class="wide" srcset="/assets/card-fireflies-dd999529d1-560.webp?v=4ec7c2cc97 560w, /assets/card-fireflies-dd999529d1-960.webp?v=6282c18a33 960w, /assets/card-fireflies-dd999529d1-1200.webp?v=42a4db75d2 1200w, /assets/fireflies.webp?v=dd999529d1 1774w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/fireflies.webp" alt="蓝猫趴在木桥上，三只萤火虫映在水面上。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
+      <a class="cover-window" href="/life/blue-cat/#cat-noise-label" aria-label="找蓝猫，在《封面里的蓝猫》中放大这张插画"><img class="wide" srcset="/assets/card-fireflies-dd999529d1-560.webp?v=4ec7c2cc97 560w, /assets/card-fireflies-dd999529d1-960.webp?v=6282c18a33 960w, /assets/card-fireflies-dd999529d1-1200.webp?v=42a4db75d2 1200w, /assets/fireflies.webp?v=dd999529d1 1774w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/fireflies.webp" alt="蓝猫趴在木桥上，三只萤火虫映在水面上。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
       <div class="text-frame">
         
       <aside class="contents" aria-label="文章目录">
@@ -169,9 +169,9 @@
           </span></div>
         </div>
         <div class="fly-labels">
-          <div aria-label="作业里的标签"><span>作业</span>
+          <div role="group" aria-label="作业里的标签"><span>作业</span>
             <b data-tag="0">0</b><b data-tag="1">1</b><b data-tag="0">0</b><b hidden>–</b></div>
-          <div aria-label="改过的标签"><span>改后</span>
+          <div role="group" aria-label="改后的标签"><span>改后</span>
             <b data-tag="1">1</b><b data-tag="1">1</b><b data-tag="1">1</b><b hidden>–</b></div>
         </div>
       </div>
@@ -208,7 +208,7 @@
 <h2 id="两处用同一份名单">两处用同一份名单</h2>
 <p>我重新写了个一维的小例子。头一次拉人、从队列里接着拉人，都过同一个 <code>invite</code>。</p>
 <p>还没查过的，先拉进来，排队等着查邻居。已经记过 0 的，改个标签就行。上回数过了，它自己拉不成群，不用再数。</p>
-<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">35 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">from</span> collections <span class="c-key">import</span> deque
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">35 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">from</span> collections <span class="c-key">import</span> deque
 </span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:0ch">
 </span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:0ch">
 </span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">group</span>(order):
@@ -245,7 +245,7 @@
 </span><span class="code-row" id="code-1-L35" data-n="35" style="--pad:4ch">    <span class="c-key">return</span> tag
 </span></code></pre></div>
 <p>把每只萤火虫的名字和标签对上，再去比。两个例子各自只有一个群，大家都得是 1。最后留 A 和 D 单独试试，隔这么远，谁也拉不到谁。</p>
-<div class="code-wrap snippet" data-example="2"><div class="code-head"><span class="code-language">Python</span><span class="code-total">7 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 2 段 · Python"><code class="language-python"><span class="code-row" id="code-2-L1" data-n="1" style="--pad:0ch"><span class="c-key">from</span> itertools <span class="c-key">import</span> permutations
+<div class="code-wrap snippet" data-example="2"><div class="code-head"><span class="code-language">Python</span><span class="code-total">7 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 2 段 · Python"><code class="language-python"><span class="code-row" id="code-2-L1" data-n="1" style="--pad:0ch"><span class="c-key">from</span> itertools <span class="c-key">import</span> permutations
 </span><span class="code-row" id="code-2-L2" data-n="2" style="--pad:0ch">
 </span><span class="code-row" id="code-2-L3" data-n="3" style="--pad:0ch"><span class="c-key">for</span> row <span class="c-key">in</span> (<span class="c-str">&quot;ABC&quot;</span>, <span class="c-str">&quot;ABCD&quot;</span>):
 </span><span class="code-row" id="code-2-L4" data-n="4" style="--pad:4ch">    <span class="c-key">for</span> order <span class="c-key">in</span> <span class="c-fn">permutations</span>(row):

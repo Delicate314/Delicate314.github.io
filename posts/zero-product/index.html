@@ -63,14 +63,14 @@
   },true);
   </script>
   
-  <link rel="stylesheet" href="/assets/site.css?v=425d82730e">
+  <link rel="stylesheet" href="/assets/site.css?v=19ee50aeda">
   <link rel="stylesheet" href="/assets/reading.css?v=df3b4ac763">
-  <link rel="stylesheet" href="/assets/folio.css?v=4d007b1dfe">
-  <script src="/assets/site.js?v=913d383eba" defer></script>
-  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=0c6cca7f66" defer></script>
+  <link rel="stylesheet" href="/assets/folio.css?v=49f5943543">
+  <script src="/assets/site.js?v=55264ea9ce" defer></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
 <link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=9447dc5064"></script>
 </head>
-<body class="inner" data-revision="7c8c8414d3" data-search-revision="3f365f9257">
+<body class="inner" data-revision="ebd75a5311" data-search-revision="3f365f9257">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -101,7 +101,7 @@
           <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
       </div>
       
-      <a class="cover-window" href="/life/blue-cat/#cat-zero-product" aria-label="在《封面里的蓝猫》中放大这张插画"><img class="wide" srcset="/assets/card-tubes-7cecd9def3-560.webp?v=0d04e6331e 560w, /assets/card-tubes-7cecd9def3-960.webp?v=1ed5bedd00 960w, /assets/card-tubes-7cecd9def3-1200.webp?v=cd8603af28 1200w, /assets/tubes.webp?v=7cecd9def3 1512w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/tubes.webp" alt="窗边的三只辉光管依次亮着 2、0、3，蓝猫趴在一旁。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
+      <a class="cover-window" href="/life/blue-cat/#cat-zero-product" aria-label="找蓝猫，在《封面里的蓝猫》中放大这张插画"><img class="wide" srcset="/assets/card-tubes-7cecd9def3-560.webp?v=0d04e6331e 560w, /assets/card-tubes-7cecd9def3-960.webp?v=1ed5bedd00 960w, /assets/card-tubes-7cecd9def3-1200.webp?v=cd8603af28 1200w, /assets/tubes.webp?v=7cecd9def3 1512w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/tubes.webp" alt="窗边的三只辉光管依次亮着 2、0、3，蓝猫趴在一旁。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
       <div class="text-frame">
         
       <aside class="contents" aria-label="文章目录">
@@ -216,7 +216,7 @@
 <h2 id="索引打乱了怎么办">索引打乱了怎么办？</h2>
 <p>把一个 4 插到中间，让它去另一个位置。现在 <code>src = [2, 4, 0, 3]</code>，<code>index = [0, 1, 0, 0]</code>。两个位置的数交错在一起。走到 0 的时候，左边明明有 2 和 4，为什么只记 2？</p>
 <p>因为 4 去了位置 1。给每个输出位置各留一个累乘器，按索引取用，走过 4 时只更新它自己的那一份。下面是一段可以单独运行的 Python。为方便对照，它只处理一维、合法索引且各输入长度相符的情形。</p>
-<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">19 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">product_grad</span>(src, index, prior, upstream, include_self=<span class="c-key">False</span>):
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">19 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">product_grad</span>(src, index, prior, upstream, include_self=<span class="c-key">False</span>):
 </span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:4ch">    n = <span class="c-fn">len</span>(prior)
 </span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:4ch">    left = <span class="c-fn">list</span>(prior) <span class="c-key">if</span> include_self <span class="c-key">else</span> [<span class="c-num">1</span>] * n
 </span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:4ch">    prefix = []
@@ -239,7 +239,7 @@
 <p>这段只算 <code>src</code> 的梯度。对 <code>self</code>，若某个位置没收到输入，原值原样通过，梯度也原样传回。收到输入时就看开关。关着，原值的梯度为 0。开着，把同组所有 <code>src</code> 的积乘以上游梯度就行，反向走完时这个积正好在 <code>right</code> 里。</p>
 <h2 id="用-pytorch-核对一下">用 PyTorch 核对一下</h2>
 <p>回到开头的例子，可以直接在 CPU 上算一遍。把 <code>include_self</code> 改成 <code>True</code> 再运行一次，留意第二行输出中间的那个数。</p>
-<div class="code-wrap snippet" data-example="2"><div class="code-head"><span class="code-language">Python</span><span class="code-total">10 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 2 段 · Python"><code class="language-python"><span class="code-row" id="code-2-L1" data-n="1" style="--pad:0ch"><span class="c-key">import</span> torch
+<div class="code-wrap snippet" data-example="2"><div class="code-head"><span class="code-language">Python</span><span class="code-total">10 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 2 段 · Python"><code class="language-python"><span class="code-row" id="code-2-L1" data-n="1" style="--pad:0ch"><span class="c-key">import</span> torch
 </span><span class="code-row" id="code-2-L2" data-n="2" style="--pad:0ch">
 </span><span class="code-row" id="code-2-L3" data-n="3" style="--pad:0ch">x = torch.<span class="c-fn">tensor</span>([<span class="c-num">2.</span>, <span class="c-num">0.</span>, <span class="c-num">3.</span>], requires_grad=<span class="c-key">True</span>)
 </span><span class="code-row" id="code-2-L4" data-n="4" style="--pad:0ch">s = torch.<span class="c-fn">tensor</span>([<span class="c-num">5.</span>, <span class="c-num">7.</span>], requires_grad=<span class="c-key">True</span>)

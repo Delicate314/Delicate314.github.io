@@ -96,7 +96,7 @@
       button.type="button";
       button.textContent=String(n);
       button.setAttribute("aria-controls",root.id);
-      button.setAttribute("aria-label",n===1?"查看单请求的 6 种设置":"查看 "+n+" 并发的 6 种设置");
+      button.setAttribute("aria-label",n===1?"查看 1 个请求的 6 种设置":"查看 "+n+" 并发的 6 种设置");
       button.onclick=()=>{
         Object.assign(state,{c:n,stat:1,limit:0});
         resetLink?.();

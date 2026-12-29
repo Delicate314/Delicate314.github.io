@@ -932,7 +932,8 @@ function addExperimentLink(root, fields, valid, restore, current) {
   // A history entry can come back with one column where there used to be three.
   // Keep the place on this entry only. Leave new links and other tabs alone.
   function returnToCard() {
-    const selector = ".log-card > a[href], .cards > .card > a[href], .card .short-demos a[href], #directory .dir-row";
+    const selector = ".log-card h3 a[href], .cards > .card > a[href], .card .short-demos a[href], #directory .dir-row";
+    const frame = link => (link.closest(".log-card") || link).getBoundingClientRect();
     const save = value => {
       try {
         const state = {...history.state};
@@ -945,7 +946,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
       if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       const link = event.target.closest(selector);
       if (!link || link.target || link.hasAttribute("download") || link.origin !== location.origin) return;
-      const rect = link.getBoundingClientRect();
+      const rect = frame(link);
       if (!rect.height || rect.bottom <= 0 || rect.top >= innerHeight) return;
       save({path:link.pathname, jump:link.hash, hash:location.hash, top:Math.round(rect.top), width:innerWidth,
             height:innerHeight, keyboard:event.detail === 0});
@@ -967,7 +968,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
         const candidates = $$(selector).filter(a => a.pathname===mark.path && a.getClientRects().length);
         const card = candidates.find(a=>a.hash===mark.jump)||candidates[0];
         if (!card) return;
-        const box = card.getBoundingClientRect();
+        const box = frame(card);
         if (mark.keyboard && document.activeElement === document.body) card.focus({preventScroll:true});
         const goal = Math.max(12, Math.min(mark.top * innerHeight / mark.height, innerHeight * .48));
         if (innerWidth === mark.width && Math.abs(box.top - mark.top) < 32 &&

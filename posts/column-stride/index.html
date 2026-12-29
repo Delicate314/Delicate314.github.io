@@ -63,14 +63,14 @@
   },true);
   </script>
   
-  <link rel="stylesheet" href="/assets/site.css?v=425d82730e">
+  <link rel="stylesheet" href="/assets/site.css?v=19ee50aeda">
   <link rel="stylesheet" href="/assets/reading.css?v=df3b4ac763">
-  <link rel="stylesheet" href="/assets/folio.css?v=4d007b1dfe">
-  <script src="/assets/site.js?v=913d383eba" defer></script>
-  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=0c6cca7f66" defer></script>
+  <link rel="stylesheet" href="/assets/folio.css?v=49f5943543">
+  <script src="/assets/site.js?v=55264ea9ce" defer></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
 <link rel="stylesheet" href="/assets/labs.css?v=a03e2d318e"><link rel="stylesheet" href="/assets/lab-stride.css?v=da5191afde"><script defer src="/assets/labs.js?v=fc77f69aaa"></script><script defer src="/assets/lab-stride.js?v=54fed78746"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=9447dc5064"></script>
 </head>
-<body class="inner" data-revision="7c8c8414d3" data-search-revision="3f365f9257">
+<body class="inner" data-revision="ebd75a5311" data-search-revision="3f365f9257">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -101,7 +101,7 @@
           <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
       </div>
       
-      <a class="cover-window" href="/life/blue-cat/#cat-column-stride" aria-label="在《封面里的蓝猫》中放大这张插画"><img class="wide" srcset="/assets/card-lightbox-5ef9105f5e-560.webp?v=e1ede76c03 560w, /assets/card-lightbox-5ef9105f5e-960.webp?v=079e8d0bbe 960w, /assets/card-lightbox-5ef9105f5e-1200.webp?v=bfc2342749 1200w, /assets/lightbox.webp?v=5ef9105f5e 1512w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/lightbox.webp" alt="蓝色灯箱上放着三条海边风光胶片，放大镜正对一座灯塔。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
+      <a class="cover-window" href="/life/blue-cat/#cat-column-stride" aria-label="找蓝猫，在《封面里的蓝猫》中放大这张插画"><img class="wide" srcset="/assets/card-lightbox-5ef9105f5e-560.webp?v=e1ede76c03 560w, /assets/card-lightbox-5ef9105f5e-960.webp?v=079e8d0bbe 960w, /assets/card-lightbox-5ef9105f5e-1200.webp?v=bfc2342749 1200w, /assets/lightbox.webp?v=5ef9105f5e 1512w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/lightbox.webp" alt="蓝色灯箱上放着三条海边风光胶片，放大镜正对一座灯塔。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
       <div class="text-frame">
         
       <aside class="contents" aria-label="文章目录">
@@ -204,7 +204,7 @@
 <p>演示里的第二组把 1 到 6 倒过来摆，两行分别是 6、5、4 和 3、2、1。切到第二组，列距仍是 4，正确结果换成 <code>[9, 3]</code>。<strong>这里的 9 恰好是算出来的。</strong> 只靠在答案里找 9，还是会误判。</p>
 <h2 id="把两种布局放在一起测">把两种布局放在一起测</h2>
 <p>下面把右矩阵固定为一列，取 <code>α = 1</code>、<code>β = 0</code>，用 Python 只模拟取数和乘加。缓冲区按例子给足长度。</p>
-<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">20 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">multiply</span>(buf, lda, transposed=<span class="c-key">False</span>):
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">20 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">multiply</span>(buf, lda, transposed=<span class="c-key">False</span>):
 </span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:4ch">    m, k = <span class="c-num">2</span>, <span class="c-num">3</span>
 </span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:4ch">    <span class="c-key">if</span> lda &lt; (k <span class="c-key">if</span> transposed <span class="c-key">else</span> m):
 </span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:8ch">        <span class="c-key">raise</span> <span class="c-fn">ValueError</span>(<span class="c-str">&quot;列距太小&quot;</span>)

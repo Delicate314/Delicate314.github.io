@@ -88,12 +88,12 @@
 .runtime .icon { width: 11px; height: 11px; display: block }
 .film-info { display: flex; gap: 10px; align-items: baseline; margin-top: 17px; font-size: 13px; color: var(--aqua) }
 .film-info time { font: 12px/1.4 var(--mono); color: var(--dim) }
-.film h3 { font-size: clamp(17px,1.5vw,20px); margin: 7px 0; transition: color .3s }
+.cinema .film h2 { font-size: clamp(17px,1.5vw,20px); letter-spacing:normal; margin: 7px 0; transition: color .3s }
 .film .i-out { width: .8em; height: .8em; color: var(--accent); vertical-align: 0; margin-left: 2px }
 .film p { font-size: 14px; line-height: 1.75; color: var(--copy); text-wrap: pretty }
 .film-fine { margin-top: 24px }
 .film:target .film-still { outline: 2px solid var(--aqua); outline-offset: 4px }
-:is(.film:hover,.film:target,.film:focus-visible) h3 { color: var(--aqua) }
+:is(.film:hover,.film:target,.film:focus-visible) h2 { color: var(--aqua) }
 @media (hover:hover) { .film:hover img { transform: scale(1.05) } }
 
 .dispatch h2 { margin-top: 12px }
@@ -134,13 +134,13 @@
   .pixels button { margin: 0 }
   #film-strip { gap: 24px 14px }
   .film-info { display: grid; gap: 4px }
-  .film h3 { font-size: 16px }
+  .cinema .film h2 { font-size: 16px }
 }
 @media (max-width: 620px) {
   .window-art img { object-fit: cover }
   #film-strip { grid-template-columns: 1fr }
   .film-info { display: flex; margin-top: 11px; gap: 12px }
-  .film h3 { font-size: 19px; margin: 4px 0 }
+  .cinema .film h2 { font-size: 19px; margin: 4px 0 }
   .film-fine { margin-top: 20px }
   .film-still { border-radius: 12px }
   .film-author { font-size: 13px }

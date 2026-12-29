@@ -436,8 +436,11 @@ body.music-year::before { content:none; background:none }
 .five-spin li::before { content:counter(fives,decimal-leading-zero); color:var(--dim); font:italic 18px/1 Georgia,serif }
 .five-spin li b { color:var(--rose); font:500 14px/1.5 var(--mono); margin-left:auto; white-space:nowrap }
 @media screen {
-  .chart-ready .chart-group:not(.on-deck),.chart-ready .chart-group > h3,
+  .chart-ready .chart-group:not(.on-deck),
   .chart-ready .pick-track:not([aria-current]) + .track-notes { display:none }
+  .chart-ready .chart-group > h3 {
+    position:absolute; clip-path:inset(50%); width:1px; height:1px; margin:0; padding:0; overflow:hidden
+  }
   .chart-ready .track-notes {
     border:1px solid var(--thin); margin:0; border-radius:18px; position:relative;
     background:radial-gradient(ellipse 88% 54% at 33% 21%,var(--cloud),transparent),var(--slate);
