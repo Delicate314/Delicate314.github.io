@@ -74,6 +74,13 @@
   function position() {
     if(article && $("#article-content")?.getBoundingClientRect().bottom<0)return;
     const cut=Math.max(104,innerHeight*.35);
+    if(path==="/life/steam/") {
+      const page=sections.find(s=>s.el.matches(".save-month.is-open"));
+      if(page){
+        const frame=page.el.getBoundingClientRect();
+        if(location.hash==="#"+page.spot||(frame.top<cut&&frame.bottom>0))return page;
+      }
+    }
     let selected, nearest=-Infinity;
     for(const section of sections) {
       const {el}=section;
@@ -249,7 +256,7 @@
       if(!article && "MutationObserver" in window) {
         const changed=new MutationObserver(moved);
         for(const {el} of sections) {
-          if(el.matches(".keepsake,.fold-sheet,.replay-page,.cat-print,.selection,.take-note"))
+          if(el.matches(".keepsake,.fold-sheet,.replay-page,.save-month,.cat-print,.selection,.take-note"))
             changed.observe(el,{attributes:true,attributeFilter:["hidden","open","class"]});
         }
       }

@@ -1,4 +1,140 @@
 /* The illustration uses the same pixel grid on the cover and inside the entry. */
+.replay .save-jump {
+  display:inline-flex; align-items:center; gap:8px; margin-top:14px;
+  border:1px solid #b1f3ff4a; background:#13315894; color:#b1f7ed;
+  border-radius:22px; padding:6px 14px; min-height:40px; font-size:14px; line-height:1.4;
+}
+.save-jump .icon,.save-dia .icon,.save-record .icon,.save-return .icon { width:16px; height:16px; flex:none }
+.replay .save-jump:hover { background:#25527a }
+.saves { --save-pad:clamp(16px,3vw,28px); margin:clamp(44px,6vw,78px) auto 0; scroll-margin-top:22px }
+.replay .replay-data { scroll-margin-top:95px }
+.saves h2 { font-size:clamp(22px,2.6vw,28px); line-height:1.48; letter-spacing:-.03em; text-wrap:balance }
+.save-picker { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:6px; margin:20px 0 16px }
+.save-picker a {
+  display:flex; align-items:baseline; align-items:first baseline; justify-content:center;
+  gap:3px; padding:11px 2px 9px; min-height:44px; border-radius:10px; border:1px solid var(--border);
+  background:var(--rp-surface); font:570 15px/1.44 var(--mono); color:var(--copy);
+}
+.save-picker span { font-size:.88em }
+.save-picker a[aria-current] { background:var(--rp-key); border-color:transparent; color:#051d34 }
+[data-theme=light] .save-picker [aria-current] { color:#fff; background:#174f8a }
+.save-month {
+  --leaf:#9cf2db; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:var(--save-pad); padding:var(--save-pad); align-items:start; color:var(--copy);
+  background:var(--rp-pane); border:1px solid var(--border); border-radius:24px; scroll-margin-top:144px;
+  font-size:16px; line-height:1.8;
+}
+.save-month[data-season=spring] { --leaf:#ffb7d5 }
+.save-month[data-season=fall] { --leaf:#ffca83 }
+.save-month[data-season=winter] { --leaf:#a9ceff }
+[data-theme=light] .save-month { --leaf:#036e60 }
+[data-theme=light] .save-month[data-season=spring] { --leaf:#a03067 }
+[data-theme=light] .save-month[data-season=fall] { --leaf:#97430e }
+[data-theme=light] .save-month[data-season=winter] { --leaf:#1156a0 }
+.save-month + .save-month { margin-top:16px }
+.save-window { overflow:hidden; aspect-ratio:16/9; position:relative; border-radius:13px; background:var(--rp-surface) }
+.save-window img { width:202%; max-width:none; height:auto; position:absolute; left:-.5%; top:-.5%; display:block }
+[data-season=summer] .save-window img,[data-season=winter] .save-window img { left:-101.5% }
+[data-season=fall] .save-window img,[data-season=winter] .save-window img { top:-101.5% }
+.save-left h3 { font-size:20px; letter-spacing:-.025em; line-height:1.5; color:var(--fg); margin:19px 0 7px; text-wrap:balance }
+.save-left p { text-wrap:pretty }
+.save-left .save-game {
+  color:var(--leaf); text-decoration:underline; text-decoration-style:dotted; text-underline-offset:.25em
+}
+.save-left .save-game:hover { text-decoration-style:solid }
+.save-dia { display:inline-flex; gap:8px; min-height:40px; align-items:center; margin-top:7px; color:var(--accent); font-size:14px; line-height:1.6 }
+.save-dia time { font:500 13px/1.45 var(--mono) }
+.save-right { margin:0 4px }
+.save-right h4 {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px;
+  font-size:18px; line-height:1.5; color:var(--leaf); margin:2px 0 10px; font-weight:580;
+}
+.save-right h4 span { color:var(--dim); font-size:13px; font-weight:400 }
+.save-record { display:grid; align-items:baseline; grid-template-columns:3.5em minmax(0,1fr); border-top:1px solid var(--border); padding-block:4px }
+.save-record dt { color:var(--dim); font:500 15px/1.4 var(--mono) }
+.save-record a {
+  display:grid; grid-template-columns:minmax(0,1fr) auto 15px; align-items:center; gap:0 9px;
+  min-height:54px; line-height:1.5; padding:8px 0; color:var(--copy);
+}
+.save-record span { text-wrap:pretty }
+.save-record b { color:var(--leaf); font:600 16px/1.42 var(--mono) }
+.save-record .icon { color:var(--dim); width:15px; align-self:center }
+.save-record i { grid-column:1/3; height:4px; position:relative; overflow:hidden; border-radius:9px; background:var(--rp-track); margin:7px 0 3px }
+.save-record i::before { content:""; display:block; width:var(--share); height:100%; background:var(--leaf); border-radius:9px }
+.save-empty { display:block; font-size:14px; padding-block:15px; color:var(--dim) }
+.saves .save-key { margin:14px 4px 0; color:var(--dim); font-size:13px; line-height:1.85; text-wrap:pretty }
+.replay .save-return { display:flex; align-items:center; gap:6px; margin:5px 0 0 auto; min-height:40px; color:var(--accent); font-size:14px; width:fit-content }
+.replay-plot li.save-point {
+  background:color-mix(in srgb,var(--rp-key) 14%,transparent);
+  outline:1px dashed var(--rp-key); border-radius:5px;
+}
+.replay-plot li.save-point span { color:var(--rp-accent); font-weight:650 }
+@media screen {
+  .saves-ready .save-month:not(.is-open) { display:none }
+  .saves-ready .save-month { margin-top:0; scroll-margin-top:var(--save-offset,160px) }
+}
+@media (hover:hover) {
+  .save-picker a:hover { border-color:var(--rp-key) }
+  .save-record a:hover,.save-record a:hover .icon { color:var(--leaf) }
+  .save-dia:hover,.replay .save-return:hover { color:var(--fg) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) .saves-ready .save-month.is-open .save-record i::before {
+    transform-origin:left center; animation:grow-save .32s ease-out both;
+  }
+  @keyframes grow-save { from { transform:scaleX(.1) } to { transform:scaleX(1) } }
+}
+@media screen and (max-width:885px) {
+  .save-month { grid-template-columns:minmax(0,1.03fr) minmax(0,1fr); font-size:15px }
+  .save-picker { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .save-record { grid-template-columns:3.2em minmax(0,1fr) }
+  .save-record a { gap:0 5px }
+}
+@media screen and (max-width:740px) {
+  .saves { max-width:560px }
+  .save-picker { gap:5px; margin:15px 0 12px }
+  .save-picker a { padding-block:10px 7px; border-radius:9px; min-height:41px; font-size:14px; gap:1px }
+  .save-month { grid-template-columns:1fr; border-radius:18px; gap:19px; --save-pad:clamp(13px,4.15vw,24px) }
+  .save-left h3 { font-size:19px; margin-top:14px }
+  .save-window { aspect-ratio:2.6 }
+  .save-window img { top:-36% }
+  [data-season=fall] .save-window img,[data-season=winter] .save-window img { top:-183% }
+  .save-right { margin:0 }
+  .save-right h4 { font-size:17px; margin:0 0 8px }
+  .save-record { padding-block:3px; grid-template-columns:3.3em minmax(0,1fr) }
+  .save-record dt { font-size:14px }
+  .save-record a { min-height:45px; padding:5px 1px }
+  .save-record b { font-size:15px }
+  .save-record i { margin:6px 0 2px; height:3px }
+  .saves .save-key { margin:10px 2px 0 }
+}
+@media screen and (max-width:349px) {
+  .save-picker span { display:none }
+  .saves h2 { font-size:20px }
+  .save-left h3 { font-size:18px }
+  .save-dia time,.save-right h4 span { font-size:12px }
+  .save-dia { font-size:13px; gap:6px }
+  .save-record { font-size:14px }
+  .save-record .icon { display:none }
+  .save-record a { grid-template-columns:minmax(0,1fr) auto }
+}
+@media print {
+  .save-picker,.save-window,.replay .save-return,.save-dia,.save-jump,.replay .save-jump,.save-record .icon { display:none }
+  .saves { margin:14pt 0 }
+  .saves .save-month {
+    break-inside:avoid; padding:10pt 0; border:none; border-top:1px solid #9ab3ce;
+    background:none; font-size:10pt; line-height:1.55; box-shadow:none;
+  }
+  .saves .save-left h3,.saves .save-right h4 { font-size:11pt; margin:0 0 5pt }
+  .save-record { padding:1pt 0 }
+  .save-record a { display:flex; min-height:0; justify-content:space-between; padding:1pt }
+  .saves .save-record i,.save-record .icon { display:none }
+  .save-record dt,.save-record b { font-size:9pt }
+  .save-record .save-empty { padding:0 }
+  .saves h2 { margin-bottom:9pt }
+  .saves .save-month * { color:#162945 }
+}
+
 .replay {
   --rp-accent:#9ceee1; --rp-pane:#0b1c36e8; --rp-track:#274462;
   --rp-bar:#62b7ff; --rp-key:#92efdc; --rp-surface:#0e2141;
