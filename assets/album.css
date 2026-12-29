@@ -44,6 +44,11 @@
 }
 .ready .keepsake,.ready .album-index { display:contents }
 .keepsake { scroll-margin-top:36px }
+@media screen {
+  [data-opening-album] .album-book:not(.ready) .keepsake:not(:first-of-type):not(:target) {
+    display:none;
+  }
+}
 .mount {
   grid-area:picture; justify-self:center; align-self:center; padding:var(--mat) var(--mat) 0;
   border-radius:4px; color:var(--ink-blue); background:linear-gradient(125deg,#fffdf6,#f4f3eb);
@@ -55,6 +60,14 @@
 .mount img {
   width:100%; height:auto; aspect-ratio:var(--aspect); object-fit:contain;
   background:#dce3e7; color:#192947; font-size:14px;
+}
+@media screen {
+  .mount a { background-size:100% 100% }
+  .mount img[data-preview] { opacity:0 }
+  .mount a:has([data-preview=unavailable])::after {
+    content:"暂时显示缩略图"; position:absolute; left:8px; bottom:10px; border-radius:5px;
+    color:white; padding:4px 9px; font-size:12px; background:#041631cf;
+  }
 }
 .mount a>span {
   display:grid; place-items:center; position:absolute; right:10px; bottom:10px;

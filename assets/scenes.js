@@ -575,19 +575,40 @@
     fitArt();
     sync();
   }
+  // In a chapter the cover itself is never shown. Fetch only its two sample
+  // rectangles (see tools/pack-scene.cjs). The gallery can reuse its own image.
+  async function chapterSamples() {
+    if (reference) return reference;
+    const model = original || new Image();
+    if (!original) {
+      model.decoding="async";
+      model.fetchPriority="low";
+      model.src="/assets/chapter-2383676b37.webp";
+    }
+    const usable = async image => {
+      if (image.decode) {
+        try { await image.decode(); } catch { return false; }
+      } else if (!image.complete) {
+        await new Promise(done => { image.onload = image.onerror = done; });
+      }
+      return image.complete && image.naturalWidth > 0;
+    };
+    if (await usable(model) && (original || (model.naturalWidth===40 && model.naturalHeight===103))) {
+      return model;
+    }
+    // The first CDN visit can precede the new texture. Keep the old path.
+    if (!original) {
+      model.src="/assets/sakura-breeze.webp";
+      if (await usable(model)) return model;
+    }
+    return null;
+  }
   async function preparePose() {
     if (makingPose) return;
     makingPose=true;
     const version = rigVersion;
-    // Both renderers use details of the same original illustration.
-    const model = reference || original || new Image();
-    if (!model.src) {
-      model.decoding="async";
-      model.fetchPriority="low";
-      model.src="/assets/sakura-breeze.webp";
-    }
-    try { await model.decode?.(); } catch { return; }
-    if (version !== rigVersion || !model.complete || !model.naturalWidth) return;
+    const model = await chapterSamples();
+    if (version !== rigVersion) return;
     reference=model;
     if (!active || document.hidden || (!visible && !gallery?.open)) { makingPose=false; return; }
     try { pose=mountChapter(plate); }
@@ -1141,7 +1162,8 @@
       ctx.beginPath();ctx.ellipse(0,-.25,13,9.65,0,0,TAU);ctx.clip();
       ctx.globalAlpha=.34*(1-saturate(b/.43));
       // Carry over the pupil and sunset refractions of the uploaded cover.
-      ctx.rotate(.39);ctx.drawImage(reference,1243,250,30,27,-15+shift,-14+pointer.y*1.5,30,27);
+      const packed=reference.naturalWidth===40;
+      ctx.rotate(.39);ctx.drawImage(reference,packed?3:1243,packed?3:250,30,27,-15+shift,-14+pointer.y*1.5,30,27);
       ctx.globalCompositeOperation="screen";ctx.globalAlpha*=.92+light*.67;
       ctx.fillStyle="#fff7da";ctx.beginPath();ctx.arc(-4.3+shift,-5,1.22+light*.62,0,TAU);ctx.fill();
       ctx.restore();
@@ -1184,7 +1206,8 @@
     ctx.save();ctx.clip();
     const left=Math.min(ox,ax,bx,tx)-12,top=Math.min(oy,ay,by,ty)-12;
     const rx=Math.max(ox,ax,bx,tx)+12-left,ry=Math.max(oy,ay,by,ty)+12-top;
-    ctx.globalAlpha=.82;ctx.drawImage(reference,1497,288,34,64,left,top,rx,ry);
+    const packed=reference.naturalWidth===40;
+    ctx.globalAlpha=.82;ctx.drawImage(reference,packed?3:1497,packed?36:288,34,64,left,top,rx,ry);
     ctx.restore();
     const line=ctx.createLinearGradient(ox,oy,tx,ty);
     line.addColorStop(0,rim+"00");line.addColorStop(.33,rim);line.addColorStop(.86,rim);line.addColorStop(1,rim+"11");

@@ -104,6 +104,10 @@ h2 .icon { color: var(--accent); width: 26px; height: 26px }
 .filters button:hover { color: var(--fg); background: var(--panel-high) }
 .filters button[aria-pressed=true] { color: var(--accent); background: var(--tint) }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(18px,1.9vw,29px) }
+@media screen {
+  :root[data-covers] .cards .card:not(:first-child) .cover:not([data-near]) img[loading=lazy],
+  :root[data-covers] .story-list .log-cover:not([data-near]) img[loading=lazy] { display: none }
+}
 .card { border-radius: 16px; background: var(--panel); border: 1px solid var(--border); min-width: 0; transition: transform .32s, box-shadow .32s, border-color .32s; animation: rise .55s backwards }
 .card:nth-child(2) { animation-delay: .06s }
 .card:nth-child(3) { animation-delay: .12s }
@@ -840,6 +844,11 @@ html:not([data-scroll-ready]),html[data-motion=off] { scroll-behavior: auto }
 .archive .card h3 { font-size: 22px }
 .archive .card p { color: var(--copy); font-size: 15px }
 .archive .cover { height: calc(100% + 2px); width: 100%; aspect-ratio: auto; border-radius: 16px 0 0 16px; margin: -1px }
+@media screen and (min-width:761px) {
+  /* Keep the image's 2:1 minimum height even before a distant cover loads. */
+  .archive .cover::before { content: ""; display: block; aspect-ratio: 2/1 }
+  .archive .cover img { position: absolute; inset: 0 }
+}
 .read-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--accent); margin-top: 15px }
 .read-link .icon { transition: transform .3s }
 .card:hover .read-link .icon { transform: translateX(5px) }

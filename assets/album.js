@@ -13,6 +13,25 @@
   const viewer=document.querySelector("#photo-view");
   const padded=i=>String(i).padStart(2,"0");
   const linked=()=>marks.findIndex(item=>item.hash===location.hash);
+  // The contact sheet is small enough to load at once. During a quick turn,
+  // use its matching preview until this leaf's own, larger print is ready.
+  leaves.forEach((leaf,i)=>{
+    const print=leaf.querySelector(".mount img");
+    const preview=marks[i].querySelector("img");
+    const update=()=>{
+      if (print.naturalWidth) {
+        print.parentElement.style.removeProperty("background-image");
+        print.removeAttribute("data-preview");
+      } else if (preview.naturalWidth && preview.currentSrc!==print.src) {
+        print.parentElement.style.backgroundImage='url("'+preview.currentSrc+'")';
+        print.dataset.preview=print.complete?"unavailable":"pending";
+      }
+    };
+    preview.addEventListener("load",update);
+    print.addEventListener("load",update);
+    print.addEventListener("error",update);
+    update();
+  });
   let current=-1, ticket=0, timeout;
   let lastAddress=-Infinity,pendingAddress=0;
   const clearMessage=()=>{

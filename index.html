@@ -27,7 +27,7 @@
     const el=event.target;
     // The page can arrive at a CDN edge before its two smaller card images.
     // Drop the candidates only once. The unchanged src still names the full cover.
-    if (el instanceof HTMLImageElement && el.getAttribute("srcset")?.startsWith("/assets/card-")
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
         && el.getAttribute("src")?.startsWith("/assets/")) {
       el.removeAttribute("srcset");
       el.removeAttribute("sizes");
@@ -60,12 +60,34 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=242ac1525e">
+  <script>
+  (() => {
+    if (!("IntersectionObserver" in window) || !("loading" in HTMLImageElement.prototype)) return;
+    const root = document.documentElement;
+    const area = ".cards .cover, .story-list .log-cover";
+    const reveal = box => { box.dataset.near = ""; observer.unobserve(box); };
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
+    }, {rootMargin: "680px 0px"});
+    const showAll = () => { delete root.dataset.covers; observer.disconnect(); };
+    document.addEventListener("readystatechange", () => {
+      try {
+        document.querySelectorAll(area).forEach(box => observer.observe(box));
+        // The same nodes move into the page when the Life filter opens.
+        const list = document.querySelector("#home-journal template");
+        if (list) list.content.querySelectorAll(area).forEach(box => observer.observe(box));
+      } catch { showAll(); }
+    }, {once:true});
+    addEventListener("beforeprint", showAll, {once:true});
+    root.dataset.covers = "nearby";
+  })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
   <link rel="stylesheet" href="/assets/folio.css?v=d1018ffabd">
   <script src="/assets/site.js?v=08b40d864f" defer></script>
-  <script src="/assets/scenes.js?v=b7792dfa2f" defer></script>
+  <script src="/assets/scenes.js?v=69b683cf56" defer></script>
 </head>
-<body class="home" data-release="d225dc648f8437ebae8e" data-revision="e5ec1bcad7" data-search-revision="f16044f518">
+<body class="home" data-release="0cea9ebc4274e45febb6" data-revision="a65dc963f8" data-search-revision="f16044f518">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -144,7 +166,7 @@
       <article class="log-card" data-kind="collections" data-tags="[&quot;打游戏&quot;, &quot;Steam&quot;, &quot;年度回顾&quot;]"
                data-entry="steam" data-format="poster">
         <a href="/life/steam/" aria-labelledby="subject-steam" aria-describedby="year-steam feature-steam">
-          <div class="log-cover"><img src="/assets/game-window.webp" decoding="async" loading="eager" width="760" height="440" alt=""></div>
+          <div class="log-cover"><img src="/assets/game-window.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <span class="feature-date" id="year-steam">2022 — 2026</span>
           <div class="feature-copy">
             <h3 id="subject-steam">Steam 年度回顾</h3>
@@ -156,7 +178,7 @@
       <article class="log-card" data-kind="listening" data-tags="[]"
                data-entry="2026" data-format="poster">
         <a href="/life/2026/" aria-labelledby="subject-2026" aria-describedby="year-2026 feature-2026">
-          <div class="log-cover"><img srcset="/assets/card-tape-window-60294cced7-560.webp?v=f7f4ecb27e 560w, /assets/card-tape-window-60294cced7-960.webp?v=f70830763b 960w" sizes="(max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/tape-window.webp" decoding="async" loading="eager" width="760" height="440" alt=""></div>
+          <div class="log-cover"><img srcset="/assets/card-tape-window-60294cced7-560.webp?v=f7f4ecb27e 560w, /assets/card-tape-window-60294cced7-960.webp?v=f70830763b 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/tape-window.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <span class="feature-date" id="year-2026">2026</span>
           <div class="feature-copy">
             <h3 id="subject-2026">网易云听歌报告</h3>
@@ -168,7 +190,7 @@
       <article class="log-card" data-kind="collections" data-tags="[&quot;随笔&quot;, &quot;同月同日&quot;, &quot;朋友圈&quot;, &quot;QQ 说说&quot;]"
                data-entry="same-day" data-format="shelf">
         <a href="/life/same-day/" aria-labelledby="subject-same-day" aria-describedby="feature-same-day">
-          <div class="log-cover"><img srcset="/assets/card-folded-year-30a672d6d4-560.webp?v=bbcbf87dd4 560w, /assets/card-folded-year-30a672d6d4-960.webp?v=5a921591a8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/folded-year.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><img srcset="/assets/strip-30a672d6d4.webp?v=88d29503b1 1x" src="/assets/folded-year.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           
           <div class="feature-copy">
             <h3 id="subject-same-day">同月同日</h3>
@@ -180,7 +202,7 @@
       <article class="log-card" data-kind="images" data-tags="[]"
                data-entry="album" data-format="shelf">
         <a href="/life/album/" aria-labelledby="subject-album" aria-describedby="feature-album">
-          <div class="log-cover"><img src="/assets/frame-water-1a85210119.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><img srcset="/assets/strip-1a85210119.webp?v=ca91a5094a 1x" src="/assets/frame-water-1a85210119.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           
           <div class="feature-copy">
             <h3 id="subject-album">照片背面</h3>
@@ -192,7 +214,7 @@
       <article class="log-card" data-kind="collections" data-tags="[]"
                data-entry="booklet" data-format="shelf">
         <a href="/life/booklet/" aria-labelledby="subject-booklet" aria-describedby="feature-booklet">
-          <div class="log-cover"><img src="/assets/essay-book.webp?v=a055beb337" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><img srcset="/assets/strip-a055beb337.webp?v=095f0f12f4 1x" src="/assets/essay-book.webp?v=a055beb337" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           
           <div class="feature-copy">
             <h3 id="subject-booklet">随笔小册</h3>
@@ -204,7 +226,7 @@
       <article class="log-card" data-kind="listening" data-tags="[]"
                data-entry="music" data-format="shelf">
         <a href="/life/music/" aria-labelledby="subject-music" aria-describedby="feature-music">
-          <div class="log-cover"><img src="/assets/frame-guitar-df520d4d37.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><img srcset="/assets/strip-df520d4d37.webp?v=431420d4e9 1x" src="/assets/frame-guitar-df520d4d37.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           
           <div class="feature-copy">
             <h3 id="subject-music">练琴手记</h3>
@@ -228,7 +250,7 @@
       <article class="log-card" data-kind="images" data-tags="[]"
                data-entry="films" data-format="shelf">
         <a href="/life/films/" aria-labelledby="subject-films" aria-describedby="feature-films">
-          <div class="log-cover"><img src="/assets/film-letter.webp?v=f0d1ca0101" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><img srcset="/assets/strip-f0d1ca0101.webp?v=779c74eeb1 1x" src="/assets/film-letter.webp?v=f0d1ca0101" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           
           <div class="feature-copy">
             <h3 id="subject-films">影像作品</h3>
@@ -247,7 +269,7 @@
       <article class="log-card" data-kind="diaries" data-tags="[&quot;朋友圈&quot;, &quot;说说&quot;, &quot;小面&quot;, &quot;写网页&quot;, &quot;xjtu_writer&quot;]"
                data-entry="three-days">
         <a href="/posts/three-days/" aria-labelledby="heading-1" aria-describedby="excerpt-1">
-          <div class="log-cover"><img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="(max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/xiaomian.webp" decoding="async" loading="eager" width="760" height="440" alt=""></div>
+          <div class="log-cover"><img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/xiaomian.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>日记</span><small>2026.12.27</small></div>
             <h3 id="heading-1">小面挺好吃，顺便帮我看看网页</h3>
@@ -259,7 +281,7 @@
       <article class="log-card" data-kind="essays" data-tags="[&quot;随笔&quot;, &quot;洗碗&quot;, &quot;温水&quot;, &quot;吃饭&quot;, &quot;小番茄&quot;, &quot;厨房&quot;, &quot;说说&quot;, &quot;朋友圈&quot;]"
                data-entry="warm-water">
         <a href="/life/warm-water/" aria-labelledby="heading-2" aria-describedby="excerpt-2">
-          <div class="log-cover"><img srcset="/assets/card-porcelain-6afc5d7cd9-560.webp?v=90226cc78d 560w, /assets/card-porcelain-6afc5d7cd9-960.webp?v=1f94af7223 960w" sizes="(max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/porcelain.webp" decoding="async" loading="eager" width="760" height="440" alt=""></div>
+          <div class="log-cover"><img srcset="/assets/card-porcelain-6afc5d7cd9-560.webp?v=90226cc78d 560w, /assets/card-porcelain-6afc5d7cd9-960.webp?v=1f94af7223 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/porcelain.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
           <div class="log-body">
             <div class="log-when"><span>生活随笔</span><small>2026.12</small></div>
             <h3 id="heading-2">我居然夸过洗碗</h3>

@@ -27,7 +27,7 @@
     const el=event.target;
     // The page can arrive at a CDN edge before its two smaller card images.
     // Drop the candidates only once. The unchanged src still names the full cover.
-    if (el instanceof HTMLImageElement && el.getAttribute("srcset")?.startsWith("/assets/card-")
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
         && el.getAttribute("src")?.startsWith("/assets/")) {
       el.removeAttribute("srcset");
       el.removeAttribute("sizes");
@@ -60,13 +60,22 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=242ac1525e">
+  <script>
+  (() => {
+    const root = document.documentElement;
+    const show = () => { delete root.dataset.openingAlbum; };
+    document.addEventListener("DOMContentLoaded", show, {once:true});
+    setTimeout(show, 4000);
+    root.dataset.openingAlbum = "";
+  })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
   <link rel="stylesheet" href="/assets/folio.css?v=d1018ffabd">
   <script src="/assets/site.js?v=08b40d864f" defer></script>
-  <link rel="stylesheet" href="/assets/album.css?v=924bc3eeb6"><script src="/assets/album.js?v=ada9798e77" defer></script>
+  <link rel="stylesheet" href="/assets/album.css?v=d206e67bb9"><script src="/assets/album.js?v=a5a7ee3c32" defer></script>
   <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner photo-book" data-revision="e5ec1bcad7" data-search-revision="f16044f518">
+<body class="inner photo-book" data-revision="a65dc963f8" data-search-revision="f16044f518">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -380,82 +389,82 @@
           </div>
           <div class="contact-sheet" role="navigation" aria-label="选择照片">
           <a href="#leaf-canopy" aria-controls="leaf-canopy" aria-label="第 1 张，2026.11.01，灯还没亮">
-            <img src="/assets/frame-canopy-85caff67cc.webp" width="730" height="700" style="object-position:29% 41%"
+            <img srcset="/assets/strip-85caff67cc.webp?v=c9a6534170 1x" src="/assets/frame-canopy-85caff67cc.webp" width="730" height="700" style="object-position:29% 41%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">01</span>
           </a>
           <a href="#leaf-water" aria-controls="leaf-water" aria-label="第 2 张，2026.11.01，三十二分钟以后">
-            <img src="/assets/frame-water-1a85210119.webp" width="548" height="730" style="object-position:60% 49%"
+            <img srcset="/assets/strip-1a85210119.webp?v=ca91a5094a 1x" src="/assets/frame-water-1a85210119.webp" width="548" height="730" style="object-position:60% 49%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">02</span>
           </a>
           <a href="#leaf-bridge" aria-controls="leaf-bridge" aria-label="第 3 张，2024.06.04，沿路的琴键">
-            <img src="/assets/frame-bridge-6b52395300.webp" width="458" height="730" style="object-position:58% 39%"
+            <img srcset="/assets/strip-6b52395300.webp?v=bb443aec17 1x" src="/assets/frame-bridge-6b52395300.webp" width="458" height="730" style="object-position:58% 39%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">03</span>
           </a>
           <a href="#leaf-guitar" aria-controls="leaf-guitar" aria-label="第 4 张，2024.04.25，剪掉之前">
-            <img src="/assets/frame-guitar-df520d4d37.webp" width="411" height="730" style="object-position:51% 41%"
+            <img srcset="/assets/strip-df520d4d37.webp?v=431420d4e9 1x" src="/assets/frame-guitar-df520d4d37.webp" width="411" height="730" style="object-position:51% 41%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">04</span>
           </a>
           <a href="#leaf-snow" aria-controls="leaf-snow" aria-label="第 5 张，2024.01.15，给声音配张图">
-            <img src="/assets/frame-snow-408860b316.webp" width="730" height="411" style="object-position:50% 50%"
+            <img srcset="/assets/strip-408860b316.webp?v=4f4acb86ca 1x" src="/assets/frame-snow-408860b316.webp" width="730" height="411" style="object-position:50% 50%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">05</span>
           </a>
           <a href="#leaf-stage" aria-controls="leaf-stage" aria-label="第 6 张，2023.12.31，银幕外的一个座位">
-            <img src="/assets/cinema.webp?v=9247d78654" width="1420" height="800" style="object-position:50% 50%"
+            <img srcset="/assets/strip-9247d78654.webp?v=f17ac90445 1x" src="/assets/cinema.webp?v=9247d78654" width="1420" height="800" style="object-position:50% 50%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">06</span>
           </a>
           <a href="#leaf-piano" aria-controls="leaf-piano" aria-label="第 7 张，2023.12.31，琴上也开花">
-            <img src="/assets/night-train.webp?v=0f39a674b9" width="730" height="410" style="object-position:51% 36%"
+            <img srcset="/assets/strip-0f39a674b9.webp?v=89f4376794 1x" src="/assets/night-train.webp?v=0f39a674b9" width="730" height="410" style="object-position:51% 36%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">07</span>
           </a>
           <a href="#leaf-card" aria-controls="leaf-card" aria-label="第 8 张，2023.10.04，十月的叶子">
-            <img src="/assets/subway.webp?v=147c60bcda" width="730" height="486" style="object-position:41% 51%"
+            <img srcset="/assets/strip-147c60bcda.webp?v=e5a3eea76d 1x" src="/assets/subway.webp?v=147c60bcda" width="730" height="486" style="object-position:41% 51%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">08</span>
           </a>
           <a href="#leaf-page" aria-controls="leaf-page" aria-label="第 9 张，2023.06.09，提前夹好的书签">
-            <img src="/assets/preface.webp?v=b3ba09fdcd" width="782" height="524" style="object-position:49% 83%"
+            <img srcset="/assets/strip-b3ba09fdcd.webp?v=902398a794 1x" src="/assets/preface.webp?v=b3ba09fdcd" width="782" height="524" style="object-position:49% 83%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">09</span>
           </a>
           <a href="#leaf-headphones" aria-controls="leaf-headphones" aria-label="第 10 张，2023.05.18，那天的配图">
-            <img src="/assets/first-chord.webp?v=a3d9730c66" width="730" height="422" style="object-position:55% 51%"
+            <img srcset="/assets/strip-a3d9730c66.webp?v=871007f3c3 1x" src="/assets/first-chord.webp?v=a3d9730c66" width="730" height="422" style="object-position:55% 51%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">10</span>
           </a>
           <a href="#leaf-cloud" aria-controls="leaf-cloud" aria-label="第 11 张，2022.08.12，拿桥量一量">
-            <img src="/assets/frame-cloud-14bb2d12dc.webp" width="730" height="411" style="object-position:50% 50%"
+            <img srcset="/assets/strip-14bb2d12dc.webp?v=c248d8efea 1x" src="/assets/frame-cloud-14bb2d12dc.webp" width="730" height="411" style="object-position:50% 50%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">11</span>
           </a>
           <a href="#leaf-stars" aria-controls="leaf-stars" aria-label="第 12 张，2022.07.29，别只看小图">
-            <img src="/assets/frame-stars-2fc9ebf4e7.webp" width="730" height="548" style="object-position:50% 50%"
+            <img srcset="/assets/strip-2fc9ebf4e7.webp?v=057140aebc 1x" src="/assets/frame-stars-2fc9ebf4e7.webp" width="730" height="548" style="object-position:50% 50%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">12</span>
           </a>
           <a href="#leaf-plane" aria-controls="leaf-plane" aria-label="第 13 张，2022.04.01，记住这个点">
-            <img src="/assets/frame-plane-1ad33b8b87.webp" width="548" height="730" style="object-position:54.6% 33.7%"
+            <img srcset="/assets/strip-1ad33b8b87.webp?v=83fa14fdca 1x" src="/assets/frame-plane-1ad33b8b87.webp" width="548" height="730" style="object-position:54.6% 33.7%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">13</span>
           </a>
           <a href="#leaf-moon" aria-controls="leaf-moon" aria-label="第 14 张，2022.04.01，四月一日的月亮">
-            <img src="/assets/not-moon.webp?v=d84d865462" width="548" height="730" style="object-position:43.8% 24.7%"
+            <img srcset="/assets/strip-d84d865462.webp?v=c438deb3bf 1x" src="/assets/not-moon.webp?v=d84d865462" width="548" height="730" style="object-position:43.8% 24.7%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">14</span>
           </a>
           <a href="#leaf-leaves" aria-controls="leaf-leaves" aria-label="第 15 张，2021.11.10，再低一点">
-            <img src="/assets/november-window.webp?v=801ba3f727" width="548" height="730" style="object-position:50% 50%"
+            <img srcset="/assets/strip-801ba3f727.webp?v=405cd2a26a 1x" src="/assets/november-window.webp?v=801ba3f727" width="548" height="730" style="object-position:50% 50%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">15</span>
           </a>
           <a href="#leaf-form" aria-controls="leaf-form" aria-label="第 16 张，2020.12.26，又是十二月二十六日">
-            <img src="/assets/ten-seconds.webp?v=cd2591d2ac" width="464" height="267" style="object-position:83% 30%"
+            <img srcset="/assets/strip-cd2591d2ac.webp?v=e10010a0e4 1x" src="/assets/ten-seconds.webp?v=cd2591d2ac" width="464" height="267" style="object-position:83% 30%"
                  decoding="async" loading="lazy" alt="">
             <span aria-hidden="true">16</span>
           </a>

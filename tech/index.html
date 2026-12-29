@@ -27,7 +27,7 @@
     const el=event.target;
     // The page can arrive at a CDN edge before its two smaller card images.
     // Drop the candidates only once. The unchanged src still names the full cover.
-    if (el instanceof HTMLImageElement && el.getAttribute("srcset")?.startsWith("/assets/card-")
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
         && el.getAttribute("src")?.startsWith("/assets/")) {
       el.removeAttribute("srcset");
       el.removeAttribute("sizes");
@@ -60,12 +60,34 @@
     else insert();
   },true);
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=242ac1525e">
+  <script>
+  (() => {
+    if (!("IntersectionObserver" in window) || !("loading" in HTMLImageElement.prototype)) return;
+    const root = document.documentElement;
+    const area = ".cards .cover, .story-list .log-cover";
+    const reveal = box => { box.dataset.near = ""; observer.unobserve(box); };
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
+    }, {rootMargin: "680px 0px"});
+    const showAll = () => { delete root.dataset.covers; observer.disconnect(); };
+    document.addEventListener("readystatechange", () => {
+      try {
+        document.querySelectorAll(area).forEach(box => observer.observe(box));
+        // The same nodes move into the page when the Life filter opens.
+        const list = document.querySelector("#home-journal template");
+        if (list) list.content.querySelectorAll(area).forEach(box => observer.observe(box));
+      } catch { showAll(); }
+    }, {once:true});
+    addEventListener("beforeprint", showAll, {once:true});
+    root.dataset.covers = "nearby";
+  })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
   <link rel="stylesheet" href="/assets/folio.css?v=d1018ffabd">
   <script src="/assets/site.js?v=08b40d864f" defer></script>
-  <script src="/assets/scenes.js?v=b7792dfa2f" defer></script><script src="/assets/notes.js?v=bafb6d4313" defer></script>
+  <script src="/assets/scenes.js?v=69b683cf56" defer></script><script src="/assets/notes.js?v=bafb6d4313" defer></script>
 </head>
-<body class="inner illustrated" data-revision="e5ec1bcad7" data-search-revision="f16044f518">
+<body class="inner illustrated" data-revision="a65dc963f8" data-search-revision="f16044f518">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
