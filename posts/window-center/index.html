@@ -74,7 +74,7 @@
   <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=5e09f76405" defer></script>
 <link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/windows.css?v=abfd7c5acc"><script defer src="/assets/windows.js?v=9141cb256a"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner" data-revision="b44265ebcc" data-search-revision="00e5aaf571">
+<body class="inner" data-revision="2b261579f8" data-search-revision="00e5aaf571">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -350,7 +350,7 @@
     </article>
     <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="45.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+TJRb+AQS9YxQQC6+iS66AXS9IdXQC6nCUy6AQV97BQQD+qqqr+AACdLYAABK6hfdoAALtw0PgAyPUl0wAWJhiHhQAmnOyOcAVD0YvlABqll8x4AJmIywhgA6N1ESeAPLAhXOAAv4QORIAZjJakjwD+vYaGaASuPuukACyn/8aYAdiWS1ZAD/DxbyOAarXWpWAA6grWtcABh5SwZQDXYQ6fsAAEEelGgD+TGGK4AQTc5zFAC6kQKP6AXRAsDQgC6aGp7EAQV8iSfgD+cb+QeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
             data-topic="tech" data-minutes="6" data-script-src="/assets/postcard.js?v=e08791346e"
-            data-style-href="/assets/postcard.css?v=03ec3f6510">
+            data-style-href="/assets/postcard.css?v=31fce25c76">
       <header class="postcard-top">
         <h2 id="postcard-title">分享卡片</h2>
         <div class="postcard-themes" role="group" aria-label="卡片配色">
@@ -473,7 +473,29 @@
         <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
       </div>
     </template>
-    <script id="trial-link">// Multiple experiments may share an article. QR and print use the last one the reader changed.
+    <script id="trial-link">// Print and share follow a deliberate jump to a different experiment too.
+// Keep the in-page selection intact. URL settings are only read on initial load.
+function activateExperiment(panel) {
+  if (panel.hasAttribute("data-current")) return;
+  document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
+  panel.setAttribute("data-current","");
+}
+if (document.querySelector(".prose .point-sweep")) {
+  const follow=()=>{
+    if(!location.hash)return;
+    const root=document.getElementById(location.hash.slice(1));
+    const panel=root?.querySelector(".trial-share");
+    if(panel && panel.trial?.root===root)activateExperiment(panel);
+  };
+  addEventListener("hashchange",follow);
+  // Reopening the same search hit after trying another chart produces no hashchange.
+  addEventListener("click",event=>{
+    if(!location.hash||event.defaultPrevented||event.button||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    const link=event.target.closest?.("a[href]");
+    if(link && link.href===location.href && (!link.target||link.target==="_self") && !link.hasAttribute("download"))follow();
+  });
+}
+
 function currentArticleExperiment() {
   const active=document.querySelector(".prose .trial-share[data-current]");
   return (active||document.querySelector(".prose .trial-share"))?.trial;
@@ -557,11 +579,7 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
     panel.setAttribute("role","group");
     panel.setAttribute("aria-label",root.querySelector("figcaption strong").textContent+"，保存和分享");
   }
-  const activate=()=>{
-    if(panel.hasAttribute("data-current"))return;
-    document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
-    panel.setAttribute("data-current","");
-  };
+  const activate=()=>activateExperiment(panel);
   const lengths=Array.isArray(fields)?fields:[fields];
   const isValid=values=>lengths.includes(values.length) && values.every(Number.isSafeInteger) && valid(values);
   const decode=value=>{

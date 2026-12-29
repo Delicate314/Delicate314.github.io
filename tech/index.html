@@ -102,9 +102,9 @@
     setTimeout(show,3500);
     document.documentElement.dataset.pickingView="";
   })();
-  </script><link rel="stylesheet" href="/assets/archive.css?v=d2a3efc704"><script src="/assets/archive.js?v=b3a94720b1" defer></script><script src="/assets/shelf.js?v=5e09f76405" defer></script>
+  </script><link rel="stylesheet" href="/assets/archive.css?v=f4c1a4939c"><script src="/assets/archive.js?v=b3a94720b1" defer></script><script src="/assets/shelf.js?v=5e09f76405" defer></script>
 <link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9"></head>
-<body class="inner illustrated" data-revision="b44265ebcc" data-search-revision="00e5aaf571">
+<body class="inner illustrated" data-revision="2b261579f8" data-search-revision="00e5aaf571">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -216,19 +216,6 @@
       <rect x="51" y="23" width="15" height="11" rx="2" fill="#bcbcbc" stroke="none"/></svg>
           <span>像素取色</span>
         </a>
-        <a href="/posts/inference-timing/#pace" data-try="pace" aria-label="推理计时，调一调首个 Token 的等待时间">
-          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M6 31h60M6 28v6m60-6v6" opacity=".5"/>
-      <path d="M7 19h15" stroke="#ffc980" stroke-width="7"/>
-      <g class="arrival" fill="currentColor" stroke="none">
-        <circle cx="24" cy="19" r="3.5"/><circle cx="32" cy="19" r="3"/>
-        <circle cx="40" cy="19" r="3"/><circle cx="48" cy="19" r="3"/>
-        <circle cx="56" cy="19" r="3"/><circle cx="64" cy="19" r="3"/>
-      </g>
-      <path d="M24 6v6m-3-3 3 3 3-3" stroke="#ffd381"/></svg>
-          <span>推理计时</span>
-        </a>
         <a href="/posts/batch-cliff/#trace-demo" data-try="trace-demo" aria-label="并发压测，对照 B300 的吞吐与首字等待">
           <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -250,6 +237,62 @@
         <path d="m24 27 15 5-15 5 2-4 8-1-8-1Z" fill="currentColor"/>
       </g></svg>
           <span>预测长度</span>
+        </a>
+        <a href="/posts/batch-cliff/#decode-window" data-try="decode-window" aria-label="B300 解码，发出 256 个请求，为什么平均只有 75.75 个在跑？">
+          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="3" width="62" height="36" rx="6" fill="#0a2039" stroke="#719fc5"/>
+      <path d="M11 21h50M36 8v26" stroke="#346084" stroke-width="1"/>
+      <g fill="#ffc07d" stroke="none"><circle cx="61.9" cy="32.4" r="2.25"/><circle cx="44.5" cy="27.7" r="2.25"/><circle cx="38.5" cy="24.1" r="2.25"/><circle cx="33.3" cy="18.4" r="2.25"/><circle cx="22.1" cy="13.7" r="2.25"/></g>
+      <path d="M22.3 16m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0Z" fill="#0a2039" stroke="#ffc07d" stroke-width="1.3"/>
+      <path d="M54.9 32.8m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM46.6 27.1m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM41.7 22.7m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM35.9 16.7m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM26.4 10.5m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7Z" fill="#84f4dd" stroke="none"/>
+      <path d="M22 14.4m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM18.5 10.3m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM17.8 13.5m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7Z" fill="#0a2039" stroke="#84f4dd" stroke-width="1.3"/>
+      <circle class="plot-ring" cx="17.8" cy="13.5" r="4.8" fill="none" stroke="#f4faff" stroke-width="1.25"/></svg>
+          <span class="sweep-name" title="B300 解码 · 发出 256 个请求，多少个在跑？"><b>B300</b> 解码</span>
+        </a>
+        <a href="/posts/batch-cliff/#prefill-window" data-try="prefill-window" aria-label="B300 预填充，6 条一起发，每条分摊的时间和等到回复的时间差多少？">
+          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="3" width="62" height="36" rx="6" fill="#0a2039" stroke="#719fc5"/>
+      <path d="M11 21h50M36 8v26" stroke="#346084" stroke-width="1"/>
+      <g fill="#ffc07d" stroke="none"><circle cx="18" cy="22.2" r="2.25"/><circle cx="19.4" cy="12.2" r="2.25"/><circle cx="32.3" cy="12" r="2.25"/><circle cx="47.3" cy="14.3" r="2.25"/><circle cx="61.6" cy="15.5" r="2.25"/></g>
+      <path d="M16.9 21.5m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM17.2 9.4m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM30.4 9.7m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM45.6 12.3m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM59.7 13.6m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7Z" fill="#84f4dd" stroke="none"/>
+      <circle class="plot-ring" cx="19.4" cy="12.2" r="4.8" fill="none" stroke="#f4faff" stroke-width="1.25"/></svg>
+          <span class="sweep-name" title="B300 预填充 · 6 条一起发，只等了 36.70 毫秒吗？"><b>B300</b> 预填充</span>
+        </a>
+        <a href="/posts/paper-planes/#pro-decode" data-try="pro-decode" aria-label="PRO 解码，看 RTX PRO 6000 的单条速度、首段等待和整批用时">
+          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="3" width="62" height="36" rx="6" fill="#0a2039" stroke="#719fc5"/>
+      <path d="M11 21h50M36 8v26" stroke="#346084" stroke-width="1"/>
+      <g fill="#84f4dd" stroke="none"><circle cx="56.8" cy="33.4" r="2.25"/><circle cx="44.1" cy="31.6" r="2.25"/><circle cx="35.2" cy="28.4" r="2.25"/><circle cx="29.5" cy="25.6" r="2.25"/><circle cx="25.2" cy="23.9" r="2.25"/><circle cx="22.9" cy="24.2" r="2.25"/><circle cx="22.1" cy="23.5" r="2.25"/></g>
+      <path d="M59.3 33.3m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM49.2 30.8m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM40.6 26.3m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM35.3 22.5m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM31.9 19.7m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM29.1 17.6m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM20.9 13m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM18.1 12.4m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7Z" fill="#ffc07d" stroke="none"/>
+      <path d="M57.7 33.3m-2-2h4v4h-4ZM34.3 22.7m-2-2h4v4h-4ZM28.5 17.8m-2-2h4v4h-4ZM20.4 13m-2-2h4v4h-4ZM15 10.4m-2-2h4v4h-4ZM12.8 9.6m-2-2h4v4h-4Z" fill="#f4a9d2" stroke="none"/>
+      <circle class="plot-ring" cx="20.4" cy="13" r="4.8" fill="none" stroke="#f4faff" stroke-width="1.25"/></svg>
+          <span class="sweep-name" title="RTX PRO 6000 解码 · 单条慢了，整批反倒快了？"><b>PRO</b> 解码</span>
+        </a>
+        <a href="/posts/paper-planes/#pro-prefill" data-try="pro-prefill" aria-label="PRO 预填充，对照 RTX PRO 6000 的目标长度和实际输入长度">
+          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="3" width="62" height="36" rx="6" fill="#0a2039" stroke="#719fc5"/>
+      <path d="M11 21h50M36 8v26" stroke="#346084" stroke-width="1"/>
+      <g fill="#84f4dd" stroke="none"><circle cx="17" cy="29.4" r="2.25"/><circle cx="33.5" cy="15.4" r="2.25"/><circle cx="53.5" cy="8.7" r="2.25"/></g>
+      <path d="M12.8 28.4m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM31.1 12.5m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7ZM52.6 8.5m0-2.7 2.7 2.7-2.7 2.7-2.7-2.7Z" fill="#ffc07d" stroke="none"/>
+      <circle class="plot-ring" cx="33.5" cy="15.4" r="4.8" fill="none" stroke="#f4faff" stroke-width="1.25"/></svg>
+          <span class="sweep-name" title="RTX PRO 6000 预填充 · 目标 2048，实际读了多少？"><b>PRO</b> 预填充</span>
+        </a>
+        <a href="/posts/inference-timing/#pace" data-try="pace" aria-label="推理计时，调一调首个 Token 的等待时间">
+          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 31h60M6 28v6m60-6v6" opacity=".5"/>
+      <path d="M7 19h15" stroke="#ffc980" stroke-width="7"/>
+      <g class="arrival" fill="currentColor" stroke="none">
+        <circle cx="24" cy="19" r="3.5"/><circle cx="32" cy="19" r="3"/>
+        <circle cx="40" cy="19" r="3"/><circle cx="48" cy="19" r="3"/>
+        <circle cx="56" cy="19" r="3"/><circle cx="64" cy="19" r="3"/>
+      </g>
+      <path d="M24 6v6m-3-3 3 3 3-3" stroke="#ffd381"/></svg>
+          <span>推理计时</span>
         </a>
         <a href="/posts/gdn-sync/#sync-demo" data-try="sync-demo" aria-label="块间等待，切换同步方式">
           <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
@@ -901,7 +944,29 @@
         <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
       </div>
     </template>
-    <script id="trial-link">// Multiple experiments may share an article. QR and print use the last one the reader changed.
+    <script id="trial-link">// Print and share follow a deliberate jump to a different experiment too.
+// Keep the in-page selection intact. URL settings are only read on initial load.
+function activateExperiment(panel) {
+  if (panel.hasAttribute("data-current")) return;
+  document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
+  panel.setAttribute("data-current","");
+}
+if (document.querySelector(".prose .point-sweep")) {
+  const follow=()=>{
+    if(!location.hash)return;
+    const root=document.getElementById(location.hash.slice(1));
+    const panel=root?.querySelector(".trial-share");
+    if(panel && panel.trial?.root===root)activateExperiment(panel);
+  };
+  addEventListener("hashchange",follow);
+  // Reopening the same search hit after trying another chart produces no hashchange.
+  addEventListener("click",event=>{
+    if(!location.hash||event.defaultPrevented||event.button||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    const link=event.target.closest?.("a[href]");
+    if(link && link.href===location.href && (!link.target||link.target==="_self") && !link.hasAttribute("download"))follow();
+  });
+}
+
 function currentArticleExperiment() {
   const active=document.querySelector(".prose .trial-share[data-current]");
   return (active||document.querySelector(".prose .trial-share"))?.trial;
@@ -985,11 +1050,7 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
     panel.setAttribute("role","group");
     panel.setAttribute("aria-label",root.querySelector("figcaption strong").textContent+"，保存和分享");
   }
-  const activate=()=>{
-    if(panel.hasAttribute("data-current"))return;
-    document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
-    panel.setAttribute("data-current","");
-  };
+  const activate=()=>activateExperiment(panel);
   const lengths=Array.isArray(fields)?fields:[fields];
   const isValid=values=>lengths.includes(values.length) && values.every(Number.isSafeInteger) && valid(values);
   const decode=value=>{

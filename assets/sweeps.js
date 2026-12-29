@@ -3,6 +3,12 @@
 // One copy of each measured value lives in the article's Markdown table.
 (() => {
   "use strict";
+  for(const entry of document.querySelectorAll(".revised-sweep")) {
+    const frame=entry.querySelector(".table-wrap")||entry;
+    frame.tabIndex=0;
+    frame.setAttribute("role","region");
+    frame.setAttribute("aria-label",entry.dataset.label+"数据表，可横向滚动");
+  }
   const repro=document.getElementById("pool-test");
   if (repro) {
     const reveal=()=>{ if (location.hash==="#pool-test") repro.open=true };

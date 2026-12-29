@@ -1,5 +1,11 @@
 
-/* Two separately timed B300 sweeps. Horizontal distances represent doublings. */
+/* An older link to a redrawn or edited table still lands on the right data. */
+.revised-sweep { scroll-margin-top:82px; max-width:100%; overflow-x:auto }
+.revised-sweep > p { font-size:.9em; color:var(--dim); margin:0 }
+.revised-sweep:not(:target) > p { display:none }
+@media print { .revised-sweep { overflow:visible } .revised-sweep > p { display:none } }
+
+/* Two independently timed sweeps per article. Horizontal distances represent doublings. */
 .point-sweep {
   --wire:#84f4dd; --other:#ffc07d; --monitor:#081d31; --soft:#bdd0e5; --rule:#95c9ee36;
   margin:1.9em 0; padding:22px 25px 6px; border:1px solid #78b7dc60; border-radius:20px;

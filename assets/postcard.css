@@ -34,6 +34,9 @@
 #postcard-wait { justify-content:center; font-size:14px; text-align:center; color:var(--dim); line-height:1.65 }
 #postcard-wait .icon { color:var(--accent) }
 .postcard-actions { justify-content:space-between; padding-block:12px }
+/* Reserve the height of the save button during redraw. Otherwise the
+   centered dialog moves by half a button under a second tap. */
+#postcard-status:empty { min-height:45px }
 #postcard-status { font-size:14px; color:var(--dim); text-wrap:pretty; line-height:1.5 }
 #postcard-save,#postcard-retry {
   background:var(--aqua); color:#061e36; flex:none; min-height:45px; gap:6px;

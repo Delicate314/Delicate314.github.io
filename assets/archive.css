@@ -183,6 +183,37 @@
   .archive[data-view] .note-index a { font-size:12px }
   .archive[data-view=list] .short-category { display:none }
 }
+
+.sweep-name { line-height:1.28; white-space:nowrap }
+.sweep-name b { font-size:.88em; color:#a4dbff; font-weight:600; letter-spacing:-.02em }
+@media(max-width:380px), (min-width:701px) and (max-width:760px) {
+  .demo-links .sweep-name { font-size:12px }
+}
+@media(max-width:338px) {
+  .demo-links .sweep-name b { display:block; line-height:1.22 }
+}
+@media(max-width:300px) {
+  .short-demos .sweep-name b { display:block; line-height:1.22 }
+}
+
+/* Keep an article's experiment links side by side, even on a phone. */
+.archive[data-view=list] .short-demos:has(a:nth-child(2)) {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; width:40%; max-width:386px;
+}
+.archive[data-view=list] .short-demos:has(a:nth-child(2)) a {
+  flex-direction:column; width:auto; min-width:0; min-height:64px; padding:6px 2px; gap:3px;
+  font-size:clamp(12px,1.2vw,13px); line-height:1.4; text-align:center;
+}
+.short-demos:has(a:nth-child(2)) svg { width:48px; height:28px }
+@media(max-width:760px) {
+  .archive[data-view=list] .card:has(.short-demos a:nth-child(2)) { display:block }
+  .archive[data-view=list] .card:has(.short-demos a:nth-child(2)) .card-copy { padding-bottom:10px }
+  .archive[data-view=list] .short-demos:has(a:nth-child(2)) { width:100%; max-width:none; padding-bottom:14px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) .plot-ring { transform-box:fill-box; transform-origin:center; transition:transform .22s ease }
+  :root:not([data-motion=off]) a:is(:hover,:focus-visible) .plot-ring { transform:scale(1.32) }
+}
 @media print {
   .tech-controls,.archive .short-demos,.archive .short-extra { display:none!important }
   .archive[data-view=list] .card { break-inside:avoid }
