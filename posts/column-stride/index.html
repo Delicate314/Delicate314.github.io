@@ -10,10 +10,16 @@
   <meta property="og:description" content="一张只有两行的矩阵，每列却要走四格。试着给同一块内存换个列距，看看那个本来不该参与计算的 9 是怎么跑进来的。">
   <meta property="og:url" content="https://delicate314.github.io/posts/column-stride/">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="https://delicate314.github.io/assets/lightbox.webp">
+  <meta property="og:image" content="https://delicate314.github.io/assets/card-lightbox-5ef9105f5e-1200.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="蓝色灯箱上放着三条海边风光胶片，放大镜正对一座灯塔。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Delicate314">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://delicate314.github.io/assets/card-lightbox-5ef9105f5e-1200.webp">
+  <meta name="twitter:image:alt" content="蓝色灯箱上放着三条海边风光胶片，放大镜正对一座灯塔。">
   <meta name="author" content="张辰菁">
   
   <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"lda 填了合法的值，矩阵怎么还会乘错？ · Delicate314","description":"一张只有两行的矩阵，每列却要走四格。试着给同一块内存换个列距，看看那个本来不该参与计算的 9 是怎么跑进来的。","url":"https://delicate314.github.io/posts/column-stride/","image":"https://delicate314.github.io/assets/lightbox.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"lda 填了合法的值，矩阵怎么还会乘错？","datePublished":"2026-12-26","keywords":["BLAS","矩阵乘法","昇腾","GEMM"],"mainEntityOfPage":"https://delicate314.github.io/posts/column-stride/"}</script>
@@ -21,7 +27,9 @@
   <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 · 技术博客" href="/tech.xml">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 · 生活日记" href="/life.xml">
-  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/cat-48.png">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/cat-180.png">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
   <script>
@@ -70,7 +78,7 @@
   <script src="/assets/reading.js?v=4cf7a16cd7" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
 <link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/lab-stride.css?v=a0b809b239"><script defer src="/assets/labs.js?v=fc77f69aaa"></script><script defer src="/assets/lab-stride.js?v=54fed78746"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=5ccd370502"></script>
 </head>
-<body class="inner" data-revision="7402ade927" data-search-revision="c49306462e">
+<body class="inner" data-revision="386f142505" data-search-revision="c49306462e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">

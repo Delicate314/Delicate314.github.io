@@ -11,9 +11,15 @@
   <meta property="og:url" content="https://delicate314.github.io/posts/gdn-sync/">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://delicate314.github.io/assets/chip.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="一颗芯片亮着蓝光，细密的电路向四周延伸。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Delicate314">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://delicate314.github.io/assets/chip.webp">
+  <meta name="twitter:image:alt" content="一颗芯片亮着蓝光，细密的电路向四周延伸。">
   <meta name="author" content="张辰菁">
   
   <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"GDN 算子里，谁在等谁？ · Delicate314","description":"从两块数据的时间线看起，看看把全局同步换成块级通知，能省下多少等待。","url":"https://delicate314.github.io/posts/gdn-sync/","image":"https://delicate314.github.io/assets/chip.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"GDN 算子里，谁在等谁？","datePublished":"2026-12-21","keywords":["昇腾","线性注意力","GDN","Megakernel"],"mainEntityOfPage":"https://delicate314.github.io/posts/gdn-sync/"}</script>
@@ -21,7 +27,9 @@
   <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 · 技术博客" href="/tech.xml">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 · 生活日记" href="/life.xml">
-  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/cat-48.png">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/cat-180.png">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
   <script>
@@ -70,7 +78,7 @@
   <script src="/assets/reading.js?v=4cf7a16cd7" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
 <link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=5ccd370502"></script>
 </head>
-<body class="inner" data-revision="7402ade927" data-search-revision="c49306462e">
+<body class="inner" data-revision="386f142505" data-search-revision="c49306462e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -101,7 +109,7 @@
           <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
       </div>
       
-      <img class="wide" srcset="/assets/card-chip-63be736f91-560.webp?v=930e107b10 560w, /assets/card-chip-63be736f91-960.webp?v=395d949e08 960w, /assets/chip.webp?v=63be736f91 1200w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/chip.webp" alt="" fetchpriority="high">
+      <img class="wide" srcset="/assets/card-chip-63be736f91-560.webp?v=930e107b10 560w, /assets/card-chip-63be736f91-960.webp?v=395d949e08 960w, /assets/chip.webp?v=63be736f91 1200w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/chip.webp" alt="一颗芯片亮着蓝光，细密的电路向四周延伸。" fetchpriority="high">
       <div class="text-frame">
         
       <aside class="contents" aria-label="文章目录">

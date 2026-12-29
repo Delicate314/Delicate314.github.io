@@ -10,10 +10,16 @@
   <meta property="og:description" content="横着八格，竖着也是八格。两种分块算出的输入搬运量都是 1.5 GiB，设备耗时却差了 130 多微秒。我把这笔账拆到 B 矩阵的一行里。">
   <meta property="og:url" content="https://delicate314.github.io/posts/tile-turn/">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="https://delicate314.github.io/assets/panes.webp">
+  <meta property="og:image" content="https://delicate314.github.io/assets/card-panes-ca3935ce48-1200.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="海边工坊的桌上，横放的蓝色玻璃窗和竖放的橘色玻璃窗各有八格。蓝猫伸爪去够窗下的光。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Delicate314">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://delicate314.github.io/assets/card-panes-ca3935ce48-1200.webp">
+  <meta name="twitter:image:alt" content="海边工坊的桌上，横放的蓝色玻璃窗和竖放的橘色玻璃窗各有八格。蓝猫伸爪去够窗下的光。">
   <meta name="author" content="张辰菁">
   
   <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"把分块竖起来，矩阵乘法怎么慢了三成？ · Delicate314","description":"横着八格，竖着也是八格。两种分块算出的输入搬运量都是 1.5 GiB，设备耗时却差了 130 多微秒。我把这笔账拆到 B 矩阵的一行里。","url":"https://delicate314.github.io/posts/tile-turn/","image":"https://delicate314.github.io/assets/panes.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"把分块竖起来，矩阵乘法怎么慢了三成？","datePublished":"2026-12-26","keywords":["GEMM","昇腾","矩阵乘法","Ascend C","KLineage"],"mainEntityOfPage":"https://delicate314.github.io/posts/tile-turn/"}</script>
@@ -21,7 +27,9 @@
   <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 · 技术博客" href="/tech.xml">
   <link rel="alternate" type="application/rss+xml" title="Delicate314 · 生活日记" href="/life.xml">
-  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/cat-48.png">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/cat-180.png">
   
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
   <script>
@@ -70,7 +78,7 @@
   <script src="/assets/reading.js?v=4cf7a16cd7" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
 <link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/lab-tile.css?v=7bdf8b4958"><script defer src="/assets/labs.js?v=fc77f69aaa"></script><script defer src="/assets/lab-tile.js?v=33dc11accb"></script><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=5ccd370502"></script>
 </head>
-<body class="inner" data-revision="7402ade927" data-search-revision="c49306462e">
+<body class="inner" data-revision="386f142505" data-search-revision="c49306462e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
