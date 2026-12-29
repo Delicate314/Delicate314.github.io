@@ -191,3 +191,145 @@
   .tech-controls a[aria-current] { text-decoration:underline }
   .short-demos svg,.short-demos svg *[stroke] { stroke:LinkText }
 }
+
+/* A printed cover and a three-page excerpt. The full sheets, PDF and ZIP are
+   ordinary links and take no bandwidth until somebody opens them. */
+.issue { max-width:1000px; margin-top:clamp(36px,5vw,78px); scroll-margin-top:24px }
+.issue-desk {
+  --ink:#f5f9ff; --soft:#d0def2; --detail:#aec5e2; --sky:#a2d7ff; --ice:#93eadf;
+  --paper-tint:#acd6ff10; --rule:#b3d8ff35; --focus-ring:#b2f4ff;
+  display:grid; grid-template-columns:40% minmax(0,1fr); align-items:stretch;
+  color:var(--ink); background:linear-gradient(117deg,#132e52,#0c1f3d 77%);
+  border:1px solid var(--rule); overflow:clip; border-radius:24px;
+}
+:root[data-theme=light] .issue-desk {
+  --ink:#102a4c; --soft:#304e70; --detail:#405f84; --sky:#135b94; --ice:#126a69;
+  --paper-tint:#fff9; --rule:#3376b339; --focus-ring:#15548e;
+  background:linear-gradient(110deg,#e2eeff,#f7fbff);
+}
+.issue-art {
+  display:grid; place-items:center; position:relative; isolation:isolate; overflow:clip; padding:40px 0;
+  background:radial-gradient(ellipse at 33% 35%,#548bc45a, transparent 72%);
+}
+.issue-art::before {
+  content:""; position:absolute; z-index:-2; inset:0;
+  background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) center / 35px 35px,
+    linear-gradient(var(--rule) 1px,transparent 1px) center / 35px 35px;
+  mask-image:linear-gradient(90deg,#0007,#0004 72%,transparent);
+}
+.issue-art::after {
+  content:""; position:absolute; z-index:-1; width:82%; aspect-ratio:1; border:1px solid var(--rule);
+  border-radius:50%; outline:1px dashed var(--rule); outline-offset:19px;
+}
+.issue-cover {
+  display:block; width:66%; max-width:260px; position:relative;
+  transform:perspective(1300px) rotateY(9deg) rotateZ(-6deg);
+  border-radius:4px 7px 7px 4px; background:#f7fafc;
+  box-shadow:1px 2px #a3bdd4,2px 4px #f2f7fd,3px 6px #b4c5d3,4px 8px #f3f8ff,5px 10px #82a0bd,
+    4px 10px 11px #03122e55,12px 20px 27px #04193665;
+  transition:transform .4s ease;
+}
+.issue-cover img { width:100%; border-radius:inherit; color:#12395a }
+.issue-cover::before {
+  position:absolute; inset:0; border-radius:inherit; content:"";
+  background:linear-gradient(90deg,#032c514f,#ffffff65 1%,#04264a28 2%,#0d2c5633 3%,#fff7 4%,transparent 6%);
+}
+.issue-cover::after {
+  content:""; position:absolute; height:11%; width:7%; right:12%; top:calc(100% + 3px);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%); background:linear-gradient(#963c42,#ff8b7b 21%);
+}
+.issue-cover span {
+  position:absolute; right:6%; bottom:32%; color:#f3faff; background:#071a39ce; border:1px solid #f7ffff6b;
+  width:34px; height:34px; display:grid; place-items:center; border-radius:50%;
+}
+.issue-cover span .icon { width:17px; height:17px }
+.issue-copy { align-self:center; padding:38px clamp(20px,4vw,52px) 38px 3%; min-width:0 }
+.issue-brow,.issue-flip p,.issue-flip p a,.issue-actions a,.issue-samples a { display:flex; align-items:center }
+.issue-brow { color:var(--ice); font:600 13px/1.5 var(--mono); letter-spacing:.09em; gap:9px }
+.issue-brow time { color:var(--detail); font:400 13px/1.4 var(--mono); margin-left:auto; letter-spacing:.05em }
+.issue-brow .icon { width:18px; height:18px }
+.issue h2 { display:block; color:var(--ink); font:600 clamp(31px,3.1vw,42px)/1.4 "Songti SC","Noto Serif CJK SC",serif; margin:13px 0 9px }
+.issue h2+p { font-size:16px; line-height:1.84; text-wrap:pretty; color:var(--soft) }
+.issue-flip { margin:10px 0 23px }
+.issue-flip p { font-size:14px; color:var(--soft); font-weight:550; justify-content:space-between }
+.issue-flip p a { color:var(--sky); font-weight:500; gap:5px; min-height:44px }
+.issue-flip p a .icon { width:15px; height:15px }
+.issue-samples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px }
+.issue-samples a {
+  gap:9px; padding:9px; border-radius:10px; background:var(--paper-tint);
+  border:1px solid var(--rule); font-size:13px; line-height:1.55; color:var(--ink);
+}
+.issue-samples small { display:block; font:500 12px/1.35 var(--mono); margin-bottom:4px; color:var(--detail) }
+.issue-samples img { width:35px; flex:none; border-radius:2px; box-shadow:0 2px 4px #04142922 }
+.issue-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.issue-actions a {
+  justify-content:center; gap:11px; padding:11px 0; font-size:16px; line-height:1.32; font-weight:600;
+  border-radius:12px; color:var(--ice); border:1px solid currentColor;
+}
+.issue-actions a:first-child { background:var(--ice); color:#082a45; border-color:var(--ice) }
+:root[data-theme=light] .issue-actions a:first-child { color:white }
+.issue-actions small { display:block; font:500 12px/1.4 var(--mono); margin-top:4px }
+.issue-actions svg { flex:none; width:20px; height:20px }
+.issue-tip { color:var(--detail); font-size:13px; line-height:1.75; margin-top:13px; text-wrap:pretty }
+.issue-tip code { color:inherit; font:500 13px var(--mono) }
+@media (hover:hover) {
+  .issue-cover:hover { transform:perspective(1300px) rotateY(2deg) rotateZ(-1deg) translateY(-3px) }
+  .issue-samples a:hover { border-color:var(--ice) }
+  .issue-flip p a:hover,.issue-actions a:hover span { text-decoration:underline; text-underline-offset:3px }
+}
+@media(max-width:1000px) {
+  .issue-desk { grid-template-columns:36% minmax(0,1fr) }
+  .issue-cover { width:70% }
+  .issue-copy { padding:30px 24px 30px 1% }
+  .issue-samples { gap:6px }
+  .issue-samples a { font-size:12px; gap:6px; padding:6px }
+  .issue-samples img { width:28px }
+}
+@media(max-width:760px) {
+  .issue-desk { grid-template-columns:33% minmax(0,1fr); padding:22px; border-radius:19px }
+  .issue-copy { display:contents }
+  .issue-art { grid-row:1/4; margin:-22px 5px -15px -22px; padding:24px 0 }
+  .issue-cover { width:62%; max-width:140px }
+  .issue-cover span { width:24px; height:24px }
+  .issue-cover span .icon { width:13px; height:13px }
+  .issue h2 { font-size:clamp(24px,6vw,32px); margin:6px 0 }
+  .issue h2+p { line-height:1.65; font-size:14px }
+  .issue-brow { font-size:12px; gap:5px; letter-spacing:.02em }
+  .issue-brow time { font-size:12px }
+  .issue-flip,.issue-actions,.issue-tip { grid-column:1/-1 }
+  .issue-flip { margin:21px 0 15px }
+  .issue-samples a { min-height:57px; justify-content:center }
+  .issue-actions { gap:9px }
+  .issue-actions a { font-size:15px; gap:8px }
+  .issue-actions svg { width:17px; height:17px }
+  .issue-tip { margin-top:10px }
+  .archive[data-view] .note-index:has(a[href="#notebook"]) { gap:0 10px }
+}
+@media(max-width:520px) {
+  .issue-desk { padding:18px }
+  .issue-art { margin:-18px 0 -18px -18px }
+  .issue-cover { width:69% }
+  .issue-brow .icon { display:none }
+  .issue-samples a { flex-direction:column; align-items:center; gap:7px; padding:9px 0 7px; text-align:center }
+  .issue-samples img { width:31px }
+  .issue-samples small { font-size:11px; margin-bottom:2px }
+  .issue-actions a { padding-block:9px }
+}
+@media(max-width:420px) {
+  .archive[data-view] .note-index:has(a[href="#notebook"]) .icon { display:none }
+  .issue-brow { flex-wrap:wrap }
+  .issue h2+p { font-size:13px }
+  .issue-brow time { margin-left:0 }
+}
+@media(max-width:360px) {
+  .issue-desk { padding:13px }
+  .issue-art { margin:-13px 0 -13px -13px }
+  .issue-brow time { display:none }
+  .issue-actions a { font-size:14px; gap:5px }
+  .issue-actions svg { display:none }
+  .issue-tip { font-size:12px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .issue-cover,.issue-cover:hover { transition:none; transform:none }
+}
+@media print { #notebook { display:none!important } }

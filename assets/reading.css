@@ -334,3 +334,19 @@
   .cover-window:not(:hover):not(:focus-visible)>span { opacity:0 }
 }
 @media print { .cover-window>span { display:none } }
+
+.article-end .book-index {
+  width:100%; border-top:1px solid var(--border); padding-top:12px;
+  display:flex; gap:2px; align-items:center; color:var(--copy); font-size:14px; min-height:56px;
+}
+.article-end .book-index span { display:inline-flex; align-items:center; color:var(--accent); gap:6px; margin-left:auto }
+.article-end .book-index .icon { width:16px; height:16px; color:var(--accent) }
+.article-end .book-index:hover span { text-decoration:underline; text-underline-offset:3px }
+@media (max-width:420px) {
+  .article-end .book-index { font-size:13px }
+  .article-end .book-index>.icon { display:none }
+}
+@media (max-width:340px) {
+  .article-end .book-index { font-size:12px; flex-wrap:wrap }
+  .article-end .book-index span { gap:2px }
+}
