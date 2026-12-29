@@ -233,3 +233,16 @@
   .score-fold .score-table small { display:inline; color:inherit; margin-left:9pt; font-size:9pt }
   .score-fold caption { padding:2pt 0 }
 }
+
+@media print{
+  /* Background printing can preserve the screen panel even with a light
+     print palette. Apply a single paper palette to all cells and captions. */
+  #eight-tests {
+    background:white; color:#153454; box-shadow:none; border-radius:0;
+    --dim:#294763; --fg:#0b2746; --rule:#a2b9cf; color-scheme:light;
+  }
+  #eight-tests .score-table :is(table,tbody,tr,td,th) { background:transparent; color:#0c2c4d }
+  #eight-tests .score-table thead th { background:#e9f1f8; padding-block:3.5pt }
+  #eight-tests .score-table :is(th,td) { border-bottom:1px solid var(--rule) }
+  #eight-tests :is(summary,p,caption,small) { color:#193957 }
+}

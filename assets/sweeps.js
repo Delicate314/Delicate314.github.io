@@ -435,3 +435,67 @@
     save.hidden=false;
   }
 })();
+
+/* The saved O8b JSON is the sole measurement. The other nine objects are
+   edits of this sample. Never run or evaluate visitor-supplied code. */
+(() => {
+  "use strict";
+  const root=document.getElementById("schema-demo");
+  if(!root)return;
+  const el=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s));
+  const target=JSON.parse(el("#schema-object").textContent);
+  const buttons=all(".reply-values button"), extra=el("#schema-note"), marks=all(".reply-checks li");
+  const forms=[true,"true",false,1,undefined];
+  const names=Object.keys(target);
+  let state=[0,0];
+  const valid=([mode,note])=>Number.isInteger(mode)&&mode>=0&&mode<forms.length&&(note===0||note===1);
+  const mark=(i,ok,pass,fail)=>{
+    marks[i].dataset.pass=String(ok);
+    marks[i].querySelector("b").textContent=ok?pass:fail;
+  };
+  function draw(){
+    const [i,n]=state, original=i===0&&!n;
+    buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+    extra.checked=!!n;
+    // JSON.stringify omits the property when verified is undefined.
+    const edited={...target,verified:forms[i]};
+    if(n)edited.note="demo";
+    const json=JSON.stringify(edited,null,2);
+    const obj=JSON.parse(json);
+    const has=names.every(k=>Object.prototype.hasOwnProperty.call(obj,k));
+    // Only the schema for these ten fixed, parseable objects. Not a general validator.
+    const fits=has&&Object.keys(obj).length===4&&typeof obj.gpu==="string"&&
+      Number.isInteger(obj.sm_arch)&&Number.isInteger(obj.hbm_gb)&&typeof obj.verified==="boolean";
+    const equal=names.every(k=>obj[k]===target[k]);
+    mark(0,has,"通过","未通过");
+    mark(1,fits,"符合","不符");
+    mark(2,equal,"一致","不一致");
+    const page=el("#schema-object");
+    page.replaceChildren();
+    json.split("\n").forEach((line,index)=>{
+      if(index)page.append("\n");
+      if(!line.includes('"verified"')&&!line.includes('"note"')){page.append(line);return}
+      const highlight=document.createElement("b");
+      highlight.textContent=line.slice(2);
+      page.append("  ",highlight);
+    });
+    el("#schema-mode").textContent=original?"O8b · 原答卷":"手动改写";
+    root.dataset.changed=String(!original);
+    const explain=[
+      original?"原答卷的四个键都在，类型和值也都对。试试给 true 加上一对引号。":"原来的四个值都没动。",
+      '加了引号，"true" 就成了字符串。原脚本仍能找到 verified 这个键。',
+      "false 的类型符合要求，值却跟题目要的 true 相反。",
+      "1 在这里是数字。Schema 要求的是布尔值。",
+      "删掉 verified 后，原脚本也找不到这个键了。"
+    ];
+    const why=explain[i]+(n?"Schema 不允许多写 note。":"");
+    el("#schema-why").textContent=why;
+  }
+  buttons.forEach((b,i)=>b.addEventListener("click",()=>{state[0]=i;draw()}));
+  extra.addEventListener("change",()=>{state[1]=Number(extra.checked);draw()});
+  el(".reply-reset").addEventListener("click",()=>{state=[0,0];draw()});
+  if(typeof addExperimentLink==="function")addExperimentLink(root,2,valid,v=>{state=v.slice()},()=>state.slice(),draw);
+  draw();
+  el(".reply-controls").hidden=false;
+  root.dataset.interactive="yes";
+})();
