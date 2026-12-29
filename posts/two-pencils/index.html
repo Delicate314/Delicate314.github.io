@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>多答对两道题，怎么有 23 道换了选项？ · Delicate314</title>
+  <meta name="description" content="我把两份答题记录按题号排好。第 43 题从 A 改成了 D，可我在另一份日志里又找到了它。这回两边都选了 A。">
+  <meta property="og:title" content="多答对两道题，怎么有 23 道换了选项？ · Delicate314">
+  <meta property="og:description" content="我把两份答题记录按题号排好。第 43 题从 A 改成了 D，可我在另一份日志里又找到了它。这回两边都选了 A。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/two-pencils/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/card-bubbles-990e2cf7bf-1200.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="蓝猫坐在亮着绿台灯的桌边，左边摊开两张打了红勾的答题纸。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://delicate314.github.io/assets/card-bubbles-990e2cf7bf-1200.webp">
+  <meta name="twitter:image:alt" content="蓝猫坐在亮着绿台灯的桌边，左边摊开两张打了红勾的答题纸。">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"多答对两道题，怎么有 23 道换了选项？ · Delicate314","description":"我把两份答题记录按题号排好。第 43 题从 A 改成了 D，可我在另一份日志里又找到了它。这回两边都选了 A。","url":"https://delicate314.github.io/posts/two-pencils/","image":"https://delicate314.github.io/assets/bubbles.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"多答对两道题，怎么有 23 道换了选项？","datePublished":"2026-12-29","keywords":["昇腾 910C","模型评测","JEV","多模态","推理加速","ERQA"],"mainEntityOfPage":"https://delicate314.github.io/posts/two-pencils/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/two-pencils/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 · 技术博客" href="/tech.xml">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 · 生活日记" href="/life.xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/cat-48.png">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/cat-180.png">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    // The page can arrive at a CDN edge before its two smaller card images.
+    // Drop the candidates only once. The unchanged src still names the full cover.
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
+        && el.getAttribute("src")?.startsWith("/assets/")) {
+      el.removeAttribute("srcset");
+      el.removeAttribute("sizes");
+      return;
+    }
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|boats|erqa|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  
+  <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
+  <link rel="stylesheet" href="/assets/reading.css?v=55fefc87de">
+  <link rel="stylesheet" href="/assets/folio.css?v=0562969a67">
+  <script src="/assets/site.js?v=27857817f2" defer></script>
+  <script src="/assets/reading.js?v=4cf7a16cd7" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/erqa.css?v=2dbdac0e10"><script defer src="/assets/erqa.js?v=cc21461c70"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=620c9f5dae"></script>
+</head>
+<body class="inner" data-revision="a7a6bfb821" data-search-revision="0ce1a7bdfa">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button type="button" class="icon-btn" id="shelf-open" aria-haspopup="dialog" aria-controls="shelf" aria-label="我的书签" title="我的书签" hidden><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading" data-phrases>
+        <div class="post-tools"><a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+          <button type="button" id="postcard-open" class="subtle" aria-haspopup="dialog" aria-controls="postcard" hidden>
+            <svg class="icon i-picture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="9.2" r="1.7"/><path d="M3 17l5-4 3.2 2.6 5.4-5.3 4.4 4.1"/></svg><span aria-live="polite">分享卡片</span>
+          </button>
+        </div><div class="paper-source" hidden><strong>张辰菁 · 技术博客</strong><a href="https://delicate314.github.io/posts/two-pencils/">delicate314.github.io/posts/two-pencils/</a></div>
+        <h1>多答对两道题，怎么有 23 道换了选项？</h1>
+        <div class="meta"><time datetime="2026-12-29">2026.12.29</time><i></i>8 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <a class="cover-window" href="/life/blue-cat/#cat-two-pencils" aria-label="找蓝猫，在《封面里的蓝猫》中放大这张插画"><img class="wide" srcset="/assets/card-bubbles-990e2cf7bf-560.webp?v=f54050b128 560w, /assets/card-bubbles-990e2cf7bf-960.webp?v=2da6ea7f67 960w, /assets/card-bubbles-990e2cf7bf-1200.webp?v=ebd846f6a7 1200w, /assets/bubbles.webp?v=990e2cf7bf 1774w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/bubbles.webp" alt="蓝猫坐在亮着绿台灯的桌边，左边摊开两张打了红勾的答题纸。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E5%85%88%E5%AF%B9%E4%B8%80%E5%B0%8F%E5%8F%A0">先对一小叠</a><a class="level-2" href="#%E6%8A%8A-400-%E9%81%93%E9%83%BD%E6%91%8A%E5%BC%80">把 400 道都摊开</a><a class="level-2" href="#%E7%AC%AC-43-%E9%A2%98%E6%80%8E%E4%B9%88%E5%8F%88%E9%80%89%E4%BA%86-a">第 43 题怎么又选了 A</a><a class="level-2" href="#%E5%90%8C%E4%B8%80%E9%81%93%E9%A2%98%E6%97%81%E8%BE%B9%E5%9D%90%E7%9D%80%E8%B0%81">同一道题，旁边坐着谁</a><a class="level-2" href="#%E8%87%AA%E5%B7%B1%E5%AF%B9%E4%B8%80%E9%81%8D">自己对一遍</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>我在「关于我」里写过一句，400 道题里，模型比基线多答对了两道。</p>
+<p>哪两道？</p>
+<p>我把两份答题记录按题号排好，想把那两行找出来。光是头 100 题，就有 8 行对不上。</p>
+<h2 id="先对一小叠">先对一小叠</h2>
+<p>我在昇腾 910C 上给 <a href="https://gitcode.com/Delicate02/jev-35b-a3b-tuning" rel="noopener noreferrer">JEV-35B-A3B</a> 做推理加速，保留了 BF16 权重和图片的原始分辨率。想看看跑快了以后，模型答的题有没有变。</p>
+<p>ERQA 考的是看图选择。模型给 A、B、C、D 分别报一个概率，<a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/tools/evaluate.py#L99" rel="noopener noreferrer">评测程序</a>取其中最大的那个，当作它填在答题卡上的字母。</p>
+<p>先看 ERQA 里<a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/logs/metric_details.csv" rel="noopener noreferrer">「动作推理」这一叠</a>。72 道题，基线答对 37 道，优化版也答对 37 道。</p>
+<table>
+<thead>
+<tr>
+<th>题号</th>
+<th>基线</th>
+<th>优化版</th>
+<th>正确答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>43</td>
+<td>A</td>
+<td>D</td>
+<td>A</td>
+</tr>
+<tr>
+<td>55</td>
+<td>A</td>
+<td>C</td>
+<td>A</td>
+</tr>
+<tr>
+<td>62</td>
+<td>B</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>240</td>
+<td>B</td>
+<td>A</td>
+<td>C</td>
+</tr>
+<tr>
+<td>324</td>
+<td>B</td>
+<td>C</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<p>这五道的选项全变了。43 和 55 丢了两分，62 和 324 补了回来。</p>
+<p>还剩第 240 题。标准答案是 C，基线选 B，优化版选 A。代码要是只比对错，这一题就会被归到「没变化」的那一堆去。</p>
+<h2 id="把-400-道都摊开">把 400 道都摊开</h2>
+<p><a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/logs/baseline/ERQA.quality.jsonl#L43" rel="noopener noreferrer">基线</a>答对 195 道，<a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/logs/optimized/ERQA.quality.jsonl#L43" rel="noopener noreferrer">优化版</a>答对 197 道。其中 <strong>187 道两边都答对</strong>。剩下那部分才是刚才那道减法。</p>
+<ul>
+<li>原来答错、这次答对的有 10 道。</li>
+<li>原来答对、这次答错的有 8 道。</li>
+<li>两次都答错、连错法也换了的有 5 道。</li>
+</ul>
+<p>算分数，10 减 8，净增 2 道。找换了选项的题，10 加 8 再加 5，一共 23 道。</p>
+<p>可以先翻到<a href="/posts/two-pencils/?erqa=324.0#erqa-demo" rel="noopener noreferrer">第 324 题</a>。基线给 B 的概率是 26.423%，给 C 的是 26.412%。小数点后只留一位的话，两个格子里就都是 26.4% 了。</p>
+
+    <figure class="article-lab erqa" id="erqa-demo" aria-labelledby="erqa-title" data-cases="{&quot;39&quot;:[&quot;状态估计&quot;,&quot;A&quot;,[45693,39795,7979,6532],[39462,44691,9030,6817]],&quot;43&quot;:[&quot;动作推理&quot;,&quot;A&quot;,[71699,2741,7125,18436],[40440,4130,8903,46526],8,[54102,2768,7436,35694],[51755,3565,6636,38044]],&quot;47&quot;:[&quot;状态估计&quot;,&quot;D&quot;,[21391,26170,24592,27847],[22210,28461,22565,26764]],&quot;55&quot;:[&quot;动作推理&quot;,&quot;A&quot;,[41363,13301,36009,9327],[36787,13079,41644,8490]],&quot;62&quot;:[&quot;动作推理&quot;,&quot;C&quot;,[5255,50941,42305,1500],[4622,40525,52674,2179]],&quot;80&quot;:[&quot;多视角推理&quot;,&quot;C&quot;,[9526,42005,41987,6482],[8655,36437,50379,4529]],&quot;91&quot;:[&quot;任务推理&quot;,&quot;A&quot;,[14138,11051,31096,43714],[22635,17422,31810,28133]],&quot;97&quot;:[&quot;多视角推理&quot;,&quot;B&quot;,[7256,42250,10763,39732],[6864,38156,11791,43190],32,[7612,39784,11557,41046],[8002,40237,11509,40251]],&quot;114&quot;:[&quot;空间推理&quot;,&quot;C&quot;,[4880,37818,43441,13861],[5293,40384,39749,14574],16,[6524,39947,36962,16567],[5499,43953,34314,16234]],&quot;123&quot;:[&quot;轨迹推理&quot;,&quot;B&quot;,[31480,26997,39705,1818],[32133,27134,38693,2040],1,[40126,23752,34397,1725],[30468,26948,40878,1706]],&quot;126&quot;:[&quot;多视角推理&quot;,&quot;A&quot;,[38816,12196,4331,44657],[41109,10485,3253,45154],16,[43195,12661,4114,40031],[35685,12786,3615,47914]],&quot;143&quot;:[&quot;多视角推理&quot;,&quot;A&quot;,[25714,6118,36699,31469],[22087,5993,35669,36251],32,[26672,6699,38659,27970],[22347,6016,40209,31428]],&quot;145&quot;:[&quot;多视角推理&quot;,&quot;D&quot;,[38907,4098,43369,13626],[38364,4511,40827,16297],8,[39986,4657,39389,15968],[41189,3939,43161,11710]],&quot;188&quot;:[&quot;空间推理&quot;,&quot;A&quot;,[1566,53087,2570,42777],[1082,51178,2497,45244],1,[1208,47572,2140,49081],[1074,53025,3174,42727]],&quot;190&quot;:[&quot;轨迹推理&quot;,&quot;A&quot;,[26651,41107,23930,8312],[37615,29860,24043,8482]],&quot;211&quot;:[&quot;任务推理&quot;,&quot;A&quot;,[22051,31001,30988,15961],[19820,25993,35388,18799],32,[20155,30612,29668,19565],[17485,30992,33467,18055]],&quot;213&quot;:[&quot;空间推理&quot;,&quot;B&quot;,[18391,30645,22146,28818],[19154,30236,18436,32174]],&quot;219&quot;:[&quot;任务推理&quot;,&quot;C&quot;,[21841,20870,28413,28876],[21574,22269,28502,27655]],&quot;240&quot;:[&quot;动作推理&quot;,&quot;C&quot;,[41301,43970,9306,5424],[46411,36843,12490,4256]],&quot;248&quot;:[&quot;轨迹推理&quot;,&quot;A&quot;,[38322,21994,7810,31875],[47464,8040,7382,37114],1,[48039,15810,7706,28445],[29941,19444,8506,42109]],&quot;260&quot;:[&quot;任务推理&quot;,&quot;B&quot;,[1740,46436,47139,4686],[1440,48326,44716,5518],1,[1316,50366,42478,5840],[1651,50532,42618,5198]],&quot;289&quot;:[&quot;轨迹推理&quot;,&quot;A&quot;,[39429,43969,15138,1464],[43967,31326,23712,995]],&quot;318&quot;:[&quot;轨迹推理&quot;,&quot;B&quot;,[29438,27273,13816,29473],[22595,34851,18492,24063],32,[27225,28985,16109,27681],[24594,32006,15965,27435]],&quot;320&quot;:[&quot;其他&quot;,&quot;C&quot;,[40225,2902,34482,22391],[37620,2810,37636,21934]],&quot;324&quot;:[&quot;动作推理&quot;,&quot;C&quot;,[25205,26423,26412,21960],[23725,26456,29465,20353]],&quot;336&quot;:[&quot;空间推理&quot;,&quot;A&quot;,[40240,41537,3233,14990],[43294,38889,2655,15162]],&quot;339&quot;:[&quot;状态估计&quot;,&quot;D&quot;,[923,2901,40701,55475],[688,3891,55005,40416],32,[822,2699,51569,44909],[655,3244,48404,47697]],&quot;341&quot;:[&quot;指向判断&quot;,&quot;C&quot;,[14571,32062,20795,32572],[13347,34010,22576,30067]]}">
+      <figcaption><strong id="erqa-title"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg> 对一对答题卡</strong>
+        <button type="button" class="lab-reset" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>还原</button></figcaption>
+      <div class="lab-pills" role="group" aria-label="选择答题记录" hidden>
+        <button type="button" aria-pressed="true">质量评测 · 400 题</button>
+        <button type="button" aria-pressed="false">两轮对照 · 240 题</button>
+      </div>
+      <div class="erqa-columns">
+        <div class="erqa-compact" hidden>
+          <div class="erqa-hint">只列两版选得不同的 23 道题。</div>
+          <div class="erqa-jump" role="group" aria-label="跳到一组题"></div>
+          <div class="erqa-nav">
+            <button type="button" data-step="-1" aria-label="上一题"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <select aria-label="跳到题号" autocomplete="off"></select>
+            <button type="button" data-step="1" aria-label="下一题"><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="erqa-grid" role="radiogroup" aria-label="选择题号" data-view="0" hidden><div class="erqa-help">点题号，看看两版选得不同的 23 道题。圆点标出模型的选择。</div><div class="erqa-group"><b>错变对<span>10 道</span></b><div><label><input type="radio" name="erqa-0" autocomplete="off" value="62" aria-label="第 62 题，错变对"><span>62</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="80" aria-label="第 80 题，错变对"><span>80</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="190" aria-label="第 190 题，错变对"><span>190</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="219" aria-label="第 219 题，错变对"><span>219</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="260" aria-label="第 260 题，错变对"><span>260</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="289" aria-label="第 289 题，错变对"><span>289</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="318" aria-label="第 318 题，错变对"><span>318</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="320" aria-label="第 320 题，错变对"><span>320</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="324" aria-label="第 324 题，错变对"><span>324</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="336" aria-label="第 336 题，错变对"><span>336</span></label></div></div><div class="erqa-group"><b>对变错<span>8 道</span></b><div><label><input type="radio" name="erqa-0" autocomplete="off" value="39" aria-label="第 39 题，对变错"><span>39</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="43" aria-label="第 43 题，对变错"><span>43</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="47" aria-label="第 47 题，对变错"><span>47</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="55" aria-label="第 55 题，对变错"><span>55</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="97" aria-label="第 97 题，对变错"><span>97</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="114" aria-label="第 114 题，对变错"><span>114</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="213" aria-label="第 213 题，对变错"><span>213</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="339" aria-label="第 339 题，对变错"><span>339</span></label></div></div><div class="erqa-group"><b>错了两次<span>5 道</span></b><div><label><input type="radio" name="erqa-0" autocomplete="off" value="91" aria-label="第 91 题，错了两次"><span>91</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="143" aria-label="第 143 题，错了两次"><span>143</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="211" aria-label="第 211 题，错了两次"><span>211</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="240" aria-label="第 240 题，错了两次"><span>240</span></label><label><input type="radio" name="erqa-0" autocomplete="off" value="341" aria-label="第 341 题，错了两次"><span>341</span></label></div></div></div>
+        <div class="erqa-grid" role="radiogroup" aria-label="选择题号" data-view="1" hidden><div class="erqa-help">只看两轮都测过的 240 道。列出至少一轮两版选得不同的 13 道。</div><div class="erqa-group"><b>只在测质量时不同<span>7 道</span></b><div><label><input type="radio" name="erqa-1" autocomplete="off" value="43" aria-label="第 43 题，只在测质量时不同"><span>43</span></label><label><input type="radio" name="erqa-1" autocomplete="off" value="97" aria-label="第 97 题，只在测质量时不同"><span>97</span></label><label><input type="radio" name="erqa-1" autocomplete="off" value="114" aria-label="第 114 题，只在测质量时不同"><span>114</span></label><label><input type="radio" name="erqa-1" autocomplete="off" value="143" aria-label="第 143 题，只在测质量时不同"><span>143</span></label><label><input type="radio" name="erqa-1" autocomplete="off" value="260" aria-label="第 260 题，只在测质量时不同"><span>260</span></label><label><input type="radio" name="erqa-1" autocomplete="off" value="318" aria-label="第 318 题，只在测质量时不同"><span>318</span></label><label><input type="radio" name="erqa-1" autocomplete="off" value="339" aria-label="第 339 题，只在测质量时不同"><span>339</span></label></div></div><div class="erqa-group"><b>两轮都不同<span>1 道</span></b><div><label><input type="radio" name="erqa-1" autocomplete="off" value="211" aria-label="第 211 题，两轮都不同"><span>211</span></label></div></div><div class="erqa-group"><b>只在计时时不同<span>5 道</span></b><div><label><input type="radio" name="erqa-1" autocomplete="off" value="123" aria-label="第 123 题，只在计时时不同"><span>123</span></label><label><input type="radio" name="erqa-1" autocomplete="off" value="126" aria-label="第 126 题，只在计时时不同"><span>126</span></label><label><input type="radio" name="erqa-1" autocomplete="off" value="145" aria-label="第 145 题，只在计时时不同"><span>145</span></label><label><input type="radio" name="erqa-1" autocomplete="off" value="188" aria-label="第 188 题，只在计时时不同"><span>188</span></label><label><input type="radio" name="erqa-1" autocomplete="off" value="248" aria-label="第 248 题，只在计时时不同"><span>248</span></label></div></div></div>
+        
+        <div class="erqa-paper">
+          <div class="erqa-line">
+            <b id="erqa-id">第 43 题</b><span id="erqa-kind">动作推理</span>
+            <span id="erqa-key">答案 A</span>
+          </div>
+          <div class="erqa-caption" id="erqa-stage">质量评测 · 选项概率</div>
+          <div role="table" class="erqa-plot" aria-labelledby="erqa-id erqa-stage">
+            <div role="row">
+              <div role="columnheader">选项</div>
+              <div role="columnheader">基线<span>并发 8</span></div>
+              <div role="columnheader">优化版<span>并发 64</span></div>
+            </div>
+            <div role="row"><b role="rowheader">A</b><div role="cell" data-selected><i aria-hidden="true" style="width:71.699%"></i><span>71.699%</span></div><div role="cell"><i aria-hidden="true" style="width:40.440%"></i><span>40.440%</span></div></div><div role="row"><b role="rowheader">B</b><div role="cell"><i aria-hidden="true" style="width:2.741%"></i><span>2.741%</span></div><div role="cell"><i aria-hidden="true" style="width:4.130%"></i><span>4.130%</span></div></div><div role="row"><b role="rowheader">C</b><div role="cell"><i aria-hidden="true" style="width:7.125%"></i><span>7.125%</span></div><div role="cell"><i aria-hidden="true" style="width:8.903%"></i><span>8.903%</span></div></div><div role="row"><b role="rowheader">D</b><div role="cell"><i aria-hidden="true" style="width:18.436%"></i><span>18.436%</span></div><div role="cell" data-selected><i aria-hidden="true" style="width:46.526%"></i><span>46.526%</span></div></div>
+          </div>
+          <div class="erqa-outs" role="status" aria-atomic="true">
+            <span class="erqa-voice">第 43 题，答案 A。</span>
+            <div data-phase="0"><span>测质量</span><strong>A → D</strong><b>对变错</b></div>
+            <div data-phase="1"><span>计时 · 并发 8</span><strong>A → A</strong><b>都答对</b></div>
+          </div>
+          <button type="button" id="erqa-compare" hidden>看计时这轮的概率</button>
+        </div>
+      </div>
+      <div data-trial-host></div>
+    </figure>
+
+<p>我顺手查了查，23 道里面，有 22 道改选了基线排第二的选项。唯一的例外是<a href="/posts/two-pencils/?erqa=318.0#erqa-demo" rel="noopener noreferrer">第 318 题</a>。基线把 B 排到第三，优化版选了 B，这一分还真拿到了。</p>
+<h2 id="第-43-题怎么又选了-a">第 43 题怎么又选了 A</h2>
+<p>要是 23 道都像第 324 题一样，前两名挨得那么近，倒也好理解。</p>
+<p><a href="/posts/two-pencils/?erqa=43.0#erqa-demo" rel="noopener noreferrer">第 43 题</a>里，基线给 A 的概率有 71.699%，第二名 D 才 18.436%。到了优化版，D 反超了。</p>
+<p>这时再看运行记录，有两行参数就很要紧了。跑这 400 道题时，<a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/logs/baseline/summary.json#L182-L191" rel="noopener noreferrer">基线的并发上限是 8</a>，<a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/logs/optimized/summary.json#L259-L268" rel="noopener noreferrer">优化版是 64</a>。程序换了，允许同时发出去的请求数也变了。</p>
+<p>好在<a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/tools/evaluate.py#L197-L223" rel="noopener noreferrer">测速度的时候</a>，第 43 题也来过一次。它排在这批的第 35 行，图片的校验值也对得上。这一回，<a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/logs/baseline/ERQA.c8.jsonl#L35" rel="noopener noreferrer">基线</a>和<a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/logs/optimized/ERQA.c8.jsonl#L35" rel="noopener noreferrer">优化版</a>的并发都设成了 8。</p>
+<table>
+<thead>
+<tr>
+<th>第 43 题</th>
+<th style="text-align: right;">A 的概率</th>
+<th style="text-align: right;">D 的概率</th>
+<th>选了谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基线</td>
+<td style="text-align: right;">54.102%</td>
+<td style="text-align: right;">35.694%</td>
+<td>A</td>
+</tr>
+<tr>
+<td>优化版</td>
+<td style="text-align: right;">51.755%</td>
+<td style="text-align: right;">38.044%</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<p>两边都选了 A。再看一眼第一列，<strong>连基线自己的 A 都从 71.699% 变到了 54.102%</strong>，两次并发明明都写着 8。</p>
+<h2 id="同一道题旁边坐着谁">同一道题，旁边坐着谁</h2>
+<p>我把两版都跑过的五档并发找了出来。1、4、8、16、32，每档各测 48 道题，各档题号没有重复。这样就能在整套 400 道里圈出<a href="/posts/two-pencils/?erqa=43.1#erqa-demo" rel="noopener noreferrer">同样的 240 道</a>，再对两遍答案。</p>
+<p>整套测质量时，这 240 道里有 8 道两版选得不同。分批测速度时，有 6 道两版选得不同。</p>
+<p>两张名单只重合了一道，<a href="/posts/two-pencils/?erqa=211.1#erqa-demo" rel="noopener noreferrer">第 211 题</a>。两轮都是<a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/logs/baseline/ERQA.c32.jsonl#L2" rel="noopener noreferrer">基线选 B</a>、<a href="https://ai.gitcode.com/Delicate02/jev-35b-a3b-tuning/blob/b627f11561e926d5f7ad149589d4755e657ca49b/logs/optimized/ERQA.c32.jsonl#L2" rel="noopener noreferrer">优化版选 C</a>。正确答案是 A。</p>
+<p>所以不能拿 8 减 6，就说统一并发能少改两道。测速度时先把题目打乱，再分批送进去。并发上限相同，和第 43 题一起进模型的也未必是同一拨题。这几份记录能帮我挑出值得再跑的题，具体是哪一步让它换了答案，还得接着查。</p>
+<p>如果要接着查，我会先把第 43 题单独送进去，在同一版服务里重复几次，记下四个选项的概率。再固定一批陪它一起跑的题，连顺序也固定，核对实际分批，最后才换实现。</p>
+<p>至于最开始那个问题，能交出来的是两张清单，一张有十道，一张有八道。只交两道，我还真不知道该挑哪两道。</p>
+<h2 id="自己对一遍">自己对一遍</h2>
+<p>在<a href="https://gitcode.com/Delicate02/jev-35b-a3b-tuning/tree/b627f11561e926d5f7ad149589d4755e657ca49b" rel="noopener noreferrer">这版调优仓库</a>的根目录运行下面的 Python，只读现成的结果。第一行打印 195 和 197，第二行能找出那 23 道，最后一行只剩下 <code>ERQA_211</code>。</p>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">36 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">import</span> json
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:0ch"><span class="c-key">from</span> pathlib <span class="c-key">import</span> Path
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">records</span>(side, stage):
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:4ch">    path = <span class="c-fn">Path</span>(<span class="c-str">&quot;logs&quot;</span>, side, <span class="c-str">f&quot;ERQA.{stage}.jsonl&quot;</span>)
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:4ch">    rows = [json.<span class="c-fn">loads</span>(s) <span class="c-key">for</span> s <span class="c-key">in</span> path.<span class="c-fn">read_text</span>().<span class="c-fn">splitlines</span>()]
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:4ch">    by_id = {r[<span class="c-str">&quot;id&quot;</span>]: r <span class="c-key">for</span> r <span class="c-key">in</span> rows}
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:4ch">    <span class="c-key">assert</span> <span class="c-fn">len</span>(by_id) == <span class="c-fn">len</span>(rows) <span class="c-key">and</span> <span class="c-fn">all</span>(r[<span class="c-str">&quot;ok&quot;</span>] <span class="c-key">for</span> r <span class="c-key">in</span> rows)
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:4ch">    <span class="c-key">return</span> by_id
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">compare</span>(stage):
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:4ch">    a, b = (<span class="c-fn">records</span>(side, stage) <span class="c-key">for</span> side <span class="c-key">in</span> (<span class="c-str">&quot;baseline&quot;</span>, <span class="c-str">&quot;optimized&quot;</span>))
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:4ch">    <span class="c-key">assert</span> a.<span class="c-fn">keys</span>() == b.<span class="c-fn">keys</span>()
+</span><span class="code-row" id="code-1-L14" data-n="14" style="--pad:4ch">    <span class="c-key">for</span> k <span class="c-key">in</span> a:
+</span><span class="code-row" id="code-1-L15" data-n="15" style="--pad:8ch">        <span class="c-key">for</span> f <span class="c-key">in</span> (<span class="c-str">&quot;expected&quot;</span>, <span class="c-str">&quot;image_sha256&quot;</span>, <span class="c-str">&quot;category&quot;</span>):
+</span><span class="code-row" id="code-1-L16" data-n="16" style="--pad:12ch">            <span class="c-key">assert</span> a[k][f] == b[k][f]
+</span><span class="code-row" id="code-1-L17" data-n="17" style="--pad:4ch">    changed = {k <span class="c-key">for</span> k <span class="c-key">in</span> a <span class="c-key">if</span> a[k][<span class="c-str">&quot;top1&quot;</span>] != b[k][<span class="c-str">&quot;top1&quot;</span>]}
+</span><span class="code-row" id="code-1-L18" data-n="18" style="--pad:4ch">    <span class="c-key">if</span> stage == <span class="c-str">&quot;quality&quot;</span>:
+</span><span class="code-row" id="code-1-L19" data-n="19" style="--pad:8ch">        <span class="c-key">for</span> run <span class="c-key">in</span> (a, b):
+</span><span class="code-row" id="code-1-L20" data-n="20" style="--pad:12ch">            <span class="c-fn">print</span>(<span class="c-fn">sum</span>(r[<span class="c-str">&quot;top1&quot;</span>] == r[<span class="c-str">&quot;expected&quot;</span>] <span class="c-key">for</span> r <span class="c-key">in</span> run.<span class="c-fn">values</span>()), end=<span class="c-str">&quot; &quot;</span>)
+</span><span class="code-row" id="code-1-L21" data-n="21" style="--pad:8ch">        <span class="c-fn">print</span>()
+</span><span class="code-row" id="code-1-L22" data-n="22" style="--pad:4ch">    <span class="c-key">return</span> <span class="c-fn">set</span>(a), changed
+</span><span class="code-row" id="code-1-L23" data-n="23" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L24" data-n="24" style="--pad:0ch">all_ids, changes = <span class="c-fn">compare</span>(<span class="c-str">&quot;quality&quot;</span>)
+</span><span class="code-row" id="code-1-L25" data-n="25" style="--pad:0ch"><span class="c-fn">print</span>(<span class="c-fn">sorted</span>(changes, key=<span class="c-key">lambda</span> k: <span class="c-fn">int</span>(k.<span class="c-fn">split</span>(<span class="c-str">&quot;_&quot;</span>)[<span class="c-num">1</span>])))
+</span><span class="code-row" id="code-1-L26" data-n="26" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L27" data-n="27" style="--pad:0ch">tested, other = <span class="c-fn">set</span>(), <span class="c-fn">set</span>()
+</span><span class="code-row" id="code-1-L28" data-n="28" style="--pad:0ch"><span class="c-key">for</span> c <span class="c-key">in</span> (<span class="c-num">1</span>, <span class="c-num">4</span>, <span class="c-num">8</span>, <span class="c-num">16</span>, <span class="c-num">32</span>):
+</span><span class="code-row" id="code-1-L29" data-n="29" style="--pad:4ch">    ids, diff = <span class="c-fn">compare</span>(<span class="c-str">f&quot;c{c}&quot;</span>)
+</span><span class="code-row" id="code-1-L30" data-n="30" style="--pad:4ch">    <span class="c-key">assert</span> <span class="c-fn">len</span>(ids) == <span class="c-num">48</span> <span class="c-key">and</span> <span class="c-key">not</span> ids &amp; tested
+</span><span class="code-row" id="code-1-L31" data-n="31" style="--pad:4ch">    tested.<span class="c-fn">update</span>(ids)
+</span><span class="code-row" id="code-1-L32" data-n="32" style="--pad:4ch">    other.<span class="c-fn">update</span>(diff)
+</span><span class="code-row" id="code-1-L33" data-n="33" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L34" data-n="34" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">len</span>(all_ids) == <span class="c-num">400</span> <span class="c-key">and</span> tested &lt;= all_ids
+</span><span class="code-row" id="code-1-L35" data-n="35" style="--pad:0ch"><span class="c-fn">print</span>(<span class="c-fn">len</span>(changes &amp; tested), <span class="c-fn">len</span>(other))
+</span><span class="code-row" id="code-1-L36" data-n="36" style="--pad:0ch"><span class="c-fn">print</span>(changes &amp; other)
+</span></code></pre></div></div>
+      </div>
+      
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=%E6%98%87%E8%85%BE%20910C#entries"># 昇腾 910C</a><a href="/tech/?tag=%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B#entries"># 模型评测</a><a href="/tech/?tag=JEV#entries"># JEV</a><a href="/tech/?tag=%E5%A4%9A%E6%A8%A1%E6%80%81#entries"># 多模态</a><a href="/tech/?tag=%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F#entries"># 推理加速</a><a href="/tech/?tag=ERQA#entries"># ERQA</a></div><a class="read-note" href="/about/#jev-35b"><svg class="icon i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3v12m0 0v1m3 2c5 0 9-2 9-8"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/></svg> 回到 JEV 的调优记录 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      
+        <div class="path-turn" role="navigation" aria-label="同主题阅读">
+          <div class="path-caption">
+            <a href="/#topic-timing"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>推理计时<span> · 主题目录</span></a>
+            <span>06 / 07</span>
+          </div>
+          <div class="path-neighbors">
+              <a class="turn-left" href="/posts/five-each/">
+                <small><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一篇</small><strong>GPT 和 Gemini 各赢五组，谁的 B300 算子更快？</strong>
+              </a>
+              <a class="turn-right" href="/tech/#estimate">
+                <small><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>接着读</small><strong>整次请求能省多少时间？</strong>
+              </a></div>
+        </div>
+      
+    <section class="comments" id="comments" data-post="two-pencils" data-url="https://124.221.220.86/api/comments/two-pencils" aria-labelledby="thread-title">
+      <div class="thread-head">
+        <h2 id="thread-title"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+        
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <p id="thread-help">留言区还没加载好。请稍后刷新，或检查浏览器是否允许 JavaScript。</p>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="你会先回头查哪道题？"></textarea></label>
+        <p>我审核通过后，昵称和留言会一起公开。别留下联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+      
+    </section>
+      
+    </article>
+    <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="45.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+78gr+AQTLy3QQC6Ft8S6AXTVB8XQC66iFi6AQXi9fQQD+qqqr+AAD3yZAAB/KwqpiACFke6dgDORM762AfIfT2cgCrXFL/sAUJIehrAD3F0y/2AcNbDBQQBKcH1juARPWbRAABqw7B/GAIPEPVSQBShPp3qASJO0gqAAeoJQSWAYD8vE4wDe3puCYAenV4nyACuvrIjqAVABSBugC26NLv8AAFqQrEgD+heoK2AQUsADEwC6927/qAXWeiNegC6nMn1KAQUVznuQD+WKPBuAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            data-topic="tech" data-minutes="8" data-script-src="/assets/postcard.js?v=ce3aba14a4"
+            data-style-href="/assets/postcard.css?v=fbb99e3212">
+      <header class="postcard-top">
+        <h2 id="postcard-title">分享卡片</h2>
+        <div class="postcard-themes" role="group" aria-label="卡片配色">
+          <button type="button" data-stock="ink" aria-pressed="true">深蓝</button>
+          <button type="button" data-stock="paper" aria-pressed="false">米白</button>
+        </div>
+        <button type="button" id="postcard-close" aria-label="关闭卡片" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </header>
+      <div class="postcard-proof" aria-busy="true">
+        <img id="postcard-shot" hidden alt="">
+        <div id="postcard-wait"><svg class="icon i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8h8a2.5 2.5 0 1 0-2.4-3.3M2 12h16a3.1 3.1 0 1 0-3-4M5 16h9a2.5 2.5 0 1 1-2.4 3.3"/></svg> 正在制作卡片…</div>
+      </div>
+      <div class="postcard-actions">
+        <span id="postcard-status" role="status"></span>
+        <button id="postcard-retry" type="button" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>重试</button>
+        <a id="postcard-save" download="Delicate314-two-pencils.png" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>保存图片</a>
+      </div>
+    </dialog></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" hidden aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    
+    <details id="rss-fallback">
+      <summary><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</summary>
+      <div><p>复制下面的地址，粘贴到 RSS 阅读器。</p><label>全部<input value="https://delicate314.github.io/feed.xml" readonly spellcheck="false"></label><label>技术<input value="https://delicate314.github.io/tech.xml" readonly spellcheck="false"></label><label>日记<input value="https://delicate314.github.io/life.xml" readonly spellcheck="false"></label></div>
+    </details>
+    <span class="foot-quick">
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+      <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </span>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把地址粘贴到 RSS 阅读器。<br>以后就能收到新文章的标题和摘要。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，25 篇">全部<span>25</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，19 篇">技术<span>19</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a id="rss-feedly" href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a id="rss-inoreader" href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3 id="rss-heading" aria-live="polite">最新文章</h3>
+      <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/two-pencils/" data-feed-item="tech">
+          <img srcset="/assets/card-bubbles-990e2cf7bf-560.webp?v=f54050b128 560w, /assets/card-bubbles-990e2cf7bf-960.webp?v=2da6ea7f67 960w" sizes="auto, 76px" src="/assets/bubbles.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>多答对两道题，怎么有 23 道换了选项？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/five-each/" data-feed-item="tech">
+          <img srcset="/assets/card-regatta-dc51888312-560.webp?v=8d05a2fca6 560w, /assets/card-regatta-dc51888312-960.webp?v=fafc1392b2 960w" sizes="auto, 76px" src="/assets/regatta.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>GPT 和 Gemini 各赢五组，谁的 B300 算子更快？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/noise-label/" data-feed-item="tech">
+          <img srcset="/assets/card-fireflies-dd999529d1-560.webp?v=4ec7c2cc97 560w, /assets/card-fireflies-dd999529d1-960.webp?v=6282c18a33 960w" sizes="auto, 76px" src="/assets/fireflies.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>只换个顺序，怎么多出两个噪声点？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/last-set/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, 76px" src="/assets/bench.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>我都要走了，健身房才上新</strong>
+            <small>生活日志 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/three-days/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>小面挺好吃，顺便帮我看看网页</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/blue-picks/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, 76px" src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>给博客挑一种蓝</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <p id="rss-journal" hidden>这里收的是日记。随笔、相册和年报在<a href="/life/">生活日志</a>里。</p>
+    </div>
+  </dialog>
+  
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/posts/two-pencils/" data-name="多答对两道题，怎么有 23 道换了选项？" data-kind="技术博客" data-stops="">
+    <div class="shelf-heading">
+      <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
+        <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
+      <button type="button" class="icon-btn" id="shelf-close" aria-label="关闭书签" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="shelf-inner">
+      <button type="button" id="shelf-add" hidden>
+        <span><small>这页还没夹书签</small><strong>多答对两道题，怎么有 23 道换了选项？</strong></span>
+        <b><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>夹书签</b>
+      </button>
+      <div id="shelf-empty" hidden>
+        <div class="shelf-night" aria-hidden="true"><img src="/assets/cat.svg" width="42" height="39" alt=""></div>
+        <strong>下一次，从这里接着读。</strong>
+        <p>读文章或翻日志时，点「夹书签」就能把它留在这儿。</p>
+        <a href="/tech/#entries">逛逛技术博客</a><a href="/life/#entries">翻翻生活日志</a>
+      </div>
+      <ol id="shelf-list"></ol>
+    </div>
+    <div id="shelf-note" hidden><span role="status"></span><button type="button" hidden>撤销</button></div>
+  </dialog>
+  <div id="shelf-tip" role="status"></div>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜文章、歌名或日期…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <div class="search-notice">
+      <p id="search-count" role="status"></p>
+      <button type="button" id="search-again" hidden>重试</button>
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+    </div>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

@@ -27,6 +27,7 @@
   let attachment = null, preview;
   function describe(key, [a,b,c,d,e]) {
     switch(key) {
+      case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];
       case "boats": {
         if(c!==undefined)return "B300 · 预填充 8K 1 次，分块 257 "+c+" 次";
         const sets=document.querySelectorAll('.boat-course[data-device="'+a+'"] .boat-key span');

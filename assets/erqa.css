@@ -1,0 +1,119 @@
+/* The left-hand marks are selectable even without a precision pointer.
+   The right-hand page is generated at build time and survives a failed script. */
+.cover-window[href$="#cat-two-pencils"]>span { left:12px;right:auto }
+.article-lab.erqa { --paper:#fff9eb; --rule:#294e6c38; --pencil:#163047; --eraser:#a53b28; --teal:#006156 }
+.erqa .lab-pills button { padding:8px 2px; line-height:1.42; min-height:43px }
+.erqa .lab-reset { padding:0 5px }
+.erqa-columns { margin-top:17px }
+.erqa[data-interactive] .erqa-columns {
+  display:grid; grid-template-columns:minmax(236px,.97fr) minmax(285px,1.03fr);
+  align-items:start; gap:22px;
+}
+.erqa-grid { min-width:0 }
+.erqa-help { font-size:13px; color:var(--label); line-height:1.65; text-wrap:pretty }
+.erqa-group { margin-top:13px }
+.erqa-group b { display:flex; align-items:baseline; gap:7px; font-size:14px; margin:0 0 5px; font-weight:620; color:var(--accent-lab) }
+.erqa-group b span { color:var(--label); font-weight:400; font-size:13px }
+.erqa-group:nth-child(3) b { color:var(--cream) }
+.erqa-group:nth-child(4) b { color:#c2d4ff }
+.erqa-group>div { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px }
+.erqa-group label { position:relative; display:block; border-radius:8px; cursor:pointer; touch-action:manipulation }
+.erqa-group label span {
+  display:flex; min-height:40px; align-items:center; justify-content:center;
+  background:#091d3caa; border:1px solid #7496bd; border-radius:inherit; font:600 14px/1.15 var(--mono);
+  color:#f3f7ff;
+}
+.erqa-group input { position:absolute; margin:0; inset:0; opacity:0; width:100%; height:100%; cursor:pointer }
+.erqa-group label:hover span { background:#225189 }
+.erqa-group input:checked+span {
+  background:var(--paper); color:#12355e; border-color:#fff;
+  text-decoration:underline 2px var(--eraser); text-underline-offset:4px
+}
+.erqa-group input:focus-visible+span { outline:3px solid #a6fff2; outline-offset:2px }
+.erqa-paper {
+  color-scheme:light; border-radius:6px 6px 18px 6px; background:var(--paper); color:var(--pencil);
+  padding:16px; font-size:14px; line-height:1.45; box-shadow:0 8px 23px #01112940; min-width:0;
+}
+.erqa-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 9px; border-bottom:1px solid var(--rule); padding-bottom:10px }
+.erqa-line b { font-size:18px; letter-spacing:.02em }
+#erqa-key { color:#843d23; margin-left:auto; font-weight:630 }
+.erqa-caption { padding:10px 0 7px; font-size:13px; color:#385677 }
+.erqa-plot { display:grid; gap:4px; font-variant-numeric:tabular-nums }
+.erqa-plot [role=row] { display:grid; grid-template-columns:2.4em 1fr 1fr; gap:6px; text-align:center; align-items:center }
+.erqa-plot [role=columnheader] { font-size:12.5px; font-weight:600; color:#34526c }
+.erqa-plot [role=columnheader] span { display:inline-block; margin:0 0 0 4px; font-weight:450 }
+.erqa-plot [role=cell] {
+  position:relative; border-radius:6px; background:#ebe8df; min-width:0;
+  min-height:32px; display:flex; align-items:center; justify-content:center; padding:0 3px; color:#132d47;
+}
+.erqa-plot [role=cell] i { position:absolute; background:#bcd9ff; inset:0 auto 0 0; transition:width .24s; border-radius:6px }
+.erqa-plot [role=cell]:last-child i { background:#9ae2d8 }
+.erqa-plot [role=cell] span { position:relative }
+.erqa-plot [role=cell] span::before { content:""; display:inline-block; width:6px; height:6px; margin:0 4px 2px 0 }
+.erqa-plot [data-selected] { font-weight:700 }
+.erqa-plot [data-selected]::after { content:""; position:absolute; inset:0; border:2px solid #234d80; border-radius:inherit }
+.erqa-plot [data-selected]:last-child::after { border-color:var(--teal) }
+.erqa-plot [data-selected] span::before { border-radius:50%; background:#183f72 }
+.erqa-plot [data-selected]:last-child span::before { background:var(--teal) }
+.erqa-outs { margin-top:12px; padding:7px 0 0; border-top:1px dashed #56738e80 }
+.erqa-outs>div { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:4px; align-items:center; padding:4px 0; color:#36556e }
+.erqa-outs strong { text-align:center }
+.erqa-outs b { text-align:right }
+.erqa-outs :is(b,strong) { color:inherit; font-weight:560 }
+.erqa-outs [data-current] { color:#0a364e }
+.erqa-outs [data-current] strong { text-decoration:underline; text-decoration-color:var(--eraser); text-underline-offset:4px; text-decoration-thickness:2px }
+.erqa-voice { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.erqa #erqa-compare {
+  color:#133f63; width:100%; min-height:40px; margin-top:9px; border:1px solid #7e8ea0; border-radius:10px; background:#fff;
+}
+#erqa-compare:hover { background:#e7f2ff }
+#erqa-compare:focus-visible { outline-color:#173b75 }
+.erqa-compact { display:none }
+@media (max-width:700px) {
+  .erqa[data-interactive] .erqa-columns { display:flex; flex-direction:column; gap:10px; align-items:stretch; margin-top:10px }
+  .erqa-grid { display:none }
+  .erqa-compact { display:grid; gap:7px }
+  .erqa-hint { font-size:13px; color:var(--label); line-height:1.45 }
+  .erqa-jump,.erqa-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
+  .erqa-jump button,.erqa-nav button,.erqa-nav select {
+    border-radius:9px; border:1px solid #7197bf; min-height:42px; font-size:13px;
+    padding:3px; line-height:1.4; color:#f4f9ff; touch-action:manipulation; background:#091f39;
+  }
+  .erqa-jump button[aria-pressed=true] {
+    background:var(--paper); color:#12355e; text-decoration:underline 2px var(--eraser);
+    text-underline-offset:4px; font-weight:640; border-color:transparent
+  }
+  .erqa-nav { grid-template-columns:minmax(44px,1fr) minmax(0,2.8fr) minmax(44px,1fr) }
+  .erqa-nav select { padding:0 6px; font-size:16px; text-align:center; min-width:0 }
+  .erqa-nav select:focus-visible { outline:3px solid #a6fff2; outline-offset:2px }
+  .erqa-paper { padding:12px }
+}
+@media (max-width:390px) {
+  .erqa .lab-pills button { font-size:13px; min-height:42px }
+  .erqa-paper { font-size:13px; padding:11px }
+  .erqa-plot [role=row] { grid-template-columns:2.1em 1fr 1fr; gap:4px }
+  .erqa-plot [role=columnheader] span { display:block; margin:0 }
+}
+@media (max-width:336px) {
+  .erqa .lab-pills button { font-size:12px }
+  .erqa-plot [role=cell] { font-size:12px }
+  .erqa-line b { font-size:15px }
+  .erqa-jump button { font-size:12px }
+}
+@media (forced-colors:active) {
+  .erqa-group input:checked+span,.erqa-plot [data-selected] { outline:2px solid ButtonText; outline-offset:-4px }
+}
+@media (prefers-reduced-motion:reduce) { .erqa-plot [role=cell] i { transition:none } }
+@media print {
+  .erqa[data-interactive] .erqa-columns { display:block; margin-top:2mm }
+  .erqa-grid,.erqa-compact,.erqa-plot [data-selected]::after { display:none !important }
+  .erqa-paper { padding:0; font-size:9.5pt }
+  .erqa-plot [role=cell] { min-height:unset; padding:.4mm }
+  .erqa-caption { padding:1.1mm 0 }
+  .erqa-plot [role=row] { border-bottom:.2mm solid #dedede }
+  .erqa-plot [data-selected] { text-decoration:underline }
+  .erqa-line { padding-bottom:1mm }
+  .erqa-line b { font-size:10pt }
+  .erqa-outs { display:flex; gap:10mm; margin-top:1mm; padding-top:0; border:none }
+  .erqa-outs>div { display:flex; gap:2mm }
+}
