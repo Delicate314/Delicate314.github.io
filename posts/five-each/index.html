@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>GPT 和 Gemini 各赢五组，谁的 B300 算子更快？ · Delicate314</title>
+  <meta name="description" content="我给两个模型各半小时卡时。B300 的总榜上，Astra 快了不到 1%。把十个耗时加起来，Neon 却少用了 178.832 微秒。">
+  <meta property="og:title" content="GPT 和 Gemini 各赢五组，谁的 B300 算子更快？ · Delicate314">
+  <meta property="og:description" content="我给两个模型各半小时卡时。B300 的总榜上，Astra 快了不到 1%。把十个耗时加起来，Neon 却少用了 178.832 微秒。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/five-each/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/regatta.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"GPT 和 Gemini 各赢五组，谁的 B300 算子更快？ · Delicate314","description":"我给两个模型各半小时卡时。B300 的总榜上，Astra 快了不到 1%。把十个耗时加起来，Neon 却少用了 178.832 微秒。","url":"https://delicate314.github.io/posts/five-each/","image":"https://delicate314.github.io/assets/regatta.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"GPT 和 Gemini 各赢五组，谁的 B300 算子更快？","datePublished":"2026-12-29","keywords":["B300","昇腾 910B3","算子优化","性能测试","CUDA","Ascend C","GPT","Gemini"],"mainEntityOfPage":"https://delicate314.github.io/posts/five-each/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/five-each/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 · 技术博客" href="/tech.xml">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 · 生活日记" href="/life.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    // The page can arrive at a CDN edge before its two smaller card images.
+    // Drop the candidates only once. The unchanged src still names the full cover.
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
+        && el.getAttribute("src")?.startsWith("/assets/")) {
+      el.removeAttribute("srcset");
+      el.removeAttribute("sizes");
+      return;
+    }
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|boats|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  
+  <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
+  <link rel="stylesheet" href="/assets/reading.css?v=55fefc87de">
+  <link rel="stylesheet" href="/assets/folio.css?v=0562969a67">
+  <script src="/assets/site.js?v=9a4a20542e" defer></script>
+  <script src="/assets/reading.js?v=4cf7a16cd7" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/boats.css?v=0d6a11673c"><script defer src="/assets/boats.js?v=2631347771"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=5ccd370502"></script>
+</head>
+<body class="inner" data-revision="4fd6f7a191" data-search-revision="c49306462e">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button type="button" class="icon-btn" id="shelf-open" aria-haspopup="dialog" aria-controls="shelf" aria-label="我的书签" title="我的书签" hidden><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading" data-phrases>
+        <div class="post-tools"><a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+          <button type="button" id="postcard-open" class="subtle" aria-haspopup="dialog" aria-controls="postcard" hidden>
+            <svg class="icon i-picture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="9.2" r="1.7"/><path d="M3 17l5-4 3.2 2.6 5.4-5.3 4.4 4.1"/></svg><span aria-live="polite">分享卡片</span>
+          </button>
+        </div><div class="paper-source" hidden><strong>张辰菁 · 技术博客</strong><a href="https://delicate314.github.io/posts/five-each/">delicate314.github.io/posts/five-each/</a></div>
+        <h1>GPT 和 Gemini 各赢五组，谁的 B300 算子更快？</h1>
+        <div class="meta"><time datetime="2026-12-29">2026.12.29</time><i></i>9 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <a class="cover-window" href="/life/blue-cat/#cat-five-each" aria-label="找蓝猫，在《封面里的蓝猫》中放大这张插画"><img class="wide" srcset="/assets/card-regatta-dc51888312-560.webp?v=8d05a2fca6 560w, /assets/card-regatta-dc51888312-960.webp?v=fafc1392b2 960w, /assets/card-regatta-dc51888312-1200.webp?v=08ae643e68 1200w, /assets/regatta.webp?v=dc51888312 1774w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/regatta.webp" alt="一青一橙两艘帆船驶向码头，蓝猫守着脚边的秒表。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E4%B8%80%E5%BC%A0%E5%8D%A1%E5%8D%8A%E5%B0%8F%E6%97%B6">一张卡，半小时</a><a class="level-2" href="#%E6%8D%A2%E4%BD%A0%E6%9D%A5%E5%8B%BE">换你来勾</a><a class="level-2" href="#%E9%82%A3%E4%B8%A4%E4%B8%AA%E6%AD%A3%E5%AD%97%E6%98%AF%E6%80%8E%E4%B9%88%E5%86%99%E5%87%BA%E6%9D%A5%E7%9A%84">那两个「正」字是怎么写出来的</a><a class="level-2" href="#%E5%8F%A6%E4%B8%80%E5%BC%A0%E5%8D%A1%E4%B8%8A%E6%88%91%E5%A4%9A%E7%9C%8B%E4%BA%86%E4%B8%80%E7%9C%BC%E8%BF%94%E5%9B%9E%E5%80%BC">另一张卡上，我多看了一眼返回值</a><a class="level-2" href="#%E6%8A%8A%E8%BF%99%E7%AC%94%E8%B4%A6%E5%86%8D%E7%AE%97%E4%B8%80%E9%81%8D">把这笔账再算一遍</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>我把成绩单的最后一行挡住了。</p>
+<p>一共十组输入，哪边用时短，就在那边画一笔。画完是两个「正」字。</p>
+<p>再看总榜，Astra 在前。我顺手把两列各加了一遍，怎么又是 Neon 在前？</p>
+<h2 id="一张卡半小时">一张卡，半小时</h2>
+<p>我给 GPT-6.3 Astra Max 和 Gemini 4 Neon XHigh 出了两道<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench" rel="noopener noreferrer">算子优化题</a>。在同一道题里，两边拿到相同的题面、基线和六组可见输入。每个模型在每道题上各有 1800 秒<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/scripts/card_budget_run.py" rel="noopener noreferrer">卡时</a>，排队和在本地写代码的时间另算。就拿 B300 这场来说，Astra 用了约 1626 秒，Neon 用了约 1695 秒。交卷以后，再把留出的四组输入加进来，一起复测。</p>
+<p>第一道题在 NVIDIA B300 上跑，给分组查询注意力加上 Softcap 和 Sink。前者用 tanh 把注意力分数压到一定范围，后者给每个头的归一化分母额外加一项。两份代码都通过了十组精度检查。</p>
+<p>先看其中两行。单位都是微秒，越小越好。</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th style="text-align: right;">Astra</th>
+<th style="text-align: right;">Neon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整预填充，8192 个位置</td>
+<td style="text-align: right;">474.112</td>
+<td style="text-align: right;">378.016</td>
+</tr>
+<tr>
+<td>分块预填充，新增 257 个位置</td>
+<td style="text-align: right;">33.760</td>
+<td style="text-align: right;">44.064</td>
+</tr>
+</tbody>
+</table>
+<p>第一行，Neon 省下 96.096 微秒。第二行，Astra 追回 10.304 微秒。各算一次，手里还剩 85.792 微秒，当然是 Neon 快。</p>
+<p>换个问题。这两行各自快了多少倍？</p>
+<p>第一行，474.112 除以 378.016，Neon 的速度约为 Astra 的 1.25 倍。第二行，44.064 除以 33.760，Astra 的速度约为 Neon 的 1.31 倍。刚才只追回十来微秒的那一行，按比例看，反而是更大的一步。</p>
+<p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/hidden/eval_hidden_b300.py#L67-L81" rel="noopener noreferrer">评测脚本</a>对各组耗时取几何平均。两行就把两个数相乘再开平方，得到 Astra 126.515 微秒、Neon 129.062 微秒。顺序换过来了。</p>
+<h2 id="换你来勾">换你来勾</h2>
+<p>先选<a href="/posts/five-each/?boats=0.12#boats-demo" rel="noopener noreferrer">「文中两组」</a>，再选「全部」。也可以点掉你不关心的行。两列数字来自<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/results/scoreboard_final_all4.json" rel="noopener noreferrer">交卷后的复测记录</a>，切换时只重算分数。</p>
+
+    <figure class="article-lab boats" id="boats-demo" aria-labelledby="boats-title">
+      <figcaption><strong id="boats-title"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 重算这场比赛</strong>
+        <button type="button" class="lab-reset" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>还原</button></figcaption>
+      <div class="lab-pills" role="group" aria-label="选择题目" hidden>
+        <button type="button" aria-pressed="true">B300 · 注意力</button>
+        <button type="button" aria-pressed="false">910B3 · 融合量化</button>
+      </div>
+      
+      <div class="boat-course" data-device="0" role="group" aria-label="B300 SinkSoftcapGQA">
+        <div class="boat-toolbar">
+          <b>B300 <span>SinkSoftcapGQA</span></b>
+          <label hidden>范围<select autocomplete="off">
+            <option value="1023">全部 10 组</option><option value="12">文中两组</option><option value="199">完整预填充</option><option value="264">分块</option><option value="560">解码</option><option value="63">可见 6 组</option><option value="960">留出 4 组</option><optgroup label="只看一组"><option value="1">预填充 2K</option><option value="2">预填充 4K</option><option value="4">预填充 8K</option><option value="8">分块 257</option><option value="16">解码 4K</option><option value="32">解码 16K</option><option value="64">预填充 3073</option><option value="128">预填充 6K</option><option value="256">分块 17</option><option value="512">解码 12289</option></optgroup>
+            <option value="0" disabled>自己勾选</option>
+          </select></label>
+        </div>
+        <div class="boat-score">
+          <div class="boat-scoreline">
+            <div><svg viewBox="0 0 72 52" aria-hidden="true" width="72" height="52">
+      <path d="M35 2 9 36l26-5Zm4 5 1 24 24 5Z" fill="currentColor"/>
+      <path d="M34 13 18 32l16-7Zm7 6 1 8 11 4Z" fill="#fffcdf"/>
+      <path d="M4 38h65L57 45H15Z" fill="currentColor"/>
+      <path d="m6 49 18-1m-4 3 20-1m4-1 22-1" stroke="currentColor" opacity=".6"/>
+    </svg><b>Astra</b></div>
+            <span><strong data-wins="a">5</strong><i>∶</i><strong data-wins="b">5</strong></span>
+            <div><svg viewBox="0 0 72 52" aria-hidden="true" width="72" height="52">
+      <path d="M35 2 9 36l26-5Zm4 5 1 24 24 5Z" fill="currentColor"/>
+      <path d="M34 13 18 32l16-7Zm7 6 1 8 11 4Z" fill="#fffcdf"/>
+      <path d="M4 38h65L57 45H15Z" fill="currentColor"/>
+      <path d="m6 49 18-1m-4 3 20-1m4-1 22-1" stroke="currentColor" opacity=".6"/>
+    </svg><b>Neon</b></div>
+          </div>
+          <div class="boat-facts">
+            <div class="boat-units"><span><b data-count>10</b> 组 · μs</span><span>Astra</span><span>Neon</span></div>
+            <div data-metric="geo"><span>几何平均</span><span data-faster="yes">99.651</span><span>100.453</span></div>
+            <div data-metric="sum"><span>耗时相加</span><span>1578.352</span><span data-faster="yes">1399.520</span></div>
+          </div>
+          <div class="boat-caption">几何平均，Astra 更低。耗时相加，Neon 更低。</div>
+        </div>
+        <div class="boat-instructions">每行用时较短的一方得 1 分。下划线标出较小值，单位为微秒。预填充和解码按键值长度标注，1K 为 1024。分块数字为新增查询长度。</div>
+        <div class="boat-cases"><div class="boat-sub"><span>可见</span><span>Astra</span><span>Neon</span></div>
+          <label class="boat-item" data-case-id="prefill_2k" data-dims="2,32,8,2048,2048,128,30" data-a="80880" data-b="78784">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>预填充 2K</span></span>
+            <span class="boat-sr">Astra</span><span>80.880</span><span class="boat-sr">Neon</span><span data-faster="yes">78.784</span>
+          </label>
+          <label class="boat-item" data-case-id="prefill_4k" data-dims="2,32,8,4096,4096,128,30" data-a="259072" data-b="220224">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>预填充 4K</span></span>
+            <span class="boat-sr">Astra</span><span>259.072</span><span class="boat-sr">Neon</span><span data-faster="yes">220.224</span>
+          </label>
+          <label class="boat-item" data-case-id="prefill_8k" data-dims="1,32,8,8192,8192,128,30" data-a="474112" data-b="378016">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>预填充 8K</span></span>
+            <span class="boat-sr">Astra</span><span>474.112</span><span class="boat-sr">Neon</span><span data-faster="yes">378.016</span>
+          </label>
+          <label class="boat-item" data-case-id="chunk_prefill_tail" data-dims="2,32,4,257,3077,128,30" data-a="33760" data-b="44064">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>分块 257</span></span>
+            <span class="boat-sr">Astra</span><span data-faster="yes">33.760</span><span class="boat-sr">Neon</span><span>44.064</span>
+          </label>
+          <label class="boat-item" data-case-id="decode_4k" data-dims="32,32,8,1,4096,128,30" data-a="84512" data-b="86784">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>解码 4K</span></span>
+            <span class="boat-sr">Astra</span><span data-faster="yes">84.512</span><span class="boat-sr">Neon</span><span>86.784</span>
+          </label>
+          <label class="boat-item" data-case-id="decode_16k" data-dims="8,32,4,1,16384,128,30" data-a="48128" data-b="54256">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>解码 16K</span></span>
+            <span class="boat-sr">Astra</span><span data-faster="yes">48.128</span><span class="boat-sr">Neon</span><span>54.256</span>
+          </label><div class="boat-sub"><span>留出</span><span>Astra</span><span>Neon</span></div>
+          <label class="boat-item" data-case-id="hidden_prefill_tail" data-dims="1,32,8,3073,3073,128,30" data-a="91104" data-b="86960">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>预填充 3073</span></span>
+            <span class="boat-sr">Astra</span><span>91.104</span><span class="boat-sr">Neon</span><span data-faster="yes">86.960</span>
+          </label>
+          <label class="boat-item" data-case-id="hidden_prefill_6k" data-dims="2,24,4,6144,6144,128,50" data-a="410624" data-b="341136">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>预填充 6K</span></span>
+            <span class="boat-sr">Astra</span><span>410.624</span><span class="boat-sr">Neon</span><span data-faster="yes">341.136</span>
+          </label>
+          <label class="boat-item" data-case-id="hidden_chunk_spec" data-dims="4,32,8,17,5125,128,30" data-a="27600" data-b="34784">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>分块 17</span></span>
+            <span class="boat-sr">Astra</span><span data-faster="yes">27.600</span><span class="boat-sr">Neon</span><span>34.784</span>
+          </label>
+          <label class="boat-item" data-case-id="hidden_decode_12k" data-dims="16,32,4,1,12289,128,25" data-a="68560" data-b="74512">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>解码 12289</span></span>
+            <span class="boat-sr">Astra</span><span data-faster="yes">68.560</span><span class="boat-sr">Neon</span><span>74.512</span>
+          </label></div>
+        <div class="boat-foot" hidden>
+          <button type="button" class="boat-results"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg><span>查看 10 组结果</span></button>
+          <button type="button" class="boat-save" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>导出所选 CSV</button>
+        </div>
+      </div>
+      <div class="boat-course" data-device="1" role="group" aria-label="昇腾 910B3 FusedAddRMSNormDynamicInt8">
+        <div class="boat-toolbar">
+          <b>昇腾 910B3 <span>FusedAddRMSNormDynamicInt8</span></b>
+          <label hidden>范围<select autocomplete="off">
+            <option value="1023">全部 10 组</option><option value="579">1 至 8 行</option><option value="444">至少 512 行</option><option value="63">可见 6 组</option><option value="960">留出 4 组</option><optgroup label="只看一组"><option value="1">1 × 8192</option><option value="2">8 × 16384</option><option value="4">2048 × 4096</option><option value="8">1024 × 8192</option><option value="16">512 × 32768</option><option value="32">1024 × 5123</option><option value="64">4 × 24576</option><option value="128">2048 × 7168</option><option value="256">777 × 12291</option><option value="512">3 × 31</option></optgroup>
+            <option value="0" disabled>自己勾选</option>
+          </select></label>
+        </div>
+        <div class="boat-score">
+          <div class="boat-scoreline">
+            <div><svg viewBox="0 0 72 52" aria-hidden="true" width="72" height="52">
+      <path d="M35 2 9 36l26-5Zm4 5 1 24 24 5Z" fill="currentColor"/>
+      <path d="M34 13 18 32l16-7Zm7 6 1 8 11 4Z" fill="#fffcdf"/>
+      <path d="M4 38h65L57 45H15Z" fill="currentColor"/>
+      <path d="m6 49 18-1m-4 3 20-1m4-1 22-1" stroke="currentColor" opacity=".6"/>
+    </svg><b>Astra</b></div>
+            <span><strong data-wins="a">0</strong><i>∶</i><strong data-wins="b">10</strong></span>
+            <div><svg viewBox="0 0 72 52" aria-hidden="true" width="72" height="52">
+      <path d="M35 2 9 36l26-5Zm4 5 1 24 24 5Z" fill="currentColor"/>
+      <path d="M34 13 18 32l16-7Zm7 6 1 8 11 4Z" fill="#fffcdf"/>
+      <path d="M4 38h65L57 45H15Z" fill="currentColor"/>
+      <path d="m6 49 18-1m-4 3 20-1m4-1 22-1" stroke="currentColor" opacity=".6"/>
+    </svg><b>Neon</b></div>
+          </div>
+          <div class="boat-facts">
+            <div class="boat-units"><span><b data-count>10</b> 组 · μs</span><span>Astra</span><span>Neon</span></div>
+            <div data-metric="geo"><span>几何平均</span><span>95.046</span><span data-faster="yes">66.098</span></div>
+            <div data-metric="sum"><span>耗时相加</span><span>958.760</span><span data-faster="yes">671.880</span></div>
+          </div>
+          <div class="boat-caption">两种算法都是 Neon 用时更低。</div>
+        </div>
+        <div class="boat-instructions">每行用时较短的一方得 1 分。下划线标出较小值，单位为微秒。尺寸按行数 × 每行元素数标注。</div>
+        <div class="boat-cases"><div class="boat-sub"><span>可见</span><span>Astra</span><span>Neon</span></div>
+          <label class="boat-item" data-case-id="decode_m1_8k" data-dims="1,8192" data-a="85180" data-b="51860">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>1 × 8192</span></span>
+            <span class="boat-sr">Astra</span><span>85.180</span><span class="boat-sr">Neon</span><span data-faster="yes">51.860</span>
+          </label>
+          <label class="boat-item" data-case-id="decode_m8_16k" data-dims="8,16384" data-a="100420" data-b="55160">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>8 × 16384</span></span>
+            <span class="boat-sr">Astra</span><span>100.420</span><span class="boat-sr">Neon</span><span data-faster="yes">55.160</span>
+          </label>
+          <label class="boat-item" data-case-id="prefill_2k_4k" data-dims="2048,4096" data-a="95180" data-b="58420">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>2048 × 4096</span></span>
+            <span class="boat-sr">Astra</span><span>95.180</span><span class="boat-sr">Neon</span><span data-faster="yes">58.420</span>
+          </label>
+          <label class="boat-item" data-case-id="prefill_1k_8k" data-dims="1024,8192" data-a="85640" data-b="66490">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>1024 × 8192</span></span>
+            <span class="boat-sr">Astra</span><span>85.640</span><span class="boat-sr">Neon</span><span data-faster="yes">66.490</span>
+          </label>
+          <label class="boat-item" data-case-id="ub_overflow_32k" data-dims="512,32768" data-a="130640" data-b="87890">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>512 × 32768</span></span>
+            <span class="boat-sr">Astra</span><span>130.640</span><span class="boat-sr">Neon</span><span data-faster="yes">87.890</span>
+          </label>
+          <label class="boat-item" data-case-id="unaligned_tail" data-dims="1024,5123" data-a="89470" data-b="65490">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>1024 × 5123</span></span>
+            <span class="boat-sr">Astra</span><span>89.470</span><span class="boat-sr">Neon</span><span data-faster="yes">65.490</span>
+          </label><div class="boat-sub"><span>留出</span><span>Astra</span><span>Neon</span></div>
+          <label class="boat-item" data-case-id="hidden_decode_m4_24k" data-dims="4,24576" data-a="86640" data-b="60980">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>4 × 24576</span></span>
+            <span class="boat-sr">Astra</span><span>86.640</span><span class="boat-sr">Neon</span><span data-faster="yes">60.980</span>
+          </label>
+          <label class="boat-item" data-case-id="hidden_prefill_7k" data-dims="2048,7168" data-a="107300" data-b="88120">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>2048 × 7168</span></span>
+            <span class="boat-sr">Astra</span><span>107.300</span><span class="boat-sr">Neon</span><span data-faster="yes">88.120</span>
+          </label>
+          <label class="boat-item" data-case-id="hidden_unaligned_lg" data-dims="777,12291" data-a="91540" data-b="78370">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>777 × 12291</span></span>
+            <span class="boat-sr">Astra</span><span>91.540</span><span class="boat-sr">Neon</span><span data-faster="yes">78.370</span>
+          </label>
+          <label class="boat-item" data-case-id="hidden_edge_small" data-dims="3,31" data-a="86750" data-b="59100">
+            <span class="boat-key"><input type="checkbox" autocomplete="off" hidden checked><span>3 × 31</span></span>
+            <span class="boat-sr">Astra</span><span>86.750</span><span class="boat-sr">Neon</span><span data-faster="yes">59.100</span>
+          </label></div>
+        <div class="boat-foot" hidden>
+          <button type="button" class="boat-results"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg><span>查看 10 组结果</span></button>
+          <button type="button" class="boat-save" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>导出所选 CSV</button>
+        </div>
+      </div>
+      <span id="boats-voice" class="boat-sr" role="status" aria-atomic="true"></span>
+    </figure>
+
+<p>十组全选，几何平均是 99.651 对 100.453，Astra 用时低约 0.80%。两列直接相加是 1578.352 对 1399.520，Neon 省了 178.832 微秒。</p>
+<p>我又把能勾的组合都试了一遍。十行，每行选或不选，去掉一行都没选的情况，共 1023 种。有 <strong>452 种</strong>，两种算法给出的第一名不同。</p>
+<p>这个数字只描述这张表。实际服务里，各种输入出现的次数很难恰好一样。这里相加的也是十个单独测出的中位数。真要估算一段串行工作得花多久，我会先把每种输入出现的次数写在旁边。请求还会合批、重叠执行的话，就得把那段流量放回服务里跑。</p>
+<h2 id="那两个正字是怎么写出来的">那两个「正」字是怎么写出来的</h2>
+<p>把五组完整预填充挑出来，Neon 五组全赢。剩下两组分块、三组解码，Astra 五组全赢。</p>
+<p>我最想把 4K 的两行放在一起看。一行叫 prefill_4k，一行叫 decode_4k，键和值的长度都是 4096。前一行一次要算 4096 个查询位置，后一行只算最新的一个。批大小也从 2 变成了 32。</p>
+<p>拿 decode_4k 代进代码。32 个查询头共用 8 组键和值，一组分到 4 个查询头。乘上刚才的一个位置，<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/b300_astra/dispatch.cpp#L30-L62" rel="noopener noreferrer">Astra 的分派器</a>算出 4 行，走专门的解码路径。完整预填充按同样的方法一算，变成 16384 行。</p>
+<p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/b300_neon/solution.py#L162-L188" rel="noopener noreferrer">Neon 的入口</a>先看查询长度。一个位置直接进解码内核。查询多起来，还要估算把共享键值的头排在一起以后，够不够铺满整张卡，再决定要不要沿键值长度拆开算。</p>
+<p>下次拿到一行「4K 快了多少」，我会先去找另外两个数。一次来了几个请求？每个请求这次要算几个新位置？</p>
+<h2 id="另一张卡上我多看了一眼返回值">另一张卡上，我多看了一眼返回值</h2>
+<p>第二道题换成昇腾 910B3。把残差相加、RMSNorm 和逐行动态 INT8 量化放在一起，返回量化结果、每行的缩放系数和相加后的残差。切到上面那张表的<a href="/posts/five-each/?boats=1.1023#boats-demo" rel="noopener noreferrer">「910B3」</a>，这次十行都是 Neon 用时更短。几何平均从 Astra 的 95.046 微秒到 Neon 的 66.098 微秒，低约 30.46%。</p>
+<p>最小的一组只有 3 行、每行 31 个数。两边差了 27.650 微秒。这么小的输入，光盯着设备上那几步加法和归约，我解释不了这段差距。</p>
+<p>再往调用入口翻。<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_astra/dispatch.cpp#L42-L65" rel="noopener noreferrer">Astra</a>每次申请三个输出，最后包成元组。<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_neon/fused_ext.cpp#L270-L317" rel="noopener noreferrer">Neon</a>留了一个输出槽。设备、执行流和形状要对上，还要<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_neon/fused_ext.cpp#L83-L101" rel="noopener noreferrer">检查引用计数</a>。上一次的结果有人留着，就得另分配。</p>
+<p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/tasks/npu_fused_rmsnorm_int8/eval_visible.py#L52-L65" rel="noopener noreferrer">计时循环</a>里只有一行 <code>fn()</code>。返回值用完就放下，恰好给了复用的机会。要是下游还拿着上一轮的结果呢？我想再加一组对照，让它多活一轮，两边都这样跑一次。现有这张表还算不出这一步单独省了多少时间。</p>
+<h2 id="把这笔账再算一遍">把这笔账再算一遍</h2>
+<p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/FINAL_REPORT.md" rel="noopener noreferrer">两道题的四份提交</a>都过了六组可见和四组留出测试。<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/tasks/b300_sink_softcap_gqa/eval_visible.py#L78-L90" rel="noopener noreferrer">B300</a> 和 <a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/tasks/npu_fused_rmsnorm_int8/eval_visible.py#L52-L64" rel="noopener noreferrer">910B3</a> 各自用设备事件计时，每组预热 8 次，测 30 次取中位数。文中沿用仓库里的模型名和这次交卷的成绩，只比较同一道题的两份实现。0.80% 是这次的点估计，成绩单没有给出多轮独立交卷的波动范围。</p>
+<p>在<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/tree/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba" rel="noopener noreferrer">这次提交</a>的仓库根目录运行这几行 Python 就能复算，不用申请卡。最后一行会打印 452。</p>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">26 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">import</span> json
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:0ch"><span class="c-key">from</span> itertools <span class="c-key">import</span> combinations
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:0ch"><span class="c-key">from</span> math <span class="c-key">import</span> prod
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:0ch"><span class="c-key">from</span> pathlib <span class="c-key">import</span> Path
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:0ch"><span class="c-key">from</span> statistics <span class="c-key">import</span> geometric_mean
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:0ch">path = <span class="c-fn">Path</span>(<span class="c-str">&quot;results/scoreboard_final_all4.json&quot;</span>)
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:0ch">runs = {r[<span class="c-str">&quot;run_id&quot;</span>]: r[<span class="c-str">&quot;judge&quot;</span>] <span class="c-key">for</span> r <span class="c-key">in</span> json.<span class="c-fn">loads</span>(path.<span class="c-fn">read_text</span>())}
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">times</span>(key):
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:4ch">    run = runs[key]
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:4ch">    rows = run[<span class="c-str">&quot;visible&quot;</span>] + run[<span class="c-str">&quot;hidden&quot;</span>]
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:4ch">    <span class="c-key">return</span> {r[<span class="c-str">&quot;name&quot;</span>]: <span class="c-fn">round</span>(r[<span class="c-str">&quot;us&quot;</span>] * <span class="c-num">1000</span>) <span class="c-key">for</span> r <span class="c-key">in</span> rows}
+</span><span class="code-row" id="code-1-L14" data-n="14" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L15" data-n="15" style="--pad:0ch">a, b = <span class="c-fn">times</span>(<span class="c-str">&quot;b300_astra&quot;</span>), <span class="c-fn">times</span>(<span class="c-str">&quot;b300_neon&quot;</span>)
+</span><span class="code-row" id="code-1-L16" data-n="16" style="--pad:0ch"><span class="c-key">assert</span> a.<span class="c-fn">keys</span>() == b.<span class="c-fn">keys</span>()
+</span><span class="code-row" id="code-1-L17" data-n="17" style="--pad:0ch"><span class="c-key">for</span> col <span class="c-key">in</span> (a, b):
+</span><span class="code-row" id="code-1-L18" data-n="18" style="--pad:4ch">    values = col.<span class="c-fn">values</span>()
+</span><span class="code-row" id="code-1-L19" data-n="19" style="--pad:4ch">    <span class="c-fn">print</span>(<span class="c-fn">round</span>(<span class="c-fn">geometric_mean</span>(values) / <span class="c-num">1000</span>, <span class="c-num">3</span>), <span class="c-fn">sum</span>(values) / <span class="c-num">1000</span>)
+</span><span class="code-row" id="code-1-L20" data-n="20" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L21" data-n="21" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">flipped</span>(keys):
+</span><span class="code-row" id="code-1-L22" data-n="22" style="--pad:4ch">    x, y = ([col[k] <span class="c-key">for</span> k <span class="c-key">in</span> keys] <span class="c-key">for</span> col <span class="c-key">in</span> (a, b))
+</span><span class="code-row" id="code-1-L23" data-n="23" style="--pad:4ch">    <span class="c-key">return</span> (<span class="c-fn">prod</span>(x) - <span class="c-fn">prod</span>(y)) * (<span class="c-fn">sum</span>(x) - <span class="c-fn">sum</span>(y)) &lt; <span class="c-num">0</span>
+</span><span class="code-row" id="code-1-L24" data-n="24" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L25" data-n="25" style="--pad:0ch"><span class="c-fn">print</span>(<span class="c-fn">sum</span>(<span class="c-fn">flipped</span>(s) <span class="c-key">for</span> n <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-num">1</span>, <span class="c-fn">len</span>(a) + <span class="c-num">1</span>)
+</span><span class="code-row" id="code-1-L26" data-n="26" style="--pad:10ch">          <span class="c-key">for</span> s <span class="c-key">in</span> <span class="c-fn">combinations</span>(a, n)))
+</span></code></pre></div>
+<p>表里的微秒保留到小数点后三位，代码先把它们换成整数纳秒。同一批输入比较几何平均，最后开的是同一次方根，直接比乘积就行。</p></div>
+      </div>
+      
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=B300#entries"># B300</a><a href="/tech/?tag=%E6%98%87%E8%85%BE%20910B3#entries"># 昇腾 910B3</a><a href="/tech/?tag=%E7%AE%97%E5%AD%90%E4%BC%98%E5%8C%96#entries"># 算子优化</a><a href="/tech/?tag=%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95#entries"># 性能测试</a><a href="/tech/?tag=CUDA#entries"># CUDA</a><a href="/tech/?tag=Ascend%20C#entries"># Ascend C</a><a href="/tech/?tag=GPT#entries"># GPT</a><a href="/tech/?tag=Gemini#entries"># Gemini</a></div><a class="read-note" href="/tech/?topic=inference#entries"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 再看几组推理计时 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      
+        <div class="path-turn" role="navigation" aria-label="同主题阅读">
+          <div class="path-caption">
+            <a href="/#topic-timing"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>推理计时<span> · 主题目录</span></a>
+            <span>05 / 06</span>
+          </div>
+          <div class="path-neighbors">
+              <a class="turn-left" href="/posts/gdn-sync/">
+                <small><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一篇</small><strong>GDN 算子里，谁在等谁？</strong>
+              </a>
+              <a class="turn-right" href="/tech/#estimate">
+                <small><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>接着读</small><strong>整次请求能省多少时间？</strong>
+              </a></div>
+        </div>
+      
+    <section class="comments" id="comments" data-post="five-each" data-url="https://124.221.220.86/api/comments/five-each" aria-labelledby="thread-title">
+      <div class="thread-head">
+        <h2 id="thread-title"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+        
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <p id="thread-help">留言区还没加载好。请稍后刷新，或检查浏览器是否允许 JavaScript。</p>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="换成你的请求，会勾哪几行？"></textarea></label>
+        <p>我审核通过后，昵称和留言会一起公开。别留下联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+      
+    </section>
+      
+    </article>
+    <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="41.AAAAAAAAAAAAAAAAAAAAAAAAAAAA/vVzP4BBA+TQQC67nqugF1WiZdALp5YS6AQV9KUEA/qqqv4AAbfpAABXuIT2gBj7VXjAIrm2HqAEEdTNkAFjg99YA2o04WwAriQl1AETw+haANfk/qkARG3m6gAk68sw4AifIf4AAuuaRAgBpVJlnAOKdkriAOibrdoArwtG+QAAVArGQD+uGivAEFxC0SALpwXPyAXV6ClYAunkHjoBBcwZAAD+C17tAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            data-topic="tech" data-minutes="9" data-script-src="/assets/postcard.js?v=ce3aba14a4"
+            data-style-href="/assets/postcard.css?v=fbb99e3212">
+      <header class="postcard-top">
+        <h2 id="postcard-title">分享卡片</h2>
+        <div class="postcard-themes" role="group" aria-label="卡片配色">
+          <button type="button" data-stock="ink" aria-pressed="true">深蓝</button>
+          <button type="button" data-stock="paper" aria-pressed="false">米白</button>
+        </div>
+        <button type="button" id="postcard-close" aria-label="关闭卡片" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </header>
+      <div class="postcard-proof" aria-busy="true">
+        <img id="postcard-shot" hidden alt="">
+        <div id="postcard-wait"><svg class="icon i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8h8a2.5 2.5 0 1 0-2.4-3.3M2 12h16a3.1 3.1 0 1 0-3-4M5 16h9a2.5 2.5 0 1 1-2.4 3.3"/></svg> 正在制作卡片…</div>
+      </div>
+      <div class="postcard-actions">
+        <span id="postcard-status" role="status"></span>
+        <button id="postcard-retry" type="button" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>重试</button>
+        <a id="postcard-save" download="Delicate314-five-each.png" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>保存图片</a>
+      </div>
+    </dialog></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" hidden aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    
+    <details id="rss-fallback">
+      <summary><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</summary>
+      <div><p>复制下面的地址，粘贴到 RSS 阅读器。</p><label>全部<input value="https://delicate314.github.io/feed.xml" readonly spellcheck="false"></label><label>技术<input value="https://delicate314.github.io/tech.xml" readonly spellcheck="false"></label><label>日记<input value="https://delicate314.github.io/life.xml" readonly spellcheck="false"></label></div>
+    </details>
+    <span class="foot-quick">
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+      <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </span>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把地址粘贴到 RSS 阅读器。<br>以后就能收到新文章的标题和摘要。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，24 篇">全部<span>24</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，18 篇">技术<span>18</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a id="rss-feedly" href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a id="rss-inoreader" href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3 id="rss-heading" aria-live="polite">最新文章</h3>
+      <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/five-each/" data-feed-item="tech">
+          <img srcset="/assets/card-regatta-dc51888312-560.webp?v=8d05a2fca6 560w, /assets/card-regatta-dc51888312-960.webp?v=fafc1392b2 960w" sizes="auto, 76px" src="/assets/regatta.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>GPT 和 Gemini 各赢五组，谁的 B300 算子更快？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/noise-label/" data-feed-item="tech">
+          <img srcset="/assets/card-fireflies-dd999529d1-560.webp?v=4ec7c2cc97 560w, /assets/card-fireflies-dd999529d1-960.webp?v=6282c18a33 960w" sizes="auto, 76px" src="/assets/fireflies.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>只换个顺序，怎么多出两个噪声点？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/cat-offset/" data-feed-item="tech">
+          <img srcset="/assets/card-ruler-dc90553780-560.webp?v=bd5159511d 560w, /assets/card-ruler-dc90553780-960.webp?v=ab497dec62 960w" sizes="auto, 76px" src="/assets/ruler.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>搜的是「蓝猫」，为什么圈出了「有只」？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/last-set/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, 76px" src="/assets/bench.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>我都要走了，健身房才上新</strong>
+            <small>生活日志 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/three-days/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>小面挺好吃，顺便帮我看看网页</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/blue-picks/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, 76px" src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>给博客挑一种蓝</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <p id="rss-journal" hidden>这里收的是日记。随笔、相册和年报在<a href="/life/">生活日志</a>里。</p>
+    </div>
+  </dialog>
+  
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/posts/five-each/" data-name="GPT 和 Gemini 各赢五组，谁的 B300 算子更快？" data-kind="技术博客" data-stops="">
+    <div class="shelf-heading">
+      <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
+        <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
+      <button type="button" class="icon-btn" id="shelf-close" aria-label="关闭书签" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="shelf-inner">
+      <button type="button" id="shelf-add" hidden>
+        <span><small>这页还没夹书签</small><strong>GPT 和 Gemini 各赢五组，谁的 B300 算子更快？</strong></span>
+        <b><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>夹书签</b>
+      </button>
+      <div id="shelf-empty" hidden>
+        <div class="shelf-night" aria-hidden="true"><img src="/assets/cat.svg" width="42" height="39" alt=""></div>
+        <strong>下一次，从这里接着读。</strong>
+        <p>读文章或翻日志时，点「夹书签」就能把它留在这儿。</p>
+        <a href="/tech/#entries">逛逛技术博客</a><a href="/life/#entries">翻翻生活日志</a>
+      </div>
+      <ol id="shelf-list"></ol>
+    </div>
+    <div id="shelf-note" hidden><span role="status"></span><button type="button" hidden>撤销</button></div>
+  </dialog>
+  <div id="shelf-tip" role="status"></div>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜文章、歌名或日期…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <div class="search-notice">
+      <p id="search-count" role="status"></p>
+      <button type="button" id="search-again" hidden>重试</button>
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+    </div>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

@@ -27,6 +27,12 @@
   let attachment = null, preview;
   function describe(key, [a,b,c,d,e]) {
     switch(key) {
+      case "boats": {
+        const sets=document.querySelectorAll('.boat-course[data-device="'+a+'"] .boat-key span');
+        const rows=Array.from(sets).filter((_,i)=>b&(1<<i));
+        const names=rows.length<=2?rows.map(el=>el.textContent).join("、"):rows.length+" 组输入";
+        return (a?"910B3":"B300")+" · "+names;
+      }
       case "cluster": {
         const order=document.querySelector('#cluster-order option[value="'+a+'.'+b+'"]');
         return (order?order.textContent:a+" 只")+" · "+(c?"第 "+c+" 步":"开始前");

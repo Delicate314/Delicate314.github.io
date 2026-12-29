@@ -39,7 +39,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|boats|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -75,9 +75,9 @@
   <link rel="stylesheet" href="/assets/folio.css?v=0562969a67">
   <script src="/assets/site.js?v=9a4a20542e" defer></script>
   <link rel="stylesheet" href="/assets/life.css?v=0e2f38dfe2"><script defer src="/assets/life.js?v=02cd06c714"></script><link rel="stylesheet" href="/assets/catwalk.css?v=47f90fe5b4"><script defer src="/assets/catwalk.js?v=aecc3de3c0"></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
-  <script defer src="/assets/comments.js?v=9447dc5064"></script>
+  <script defer src="/assets/comments.js?v=5ccd370502"></script>
 </head>
-<body class="inner life-entry" data-revision="948af0d8bc" data-search-revision="3f365f9257">
+<body class="inner life-entry" data-revision="4fd6f7a191" data-search-revision="c49306462e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -110,7 +110,7 @@
           <button type="button" id="cat-focus" aria-pressed="false"><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg><svg class="icon i-zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7"/></svg><span>找找猫</span></button>
           <div class="cat-turn">
             <button type="button" id="cat-prev" aria-label="上一张"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-            <span class="cat-counter"><b>01</b> / 16</span>
+            <span class="cat-counter"><b>01</b> / 17</span>
             <button type="button" id="cat-next" aria-label="下一张"><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
           </div>
         </div>
@@ -176,6 +176,21 @@
               <span>只换个顺序，怎么多出两个噪声点？</span></a>
           </figcaption>
         </figure>
+        <figure class="cat-print" id="cat-five-each" data-x="76" data-y="47" aria-labelledby="cat-five-each-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <img srcset="/assets/card-regatta-dc51888312-560.webp?v=8d05a2fca6 560w, /assets/card-regatta-dc51888312-960.webp?v=fafc1392b2 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/regatta.webp" alt="一青一橙两艘小帆船驶向码头。蓝猫坐在木板上，脚边放着一只黄铜秒表。"
+                   width="1400" height="700" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 05</span>
+            <h2 id="cat-five-each-name">它负责掐表</h2>
+            <p>两条小船都快到岸了。表还在脚边，谁去按一下？</p>
+            <a class="cat-origin" href="/posts/five-each/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>GPT 和 Gemini 各赢五组，谁的 B300 算子更快？</span></a>
+          </figcaption>
+        </figure>
         <figure class="cat-print" id="cat-untouched-rows" data-x="74" data-y="70" aria-labelledby="cat-untouched-rows-name">
           <div class="cat-mat">
             <div class="cat-photo">
@@ -184,7 +199,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 05</span>
+            <span class="cat-index" aria-hidden="true">NO. 06</span>
             <h2 id="cat-untouched-rows-name">今天有三封信</h2>
             <p>一封，空一格，一封，再空一格，又一封。旁边这位睡得挺好，信箱还得我自己查。</p>
             <a class="cat-origin" href="/posts/untouched-rows/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -199,7 +214,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 06</span>
+            <span class="cat-index" aria-hidden="true">NO. 07</span>
             <h2 id="cat-tile-turn-name">一扇窗能玩多久</h2>
             <p>我在算，把横着的八块玻璃竖起来要多花多少时间。它在等桌上的光斑往前挪一点。</p>
             <a class="cat-origin" href="/posts/tile-turn/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -214,7 +229,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 07</span>
+            <span class="cat-index" aria-hidden="true">NO. 08</span>
             <h2 id="cat-paper-planes-name">没接住</h2>
             <p>第一架飞出去，伸爪。第二架飞出去，抬头。到第三架，干脆趴在栏杆上看了。</p>
             <a class="cat-origin" href="/posts/paper-planes/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -229,7 +244,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 08</span>
+            <span class="cat-index" aria-hidden="true">NO. 09</span>
             <h2 id="cat-rank-window-name">这张票先别收</h2>
             <p>桌上一排车票，最亮的那张都快被它摁弯了。我倒是惦记着排在第六的那张。</p>
             <a class="cat-origin" href="/posts/rank-window/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -244,7 +259,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 09</span>
+            <span class="cat-index" aria-hidden="true">NO. 10</span>
             <h2 id="cat-two-crates-name">再翻一张</h2>
             <p>左边那箱能看见黑胶，右边只露出唱片套。写这篇之前，我也以为看前面几张就够了。</p>
             <a class="cat-origin" href="/posts/two-crates/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -259,7 +274,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 10</span>
+            <span class="cat-index" aria-hidden="true">NO. 11</span>
             <h2 id="cat-zero-product-name">中间那只灯管没坏</h2>
             <p>它亮着一个零。把那一位挡住，左右两边正好是 2 和 3。这篇文章的答案就藏在这里。</p>
             <a class="cat-origin" href="/posts/zero-product/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -274,7 +289,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 11</span>
+            <span class="cat-index" aria-hidden="true">NO. 12</span>
             <h2 id="cat-batch-cliff-name">盯住那条蓝线</h2>
             <p>示波器上的线是画的。我真正盯着看了好几遍的，是把请求数从 32 加到 64 以后，那一列秒数。</p>
             <a class="cat-origin" href="/posts/batch-cliff/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -289,7 +304,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 12</span>
+            <span class="cat-index" aria-hidden="true">NO. 13</span>
             <h2 id="cat-error-pairs-name">有一只脚悬着</h2>
             <p>比起水里两盏灯差了多少，我更想知道，伸在码头外面那只爪子打算什么时候收回来。</p>
             <a class="cat-origin" href="/posts/error-pairs/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -304,7 +319,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 13</span>
+            <span class="cat-index" aria-hidden="true">NO. 14</span>
             <h2 id="cat-window-center-name">谁先找到那扇暗窗</h2>
             <p>我得从上往下数到第二排，再从左往右数到第三格。它挑了个正对着楼的位置，视野比我好。</p>
             <a class="cat-origin" href="/posts/window-center/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -319,7 +334,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 14</span>
+            <span class="cat-index" aria-hidden="true">NO. 15</span>
             <h2 id="cat-joined-days-name">桥下也有一座桥</h2>
             <p>桥上的灯从这头一直连到那头，像我从五月听到六月的那串日子。猫只顾看鼻子前面那一盏。</p>
             <a class="cat-origin" href="/posts/joined-days/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -334,7 +349,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 15</span>
+            <span class="cat-index" aria-hidden="true">NO. 16</span>
             <h2 id="cat-star-loop-name">这颗星跑出来了</h2>
             <p>灯罩上好几颗星，偏偏桌上这一颗招猫喜欢。离爪子只差那么一点点。</p>
             <a class="cat-origin" href="/posts/star-loop/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -349,7 +364,7 @@
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 16</span>
+            <span class="cat-index" aria-hidden="true">NO. 17</span>
             <h2 id="cat-first-page-name">一开始，它坐在我旁边</h2>
             <p>翻回这个博客的第一篇日志。一人一猫坐在山坡上，谁也没看镜头。现在看，它那会儿可真小。</p>
             <a class="cat-origin" href="/posts/first-page/"><small>生活日记 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -368,42 +383,45 @@
     </a><a href="#cat-noise-label" aria-label="第 04 张，水里还有三只">
       <img srcset="/assets/strip-dd999529d1.webp?v=74f2ddb106 1x" src="/assets/fireflies.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">04</span>
-    </a><a href="#cat-untouched-rows" aria-label="第 05 张，今天有三封信">
-      <img srcset="/assets/strip-4e1bafd199.webp?v=b57728de84 1x" src="/assets/mailroom.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-five-each" aria-label="第 05 张，它负责掐表">
+      <img srcset="/assets/strip-dc51888312.webp?v=3d36cf7b57 1x" src="/assets/regatta.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">05</span>
-    </a><a href="#cat-tile-turn" aria-label="第 06 张，一扇窗能玩多久">
-      <img srcset="/assets/strip-ca3935ce48.webp?v=c93a5679dd 1x" src="/assets/panes.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-untouched-rows" aria-label="第 06 张，今天有三封信">
+      <img srcset="/assets/strip-4e1bafd199.webp?v=b57728de84 1x" src="/assets/mailroom.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">06</span>
-    </a><a href="#cat-paper-planes" aria-label="第 07 张，没接住">
-      <img srcset="/assets/strip-4857f8f5a0.webp?v=7f2d0f8b8a 1x" src="/assets/glider.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-tile-turn" aria-label="第 07 张，一扇窗能玩多久">
+      <img srcset="/assets/strip-ca3935ce48.webp?v=c93a5679dd 1x" src="/assets/panes.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">07</span>
-    </a><a href="#cat-rank-window" aria-label="第 08 张，这张票先别收">
-      <img srcset="/assets/strip-84a81c1143.webp?v=2e1e1d4a79 1x" src="/assets/ticket.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-paper-planes" aria-label="第 08 张，没接住">
+      <img srcset="/assets/strip-4857f8f5a0.webp?v=7f2d0f8b8a 1x" src="/assets/glider.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">08</span>
-    </a><a href="#cat-two-crates" aria-label="第 09 张，再翻一张">
-      <img srcset="/assets/strip-ca2303db58.webp?v=cc2c5cd496 1x" src="/assets/crates.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-rank-window" aria-label="第 09 张，这张票先别收">
+      <img srcset="/assets/strip-84a81c1143.webp?v=2e1e1d4a79 1x" src="/assets/ticket.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">09</span>
-    </a><a href="#cat-zero-product" aria-label="第 10 张，中间那只灯管没坏">
-      <img srcset="/assets/strip-7cecd9def3.webp?v=fd073e4055 1x" src="/assets/tubes.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-two-crates" aria-label="第 10 张，再翻一张">
+      <img srcset="/assets/strip-ca2303db58.webp?v=cc2c5cd496 1x" src="/assets/crates.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">10</span>
-    </a><a href="#cat-batch-cliff" aria-label="第 11 张，盯住那条蓝线">
-      <img srcset="/assets/strip-ff506da9f0.webp?v=96639b2059 1x" src="/assets/traces.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-zero-product" aria-label="第 11 张，中间那只灯管没坏">
+      <img srcset="/assets/strip-7cecd9def3.webp?v=fd073e4055 1x" src="/assets/tubes.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">11</span>
-    </a><a href="#cat-error-pairs" aria-label="第 12 张，有一只脚悬着">
-      <img srcset="/assets/strip-bbbbe653f4.webp?v=3d9bfdada7 1x" src="/assets/buoys.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-batch-cliff" aria-label="第 12 张，盯住那条蓝线">
+      <img srcset="/assets/strip-ff506da9f0.webp?v=96639b2059 1x" src="/assets/traces.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">12</span>
-    </a><a href="#cat-window-center" aria-label="第 13 张，谁先找到那扇暗窗">
-      <img srcset="/assets/strip-64d465267c.webp?v=be2d675092 1x" src="/assets/harbor-rooms.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-error-pairs" aria-label="第 13 张，有一只脚悬着">
+      <img srcset="/assets/strip-bbbbe653f4.webp?v=3d9bfdada7 1x" src="/assets/buoys.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">13</span>
-    </a><a href="#cat-joined-days" aria-label="第 14 张，桥下也有一座桥">
-      <img srcset="/assets/strip-48397bf9a3.webp?v=c7541a3b37 1x" src="/assets/lamps.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-window-center" aria-label="第 14 张，谁先找到那扇暗窗">
+      <img srcset="/assets/strip-64d465267c.webp?v=be2d675092 1x" src="/assets/harbor-rooms.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">14</span>
-    </a><a href="#cat-star-loop" aria-label="第 15 张，这颗星跑出来了">
-      <img srcset="/assets/strip-79a322ad6d.webp?v=e4469d83d8 1x" src="/assets/lantern.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-joined-days" aria-label="第 15 张，桥下也有一座桥">
+      <img srcset="/assets/strip-48397bf9a3.webp?v=c7541a3b37 1x" src="/assets/lamps.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">15</span>
-    </a><a href="#cat-first-page" aria-label="第 16 张，一开始，它坐在我旁边">
-      <img srcset="/assets/strip-e160853a52.webp?v=6e624e40ba 1x" src="/assets/night.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-star-loop" aria-label="第 16 张，这颗星跑出来了">
+      <img srcset="/assets/strip-79a322ad6d.webp?v=e4469d83d8 1x" src="/assets/lantern.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">16</span>
+    </a><a href="#cat-first-page" aria-label="第 17 张，一开始，它坐在我旁边">
+      <img srcset="/assets/strip-e160853a52.webp?v=6e624e40ba 1x" src="/assets/night.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">17</span>
     </a></nav>
       </div>
     </section>
@@ -456,7 +474,7 @@
       <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </div>
     <div class="rss-body">
-      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，23 篇">全部<span>23</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，17 篇">技术<span>17</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，24 篇">全部<span>24</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，18 篇">技术<span>18</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
       <div class="rss-source">
         <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
         <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
@@ -468,6 +486,12 @@
       </div>
       <h3 id="rss-heading" aria-live="polite">最新文章</h3>
       <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/five-each/" data-feed-item="tech">
+          <img srcset="/assets/card-regatta-dc51888312-560.webp?v=8d05a2fca6 560w, /assets/card-regatta-dc51888312-960.webp?v=fafc1392b2 960w" sizes="auto, 76px" src="/assets/regatta.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>GPT 和 Gemini 各赢五组，谁的 B300 算子更快？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/noise-label/" data-feed-item="tech">
           <img srcset="/assets/card-fireflies-dd999529d1-560.webp?v=4ec7c2cc97 560w, /assets/card-fireflies-dd999529d1-960.webp?v=6282c18a33 960w" sizes="auto, 76px" src="/assets/fireflies.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>只换个顺序，怎么多出两个噪声点？</strong>
@@ -480,16 +504,10 @@
             <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
-        <a href="/posts/last-set/" data-feed-item="life">
+        <a href="/posts/last-set/" data-feed-item="life" hidden>
           <img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, 76px" src="/assets/bench.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>我都要走了，健身房才上新</strong>
             <small>生活日志 · <time datetime="2026-12-29">2026.12.29</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/batch-cliff/" data-feed-item="tech" hidden>
-          <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, 76px" src="/assets/traces.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
-            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
         <a href="/posts/three-days/" data-feed-item="life" hidden>
@@ -509,7 +527,7 @@
     </div>
   </dialog>
   
-  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/life/blue-cat/" data-name="封面里的蓝猫" data-kind="封面画册" data-stops="{&quot;cat-column-stride&quot;:&quot;露一只爪子，也算出镜&quot;,&quot;cat-blue-picks&quot;:&quot;就要这块蓝&quot;,&quot;cat-cat-offset&quot;:&quot;找到了，压在爪子底下&quot;,&quot;cat-noise-label&quot;:&quot;水里还有三只&quot;,&quot;cat-untouched-rows&quot;:&quot;今天有三封信&quot;,&quot;cat-tile-turn&quot;:&quot;一扇窗能玩多久&quot;,&quot;cat-paper-planes&quot;:&quot;没接住&quot;,&quot;cat-rank-window&quot;:&quot;这张票先别收&quot;,&quot;cat-two-crates&quot;:&quot;再翻一张&quot;,&quot;cat-zero-product&quot;:&quot;中间那只灯管没坏&quot;,&quot;cat-batch-cliff&quot;:&quot;盯住那条蓝线&quot;,&quot;cat-error-pairs&quot;:&quot;有一只脚悬着&quot;,&quot;cat-window-center&quot;:&quot;谁先找到那扇暗窗&quot;,&quot;cat-joined-days&quot;:&quot;桥下也有一座桥&quot;,&quot;cat-star-loop&quot;:&quot;这颗星跑出来了&quot;,&quot;cat-first-page&quot;:&quot;一开始，它坐在我旁边&quot;}">
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/life/blue-cat/" data-name="封面里的蓝猫" data-kind="封面画册" data-stops="{&quot;cat-column-stride&quot;:&quot;露一只爪子，也算出镜&quot;,&quot;cat-blue-picks&quot;:&quot;就要这块蓝&quot;,&quot;cat-cat-offset&quot;:&quot;找到了，压在爪子底下&quot;,&quot;cat-noise-label&quot;:&quot;水里还有三只&quot;,&quot;cat-five-each&quot;:&quot;它负责掐表&quot;,&quot;cat-untouched-rows&quot;:&quot;今天有三封信&quot;,&quot;cat-tile-turn&quot;:&quot;一扇窗能玩多久&quot;,&quot;cat-paper-planes&quot;:&quot;没接住&quot;,&quot;cat-rank-window&quot;:&quot;这张票先别收&quot;,&quot;cat-two-crates&quot;:&quot;再翻一张&quot;,&quot;cat-zero-product&quot;:&quot;中间那只灯管没坏&quot;,&quot;cat-batch-cliff&quot;:&quot;盯住那条蓝线&quot;,&quot;cat-error-pairs&quot;:&quot;有一只脚悬着&quot;,&quot;cat-window-center&quot;:&quot;谁先找到那扇暗窗&quot;,&quot;cat-joined-days&quot;:&quot;桥下也有一座桥&quot;,&quot;cat-star-loop&quot;:&quot;这颗星跑出来了&quot;,&quot;cat-first-page&quot;:&quot;一开始，它坐在我旁边&quot;}">
     <div class="shelf-heading">
       <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
         <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
