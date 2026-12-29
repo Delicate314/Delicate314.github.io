@@ -11,6 +11,7 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
       }
       case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];
       case "boats": {
+        if(d!==undefined)return "B300 · 总计 "+c+" 次，限定 "+(d?"Neon":"Astra")+" 的耗时之和更低";
         if(c!==undefined)return "B300 · 预填充 8K × 1，分块 257 × "+c;
         const sets=document.querySelectorAll('.boat-course[data-device="'+a+'"] .boat-key span');
         const rows=Array.from(sets).filter((_,i)=>b&(1<<i));

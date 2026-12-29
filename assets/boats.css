@@ -199,3 +199,147 @@
   .boat-key { display:block }
   .boats figcaption { break-after:avoid }
 }
+
+/* Can the opposite ordering happen? Each column is a new search. */
+.boats :is(.boat-find,.boat-cross-back) {
+  color:#a4e7fd; font-size:14px; min-height:44px; text-align:left; line-height:1.5;
+}
+.boats .boat-find {
+  border:1px solid #6785a7; border-radius:12px; margin:8px 0; padding:6px 12px;
+  gap:8px; width:100%; background:linear-gradient(105deg,#113058,#103248);
+}
+.boats :is(.boat-find,.boat-cross-back) svg { flex:none; width:16px; height:16px }
+.boat-cross .boat-toolbar { padding:6px 0; gap:0 6px }
+.boat-decision {
+  display:flex; gap:8px; flex-wrap:wrap; align-items:center; line-height:1.5;
+  color:#e4f1ff; font-weight:550;
+}
+.boat-decision>span { margin-right:auto }
+.boats .boat-decision button {
+  min-width:82px; min-height:42px; font:600 14px/1.4 var(--mono);
+  border-radius:12px; border:1px solid #6184a9; color:#eaf4ff;
+}
+.boats .boat-decision [aria-pressed=true] {
+  color:#091c35; background:var(--sea); border-color:var(--sea);
+}
+.boats .boat-decision [data-sum="1"][aria-pressed=true] { background:var(--sun); border-color:var(--sun) }
+.boat-explain { font-size:14px; line-height:1.68; margin:12px auto; color:#deeeff; text-wrap:pretty }
+.boat-plane {
+  padding:18px 20px 12px; margin:0; border-radius:16px; border:1px solid #5f82a7;
+  background:linear-gradient(170deg,#163859 0,#091f3a 38%,#071932 100%);
+}
+.boat-graph {
+  height:142px; position:relative; margin:6px 0 32px 61px;
+  color:#b9d8f8; font:12px/1 var(--mono); cursor:pointer; -webkit-user-select:none; user-select:none;
+}
+.boat-y { position:absolute; height:0; inset-inline:0; border-top:1px dashed #a8d4ff52; text-indent:-60px; line-height:0 }
+.boat-y.zero { color:#f2f9ff; border-top:1px solid #ccddf8 }
+.boat-x {
+  position:absolute; bottom:-21px; inset-inline:max(7px,2.380952%); display:flex; justify-content:space-between;
+}
+.boat-x span { display:flex; width:0; justify-content:center; white-space:nowrap }
+.boat-graph-data { display:flex; height:100%; position:relative }
+.boat-graph-data i { flex:1; position:relative; color:#94ddff; border-radius:6px }
+.boat-graph-data i[data-flip=yes] { color:#ffd391 }
+.boat-graph-data i.chosen { background:#bdedff17; outline:1px solid #c2e4ff85 }
+.boat-graph-data i:before,.boat-graph-data i:after { content:""; position:absolute; left:50%; background:currentColor }
+.boat-graph-data i:before {
+  width:2px; opacity:.65; top:min(var(--y),var(--base)); bottom:calc(100% - max(var(--y),var(--base)));
+  transform:translateX(-50%);
+}
+.boat-graph-data i:after {
+  width:8px; height:8px; border-radius:50%; top:var(--y); transform:translate(-50%,-50%);
+}
+.boat-graph-data i.chosen:after {
+  width:10px; height:10px; box-shadow:0 0 0 2px #0b1c37,0 0 0 3px #fff,0 0 16px currentColor;
+}
+.boat-pick { display:flex; align-items:baseline; justify-content:space-between; gap:3px 8px; flex-wrap:wrap; color:#dbeeff }
+.boat-pick b { color:white; font:600 23px/1.2 var(--mono) }
+#boat-cross-ratio { font:600 15px/1.5 var(--mono); color:#94ddff }
+.boat-cross[data-flip=yes] #boat-cross-ratio { color:#ffda9e }
+.boat-cross .boat-controls { margin-top:8px }
+.boat-parts {
+  display:flex; flex-wrap:wrap; gap:4px 6px; margin:12px 0; color:#e0edff; font-size:13px;
+}
+.boat-parts span { padding:4px 9px; background:#173455; border-radius:7px }
+#boat-cross-result { margin-top:10px; text-align:center; font-size:15px; font-weight:550; color:var(--ink); text-wrap:balance }
+.boat-scan { color:#f1f7ff }
+.boats .boat-assume a { display:inline-flex; gap:4px; align-items:center; color:#abe3ff; font-weight:550 }
+.boat-assume a svg { width:14px; height:14px }
+.boat-recipe { display:flex; border:1px solid var(--border); background:var(--panel); border-radius:14px; padding:14px 0 }
+.boat-recipe>div { display:grid; padding:0 4px; flex:1; line-height:1.55; text-align:center; gap:5px }
+.boat-recipe>div+div { border-left:1px solid var(--border) }
+.boat-recipe span { color:var(--copy); font-size:14px }
+.boat-recipe b { color:var(--fg); font-size:17px; font-variant-numeric:tabular-nums }
+.boat-extra .boat-start {
+  display:flex; gap:8px; align-items:center; color:var(--accent); font-weight:560;
+  font-size:16px; min-height:46px; padding:4px 0; line-height:1.65; text-align:left;
+}
+.boat-start .icon { width:18px; height:18px; flex:none }
+.boat-proof { margin:16px 0 24px; border-block:1px solid var(--border) }
+.boat-proof summary { display:flex; align-items:center; gap:10px; justify-content:space-between; line-height:1.6; padding:14px 0; cursor:pointer; color:var(--fg); font-weight:570; font-size:16px }
+.boat-proof summary::-webkit-details-marker { display:none }
+.boat-proof summary svg { width:18px; flex:none }
+.boat-proof[open] summary svg { transform:rotate(180deg) }
+.boat-proof[open] summary { color:var(--accent) }
+@media(hover:hover){
+  .boat-graph-data i:not(.chosen):hover { background:#bee8ff1f }
+  .boats .boat-find:hover,.boats .boat-decision button[aria-pressed=false]:hover { background:#21486b }
+  .boat-extra .boat-start:hover,.boat-proof summary:hover { text-decoration:underline; text-underline-offset:4px }
+}
+@media(max-width:680px) {
+  .boat-plane { padding:12px }
+  .boat-graph { height:113px; margin-left:47px; font-size:11px; letter-spacing:-.03em }
+  .boat-y { text-indent:-46px }
+  .boat-graph-data i:after { width:6px; height:6px }
+  .boat-graph-data i.chosen:after { width:8px; height:8px }
+  .boat-decision { gap:6px }
+  .boats .boat-decision button { min-width:65px; min-height:44px }
+  .boat-parts { gap:4px; font-size:12px; margin:9px 0; min-height:54px; align-content:center }
+  .boat-parts span { padding:3px 7px }
+  .boat-explain,.boat-decision>span { font-size:13px }
+  .boat-cross .boat-toolbar :is(b,button),.boats .boat-find { font-size:13px }
+  #boat-cross-result { font-size:14px }
+  #boat-cross-ratio { font-size:14px }
+  .boat-recipe span { font-size:13px }
+  .boat-recipe b { font-size:16px }
+}
+@media(max-width:389px){
+  .boat-plane { padding:10px 7px }
+  .boat-graph-data i:after { width:5px; height:5px }
+  .boats .boat-decision button { flex:1; min-width:61px; font-size:13px }
+  .boat-cross .boat-toolbar :is(b,button) { font-size:12px }
+  #boat-cross-ratio { font-size:13px }
+  .boat-recipe span { font-size:12px }
+}
+@media(max-width:345px){
+  .boat-decision>span { width:100% }
+  .boat-pick { min-height:29px }
+  .boat-decision button { flex:1 }
+  .boat-recipe { flex-direction:column; padding:6px 12px }
+  .boat-recipe>div { display:flex; align-items:center; justify-content:space-between; padding:6px 0 }
+  .boat-recipe>div+div { border:0; border-top:1px solid var(--border) }
+}
+@media(max-width:304px){
+  .boat-pick { display:grid; justify-items:start; min-height:52px }
+}
+@media print {
+  .boats .boat-find,.boat-cross :is(button,.boat-graph,.boat-controls,.boat-decision,.boat-assume),.boat-extra .boat-start,.boat-extra .boat-proof summary svg { display:none!important }
+  .boat-cross,.boat-extra p { break-inside:avoid }
+  .reading .prose .boat-extra h2 { margin-top:3mm; break-after:avoid }
+  .boat-extra p { margin:.43em 0; font-size:10.5pt; line-height:1.5 }
+  .boat-extra .boat-proof { margin:2mm 0 0; border:none }
+  .boat-proof::details-content { display:block; content-visibility:visible }
+  .boat-extra .boat-proof summary { padding:1mm 0; color:#163250; font-size:11pt; break-after:avoid }
+  .boat-proof p { margin:.35em 0; font-size:10.3pt; line-height:1.46 }
+  .reading .prose .boat-proof .snippet pre { font-size:8.6pt; line-height:1.28 }
+  .reading .prose .boat-proof .snippet .code-row { min-height:1.28em }
+  .boat-plane { padding:4pt; border:0 }
+  .boat-cross :is(.boat-explain,.boat-pick,.boat-pick b,#boat-cross-ratio,.boat-parts,#boat-cross-result) {
+    font-size:9pt; margin:2pt 0; line-height:1.52;
+  }
+  .boat-parts span { padding:1pt 3pt }
+  .boat-recipe { padding:4pt 0; border:1px solid #9db6ce; color:#24384e; background:none; break-inside:avoid }
+  .boat-recipe>div+div { border-color:#baccde }
+  .boat-recipe :is(span,b) { font-size:10pt; color:#24384e }
+}
