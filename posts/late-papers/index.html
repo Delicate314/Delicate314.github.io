@@ -70,11 +70,11 @@
   <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
   <link rel="stylesheet" href="/assets/reading.css?v=753b859212">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
-  <script src="/assets/site.js?v=3f2b68a29c" defer></script>
+  <script src="/assets/site.js?v=9392cdf71f" defer></script>
   <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/grade.css?v=897d444c04"><script defer src="/assets/grade.js?v=43cac7d358"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/grade.css?v=81c30597d4"><script defer src="/assets/grade.js?v=ca9071c51a"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner" data-revision="963a6baa74" data-search-revision="21bd716e59">
+<body class="inner" data-revision="ebb95e1310" data-search-revision="21bd716e59">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -111,7 +111,7 @@
       <aside class="contents" aria-label="文章目录">
         <details open>
           <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="toc-body"><a class="level-2" href="#%E5%85%88%E6%8A%8A%E8%BF%99-32-%E9%81%93%E5%8D%95%E7%8B%AC%E6%94%BE%E4%B8%80%E6%91%9E">先把这 32 道单独放一摞</a><a class="level-2" href="#11-%E9%81%93%E9%87%8C%E6%9C%89-8-%E9%81%93%E6%B2%A1%E7%94%A8%E5%88%B0%E5%A4%9A%E7%BB%99%E7%9A%84%E9%95%BF%E5%BA%A6">11 道里，有 8 道没用到多给的长度</a><a class="level-2" href="#%E6%96%87%E4%BB%B6%E5%A4%B4%E5%92%8C%E5%BA%95%E4%B8%8B-198-%E8%A1%8C%E5%B7%AE%E4%BA%86-214946-%E4%B8%AA-token">文件头和底下 198 行，差了 214,946 个 Token</a><a class="level-2" href="#%E8%BF%98%E6%9C%89%E4%B8%80%E6%A0%BC-100">还有一格 100%</a></div>
+          <div class="toc-body"><a class="level-2" href="#%E5%85%88%E6%8A%8A%E8%BF%99-32-%E9%81%93%E5%8D%95%E7%8B%AC%E6%94%BE%E4%B8%80%E6%91%9E">先把这 32 道单独放一摞</a><a class="level-2" href="#11-%E9%81%93%E9%87%8C%E6%9C%89-8-%E9%81%93%E6%B2%A1%E7%94%A8%E5%88%B0%E5%A4%9A%E7%BB%99%E7%9A%84%E9%95%BF%E5%BA%A6">11 道里，有 8 道没用到多给的长度</a><a class="level-2" href="#%E6%96%87%E4%BB%B6%E5%A4%B4%E5%92%8C%E5%BA%95%E4%B8%8B-198-%E8%A1%8C%E5%B7%AE%E4%BA%86-214946-%E4%B8%AA-token">文件头和底下 198 行，差了 214,946 个 Token</a><a class="level-2" href="#%E8%BF%98%E6%9C%89%E4%B8%80%E6%A0%BC-100">还有一格 100%</a><a class="level-2" href="#video-fallback">多答对了 8 道，分数倒低了</a></div>
         </details>
       </aside>
         <div class="prose" id="article-content"><p>我把重试的 32 道题按第二次的输出长度排了个序。排在最前面的是 <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_gpqa_nvfp4.json#L1948-L1959" rel="noopener noreferrer">GPQA/173</a>。</p>
@@ -242,7 +242,72 @@
 <h2 id="还有一格-100">还有一格 100%</h2>
 <p>同一批评测里，<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_math_2a_nvfp4.json#L2434-L2455" rel="noopener noreferrer">AIME 2025</a> 那一行，正常结束的题全对了。</p>
 <p>我把那六道没写完的放回去，24/24 就变成了 24/30。</p>
-<p>以后再看到「100%」，我想先看一眼那条横线底下写的是 24，还是 30。</p></div>
+<p>以后再看到「100%」，我想先看一眼那条横线底下写的是 24，还是 30。</p>
+    <h2 id="video-fallback">多答对了 8 道，分数倒低了</h2>
+    <p>就拿同一张表里的视频题试试。我先看到 <strong>51.92%</strong>，又看到一共抽了 80 条。拿计算器一乘，答对了 41.536 道。这 0.536 道题是哪儿来的？</p>
+    <p>翻到<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_videoindex_nvfp4.json#L1-L37" rel="noopener noreferrer" target="_blank">原始记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>第三行才看清楚。能直接读视频的有 52 条，答对 27 条。剩下的 28 条碰到了视频解码错误，<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/docs/EVAL_BENCHMARK_REPORT.md#L39-L43" rel="noopener noreferrer" target="_blank">每条改取 16 帧 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>再问，答对 8 条。两批放到一起，80 道里答对了 35 道，正确率 43.75%。</p>
+    <p>如果还想保住 51.92%，后面那 28 道至少要答对几道？试试先猜一半。</p>
+    <figure class="article-lab clips" id="clips-demo" aria-labelledby="clips-title" data-films="[[&quot;全部&quot;,27,52,8,28],[&quot;感知&quot;,7,15,3,5],[&quot;推理与知识&quot;,5,10,2,10],[&quot;空间与物理&quot;,5,11,2,9],[&quot;时间&quot;,10,16,1,4]]">
+      <figcaption>
+        <strong id="clips-title"><svg class="icon i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4"/></svg> 后面 28 道，答对几道？</strong>
+        <button type="button" class="lab-reset" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>还原</button>
+      </figcaption>
+      <label class="clips-type" hidden>题目范围
+        <select id="clips-group"><option value="0">全部 · 80 道</option><option value="1">感知 · 20 道</option><option value="2">推理与知识 · 20 道</option><option value="3">空间与物理 · 20 道</option><option value="4">时间 · 20 道</option></select>
+      </label>
+      <div class="clips-board">
+        <div class="clips-legend">
+          <span>原生视频 <b>27 / 52</b></span><span>改用抽帧 <b>8 / 28</b></span>
+        </div>
+        <div class="clips-film" aria-hidden="true">
+          <div class="clips-native"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="clips-retry"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <small>一格一道，亮起的答对了。按结果排，格子顺序和原题无关。</small>
+        <div class="clips-pair">
+          <div>只看原生视频<b>51.92%</b><span>27 / 52</span></div>
+          <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          <div>两批合起来<b>43.75%</b><span>35 / 80</span></div>
+        </div>
+      </div>
+      <div class="clips-controls" hidden>
+        <label for="clips-wins">抽帧这批答对 <b>8 / 28</b></label>
+        <div class="clips-slide">
+          <button type="button" aria-label="少答对一道">−</button>
+          <input type="range" min="0" max="28" value="8" step="1" id="clips-wins">
+          <button type="button" aria-label="多答对一道">+</button>
+        </div>
+        <div class="lab-pills" role="group" aria-label="设置抽帧这批的正确数">
+          <button type="button">原记录 8</button>
+          <button type="button">试 14 道</button>
+          <button type="button">试 15 道</button>
+        </div>
+      </div>
+      <div class="clips-readout" aria-live="polite" aria-atomic="true">
+        <span id="clips-mode">全部 · 原记录</span>
+        <span id="clips-effect">35 / 80 比 27 / 52 低 8.17 个百分点。</span>
+      </div>
+      <div data-trial-host></div>
+    </figure>
+    <p>答对 14 道，合起来是 41/80，只有 51.25%。再多一道，42/80，52.50%。刚好跨过去。</p>
+    <p>我又把范围切到了「感知」。原生视频答对 7/15，抽帧这批答对 3/5，合起来刚好一半，分数反而涨了。原生视频和抽帧各答了不同的题。要知道抽帧本身影响多大，得拿同一批视频，把两种输入都跑一遍。</p>
+    
+    <details id="eight-tests" class="score-fold">
+      <summary><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg><span>八项评测的分母<small>1,459 条记录 · 40 条达到长度上限</small></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>算上全部题，GSM8K 和 MATH-500 都是 98%。一个是 200 道里错了 4 道，一个是 500 道里错了 10 道。要是各多答对一道，前者能涨 0.5 个百分点，后者只能涨 0.2 个。</p>
+      <div class="score-table">
+        <table>
+          <caption>Qwen4-35B-A3B · NVFP4</caption>
+          <thead><tr><th scope="col">评测</th><th scope="col">全部</th><th scope="col">截断</th><th scope="col">只看写完的</th></tr></thead>
+          <tbody><tr><th scope="row"><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_coding_nvfp4.json#L10-L30" rel="noopener noreferrer" target="_blank">HumanEval <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></th><td>158 / 164<small>96.34%</small></td><td>1</td><td>158 / 163<small>96.93%</small></td></tr><tr><th scope="row"><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_coding_nvfp4.json#L2002-L2022" rel="noopener noreferrer" target="_blank">MBPP-Sanitized <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></th><td>218 / 257<small>84.82%</small></td><td>7</td><td>218 / 250<small>87.20%</small></td></tr><tr><th scope="row"><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_math_2a_nvfp4.json#L10-L30" rel="noopener noreferrer" target="_blank">GSM8K <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></th><td>196 / 200<small>98.00%</small></td><td>1</td><td>196 / 199<small>98.49%</small></td></tr><tr><th scope="row"><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_math500_nvfp4.json#L10-L30" rel="noopener noreferrer" target="_blank">MATH-500 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></th><td>490 / 500<small>98.00%</small></td><td>3</td><td>490 / 497<small>98.59%</small></td></tr><tr><th scope="row"><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_math_2a_nvfp4.json#L2434-L2454" rel="noopener noreferrer" target="_blank">AIME 2025 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></th><td>24 / 30<small>80.00%</small></td><td>6</td><td>24 / 24<small>100.00%</small></td></tr><tr><th scope="row"><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_math_2a_nvfp4.json#L2818-L2838" rel="noopener noreferrer" target="_blank">AIME 2026 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></th><td>22 / 30<small>73.33%</small></td><td>6</td><td>22 / 24<small>91.67%</small></td></tr><tr><th scope="row"><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_gpqa_nvfp4.json#L2-L13" rel="noopener noreferrer" target="_blank">GPQA Diamond <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></th><td>165 / 198<small>83.33%</small></td><td>15</td><td>165 / 183<small>90.16%</small></td></tr><tr><th scope="row"><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/eval_videoindex_nvfp4.json#L2-L37" rel="noopener noreferrer" target="_blank">VideoIndex <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></th><td>35 / 80<small>43.75%</small></td><td>1</td><td>35 / 79<small>44.30%</small></td></tr></tbody>
+        </table>
+      </div>
+      <p>表中统计的是每道题最后留下的结果。GPQA 里有 32 题换过答卷，VideoIndex 里有 28 条换过输入方式。这 1,459 条里，标成 <code>length</code> 的 40 条都没通过，所以表格两边的分子相同。我把各项分开列，没给它们合一个总分。</p>
+      <div class="score-links">
+        <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/README.md#L90-L103" rel="noopener noreferrer" target="_blank">看仓库原表 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <button type="button" id="eight-export" hidden>下载 8 项 CSV <svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg></button>
+      </div>
+    </details></div>
       </div>
       
       <div class="article-end">
@@ -417,7 +482,7 @@ function activateExperiment(panel) {
   document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
   panel.setAttribute("data-current","");
 }
-if (document.querySelector(".prose .point-sweep")) {
+if (document.querySelector(".prose .point-sweep, .prose #clips-demo")) {
   const follow=()=>{
     if(!location.hash)return;
     const root=document.getElementById(location.hash.slice(1));
@@ -455,6 +520,10 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
       }
       case "ppl": return "前两步各 "+a+"% · 第三步 "+b+"% · PPL "+(100/a).toFixed(3)+" → "+(100/Math.cbrt(a*a*b)).toFixed(3);
       case "meters": return ["O8b","O3b","O7"][a]+" · "+(b?"服务端峰值":"整批")+" · "+(c?"经验上限":"规格上限")+(d?" · 反推试算":a===2?" · 原表反推":" · 原表步时");
+      case "clips": {
+        const row=JSON.parse(root.dataset.films)[a];
+        return row[0]+" · 抽帧答对 "+b+"/"+row[4]+" · 合计 "+(row[1]+b)+"/"+(row[2]+row[4])+(b===row[3]?" · 原记录":" · 试算");
+      }
       case "grade": return (a?"只看正常结束":"全部计入")+" · GPQA/"+b;
       case "pulse": return (b===501?"每一步":"第 "+a+" 步")+" "+(b/100).toFixed(2)+" ms · 共 50.10 ms";
       case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];

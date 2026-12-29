@@ -92,7 +92,7 @@
   <link rel="stylesheet" href="/assets/chapters.css?v=efc2a7c103">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
   <link rel="stylesheet" href="/assets/sketches.css?v=3d76920427">
-  <script src="/assets/site.js?v=3f2b68a29c" defer></script>
+  <script src="/assets/site.js?v=9392cdf71f" defer></script>
   <script src="/assets/scenes.js?v=109f4ba3b0" defer></script><script src="/assets/notes.js?v=c48aa3c5a4" defer></script><script>
   (() => {
     const params=new URLSearchParams(location.search);
@@ -104,7 +104,7 @@
   })();
   </script><link rel="stylesheet" href="/assets/archive.css?v=a8139c9a6c"><script src="/assets/archive.js?v=e04faf9eb4" defer></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
 <link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9"></head>
-<body class="inner illustrated" data-revision="963a6baa74" data-search-revision="21bd716e59">
+<body class="inner illustrated" data-revision="ebb95e1310" data-search-revision="21bd716e59">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -165,6 +165,16 @@
       <path stroke="#ffd19a" d="M44 24a10.5 10.5 0 1 1 20 0M54 21l7-6"/>
       <path d="M15 29h6m30 0h6"/></svg>
           <span>两根表针</span>
+        </a>
+        <a href="/posts/late-papers/#clips-demo" data-try="clips-demo" aria-label="视频答卷，把抽帧的 28 道也算进来，对比视频题的两种分母">
+          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="6" width="66" height="30" rx="4" fill="#0a1527" stroke="#719bbd"/>
+      <path d="M7 10h58M7 32h58" stroke-dasharray="2 5" stroke-width="2.7" stroke="#bad5fc"/>
+      <path d="M9 15h24v12H9z" stroke="none" fill="#79dbd2"/>
+      <path d="M39 15h24v12H39z" stroke="none" fill="#ffc388"/>
+      <path d="M16 21l4 3 6-6M47 21l3 3 6-6" stroke="#18304e"/></svg>
+          <span>视频答卷</span>
         </a>
         <a href="/posts/late-papers/#grade-demo" data-try="grade-demo" aria-label="重试答卷，拿掉没写完的题，看看两次分数怎么变">
           <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
@@ -1067,7 +1077,7 @@ function activateExperiment(panel) {
   document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
   panel.setAttribute("data-current","");
 }
-if (document.querySelector(".prose .point-sweep")) {
+if (document.querySelector(".prose .point-sweep, .prose #clips-demo")) {
   const follow=()=>{
     if(!location.hash)return;
     const root=document.getElementById(location.hash.slice(1));
@@ -1105,6 +1115,10 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
       }
       case "ppl": return "前两步各 "+a+"% · 第三步 "+b+"% · PPL "+(100/a).toFixed(3)+" → "+(100/Math.cbrt(a*a*b)).toFixed(3);
       case "meters": return ["O8b","O3b","O7"][a]+" · "+(b?"服务端峰值":"整批")+" · "+(c?"经验上限":"规格上限")+(d?" · 反推试算":a===2?" · 原表反推":" · 原表步时");
+      case "clips": {
+        const row=JSON.parse(root.dataset.films)[a];
+        return row[0]+" · 抽帧答对 "+b+"/"+row[4]+" · 合计 "+(row[1]+b)+"/"+(row[2]+row[4])+(b===row[3]?" · 原记录":" · 试算");
+      }
       case "grade": return (a?"只看正常结束":"全部计入")+" · GPQA/"+b;
       case "pulse": return (b===501?"每一步":"第 "+a+" 步")+" "+(b/100).toFixed(2)+" ms · 共 50.10 ms";
       case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];

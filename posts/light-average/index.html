@@ -70,11 +70,11 @@
   <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
   <link rel="stylesheet" href="/assets/reading.css?v=753b859212">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
-  <script src="/assets/site.js?v=3f2b68a29c" defer></script>
+  <script src="/assets/site.js?v=9392cdf71f" defer></script>
   <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
 <link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/optics.css?v=60614a8d2e"><script defer src="/assets/optics.js?v=e90773d988"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner" data-revision="963a6baa74" data-search-revision="21bd716e59">
+<body class="inner" data-revision="ebb95e1310" data-search-revision="21bd716e59">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -444,7 +444,7 @@ function activateExperiment(panel) {
   document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
   panel.setAttribute("data-current","");
 }
-if (document.querySelector(".prose .point-sweep")) {
+if (document.querySelector(".prose .point-sweep, .prose #clips-demo")) {
   const follow=()=>{
     if(!location.hash)return;
     const root=document.getElementById(location.hash.slice(1));
@@ -482,6 +482,10 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
       }
       case "ppl": return "前两步各 "+a+"% · 第三步 "+b+"% · PPL "+(100/a).toFixed(3)+" → "+(100/Math.cbrt(a*a*b)).toFixed(3);
       case "meters": return ["O8b","O3b","O7"][a]+" · "+(b?"服务端峰值":"整批")+" · "+(c?"经验上限":"规格上限")+(d?" · 反推试算":a===2?" · 原表反推":" · 原表步时");
+      case "clips": {
+        const row=JSON.parse(root.dataset.films)[a];
+        return row[0]+" · 抽帧答对 "+b+"/"+row[4]+" · 合计 "+(row[1]+b)+"/"+(row[2]+row[4])+(b===row[3]?" · 原记录":" · 试算");
+      }
       case "grade": return (a?"只看正常结束":"全部计入")+" · GPQA/"+b;
       case "pulse": return (b===501?"每一步":"第 "+a+" 步")+" "+(b/100).toFixed(2)+" ms · 共 50.10 ms";
       case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];

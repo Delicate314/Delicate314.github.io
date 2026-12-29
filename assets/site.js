@@ -307,7 +307,8 @@
     }
     return best;
   }
-  function searchRow({record,days,mention,reading,shortcut},words) {
+  function searchRow({record,days,mention,reading,shortcut,fraction},words) {
+    if(fraction)words=fraction;
     const row=node("a"),badge=node("span"),title=node("strong"),line=node("small");
     const terms=mention ? [mention.token,...words] : words;
     const section=sectionFor(record,terms);
@@ -375,6 +376,11 @@
       (list.scrollTop>0 && $$("a",list).find(a=>a.getBoundingClientRect().bottom>top)));
     const delta=anchor ? anchor.getBoundingClientRect().top-top : 0;
     const {date,words}=readQuery(input.value);
+    // A score such as 8/28 can also mean 28 August. Keep both interpretations
+    // when a technical entry explicitly lists this exact fraction.
+    const scoreText=clean(input.value).trim().replace(/(\d)\s*\/\s*(?=\d)/g,"$1/");
+    const score=scoreText.match(/(?:^|\s)(\d+\/\d+)(?=\s|$)/)?.[1];
+    const scoreTerms=score&&[score,...scoreText.split(/\s+/).filter(s=>s!==score)];
     const searching=!!date||!!words.length;
     const query=!date&&readingQuery(input.value);
     const stepQuery=!date&&readingQuery(clean(input.value)
@@ -389,20 +395,23 @@
       const shortcut=compact&&typeof record.shortcut==="string"&&compact===clean(record.shortcut).replace(/\s+/g,"");
       const filter=record.steps?stepQuery:query;
       const reading=!shortcut&&filter&&(record.readings||record.steps)&&readingHit(record,filter);
-      if(!shortcut&&!reading&&!words.every(w=>record.key.includes(w))) continue;
-      const days=date ? record.days.filter(d=>d.endsWith(date)) : null;
+      const fraction=score&&record.group==="tech"&&record.tags?.includes(score)&&scoreTerms;
+      const terms=fraction||words;
+      if(!shortcut&&!reading&&!terms.every(w=>record.key.includes(w))) continue;
+      const days=date&&!fraction ? record.days.filter(d=>d.endsWith(date)) : null;
       const mention=days && !days.length && record.mentions.find(d=>d.key.endsWith(date));
-      if(date && !days.length && !mention) continue;
+      if(days && !days.length && !mention) continue;
       totals.all++;totals[record.group]++;
       if(scope!=="all" && record.group!==scope) continue;
       let rank=days?.length ? (record.path.startsWith("/life/moments/#day-") ? 6 : 1) : 0;
-      for(const w of words) {
+      for(const w of terms) {
         rank+=record.name.startsWith(w)?10:record.name.includes(w)?7:
           record.outline.includes(w)?5:record.heading.includes(w)?4:1;
       }
       if(shortcut)rank+=100;
       else if(reading)rank+=80;
-      matches.push({record,rank,days,mention,reading,shortcut});
+      if(fraction)rank+=4;
+      matches.push({record,rank,days,mention,reading,shortcut,fraction});
     }
     matches.sort((a,b)=>b.rank-a.rank);
     const [,label,choices]=groups.find(([key])=>key===scope);

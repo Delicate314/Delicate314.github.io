@@ -96,3 +96,140 @@
   .grade .grade-board { border:none; margin-top:4px; padding-bottom:0 }
   .grade .grade-score b { font-size:17pt }
 }
+
+/* One row of film per 20 clips. The two colours separate input paths. */
+.article-lab.clips {
+  --native:52; --extra:28; --lines:4; container-type:inline-size;
+  --frame-a:#80e6da; --frame-b:#ffcb8d;
+  background:radial-gradient(ellipse 65% 55% at 30% 0,#1d416c,transparent),#0b2038;
+}
+.clips [hidden],.score-fold [hidden] { display:none!important }
+.clips .clips-type { display:flex; gap:18px; align-items:center; justify-content:space-between; color:var(--label); margin:14px 0 }
+.clips select {
+  color:#eef5ff; font-size:14px; border-radius:10px; padding:0 12px; min-height:42px; max-width:76%;
+  border:1px solid #9fbfe642; background:#0a1b33; cursor:pointer;
+}
+.clips select:focus-visible { outline:2px solid #aee8ff; outline-offset:3px }
+.clips-board { margin-top:15px; border-radius:14px; background:#051326aa; box-shadow:inset 0 0 0 1px #7195c12d; padding:15px 18px }
+.clips-legend,.clips-readout,.clips-controls label,.clips-slide,.clips-pair {
+  display:flex; align-items:center; justify-content:space-between; gap:12px
+}
+.clips-legend { margin:0 2px 10px; flex-wrap:wrap; gap:5px }
+.clips-legend span { color:var(--frame-a) }
+.clips-legend span+span { color:var(--frame-b) }
+.clips-legend b { font-weight:600; margin-left:5px; white-space:nowrap }
+.clips-film {
+  display:flex; position:relative; padding:18px 8px; gap:8px; border-radius:5px;
+  background:linear-gradient(104deg,#020912 0%,#182a40 38%,#020912 89%);
+  border:1px solid #39536e;
+}
+.clips-film::before,.clips-film::after {
+  content:""; position:absolute; height:5px; top:5px; left:8px; right:8px;
+  background:linear-gradient(90deg,#688099 52%,transparent 52%) center / 14px 100% repeat-x;
+  border-radius:1px;
+}
+.clips-film::after { top:auto; bottom:5px }
+.clips-film>div {
+  --mark:var(--frame-a); flex:var(--native) 1 0px; display:grid; grid-template-rows:repeat(var(--lines),1fr);
+  grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; height:clamp(70px,15cqi,98px)
+}
+.clips-film .clips-retry { --mark:var(--frame-b); flex-grow:var(--extra) }
+.clips-film i { position:relative; border:1px solid #68829b; border-radius:2px; background:#142b42 }
+.clips-film i.hit {
+  background:var(--mark); border:0; box-shadow:inset 0 -4px #04112417;
+}
+.clips-film i.hit::after {
+  position:absolute; content:""; left:50%; top:50%; width:4px; height:4px;
+  transform:translate(-50%,-50%); border-radius:50%; background:#103550
+}
+.clips-board small { color:var(--label); display:block; font-size:12px; margin:9px 0 13px; text-wrap:pretty }
+.clips-pair { color:#c1d6ed }
+.clips-pair>div { flex:1; text-align:center }
+.clips-pair svg { color:#8bb2d9 }
+.clips-pair b { display:block; font-size:clamp(23px,6.5cqi,34px); line-height:1.3; color:#fff }
+.clips-pair div+svg+div b { color:var(--accent-lab) }
+.clips-pair span { font:13px/1.4 var(--mono) }
+.clips-controls { margin:17px 0 }
+.clips-controls label { color:#d7e9f9 }
+.clips-controls b { color:var(--frame-b); font:600 15px/1.5 var(--mono) }
+.clips-slide { margin:6px 0 12px }
+.clips-slide button { flex:none; width:42px; height:42px; border-radius:50%; background:#223f66; font-size:19px }
+.clips-slide button:disabled { opacity:.54; cursor:default }
+.clips-slide input[type=range] { --amount:28.57%; flex:1; min-width:0; width:auto; min-height:44px }
+.clips .lab-pills button { min-height:42px; white-space:nowrap; padding:0 3px }
+.clips-readout { margin-top:15px; align-items:baseline; flex-wrap:wrap; gap:5px 12px }
+#clips-mode { color:var(--accent-lab); font-weight:600 }
+[data-changed=true] #clips-mode { color:var(--cream) }
+#video-fallback,#eight-tests { scroll-margin-top:94px }
+.score-fold {
+  margin:28px 0 0; border:1px solid var(--border); border-radius:15px; color:var(--copy); background:var(--panel);
+  padding:0 22px; font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  container-type:inline-size; font-variant-numeric:tabular-nums
+}
+.score-fold>summary { display:flex; align-items:center; cursor:pointer; list-style:none; gap:12px; color:var(--fg); font-weight:600; padding:16px 0 }
+.score-fold>summary::-webkit-details-marker { display:none }
+.score-fold>summary small { display:block; color:var(--dim); font-size:13px; font-weight:400 }
+.score-fold>summary svg { color:var(--accent); flex:none }
+.score-fold>summary svg:last-child { margin-left:auto }
+.score-fold[open]>summary svg:last-child { transform:rotate(180deg) }
+.prose .score-fold p { margin:6px 0 15px; font-size:inherit; line-height:1.8; text-wrap:pretty }
+.score-table { margin:13px 0 19px }
+.score-fold .score-table table { table-layout:fixed; margin:0; width:100%; font-variant-numeric:tabular-nums; font-size:14px; line-height:1.55 }
+.score-fold caption { padding:3px 0 10px; font-size:13px; text-align:left; color:var(--dim) }
+.score-fold .score-table :is(td,th) { padding:8px 6px; text-align:right; word-break:normal; overflow-wrap:anywhere }
+.score-fold .score-table th:first-child { text-align:left; width:33% }
+.score-fold .score-table th:nth-child(3) { width:13% }
+.score-fold .score-table tbody th { background:transparent; font-weight:510 }
+.score-fold .score-table a { text-decoration:none }
+.score-fold .score-table a:hover { text-decoration:underline }
+.score-fold .score-table a svg { width:14px; height:14px; display:inline; vertical-align:-2px }
+.score-fold td small { display:block; font-size:13px; color:var(--dim) }
+.score-links { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 15px; padding-bottom:11px }
+.score-fold .score-links :is(a,button) { display:inline-flex; align-items:center; gap:5px; min-height:44px; color:var(--accent); text-decoration:none; font-size:14px }
+.score-fold .score-links :is(a,button):hover { text-decoration:underline }
+@container(max-width:495px){
+  .clips .clips-board { padding:11px 10px }
+  .clips .clips-film { gap:5px; padding:15px 4px }
+  .clips-film>div { gap:2px; height:65px }
+  .clips-film::before,.clips-film::after { left:4px; right:4px; background-size:10px 100%; height:4px }
+  .clips .clips-legend { font-size:13px }
+  .clips .clips-legend b { margin-left:2px }
+  .clips .lab-pills button { font-size:13px }
+  .clips-readout { display:grid; gap:4px }
+  .score-fold .score-table table { font-size:13px }
+  .score-fold .score-table :is(td,th) { padding:8px 2px }
+  .score-fold .score-table :is(td,th):not(:first-child) { white-space:nowrap }
+  .score-fold .score-table th:first-child { width:32%; text-wrap:balance }
+  .score-fold .score-table th:nth-child(3) { width:12% }
+  .score-fold th a svg { display:none!important }
+  .score-fold td small { font-size:12px }
+}
+@container(max-width:311px){
+  .clips .clips-legend span b { display:block; margin:1px 0 0 }
+  .clips .clips-legend span+span { text-align:right }
+  .clips .clips-type { gap:5px }
+  .clips .clips-type select { padding-inline:5px; font-size:13px }
+  .score-fold>summary { gap:6px }
+  .score-fold>summary span { min-width:0; white-space:normal }
+  .score-fold .score-table table { font-size:12px }
+  .score-fold .score-table th:first-child { width:29% }
+  .score-fold .score-table th:nth-child(3) { width:13% }
+  .score-fold .score-links :is(a,button) { font-size:12px }
+}
+@media (max-width:620px){
+  .score-fold { padding-inline:11px; font-size:14px }
+}
+@media print{
+  .clips .clips-type,.clips .clips-controls,.clips .clips-film,.clips .clips-board small,.score-links { display:none!important }
+  .clips .clips-board { padding:2pt 0 }
+  .clips .clips-pair b { font-size:15pt }
+  .clips-readout { margin-top:3pt }
+  .score-fold { padding:0; margin-top:8pt; font-size:10pt; break-inside:avoid; border:0 }
+  .score-fold summary { padding:0; font-size:11pt }
+  .score-fold summary svg,.score-fold a svg { display:none!important }
+  .score-fold .score-table { margin:2pt 0 7pt }
+  .score-fold .score-table table { font-size:9pt }
+  .score-fold .score-table :is(th,td) { padding:2pt }
+  .score-fold .score-table small { display:inline; color:inherit; margin-left:9pt; font-size:9pt }
+  .score-fold caption { padding:2pt 0 }
+}
