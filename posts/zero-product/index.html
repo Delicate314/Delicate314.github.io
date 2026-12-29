@@ -57,14 +57,10 @@
       return;
     }
     const replacement=document.createElement("script");
-    replacement.async=false;
+    // A slow navigation retry must not stall every independent demo behind it.
+    // Keep relative ordering for other retried dependencies.
+    replacement.async=url.pathname==="/assets/site.js";
     replacement.src=url.href;
-    if (url.pathname==="/assets/site.js") {
-      window.siteRecovery=new Promise(resolve=>{
-        const timer=setTimeout(resolve,4000);
-        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
-      });
-    }
     const insert=()=>el.after(replacement);
     if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
     else insert();
@@ -74,11 +70,11 @@
   <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
   <link rel="stylesheet" href="/assets/reading.css?v=375a56901a">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
-  <script src="/assets/site.js?v=ffe9122db9" defer></script>
-  <script src="/assets/reading.js?v=a3470cfb3f" defer></script><script src="/assets/shelf.js?v=af7c6bf5d9" defer></script>
+  <script src="/assets/site.js?v=1098672aed" defer></script>
+  <script src="/assets/reading.js?v=be80e6056d" defer></script><script src="/assets/shelf.js?v=af7c6bf5d9" defer></script>
 <link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=8630ccd7be"></script>
 </head>
-<body class="inner" data-revision="206f835bc2" data-search-revision="9070259aee">
+<body class="inner" data-revision="febbfad33f" data-search-revision="9070259aee">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -432,6 +428,173 @@
         <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
       </div>
     </template>
+    <script id="trial-link">// Share only the numeric settings of one demonstration. Never forward the current query.
+function addExperimentLink(root, fields, valid, restore, current, repaint) {
+  const template=document.getElementById("experiment-copy");
+  if (!template) return;
+  const key=root.id.replace(/-demo$/, "");
+  function describe([a,b,c,d,e]) {
+    switch(key) {
+      case "estimate": {
+        const links=document.querySelectorAll(".bench-picks a");
+        return (links[a]?.textContent.trim()||"算子 "+(a+1))+" · 用时占比 "+b+"%";
+      }
+      case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];
+      case "boats": {
+        if(d!==undefined)return "B300 · 总计 "+c+" 次，限定 "+(d?"Neon":"Astra")+" 的耗时之和更低";
+        if(c!==undefined)return "B300 · 预填充 8K × 1，分块 257 × "+c;
+        const sets=document.querySelectorAll('.boat-course[data-device="'+a+'"] .boat-key span');
+        const rows=Array.from(sets).filter((_,i)=>b&(1<<i));
+        let names=rows.length<=2?rows.map(el=>el.textContent).join("、"):rows.length+" 组输入";
+        if(rows.length>2&&rows.length<sets.length){
+          const ids=Array.from(sets,(_,i)=>b&(1<<i)?i+1:"").filter(Boolean);
+          names+=" · 第 "+ids.join("、")+" 行";
+        }
+        return (a?"910B3":"B300")+" · "+names;
+      }
+      case "cluster": {
+        const order=document.querySelector('#cluster-order option[value="'+a+'.'+b+'"]');
+        return (order?order.textContent:a+" 只")+" · "+(c?"第 "+c+" 步":"开始前");
+      }
+      case "offset": return "换行 "+a+" 个 · 吉他 "+b+" 把 · "+(c?"计入":"跳过")+"换行 · "+(d?"UTF-16":"码点");
+      case "trace": return "A"+a+" 和 A"+b+" · "+c+" 并发 · "+["总吞吐","整批用时","平均首字","首字 P95"][d];
+      case "windows": {
+        const mask=a+b*256,side=c+" × "+c+" 窗口";
+        if(!mask)return "全部熄灯 · "+side;
+        if(mask===65535)return "十六扇窗全亮 · "+side+" · 第 "+(d+1)+" 块";
+        const lit=[],dark=[];
+        for(let i=0;i<16;i++)(mask&(1<<i)?lit:dark).push(i);
+        const few=lit.length>8?dark:lit;
+        const where=few.map(i=>(Math.floor(i/4)+1)+" 排 "+(i%4+1)+" 列").join("、");
+        return side+" · 第 "+(d+1)+" 块 · "+(few===dark?"暗窗":"亮窗")+"在 "+where;
+      }
+      case "linear": if (!a) return "棋盘上有 "+b+" 格白色";
+      // fall through to a sample from a photograph
+      case "swatch": return "照片 "+a+" · 坐标 ("+b+", "+c+") · "+d+" × "+d+" 取色";
+      case "crate": return "每箱取 "+a+" 首 · C 播了 "+b+" 次，F 播了 "+c+" 次";
+      case "tide": return "甲 "+(a/10000).toFixed(4)+" · 乙 "+(b/10000).toFixed(4);
+      case "streak": return a+" 月和 "+(a+1)+" 月 · 第 "+b+" 天后分段";
+      case "tile": return a+" × "+b+" 分块 · "+["一步","一个输出块","整次乘法"][c]+" · 列下标 "+d;
+      case "stars": return ["移动整层","只移背景","对齐周期"][a]+" · "+(b/10)+" 秒";
+      case "mtp": return a+" 并发 · 首字用"+["","平均值","P95","最长时间"][b]+(c?" · 上限 "+c+" ms":" · 不限时");
+      case "stride": return "第 "+(a+1)+" 组 · "+(b?"转置":"原样")+" · lda = "+c+" · 看 ["+Math.floor(d/3)+", "+d%3+"]";
+      case "gather": return "行下标 ["+[a,b,c].join(", ")+"] · "+["原来是 0","原来是 9","先清零"][d]+" · 看第 "+[a,b,c][e]+" 行";
+      case "rank": {
+        const scene=root.querySelector('[data-scene="'+a+'"]');
+        return (scene?.textContent.trim()||"第 "+(a+1)+" 组")+" · 窗口 "+b+" 张 · F 的分数 "+c;
+      }
+      case "product": return "因子 "+[a,b,c].join("、")+" · "+(d?"计入":"不计")+"原值 · 上游梯度 "+e;
+      case "sync": return "路径 A / B 后半段 "+a+" / "+b+" · "+(c?"A 要等 B":"独立计算")+" · "+(d?"分块通知":"全局同步");
+      case "pace": return c+" 个 Token · 首字 "+a+" ms"+(c>1?" · 后续 "+b+" ms"+(d?" · 中途停顿":""):"");
+      case "starry": return (a/10)+" 秒 · "+(b?"分层":"同速");
+      default: return "打开当时的演示";
+    }
+  }
+
+  const params=new URLSearchParams(location.search).getAll(key);
+  const panel=template.content.firstElementChild.cloneNode(true);
+  const action=panel.querySelector("button"), label=action.querySelector("span");
+  const note=panel.querySelector(".trial-notice");
+  const lengths=Array.isArray(fields)?fields:[fields];
+  const isValid=values=>lengths.includes(values.length) && values.every(Number.isSafeInteger) && valid(values);
+  const decode=value=>{
+    if(!/^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value))return null;
+    const values=value.split(".").map(Number);
+    return isValid(values)?values:null;
+  };
+  const address=()=>{
+    const settings=current();
+    if(!isValid(settings))return "";
+    const link=new URL(location.pathname,location.origin);
+    link.searchParams.set(key,settings.join("."));
+    link.hash=root.id;
+    return link.href;
+  };
+  if (location.hash==="#"+root.id && params.length) {
+    const values=params.length===1 && decode(params[0]);
+    if(values){
+      restore(values);
+      note.textContent="已载入链接中的设置";
+    } else {
+      note.textContent="链接参数无效，已用示例值";
+    }
+  }
+  const host=root.querySelector(".estimate-controls,[data-trial-host]") || root;
+  host.append(panel);
+  // The very same canonical path is used by the copy button, print, comments
+  // and explicit saved experiments. Never read unrelated query parameters.
+  {
+    const prefix=location.pathname+"?"+key+"=", end="#"+root.id;
+    const path=values=>prefix+values.join(".")+end;
+    panel.trial={
+      key, root, describe,
+      recall(text){
+        const values=this.parse(text);
+        if(!values)return false;
+        reset();
+        restore(values);
+        if(repaint)repaint();
+        note.textContent="已恢复这组设置";
+        return true;
+      },
+      snapshot:()=>{
+        const values=current();
+        return isValid(values)?path(values):"";
+      },
+      parse:text=>{
+        if(!text.startsWith(prefix)||!text.endsWith(end))return null;
+        const values=decode(text.slice(prefix.length,-end.length));
+        return values&&path(values)===text?values:null;
+      }
+    };
+    panel.dispatchEvent(new Event("trialready",{bubbles:true}));
+  }
+  const initial=label.textContent;
+  let timer, fallback;
+  const reset=()=>{
+    clearTimeout(timer);
+    note.textContent="";
+    label.textContent=initial;
+    if(fallback)fallback.hidden=true;
+  };
+  for (const type of ["input","change","click"]) {
+    root.addEventListener(type,event=>{
+      if(!panel.contains(event.target)) reset();
+    });
+  }
+  action.addEventListener("click", async()=>{
+    reset();
+    const link=address();
+    if(!link){
+      note.textContent="请重新选择一组参数";
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      if (link!==address()) return;
+      label.textContent="演示链接已复制";
+      timer=setTimeout(reset,2200);
+    } catch {
+      if(link!==address())return;
+      if(!fallback){
+        fallback=document.createElement("input");
+        fallback.readOnly=true;
+        fallback.setAttribute("aria-label","当前演示链接");
+        panel.append(fallback);
+        fallback.addEventListener("keydown",e=>{
+          if(e.key==="Escape"){reset();action.focus();}
+        });
+      }
+      note.textContent="请手动复制";
+      fallback.value=link;
+      fallback.hidden=false;
+      fallback.focus();
+      fallback.select();
+    }
+  });
+  return reset;
+}
+</script>
   
   <dialog id="searchbox" aria-label="站内搜索">
     <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜文章、歌名或日期…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>

@@ -1,7 +1,6 @@
 // Shared by the diary and the experiment. Inputs are the four public sRGB thumbnails.
-(async () => {
+(() => {
   "use strict";
-  if (window.siteRecovery) await window.siteRecovery;
   const sizes = [1, 9, 33, 81];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const hex = rgb => "#" + rgb.map(n => n.toString(16).padStart(2, "0")).join("").toUpperCase();

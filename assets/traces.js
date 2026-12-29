@@ -1,8 +1,7 @@
-(async()=>{
+(() => {
   "use strict";
   const root=document.getElementById("trace-demo");
   if(!root)return;
-  if(window.siteRecovery)await window.siteRecovery;
   const get=s=>root.querySelector(s);
   const all=s=>Array.from(root.querySelectorAll(s));
   const data=JSON.parse(root.dataset.runs);

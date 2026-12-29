@@ -1,8 +1,7 @@
-(async()=>{
+(() => {
   "use strict";
   const root=document.getElementById("offset-demo");
   if(!root)return;
-  if(window.siteRecovery)await window.siteRecovery;
   const get=selector=>root.querySelector(selector);
   const all=selector=>Array.from(root.querySelectorAll(selector));
   const inputs=["breaks","guitars"];

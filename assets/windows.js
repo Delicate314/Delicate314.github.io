@@ -1,8 +1,7 @@
 // Educational 4 x 4 example. One cell corresponds to 64 x 64 original pixels.
 // The low and high bytes, side in cells, and zero-based candidate index are shareable.
-(async () => {
+(() => {
   "use strict";
-  if(window.siteRecovery)await window.siteRecovery;
   const root=document.getElementById("windows-demo");
   if(!root)return;
   const one=s=>root.querySelector(s);

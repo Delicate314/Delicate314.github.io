@@ -1,7 +1,6 @@
 // Pairs are regular anchors in HTML. Enhancement only changes how many leaves are in view.
-(async () => {
+(() => {
   "use strict";
-  if(window.siteRecovery)await window.siteRecovery;
   const root=document.getElementById("same-day");
   if(!root)return;
   const select=s=>root.querySelector(s);

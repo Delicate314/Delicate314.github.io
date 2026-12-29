@@ -1,8 +1,7 @@
-(async()=>{
+(() => {
   "use strict";
   const root=document.getElementById("cluster-demo");
   if(!root)return;
-  if(window.siteRecovery)await window.siteRecovery;
   const get=selector=>root.querySelector(selector);
   const all=selector=>Array.from(root.querySelectorAll(selector));
   const order=get("#cluster-order"),range=get("#cluster-step");

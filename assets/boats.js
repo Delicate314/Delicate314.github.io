@@ -1,8 +1,7 @@
-(async()=>{
+(() => {
   "use strict";
   const root=document.getElementById("boats-demo");
   if(!root)return;
-  if(window.siteRecovery)await window.siteRecovery;
   const select=(s,el=root)=>el.querySelector(s);
   const all=(s,el=root)=>Array.from(el.querySelectorAll(s));
   // This explanatory figure has no effect on timed rows or shared experiment links.

@@ -14,11 +14,10 @@
   // once, then run newly arrived diagrams without waiting on other figures.
   const pending=window.articleLabs || [];
   const started=new Set();
-  async function start([key,play]){
+  function start([key,play]){
     const element=document.getElementById(key+"-demo");
     if (!element || started.has(element)) return;
     started.add(element);
-    if (window.siteRecovery) await window.siteRecovery;
     play(element,{one,many,mark,bar,show});
   }
   window.articleLabs={push:start};

@@ -57,14 +57,10 @@
       return;
     }
     const replacement=document.createElement("script");
-    replacement.async=false;
+    // A slow navigation retry must not stall every independent demo behind it.
+    // Keep relative ordering for other retried dependencies.
+    replacement.async=url.pathname==="/assets/site.js";
     replacement.src=url.href;
-    if (url.pathname==="/assets/site.js") {
-      window.siteRecovery=new Promise(resolve=>{
-        const timer=setTimeout(resolve,4000);
-        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
-      });
-    }
     const insert=()=>el.after(replacement);
     if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
     else insert();
@@ -82,11 +78,11 @@
   <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
   <link rel="stylesheet" href="/assets/sketches.css?v=3d76920427">
-  <script src="/assets/site.js?v=ffe9122db9" defer></script>
+  <script src="/assets/site.js?v=1098672aed" defer></script>
   <link rel="stylesheet" href="/assets/album.css?v=d206e67bb9"><script src="/assets/album.js?v=a5a7ee3c32" defer></script><script src="/assets/shelf.js?v=af7c6bf5d9" defer></script>
   <script defer src="/assets/comments.js?v=8630ccd7be"></script>
 </head>
-<body class="inner photo-book" data-revision="206f835bc2" data-search-revision="9070259aee">
+<body class="inner photo-book" data-revision="febbfad33f" data-search-revision="9070259aee">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">

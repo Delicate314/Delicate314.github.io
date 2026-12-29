@@ -1,8 +1,7 @@
-(async()=>{
+(() => {
   "use strict";
   const root=document.getElementById("erqa-demo");
   if(!root)return;
-  if(window.siteRecovery)await window.siteRecovery;
   const data=JSON.parse(root.dataset.cases);
   const get=(sel,el=root)=>el.querySelector(sel);
   const all=(sel,el=root)=>Array.from(el.querySelectorAll(sel));
