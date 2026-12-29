@@ -112,7 +112,7 @@
     const before=trial.snapshot();
     if(!trial.recall(href))return;
     event.preventDefault();
-    dialog.close();
+    if(dialog.open)dialog.close();
     // The controls can already match a saved example while the address
     // still describes the example we came from. Keep archive filters on
     // this device only. The bookmark and the copy button stay canonical.
@@ -141,6 +141,19 @@
   });
   document.addEventListener("trialready",e=>connect(e.target));
   for(const panel of all(".trial-share"))connect(panel);
+
+  // Reuse the same parser and back/forward restoration for links in the
+  // article itself. A normal reload loses any unsubmitted comment.
+  if(article)$("#article-content")?.addEventListener("click",event=>{
+    const link=event.target.closest("a[href]");
+    if(!link||link.target||link.hasAttribute("download")||!link.search||
+       link.origin!==location.origin||link.pathname!==path||location.pathname!==path)return;
+    const key=link.hash.slice(1).replace(/-demo$/,"");
+    const trial=stages.get(key);
+    const href=path+link.search+link.hash;
+    const values=trial?.parse(href);
+    if(values&&runLink({path,key,values})===href)recall(event,{path,key,values});
+  });
 
   let marks=[],removed=null,failed=false,flashTimer,scrollTimer,dirty=false;
   const saved=()=>marks.find(m=>m.path===path);

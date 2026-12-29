@@ -75,10 +75,10 @@
   <link rel="stylesheet" href="/assets/reading.css?v=375a56901a">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
   <script src="/assets/site.js?v=09200f6c9a" defer></script>
-  <script src="/assets/reading.js?v=a3470cfb3f" defer></script><script src="/assets/shelf.js?v=66e4edc93e" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/boats.css?v=a3fc5f4487"><script defer src="/assets/boats.js?v=61fa79a5c5"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=8630ccd7be"></script>
+  <script src="/assets/reading.js?v=a3470cfb3f" defer></script><script src="/assets/shelf.js?v=af7c6bf5d9" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/boats.css?v=50d773659a"><script defer src="/assets/boats.js?v=33c177bc21"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=8630ccd7be"></script>
 </head>
-<body class="inner" data-revision="abc6bb0162" data-search-revision="0ce1a7bdfa">
+<body class="inner" data-revision="4577674934" data-search-revision="9070259aee">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -104,7 +104,7 @@
           </button>
         </div><div class="paper-source" hidden><strong>张辰菁 · 技术博客</strong><a href="https://delicate314.github.io/posts/five-each/">delicate314.github.io/posts/five-each/</a></div>
         <h1>GPT 和 Gemini 各赢五组，谁的 B300 算子更快？</h1>
-        <div class="meta"><time datetime="2026-12-29">2026.12.29</time><i></i>9 分钟阅读
+        <div class="meta"><time datetime="2026-12-29">2026.12.29</time><i></i>16 分钟阅读
           <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
           <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
       </div>
@@ -115,7 +115,7 @@
       <aside class="contents" aria-label="文章目录">
         <details open>
           <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="toc-body"><a class="level-2" href="#%E4%B8%80%E5%BC%A0%E5%8D%A1%E5%8D%8A%E5%B0%8F%E6%97%B6">一张卡，半小时</a><a class="level-2" href="#%E6%8D%A2%E4%BD%A0%E6%9D%A5%E5%8B%BE">换你来勾</a><a class="level-2" href="#%E9%82%A3%E4%B8%A4%E4%B8%AA%E6%AD%A3%E5%AD%97%E6%98%AF%E6%80%8E%E4%B9%88%E5%86%99%E5%87%BA%E6%9D%A5%E7%9A%84">那两个「正」字是怎么写出来的</a><a class="level-2" href="#%E5%8F%A6%E4%B8%80%E5%BC%A0%E5%8D%A1%E4%B8%8A%E6%88%91%E5%A4%9A%E7%9C%8B%E4%BA%86%E4%B8%80%E7%9C%BC%E8%BF%94%E5%9B%9E%E5%80%BC">另一张卡上，我多看了一眼返回值</a><a class="level-2" href="#%E6%8A%8A%E8%BF%99%E7%AC%94%E8%B4%A6%E5%86%8D%E7%AE%97%E4%B8%80%E9%81%8D">把这笔账再算一遍</a><a class="level-2" href="#reversal">补记 · 反过来，得凑够多少次？</a></div>
+          <div class="toc-body"><a class="level-2" href="#%E4%B8%80%E5%BC%A0%E5%8D%A1%E5%8D%8A%E5%B0%8F%E6%97%B6">一张卡，半小时</a><a class="level-2" href="#%E6%8D%A2%E4%BD%A0%E6%9D%A5%E5%8B%BE">换你来勾</a><a class="level-2" href="#%E6%88%91%E5%8F%88%E9%97%AE%E4%BA%86%E4%B8%80%E5%8F%A5%E7%8E%B0%E5%9C%A8%E5%91%A2">我又问了一句「现在呢」</a><a class="level-2" href="#%E9%82%A3%E4%B8%A4%E4%B8%AA%E6%AD%A3%E5%AD%97%E6%98%AF%E6%80%8E%E4%B9%88%E5%86%99%E5%87%BA%E6%9D%A5%E7%9A%84">那两个「正」字是怎么写出来的</a><a class="level-3" href="#%E5%8F%AA%E5%B7%AE%E4%B8%80%E7%A5%A8%E6%95%B4%E7%BB%84%E9%83%BD%E5%BE%97%E7%AE%97-tanh">只差一票，整组都得算 tanh</a><a class="level-2" href="#%E5%8F%A6%E4%B8%80%E5%BC%A0%E5%8D%A1%E4%B8%8A%E6%88%91%E5%A4%9A%E7%9C%8B%E4%BA%86%E4%B8%80%E7%9C%BC%E8%BF%94%E5%9B%9E%E5%80%BC">另一张卡上，我多看了一眼返回值</a><a class="level-3" href="#%E5%8F%AB%E6%BA%A2%E5%87%BA%E7%9A%84%E9%82%A3%E4%B8%80%E8%A1%8C%E7%9C%9F%E6%94%BE%E4%B8%8D%E4%B8%8B%E5%90%97">叫「溢出」的那一行，真放不下吗？</a><a class="level-2" href="#%E7%9B%96%E4%BD%8F%E5%90%8D%E5%AD%97%E8%BF%98%E8%83%BD%E8%AE%A4%E5%87%BA%E6%9D%A5%E5%90%97">盖住名字，还能认出来吗？</a><a class="level-2" href="#%E6%8A%8A%E8%BF%99%E7%AC%94%E8%B4%A6%E5%86%8D%E7%AE%97%E4%B8%80%E9%81%8D">把这笔账再算一遍</a><a class="level-2" href="#reversal">补记 · 反过来，得凑够多少次？</a></div>
         </details>
       </aside>
         <div class="prose" id="article-content"><p>我把成绩单的最后一行挡住了。</p>
@@ -399,17 +399,121 @@
 <p>十组全选，几何平均是 99.651 对 100.453，Astra 用时低约 0.80%。两列直接相加是 1578.352 对 1399.520，Neon 省了 178.832 微秒。</p>
 <p>我又把能勾的组合都试了一遍。十行，每行选或不选，去掉一行都没选的情况，共 1023 种。有 <strong>452 种</strong>，两种算法给出的第一名不同。</p>
 <p>这个数字只描述这张表。实际服务里，各种输入出现的次数很难恰好一样。这里相加的也是十个单独测出的中位数。真要估算一段串行工作得花多久，我会先把每种输入出现的次数写在旁边。请求还会合批、重叠执行的话，就得把那段流量放回服务里跑。</p>
+<h2 id="我又问了一句现在呢">我又问了一句「现在呢」</h2>
+<p>我让 Antigravity 帮忙组织了这次测试。中途问它跑得怎么样，它发来一张表。B300 上，Astra 是 113.35 微秒，Neon 还停在 222.02 微秒。只看这两个数，比赛好像已经没什么悬念了。</p>
+<p>第二次问进度，得往下翻才看得明白。Neon 把 8K 预填充单独拎出来调，从上一份进度里的 601.5 微秒跑到了约 484 微秒。六组放在一起，它还没重跑。我盯了半天的总分，原来还是旧代码跑的。</p>
+<p>Antigravity 当时说，Astra 步子小，试得勤。Neon 先把一条路跑快，再接回去测。翻回<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/results/scoreboard_final_all4.json" rel="noopener noreferrer">上卡记录</a>，B300 上两边分别跑了 50 次和 21 次，平均每次占卡 32.5 秒和 80.7 秒。到了昇腾那道题，次数是 36 对 40，连谁更爱按运行键都变了。</p>
+<table>
+<thead>
+<tr>
+<th>B300 上的六组可见输入</th>
+<th style="text-align: right;">Astra</th>
+<th style="text-align: right;">Neon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交卷时各自测</td>
+<td style="text-align: right;">105.23</td>
+<td style="text-align: right;">105.34</td>
+</tr>
+<tr>
+<td>交卷后统一复测</td>
+<td style="text-align: right;">105.312</td>
+<td style="text-align: right;">105.268</td>
+</tr>
+</tbody>
+</table>
+<p>两行都是几何平均，单位是微秒。第一行是当时对话里记下的自测成绩，第二行可以<a href="/posts/five-each/?boats=0.63#boats-demo" rel="noopener noreferrer">回去勾前六组</a>复算。Astra 先少用 0.11 微秒，复测时 Neon 又少用 0.044 微秒。<strong>还没加那四组留出的题，两边就已经换过一次位置了。</strong></p>
 <h2 id="那两个正字是怎么写出来的">那两个「正」字是怎么写出来的</h2>
 <p>把五组完整预填充挑出来，Neon 五组全赢。剩下两组分块、三组解码，Astra 五组全赢。</p>
 <p>我最想把 4K 的两行放在一起看。一行叫 prefill_4k，一行叫 decode_4k，键和值的长度都是 4096。前一行一次要算 4096 个查询位置，后一行只算最新的一个。批大小也从 2 变成了 32。</p>
 <p>拿 decode_4k 代进代码。32 个查询头共用 8 组键和值，一组分到 4 个查询头。乘上刚才的一个位置，<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/b300_astra/dispatch.cpp#L30-L62" rel="noopener noreferrer">Astra 的分派器</a>算出 4 行，走专门的解码路径。完整预填充按同样的方法一算，变成 16384 行。</p>
 <p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/b300_neon/solution.py#L162-L188" rel="noopener noreferrer">Neon 的入口</a>先看查询长度。一个位置直接进解码内核。查询多起来，还要估算把共享键值的头排在一起以后，够不够铺满整张卡，再决定要不要沿键值长度拆开算。</p>
 <p>下次拿到一行「4K 快了多少」，我会先去找另外两个数。一次来了几个请求？每个请求这次要算几个新位置？</p>
+<h3 id="只差一票整组都得算-tanh">只差一票，整组都得算 tanh</h3>
+<p>复盘时，Antigravity 提到 Neon 先写了个小程序，单独测指数运算和双曲正切。按<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/FINAL_REPORT.md#L40-L42" rel="noopener noreferrer">当时的记录</a>，这张 B300 上，tanh 指令的吞吐大约只有 exp2 的一半。我就顺着这条线索去找，8K 那一行里，有哪些 tanh 可以少算？</p>
+<p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/b300_astra/ops.cuh#L112-L119" rel="noopener noreferrer">Astra 的 CUDA 代码</a>把两个分数放在一起处理，分别调用 <code>tanh.approx.f32</code>。Neon 在 CuTe DSL 写的预填充内核里多问了一句，这一批分数是不是都挤在零附近？在那里，tanh 的曲线很像一段直线。</p>
+<p>拿 8K 这组举例。把缩放后的注意力分数记作 x，题目要算 <code>30 × tanh(x / 30)</code>。在不需要掩码的计算块里，Neon 让同一个线程束（warp）里的 32 个线程<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/b300_neon/prefill_cutedsl.py#L1393-L1403" rel="noopener noreferrer">一起投票</a>。每个线程都看自己手里绝对值最大的分数。按<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/b300_neon/prefill_cutedsl.py#L2360-L2367" rel="noopener noreferrer">代码里的公式</a>，临界值约为 1.754。</p>
+<p>这条直线有多接近原来的曲线？把 1.70 代进去，按公式算出来约是 1.69818，走<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/b300_neon/prefill_cutedsl.py#L1430-L1449" rel="noopener noreferrer">线性近似</a>约是 1.69884。差距要看到小数点后第四位才显出来。</p>
+<p>假设前 31 个线程各自的最大绝对值都是 1.70。把最后一个从 1.70 换成 1.80 试试。</p>
+
+      <div class="warp-example">
+        <div class="warp-reference"><table>
+<thead>
+<tr>
+<th>第 32 个线程</th>
+<th style="text-align: right;">通过检查</th>
+<th>整组走哪条路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.70</td>
+<td style="text-align: right;">32 / 32</td>
+<td>线性近似</td>
+</tr>
+<tr>
+<td>1.80</td>
+<td style="text-align: right;">31 / 32</td>
+<td>硬件 tanh</td>
+</tr>
+</tbody>
+</table></div>
+        <div class="warp-box" hidden>
+          <div class="warp-top">
+            <span>切换第 32 个线程的最大绝对值</span>
+            <div role="group" aria-label="切换第 32 个线程的最大绝对值">
+              <button type="button" aria-pressed="true">1.70</button>
+              <button type="button" aria-pressed="false">1.80</button>
+            </div>
+          </div>
+          <div class="warp-votes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="warp-result" role="status" aria-atomic="true">
+            <strong>32 票通过</strong><span>整组用线性近似</span>
+          </div>
+          <small>一格一票，右下角是最后一票。图里的分数取自上面的例子。</small>
+        </div>
+      </div>
+<p>只要有一个数越线，<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/b300_neon/prefill_cutedsl.py#L1635-L1648" rel="noopener noreferrer">整组就回去算 tanh</a>。我想知道，跑 8K 的时候，究竟有几成投票能全票通过？成绩单里没有这个计数。要弄清 Neon 在 8K 上省下的 96.096 微秒有多少来自这里，还得在 Neon 同一份代码里关掉这条近路，其他条件照旧，再跑一次。</p>
 <h2 id="另一张卡上我多看了一眼返回值">另一张卡上，我多看了一眼返回值</h2>
 <p>第二道题换成昇腾 910B3。把残差相加、RMSNorm 和逐行动态 INT8 量化放在一起，返回量化结果、每行的缩放系数和相加后的残差。切到上面那张表的<a href="/posts/five-each/?boats=1.1023#boats-demo" rel="noopener noreferrer">「910B3」</a>，这次十行都是 Neon 用时更短。几何平均从 Astra 的 95.046 微秒到 Neon 的 66.098 微秒，低约 30.46%。</p>
 <p>最小的一组只有 3 行、每行 31 个数。两边差了 27.650 微秒。这么小的输入，光盯着设备上那几步加法和归约，我解释不了这段差距。</p>
 <p>再往调用入口翻。<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_astra/dispatch.cpp#L42-L65" rel="noopener noreferrer">Astra</a>每次申请三个输出，最后包成元组。<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_neon/fused_ext.cpp#L270-L317" rel="noopener noreferrer">Neon</a>留了一个输出槽。设备、执行流和形状要对上，还要<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_neon/fused_ext.cpp#L83-L101" rel="noopener noreferrer">检查引用计数</a>。上一次的结果有人留着，就得另分配。</p>
 <p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/tasks/npu_fused_rmsnorm_int8/eval_visible.py#L52-L65" rel="noopener noreferrer">计时循环</a>里只有一行 <code>fn()</code>。返回值用完就放下，恰好给了复用的机会。要是下游还拿着上一轮的结果呢？我想再加一组对照，让它多活一轮，两边都这样跑一次。现有这张表还算不出这一步单独省了多少时间。</p>
+<h3 id="叫溢出的那一行真放不下吗">叫「溢出」的那一行，真放不下吗？</h3>
+<p>Antigravity 把昇腾这题拆成了两层。外面一层是刚才那个输出槽，里面一层是内核怎么用片上缓冲区（UB）。它特别提到 Neon 给一整行留了 128 KiB。我顺手勾了<a href="/posts/five-each/?boats=1.16#boats-demo" rel="noopener noreferrer">ub_overflow_32k</a> 这一行。512 行，每行 32768 个数。中间结果按 FP32 存，一个数 4 字节，整行正好 128 KiB。量化用的比例得等一整行算完才能定。先算出来的那些数，这段时间搁哪儿？</p>
+<p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_neon/fused_kernel.cpp#L1541-L1565" rel="noopener noreferrer">Neon 留了一个 hwBuf</a>，等缩放系数算出来，再从这块片上缓冲区里<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_neon/fused_kernel.cpp#L1693-L1705" rel="noopener noreferrer">每次取出 4096 个数做量化</a>。翻到 <a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_astra/large.h#L74-L100" rel="noopener noreferrer">Astra 处理长行的代码</a>，我也找到了这块地方，名字更短，叫 <code>hw</code>，每次取 8192 个。</p>
+<p>两边都把这一整行留住了。Astra 用了 130.640 微秒，Neon 用了 87.890 微秒。要是把这 42.750 微秒都解释成 Neon 少从外面读了一遍，Astra 的那行代码就说不通了。</p>
+<p>再往下看，Neon 连两块数据从哪儿开始放都要挑。它把输入和残差的起点<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_neon/fused_kernel.cpp#L1552-L1568" rel="noopener noreferrer">错开到不同的存储体组</a>。按它从小测试里归纳的排法，<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_neon/fused_kernel.cpp#L15-L22" rel="noopener noreferrer">每隔 256 字节换一组</a>。真想知道这样摆有没有用，我会固定住前面的输出槽，只挪动这两个起点重测。</p>
+<h2 id="盖住名字还能认出来吗">盖住名字，还能认出来吗？</h2>
+<p>跑完以后，我们还聊了件和秒表没关系的事。Antigravity 说，光看排版，两份代码就挺好认。我翻到昇腾那道题，找了两个干同一件事的函数，都要把一段半精度数据搬到片上。</p>
+<p>Astra 把函数叫作 <a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_astra/fused.cpp#L3-L12" rel="noopener noreferrer">load</a>，函数体只有一行。长度写作 <code>n*2</code>，换算成字节，直接交给搬运指令。Neon 管它叫 <a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_neon/fused_kernel.cpp#L31-L45" rel="noopener noreferrer">CopyInHalf</a>。把元素个数写成 <code>elemCount</code>，对齐时走 <code>DataCopy</code>，需要补齐时再算右边补几个零。</p>
+<p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/FINAL_REPORT.md#L87-L96" rel="noopener noreferrer">复盘里</a>还提到一个很容易验证的区别，谁更舍得留空行？我按开源时 <code>submissions/</code> 里的 25 份源文件重数了一遍，只含空格或制表符的行也算空行。</p>
+<table>
+<thead>
+<tr>
+<th>空行数 / 总行数</th>
+<th style="text-align: right;">Astra</th>
+<th style="text-align: right;">Neon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B300</td>
+<td style="text-align: right;">77 / 1606</td>
+<td style="text-align: right;">603 / 5341</td>
+</tr>
+<tr>
+<td>昇腾 910B3</td>
+<td style="text-align: right;">25 / 807</td>
+<td style="text-align: right;">249 / 2413</td>
+</tr>
+</tbody>
+</table>
+<p>Neon 两道题都差不多每十行空一行。Astra 写得紧，不过它在 <a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/submissions/npu_astra/fused.cpp#L22-L31" rel="noopener noreferrer">mask_tail 前面</a>特地留了两行注释，解释为什么只清掉那些会混进归约的尾巴。我读到这里，倒觉得这两行比「一共写了多少行」更有意思。</p>
+<p>Antigravity 还留意到两份交卷说明的写法。Astra 用几句话交代跑了什么，还特意说了哪些没测。Neon 把改过的版本铺成了一张表。</p>
+<p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/FINAL_REPORT.md#L78-L84" rel="noopener noreferrer">用量记录</a>里，B300 这一路 Neon 的输出 token 约是 Astra 的 5.7 倍。不过这里连中间各轮和推理用量也算进去了，两边用的编程工具也不同。要说 Neon 最后那条消息写了五倍多，这笔账可证明不了。</p>
 <h2 id="把这笔账再算一遍">把这笔账再算一遍</h2>
 <p><a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/FINAL_REPORT.md" rel="noopener noreferrer">两道题的四份提交</a>都过了六组可见和四组留出测试。<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/tasks/b300_sink_softcap_gqa/eval_visible.py#L78-L90" rel="noopener noreferrer">B300</a> 和 <a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/blob/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba/tasks/npu_fused_rmsnorm_int8/eval_visible.py#L52-L64" rel="noopener noreferrer">910B3</a> 各自用设备事件计时，每组预热 8 次，测 30 次取中位数。文中沿用仓库里的模型名和这次交卷的成绩，只比较同一道题的两份实现。0.80% 是这次的点估计，成绩单没有给出多轮独立交卷的波动范围。</p>
 <p>在<a href="https://gitcode.com/Delicate02/gpu-npu-infra-bench/tree/127b0b0dacf87ed2387339fb6cc4e6f9c9ee43ba" rel="noopener noreferrer">这次提交</a>的仓库根目录运行这几行 Python 就能复算，不用申请卡。最后一行会打印 452。</p>
@@ -513,7 +617,7 @@
       </div>
       
       <div class="article-end">
-        <div class="tags"><a href="/tech/?tag=B300#entries"># B300</a><a href="/tech/?tag=%E6%98%87%E8%85%BE%20910B3#entries"># 昇腾 910B3</a><a href="/tech/?tag=%E7%AE%97%E5%AD%90%E4%BC%98%E5%8C%96#entries"># 算子优化</a><a href="/tech/?tag=%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95#entries"># 性能测试</a><a href="/tech/?tag=CUDA#entries"># CUDA</a><a href="/tech/?tag=Ascend%20C#entries"># Ascend C</a><a href="/tech/?tag=GPT#entries"># GPT</a><a href="/tech/?tag=Gemini#entries"># Gemini</a></div><a class="read-note" href="/tech/?topic=inference#entries"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 再看几组推理计时 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/tech/#notebook" class="book-index"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>《谁在等谁？》第 12–14 页<span>下载合订本 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
+        <div class="tags"><a href="/tech/?tag=B300#entries"># B300</a><a href="/tech/?tag=%E6%98%87%E8%85%BE%20910B3#entries"># 昇腾 910B3</a><a href="/tech/?tag=%E7%AE%97%E5%AD%90%E4%BC%98%E5%8C%96#entries"># 算子优化</a><a href="/tech/?tag=%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95#entries"># 性能测试</a><a href="/tech/?tag=CUDA#entries"># CUDA</a><a href="/tech/?tag=Ascend%20C#entries"># Ascend C</a><a href="/tech/?tag=GPT#entries"># GPT</a><a href="/tech/?tag=Gemini#entries"># Gemini</a></div><a class="read-note" href="/tech/?topic=inference#entries"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 再看几组推理计时 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="/tech/#notebook" class="book-index"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>初版收录于《谁在等谁？》第 12–14 页<span>下载合订本 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
       </div>
       
         <div class="path-turn" role="navigation" aria-label="同主题阅读">
@@ -553,7 +657,7 @@
       
     </article>
     <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="41.AAAAAAAAAAAAAAAAAAAAAAAAAAAA/vVzP4BBA+TQQC67nqugF1WiZdALp5YS6AQV9KUEA/qqqv4AAbfpAABXuIT2gBj7VXjAIrm2HqAEEdTNkAFjg99YA2o04WwAriQl1AETw+haANfk/qkARG3m6gAk68sw4AifIf4AAuuaRAgBpVJlnAOKdkriAOibrdoArwtG+QAAVArGQD+uGivAEFxC0SALpwXPyAXV6ClYAunkHjoBBcwZAAD+C17tAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
-            data-topic="tech" data-minutes="9" data-script-src="/assets/postcard.js?v=ce3aba14a4"
+            data-topic="tech" data-minutes="16" data-script-src="/assets/postcard.js?v=ce3aba14a4"
             data-style-href="/assets/postcard.css?v=fbb99e3212">
       <header class="postcard-top">
         <h2 id="postcard-title">分享卡片</h2>

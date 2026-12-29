@@ -1,6 +1,46 @@
 /* Each course works as a static results sheet with scripting disabled. */
 .cover-window[href$="#cat-five-each"]>span { left:12px; right:auto }
 .article-lab.boats { --sea:#95f4e3; --sun:#ffda9e; --ink:#e7f2ff }
+
+/* A warp-wide branch. The two rows of the original table stay printable. */
+.warp-example { --ok:#93eddd; --over:#ffd391 }
+:root[data-theme=light] .warp-example { --ok:#096555; --over:#914007 }
+.warp-box {
+  margin:1.5em 0; padding:clamp(15px,3vw,25px);
+  background:var(--panel); border:1px solid var(--border); border-radius:17px;
+  font-size:16px; line-height:1.6; letter-spacing:0;
+}
+.warp-top,.warp-result { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; color:var(--copy) }
+.warp-top>span { font-size:.95em; color:var(--fg); font-weight:600 }
+.warp-top [role=group] { display:flex; padding:3px; background:var(--bg); border-radius:11px; border:1px solid var(--border) }
+.warp-top button {
+  display:block; border:0; padding:0 .95em; min-height:44px; border-radius:8px;
+  color:var(--copy); background:transparent; font:600 16px var(--mono);
+}
+.warp-top button[aria-pressed=true] { color:var(--bg); background:var(--accent) }
+.warp-over .warp-top button[aria-pressed=true] { background:var(--over) }
+.warp-votes { display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:clamp(3px,.7vw,8px); margin:21px 0 14px }
+.warp-votes i { display:grid; place-items:center; aspect-ratio:1; background:var(--ok); border-radius:25%; counter-increment:thread }
+.warp-votes { counter-reset:thread }
+.warp-votes i::before { content:counter(thread); font:600 clamp(11px,1.5vw,14px)/1 var(--mono); color:var(--bg) }
+.warp-votes i:last-child { outline:2px solid var(--ok); outline-offset:2px }
+.warp-over .warp-votes i:last-child { background:var(--over); outline-color:var(--over) }
+.warp-over .warp-votes i:last-child::before { content:"×"; font:700 clamp(13px,2.9vw,21px)/1 var(--mono); color:var(--bg) }
+.warp-result { justify-content:start; gap:3px 12px }
+.warp-result strong { color:var(--ok); font-variant-numeric:tabular-nums }
+.warp-over .warp-result strong { color:var(--over) }
+.warp-box small { display:block; color:var(--dim); font-size:.84em; margin-top:6px }
+@media screen { .warp-active .warp-reference { display:none } }
+@media (max-width:540px) {
+  .warp-votes { grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px }
+  .warp-top [role=group] { flex:1 1 100% }
+  .warp-top button { flex:1 1 auto }
+}
+@media print { .warp-box { display:none!important } }
+@media (forced-colors:active) {
+  .warp-votes i { border:1px solid CanvasText }
+  .warp-top button[aria-pressed=true] { outline:2px solid Highlight }
+}
 .boats .lab-pills { width:100%; gap:6px }
 .boats .lab-pills button { padding:8px 3px; line-height:1.4; min-height:42px }
 .boats .lab-reset { padding:0 5px }

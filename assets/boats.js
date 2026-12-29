@@ -5,6 +5,19 @@
   if(window.siteRecovery)await window.siteRecovery;
   const select=(s,el=root)=>el.querySelector(s);
   const all=(s,el=root)=>Array.from(el.querySelectorAll(s));
+  // This explanatory figure has no effect on timed rows or shared experiment links.
+  for(const box of document.querySelectorAll(".warp-example")){
+    const controls=all(".warp-top button",box);
+    for(const [i,button] of controls.entries())button.addEventListener("click",()=>{
+      if(button.getAttribute("aria-pressed")==="true")return;
+      controls.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+      box.classList.toggle("warp-over",i===1);
+      select(".warp-result strong",box).textContent=i?"31 票通过":"32 票通过";
+      select(".warp-result span",box).textContent=i?"整组回到硬件 tanh":"整组用线性近似";
+    });
+    select(".warp-box",box).hidden=false;
+    box.classList.add("warp-active");
+  }
   const reset=select(".lab-reset"),tabs=all(".lab-pills button"),voice=select("#boats-voice");
   const courses=all(".boat-course").map(el=>{
     const items=all(".boat-item",el).map(node=>({
