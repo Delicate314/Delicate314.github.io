@@ -413,31 +413,44 @@
     input.setAttribute("aria-label",label);
     input.rows=Math.min(6,Math.max(2,payload.split("\n").length));
     input.value=payload;
+    if(button.classList.contains("toc-copy")){
+      note.textContent="链接已选中，请手动复制";
+      note.id="toc-copy-note";
+      input.setAttribute("aria-describedby",note.id);
+    }
     helper.append(note,close,input);
     (button.closest(".post-heading,.code-wrap,.day-pairs header")||button).after(helper);
+    if (button.classList.contains("toc-copy")) revealSection();
     input.focus();input.select();input.setSelectionRange(0,payload.length);
     clearManual=()=>{helper.remove();clearManual=null;};
-    const dismiss=()=>{clearManual?.();button.focus();};
+    const dismiss=()=>{clearManual?.();button.focus({preventScroll:true});};
     close.addEventListener("click",dismiss);
-    helper.addEventListener("keydown",e=>{if(e.key==="Escape")dismiss();});
+    helper.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();dismiss();}});
   }
   function copyButton(button, caption, text, copied, label) {
     const original = caption.textContent;
+    const reset=()=>{
+      const text=typeof label==="function"?label():original;
+      if (caption.textContent!==text) caption.textContent=text;
+    };
     let timer;
     button.onclick = async () => {
       clearTimeout(timer);
       const payload=text(), sequence=++copySequence;
       clearManual?.();
-      caption.textContent=original;
+      reset();
       try {
         await navigator.clipboard.writeText(payload);
         if(sequence!==copySequence||payload!==text())return;
         caption.textContent = copied;
       } catch {
-        if(sequence===copySequence&&payload===text())manualCopy(button,label,payload);
+        if(sequence===copySequence && payload===text() && button.getClientRects().length){
+          manualCopy(button,typeof label==="function"?label():label,payload);
+        }
       }
-      timer = setTimeout(() => { caption.textContent = original; },1800);
+      timer = setTimeout(reset,1800);
     };
+    return reset;
   }
   copyButton($("#copy"), $("#copy span"), () => location.origin + location.pathname, "链接已复制", "复制文章链接");
   const sourceRows = new Map();
@@ -519,7 +532,32 @@
   const bar = $("#progress"), prose = $("#article-content"), outline = $(".contents details");
   const links = $$(".toc-body a").map(a => [a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(pair => pair[1]);
   const compact = matchMedia("(max-width: 1319px)");
+  let frame=0, current, refreshCopy;
+  // Opening a long outline should reveal the current section without moving the prose.
+  function revealSection() {
+    if (!outline?.open) return;
+    const list=$(".toc-body",outline);
+    if (!current) { list.scrollTop=0;return; }
+    if (list.scrollHeight<=list.clientHeight) return;
+    const a=current.getBoundingClientRect(), box=list.getBoundingClientRect();
+    if (a.top<box.top || a.bottom>box.bottom)
+      list.scrollTop+=(a.top+a.bottom-box.top-box.bottom)/2;
+  }
   if (outline) {
+    const button=document.createElement("button"), caption=document.createElement("span");
+    button.type="button";
+    button.className="toc-copy";
+    caption.setAttribute("aria-live","polite");
+    button.append($("#copy svg").cloneNode(true),caption);
+    outline.append(button);
+    // The fragment comes from a rendered Markdown heading, never from the referrer.
+    const href=()=>location.origin+location.pathname+(current?.hash||"");
+    refreshCopy=copyButton(button,caption,href,"链接已复制",()=>current?"复制本节链接":"复制文章链接");
+    refreshCopy();
+    outline.addEventListener("toggle",()=>{
+      if (outline.open) requestAnimationFrame(revealSection);
+      else if ($(".manual-copy",outline)) clearManual?.();
+    });
     const fold = () => { outline.open = !compact.matches; };
     fold();
     compact.addEventListener("change",fold);
@@ -529,7 +567,7 @@
       }
     });
     document.addEventListener("click",e => {
-      if (compact.matches && !outline.contains(e.target)) outline.open = false;
+      if (compact.matches && !e.composedPath().includes(outline)) outline.open = false;
     });
     outline.addEventListener("keydown",e => {
       if (e.key === "Escape" && outline.open) {
@@ -539,7 +577,6 @@
     });
   }
   // Measure the end of the prose. A growing comment thread cannot move the finish line.
-  let frame = 0, current;
   function updateProgress() {
     frame = 0;
     const end = scrollY + prose.getBoundingClientRect().bottom;
@@ -556,12 +593,11 @@
     if (active) active.setAttribute("aria-current","location");
     $("summary span",outline).textContent = active?.textContent || "";
     current = active;
-    if (active && !compact.matches && outline.open) {
-      const container = active.parentNode;
-      if (container.scrollHeight > container.clientHeight) {
-        container.scrollTop += active.getBoundingClientRect().top - container.getBoundingClientRect().top - container.clientHeight*.35;
-      }
-    }
+    if ($(".manual-copy",outline)) clearManual?.();
+    refreshCopy();
+    const button=$(".toc-copy",outline);
+    button.title=active?"复制本节链接 · "+active.textContent:"复制文章链接";
+    if (!compact.matches && !$(".toc-body",outline).contains(document.activeElement)) revealSection();
   }
   function requestUpdate() {
     if (!frame) frame = requestAnimationFrame(updateProgress);

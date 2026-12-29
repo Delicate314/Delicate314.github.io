@@ -68,13 +68,13 @@
   </script>
   
   <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
-  <link rel="stylesheet" href="/assets/reading.css?v=375a56901a">
+  <link rel="stylesheet" href="/assets/reading.css?v=ef4af5510f">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
   <script src="/assets/site.js?v=1098672aed" defer></script>
-  <script src="/assets/reading.js?v=be80e6056d" defer></script><script src="/assets/shelf.js?v=af7c6bf5d9" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/traces.css?v=2fd8a42a68"><script defer src="/assets/traces.js?v=3ae9c6de1f"></script><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=8630ccd7be"></script>
+  <script src="/assets/reading.js?v=71cad991fd" defer></script><script src="/assets/shelf.js?v=af7c6bf5d9" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/traces.css?v=a34c9b87f2"><script defer src="/assets/traces.js?v=a0e90a1a02"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=8630ccd7be"></script>
 </head>
-<body class="inner" data-revision="febbfad33f" data-search-revision="9070259aee">
+<body class="inner" data-revision="9731e03ec0" data-search-revision="d4dca16581">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -100,7 +100,7 @@
           </button>
         </div><div class="paper-source" hidden><strong>张辰菁 · 技术博客</strong><a href="https://delicate314.github.io/posts/batch-cliff/">delicate314.github.io/posts/batch-cliff/</a></div>
         <h1>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</h1>
-        <div class="meta"><time datetime="2026-12-29">2026.12.29</time><i></i>6 分钟阅读
+        <div class="meta"><time datetime="2026-12-29">2026.12.29</time><i></i>20 分钟阅读
           <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
           <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
       </div>
@@ -111,7 +111,7 @@
       <aside class="contents" aria-label="文章目录">
         <details open>
           <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="toc-body"><a class="level-2" href="#%E5%85%88%E7%AE%97%E7%AE%97%E8%BF%99%E5%8D%81%E4%B8%80%E7%A7%92">先算算这十一秒</a><a class="level-2" href="#%E6%8A%8A%E4%B8%A4%E6%9D%A1%E7%BA%BF%E6%94%BE%E5%88%B0%E4%B8%80%E8%B5%B7">把两条线放到一起</a><a class="level-2" href="#%E4%B8%89%E4%B8%AA%E6%95%B0%E5%AD%97%E4%B8%89%E4%B8%AA%E5%9C%B0%E6%96%B9">三个数字，三个地方</a><a class="level-2" href="#%E4%B8%8B%E4%B8%80%E5%BC%A0%E8%A1%A8%E6%88%91%E6%83%B3%E5%A4%9A%E7%95%99%E5%93%AA%E5%87%A0%E5%88%97">下一张表，我想多留哪几列</a><a class="level-2" href="#%E6%95%B0%E6%8D%AE%E5%92%8C%E7%AE%97%E6%B3%95">数据和算法</a></div>
+          <div class="toc-body"><a class="level-2" href="#%E5%85%88%E7%AE%97%E7%AE%97%E8%BF%99%E5%8D%81%E4%B8%80%E7%A7%92">先算算这十一秒</a><a class="level-2" href="#%E6%8A%8A%E4%B8%A4%E6%9D%A1%E7%BA%BF%E6%94%BE%E5%88%B0%E4%B8%80%E8%B5%B7">把两条线放到一起</a><a class="level-2" href="#%E4%B8%89%E4%B8%AA%E6%95%B0%E5%AD%97%E4%B8%89%E4%B8%AA%E5%9C%B0%E6%96%B9">三个数字，三个地方</a><a class="level-2" href="#%E4%B8%8B%E4%B8%80%E5%BC%A0%E8%A1%A8%E6%88%91%E6%83%B3%E5%A4%9A%E7%95%99%E5%93%AA%E5%87%A0%E5%88%97">下一张表，我想多留哪几列</a><a class="level-2" href="#%E6%95%B0%E6%8D%AE%E5%92%8C%E7%AE%97%E6%B3%95">数据和算法</a><a class="level-2" href="#%E5%8F%91%E8%B5%B7-256-%E4%B8%AA%E8%AF%B7%E6%B1%82%E6%80%8E%E4%B9%88%E7%AE%97%E5%87%BA-7575-%E4%B8%AA">发起 256 个请求，怎么算出 75.75 个？</a><a class="level-3" href="#7574%E6%80%8E%E4%B9%88%E5%8F%88%E5%A4%9A%E4%BA%86-001">75.74，怎么又多了 0.01？</a><a class="level-3" href="#%E5%85%88%E6%8A%8A%E6%A8%A1%E5%9E%8B%E6%8B%BF%E6%8E%89%E6%95%B0%E6%95%B0%E8%BF%9E%E6%8E%A5%E6%B1%A0%E9%87%8C%E6%8E%92%E4%BA%86%E5%87%A0%E4%B8%AA">先把模型拿掉，数数连接池里排了几个</a><a class="level-3" href="#%E9%82%A3-23445-%E5%91%A2">那 23,445 呢？</a><a class="level-2" href="#%E8%AF%BB%E5%AE%8C-4096-%E4%B8%AA-token%E7%AD%89%E4%BA%86-3670-%E6%AF%AB%E7%A7%92%E5%90%97">读完 4096 个 Token，等了 36.70 毫秒吗？</a><a class="level-3" href="#%E8%BF%98%E6%9C%89%E4%B8%80%E6%AC%A1%E7%AC%AC%E4%BA%8C%E9%81%8D%E5%86%99%E5%BE%97%E6%9B%B4%E9%95%BF">还有一次，第二遍写得更长</a></div>
         </details>
       </aside>
         <div class="prose" id="article-content"><p>先别看 64 那一列。</p>
@@ -257,11 +257,426 @@
 <h2 id="数据和算法">数据和算法</h2>
 <p>选了<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/daf260085d5d22d0e8ee21563e5efdcf6cae98a7/docs/B300_SM103_REPORT.md" rel="noopener noreferrer">这次 B300 实验</a>里都测过 64 并发的 A3 到 A9，共 41 个配置与并发组合。每个点取<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/tree/daf260085d5d22d0e8ee21563e5efdcf6cae98a7/results/b300" rel="noopener noreferrer">原始记录</a>里的一批结果。这里没有重复测量的误差条，32 并发那不到 1% 的差距，不足以分出稳定的高下。</p>
 <p><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/daf260085d5d22d0e8ee21563e5efdcf6cae98a7/scripts/run_b300_matrix.py" rel="noopener noreferrer">启动脚本</a>列出每组参数。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/daf260085d5d22d0e8ee21563e5efdcf6cae98a7/scripts/bench_b300_suite.py" rel="noopener noreferrer">压测脚本</a>用这一批的总输出量除以整批耗时，表里保留原始吞吐读数。用已经四舍五入到毫秒的用时反推，末位会有点出入。</p>
-<p>P95 沿用这份脚本的写法。把有效的首字用时从小到大排好，取下标 <code>floor(0.95 × (n − 1))</code>，下标从 0 开始。假如有 64 个有效值，就取排在第 60 的那个。上一篇<a href="/posts/paper-planes/" rel="noopener noreferrer">纸飞机实验</a>用的取位方式略有不同，拿两张表并排看时要留意。</p></div>
+<p>P95 沿用这份脚本的写法。把有效的首字用时从小到大排好，取下标 <code>floor(0.95 × (n − 1))</code>，下标从 0 开始。假如有 64 个有效值，就取排在第 60 的那个。上一篇<a href="/posts/paper-planes/" rel="noopener noreferrer">纸飞机实验</a>用的取位方式略有不同，拿两张表并排看时要留意。</p>
+<h2 id="发起-256-个请求怎么算出-7575-个">发起 256 个请求，怎么算出 75.75 个？</h2>
+<p>上面说，客户端发了 64 个，猜不出服务端一轮跑了几个。后来我在一组新数据里找到了线索。</p>
+<p>我照着 <a href="https://github.com/deepseek-ai/DeepInfer/blob/cdd32f0ce5827ccdb817745d961d27c5353ec61e/examples/sweep/plot_pareto.py#L52-L67" rel="noopener noreferrer">DeepInfer 的画法</a>，把解码时的两种速度放在一张图上。往右，一条活跃请求分到的 Token 更多。往上，整张卡每秒吐出的 Token 更多。翻到 <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/deepinfer_decode_O8b_champion.jsonl#L8" rel="noopener noreferrer">O8b 的最后一行</a>，单条每秒生成 102.3 个 Token，整张卡每秒生成 7748.6 个。旁边写着 256。</p>
+<p>拿计算器一除，<strong>7748.6 ÷ 102.3 ≈ 75.74</strong>。剩下那一百八十来个呢？</p>
+<p>我回去翻了<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/bench_b300_deepinfer_aligned.py#L255-L297" rel="noopener noreferrer">取日志的十几行代码</a>。脚本先选正在跑的请求数达到门槛的记录。发 256 个，门槛取 256 的九成，去掉小数就是 230。要是一条都选不出来，就退回到这段日志的全部记录。选出来的记录有三条或更多，还会丢掉开头那条。</p>
+<p>接着，脚本拿这几条记录的平均吞吐除以平均运行请求数，算出图上的单条速度。刚才那道除法，正好把它倒了过来。</p>
+<h3 id="7574怎么又多了-001">75.74，怎么又多了 0.01？</h3>
+<p>最后一行用了 8 条日志。两列速度都只留了一位小数，各自往两边放宽 0.05，把最小和最大的可能值都算一遍。</p>
+<ul>
+<li>往小了算，8 × 7748.55 ÷ 102.35 ≈ 605.65。</li>
+<li>往大了算，8 × 7748.65 ÷ 102.25 ≈ 606.25。</li>
+</ul>
+<p>每条日志里记的请求数都是整数。八个整数加起来，落在这里的只有 <strong>606</strong>。所以平均是 <strong>606 ÷ 8 = 75.75</strong>。</p>
+<p>这也解释了为什么我给图上的四个点画了空心记号。它们的平均数连筛选门槛都够不到，脚本走过了「一条都没选出来」那条路。至于某一刻有多少还在排队，多少已经跑完，光靠这个平均数就猜不回来了。</p>
+
+    <figure class="point-sweep" id="decode-window" aria-labelledby="decode-title">
+      <figcaption><strong id="decode-title">一条请求能分到多少？</strong><span>B300 · Decode</span></figcaption>
+      <div class="sweep-canvas" aria-hidden="true">
+        <div class="sweep-unit"><span>日志输出吞吐 · Token/s</span><span><i class="o8b"></i>O8b</span><span><i class="a9"></i>A9</span></div>
+        <div class="sweep-grid" style="--steps:3">
+          <div class="sweep-y"><span>10,000</span><span>7,500</span><span>5,000</span><span>2,500</span><span>0</span></div><div class="sweep-x"><span>75</span><span>150</span><span>300</span><span>600</span></div>
+          <i class="sweep-point a9" data-at="1" style="left:99.7992%;bottom:5.9750%" title="A9 · 1 · 597.5 / 597.5"></i><i class="sweep-point a9" data-at="8" style="left:66.3289%;bottom:23.8350%" title="A9 · 8 · 297.9 / 2383.5"></i><i class="sweep-point a9" data-at="16" style="left:54.7798%;bottom:37.4930%" title="A9 · 16 · 234.3 / 3749.3"></i><i class="sweep-point a9" data-at="32" style="left:44.7265%;bottom:58.9310%" title="A9 · 32 · 190.1 / 5893.1"></i><i class="sweep-point a9" data-at="64" style="left:23.3579%;bottom:76.8070%" title="A9 · 64 · 121.9 / 7680.7"></i><i class="sweep-point a9 hollow" data-at="128" style="left:23.6332%;bottom:68.1790%" title="A9 · 128 · 122.6 / 6817.9"></i><i class="sweep-point o8b" data-at="1" style="left:86.3041%;bottom:4.5130%" title="O8b · 1 · 451.3 / 451.3"></i><i class="sweep-point o8b" data-at="8" style="left:70.4270%;bottom:25.9490%" title="O8b · 8 · 324.4 / 2594.9"></i><i class="sweep-point o8b" data-at="16" style="left:61.0446%;bottom:42.7040%" title="O8b · 16 · 266.9 / 4270.4"></i><i class="sweep-point o8b" data-at="32" style="left:49.7427%;bottom:65.4100%" title="O8b · 32 · 211 / 6541"></i><i class="sweep-point o8b" data-at="64" style="left:31.4703%;bottom:89.0020%" title="O8b · 64 · 144.3 / 8900.2"></i><i class="sweep-point o8b hollow" data-at="128" style="left:23.1206%;bottom:74.3180%" title="O8b · 128 · 121.3 / 7431.8"></i><i class="sweep-point o8b hollow" data-at="192" style="left:16.3637%;bottom:89.7660%" title="O8b · 192 · 105.4 / 8976.6"></i><i class="sweep-point o8b hollow chosen" data-at="256" style="left:14.9281%;bottom:77.4860%" title="O8b · 256 · 102.3 / 7748.6"></i>
+        </div>
+        <div class="sweep-axis">每条活跃请求的速度 · Token/s</div>
+      </div>
+      <div class="sweep-note">横轴每格翻一倍。空心点的平均运行数低于筛选门槛。</div>
+      <div class="sweep-pick" role="group" aria-label="发起请求数" hidden>
+        <span>发起请求数</span><div><button type="button" data-pick="1" aria-pressed="false">1</button><button type="button" data-pick="8" aria-pressed="false">8</button><button type="button" data-pick="16" aria-pressed="false">16</button><button type="button" data-pick="32" aria-pressed="false">32</button><button type="button" data-pick="64" aria-pressed="false">64</button><button type="button" data-pick="128" aria-pressed="false">128</button><button type="button" data-pick="192" aria-pressed="false">192</button><button type="button" data-pick="256" aria-pressed="true">256</button></div>
+      </div>
+      <div class="sweep-reading" aria-live="polite" aria-atomic="true"><div data-at="1" hidden><table aria-label="发起 1 个的两套配置"><tr><th scope="col">发起 1 个</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">日志吞吐</th><td>451.3</td><td>597.5</td></tr><tr><th scope="row">单条速度</th><td>451.3</td><td>597.5</td></tr><tr><th scope="row">合计 ÷ 条数</th><td>5 ÷ 5</td><td>3 ÷ 3</td></tr><tr><th scope="row">平均运行数</th><td>1</td><td>1</td></tr><tr><th scope="row">整批吞吐</th><td>32.9</td><td>492.5</td></tr></table><span>门槛 1 个请求。每条生成 512 个 Token。</span></div><div data-at="8" hidden><table aria-label="发起 8 个的两套配置"><tr><th scope="col">发起 8 个</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">日志吞吐</th><td>2594.9</td><td>2383.5</td></tr><tr><th scope="row">单条速度</th><td>324.4</td><td>297.9</td></tr><tr><th scope="row">合计 ÷ 条数</th><td>32 ÷ 4</td><td>32 ÷ 4</td></tr><tr><th scope="row">平均运行数</th><td>8</td><td>8</td></tr><tr><th scope="row">整批吞吐</th><td>323.1</td><td>2173.6</td></tr></table><span>门槛 7 个请求。每条生成 512 个 Token。</span></div><div data-at="16" hidden><table aria-label="发起 16 个的两套配置"><tr><th scope="col">发起 16 个</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">日志吞吐</th><td>4270.4</td><td>3749.3</td></tr><tr><th scope="row">单条速度</th><td>266.9</td><td>234.3</td></tr><tr><th scope="row">合计 ÷ 条数</th><td>64 ÷ 4</td><td>64 ÷ 4</td></tr><tr><th scope="row">平均运行数</th><td>16</td><td>16</td></tr><tr><th scope="row">整批吞吐</th><td>3903.0</td><td>2549.8</td></tr></table><span>门槛 14 个请求。每条生成 512 个 Token。</span></div><div data-at="32" hidden><table aria-label="发起 32 个的两套配置"><tr><th scope="col">发起 32 个</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">日志吞吐</th><td>6541.0</td><td>5893.1</td></tr><tr><th scope="row">单条速度</th><td>211.0</td><td>190.1</td></tr><tr><th scope="row">合计 ÷ 条数</th><td>62 ÷ 2</td><td>93 ÷ 3</td></tr><tr><th scope="row">平均运行数</th><td>31</td><td>31</td></tr><tr><th scope="row">整批吞吐</th><td>5806.9</td><td>5316.8</td></tr></table><span>门槛 28 个请求。每条生成 384 个 Token。</span></div><div data-at="64" hidden><table aria-label="发起 64 个的两套配置"><tr><th scope="col">发起 64 个</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">日志吞吐</th><td>8900.2</td><td>7680.7</td></tr><tr><th scope="row">单条速度</th><td>144.3</td><td>121.9</td></tr><tr><th scope="row">合计 ÷ 条数</th><td>185 ÷ 3</td><td>126 ÷ 2</td></tr><tr><th scope="row">平均运行数</th><td>61.67</td><td>63</td></tr><tr><th scope="row">整批吞吐</th><td>7983.8</td><td>7041.7</td></tr></table><span>门槛 57 个请求。每条生成 384 个 Token。</span></div><div data-at="128" hidden><table aria-label="发起 128 个的两套配置"><tr><th scope="col">发起 128 个</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">日志吞吐</th><td>7431.8</td><td>6817.9</td></tr><tr><th scope="row">单条速度</th><td>121.3</td><td>122.6</td></tr><tr><th scope="row">合计 ÷ 条数</th><td>245 ÷ 4</td><td>278 ÷ 5</td></tr><tr><th scope="row">平均运行数</th><td>61.25</td><td>55.6</td></tr><tr><th scope="row">整批吞吐</th><td>7787.0</td><td>6032.5</td></tr></table><span>门槛 115 个请求。每条生成 256 个 Token。</span></div><div data-at="192" hidden><table aria-label="发起 192 个的两套配置"><tr><th scope="col">发起 192 个</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">日志吞吐</th><td>8976.6</td><td rowspan="5"><span>只测到<br>128 个</span></td></tr><tr><th scope="row">单条速度</th><td>105.4</td></tr><tr><th scope="row">合计 ÷ 条数</th><td>426 ÷ 5</td></tr><tr><th scope="row">平均运行数</th><td>85.2</td></tr><tr><th scope="row">整批吞吐</th><td>8184.5</td></tr></table><span>门槛 172 个请求。每条生成 256 个 Token。</span></div><div data-at="256"><table aria-label="发起 256 个的两套配置"><tr><th scope="col">发起 256 个</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">日志吞吐</th><td>7748.6</td><td rowspan="5"><span>只测到<br>128 个</span></td></tr><tr><th scope="row">单条速度</th><td>102.3</td></tr><tr><th scope="row">合计 ÷ 条数</th><td>606 ÷ 8</td></tr><tr><th scope="row">平均运行数</th><td>75.75</td></tr><tr><th scope="row">整批吞吐</th><td>7289.5</td></tr></table><span>门槛 230 个请求。每条生成 256 个 Token。</span></div></div>
+      <details class="sweep-source">
+        <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>14 组实测记录<svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div>速度与吞吐用 Token/s，生成长度用 Token。合计指各条日志运行请求数之和。</div><table aria-label="decode 实测记录">
+<thead>
+<tr>
+<th scope="col">配置</th>
+<th scope="col" style="text-align: right;">发出请求</th>
+<th scope="col" style="text-align: right;">每条速度</th>
+<th scope="col" style="text-align: right;">日志吞吐</th>
+<th scope="col" style="text-align: right;">日志条数</th>
+<th scope="col" style="text-align: right;">整批吞吐</th>
+<th scope="col" style="text-align: right;">生成长度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">597.5</td>
+<td style="text-align: right;">597.5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">492.5</td>
+<td style="text-align: right;">512</td>
+</tr>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">297.9</td>
+<td style="text-align: right;">2383.5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2173.6</td>
+<td style="text-align: right;">512</td>
+</tr>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">234.3</td>
+<td style="text-align: right;">3749.3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2549.8</td>
+<td style="text-align: right;">512</td>
+</tr>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">190.1</td>
+<td style="text-align: right;">5893.1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5316.8</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">121.9</td>
+<td style="text-align: right;">7680.7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7041.7</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">122.6</td>
+<td style="text-align: right;">6817.9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6032.5</td>
+<td style="text-align: right;">256</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">451.3</td>
+<td style="text-align: right;">451.3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">32.9</td>
+<td style="text-align: right;">512</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">324.4</td>
+<td style="text-align: right;">2594.9</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">323.1</td>
+<td style="text-align: right;">512</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">266.9</td>
+<td style="text-align: right;">4270.4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3903.0</td>
+<td style="text-align: right;">512</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">211.0</td>
+<td style="text-align: right;">6541.0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5806.9</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">144.3</td>
+<td style="text-align: right;">8900.2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7983.8</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">121.3</td>
+<td style="text-align: right;">7431.8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7787.0</td>
+<td style="text-align: right;">256</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">105.4</td>
+<td style="text-align: right;">8976.6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8184.5</td>
+<td style="text-align: right;">256</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">102.3</td>
+<td style="text-align: right;">7748.6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7289.5</td>
+<td style="text-align: right;">256</td>
+</tr>
+</tbody>
+</table>
+        <button type="button" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>下载这张表 CSV</button>
+      </details>
+    </figure>
+<p>这次还是一张 B300，跑 Qwen4-35B-A3B 的 NVFP4 版本，用 SGLang 和 DFlash2。图里的 <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/deepinfer_decode_A9_baseline.jsonl" rel="noopener noreferrer">A9</a> 和 <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/deepinfer_decode_O8b_champion.jsonl" rel="noopener noreferrer">O8b</a> 是两套<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/bench_b300_deepinfer_aligned.py#L46-L112" rel="noopener noreferrer">启动配置</a>。A9 的解码图和运行请求数上限都是 128，O8b 都是 256。分块、融合和显存设置也一起变了。</p>
+<p>把这次的 <strong>32</strong> 和 <strong>64</strong> 摆到一起。这两档每个请求都生成 384 个 Token。O8b 的日志吞吐从 6541.0 涨到 8900.2，单条速度从 211.0 掉到 144.3。整张卡一秒多出了 2359.2 个 Token，每条活跃请求分到的却少了 66.7 个。</p>
+<p>再固定在 64 个请求上，比较两套配置。根据每步平均推进的 Token 数倒推，A9 每秒约走 50.80 步，O8b 约走 59.39 步。拿 O8b 验算，59.39 × 2.430，四舍五入就是图上的 <strong>144.3</strong>。这档 A9 只取了 2 条日志，O8b 取了 3 条，样本很少。</p>
+<h3 id="先把模型拿掉数数连接池里排了几个">先把模型拿掉，数数连接池里排了几个</h3>
+<p>我把四个空心点的请求数抄下来，128、128、192、256。它们全都超过了 100。</p>
+<p>100 是哪儿来的？<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/bench_b300_suite.py#L209-L262" rel="noopener noreferrer">旧脚本</a>专门给连接池写了 <code>limit=0</code>。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/bench_b300_deepinfer_aligned.py#L315-L339" rel="noopener noreferrer">新脚本</a>一次创建了一批任务，连接池用的是 <a href="https://docs.aiohttp.org/en/stable/client_advanced.html#limiting-connection-pool-size" rel="noopener noreferrer">aiohttp 的默认设置</a>，最多同时开 100 个连接。按这套设置，发起 128 个任务，筛日志却要求至少 115 个同时在跑。光是客户端这关就有问题。</p>
+<p>我把模型拿掉，换成本机一个只会回 <code>ok</code> 的小服务。先扣住所有回复。每加一个任务，等它到达服务端，或者进了连接池的等候队列，再加下一个。这样就能数清第一批到底进来了多少。</p>
+<table>
+<thead>
+<tr>
+<th>256 个任务</th>
+<th style="text-align: right;">服务端已收到</th>
+<th style="text-align: right;">还在连接池排队</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认设置</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">156</td>
+</tr>
+<tr>
+<td>上限设为 256</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>沿用旧脚本的设置</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>下面这段只在本机跑，用 Python 3.11 以上和 <code>aiohttp==3.14.5</code>。每行先打印到达数，再打印排队数。</p>
+<details class="pool-example" id="pool-test"><summary><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>复现 256 个本机请求<svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">43 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">import</span> asyncio
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:0ch"><span class="c-key">from</span> aiohttp <span class="c-key">import</span> ClientSession, TCPConnector, TraceConfig, web
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:0ch"><span class="c-key">from</span> aiohttp.test_utils <span class="c-key">import</span> TestServer
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:0ch"><span class="c-key">async</span> <span class="c-key">def</span> <span class="c-fn">first_wave</span>(n, **options):
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:4ch">    events = asyncio.<span class="c-fn">Queue</span>()
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:4ch">    release = asyncio.<span class="c-fn">Event</span>()
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:4ch">    trace = <span class="c-fn">TraceConfig</span>()
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:4ch">    <span class="c-key">async</span> <span class="c-key">def</span> <span class="c-fn">queued</span>(*args):
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:8ch">        events.<span class="c-fn">put_nowait</span>(<span class="c-str">&quot;queued&quot;</span>)
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:4ch">    <span class="c-key">async</span> <span class="c-key">def</span> <span class="c-fn">receive</span>(request):
+</span><span class="code-row" id="code-1-L14" data-n="14" style="--pad:8ch">        events.<span class="c-fn">put_nowait</span>(<span class="c-str">&quot;arrived&quot;</span>)
+</span><span class="code-row" id="code-1-L15" data-n="15" style="--pad:8ch">        <span class="c-key">await</span> release.<span class="c-fn">wait</span>()
+</span><span class="code-row" id="code-1-L16" data-n="16" style="--pad:8ch">        <span class="c-key">return</span> web.<span class="c-fn">Response</span>(text=<span class="c-str">&quot;ok&quot;</span>)
+</span><span class="code-row" id="code-1-L17" data-n="17" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L18" data-n="18" style="--pad:4ch">    trace.on_connection_queued_start.<span class="c-fn">append</span>(queued)
+</span><span class="code-row" id="code-1-L19" data-n="19" style="--pad:4ch">    app = web.<span class="c-fn">Application</span>()
+</span><span class="code-row" id="code-1-L20" data-n="20" style="--pad:4ch">    app.router.<span class="c-fn">add_post</span>(<span class="c-str">&quot;/&quot;</span>, receive)
+</span><span class="code-row" id="code-1-L21" data-n="21" style="--pad:4ch">    <span class="c-key">async</span> <span class="c-key">with</span> <span class="c-fn">TestServer</span>(app) <span class="c-key">as</span> server:
+</span><span class="code-row" id="code-1-L22" data-n="22" style="--pad:8ch">        <span class="c-key">async</span> <span class="c-key">with</span> <span class="c-fn">ClientSession</span>(trace_configs=[trace], **options) <span class="c-key">as</span> client:
+</span><span class="code-row" id="code-1-L23" data-n="23" style="--pad:12ch">            url = server.<span class="c-fn">make_url</span>(<span class="c-str">&quot;/&quot;</span>)
+</span><span class="code-row" id="code-1-L24" data-n="24" style="--pad:12ch">            <span class="c-key">async</span> <span class="c-key">def</span> <span class="c-fn">post</span>():
+</span><span class="code-row" id="code-1-L25" data-n="25" style="--pad:12ch">                <span class="c-key">async</span> <span class="c-key">with</span> client.<span class="c-fn">post</span>(url) <span class="c-key">as</span> reply:
+</span><span class="code-row" id="code-1-L26" data-n="26" style="--pad:12ch">                    <span class="c-key">await</span> reply.<span class="c-fn">read</span>()
+</span><span class="code-row" id="code-1-L27" data-n="27" style="--pad:12ch">                    reply.<span class="c-fn">raise_for_status</span>()
+</span><span class="code-row" id="code-1-L28" data-n="28" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L29" data-n="29" style="--pad:12ch">            wave = []
+</span><span class="code-row" id="code-1-L30" data-n="30" style="--pad:12ch">            <span class="c-key">async</span> <span class="c-key">with</span> asyncio.<span class="c-fn">TaskGroup</span>() <span class="c-key">as</span> group:
+</span><span class="code-row" id="code-1-L31" data-n="31" style="--pad:12ch">                <span class="c-key">async</span> <span class="c-key">with</span> asyncio.<span class="c-fn">timeout</span>(<span class="c-num">15</span>):
+</span><span class="code-row" id="code-1-L32" data-n="32" style="--pad:12ch">                    <span class="c-key">for</span> _ <span class="c-key">in</span> <span class="c-fn">range</span>(n):
+</span><span class="code-row" id="code-1-L33" data-n="33" style="--pad:12ch">                        group.<span class="c-fn">create_task</span>(<span class="c-fn">post</span>())
+</span><span class="code-row" id="code-1-L34" data-n="34" style="--pad:12ch">                        wave.<span class="c-fn">append</span>(<span class="c-key">await</span> events.<span class="c-fn">get</span>())
+</span><span class="code-row" id="code-1-L35" data-n="35" style="--pad:12ch">                release.<span class="c-fn">set</span>()
+</span><span class="code-row" id="code-1-L36" data-n="36" style="--pad:12ch">            <span class="c-key">return</span> wave.<span class="c-fn">count</span>(<span class="c-str">&quot;arrived&quot;</span>), wave.<span class="c-fn">count</span>(<span class="c-str">&quot;queued&quot;</span>)
+</span><span class="code-row" id="code-1-L37" data-n="37" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L38" data-n="38" style="--pad:0ch"><span class="c-key">async</span> <span class="c-key">def</span> <span class="c-fn">main</span>():
+</span><span class="code-row" id="code-1-L39" data-n="39" style="--pad:4ch">    <span class="c-fn">print</span>(<span class="c-key">await</span> <span class="c-fn">first_wave</span>(<span class="c-num">256</span>))
+</span><span class="code-row" id="code-1-L40" data-n="40" style="--pad:4ch">    <span class="c-fn">print</span>(<span class="c-key">await</span> <span class="c-fn">first_wave</span>(<span class="c-num">256</span>, connector=<span class="c-fn">TCPConnector</span>(limit=<span class="c-num">256</span>)))
+</span><span class="code-row" id="code-1-L41" data-n="41" style="--pad:4ch">    <span class="c-fn">print</span>(<span class="c-key">await</span> <span class="c-fn">first_wave</span>(<span class="c-num">256</span>, connector=<span class="c-fn">TCPConnector</span>(limit=<span class="c-num">0</span>)))
+</span><span class="code-row" id="code-1-L42" data-n="42" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L43" data-n="43" style="--pad:0ch">asyncio.<span class="c-fn">run</span>(<span class="c-fn">main</span>())
+</span></code></pre></div></details>
+<p>B300 那轮的记录里没写客户端库的版本，也没有逐条取到连接的时间。<strong>156 是这个本机实验里数到的，75.75 是从 B300 的日志反推的</strong>。把 256 减去 75.75，差额不能全算给连接池。下次我想给每个请求多记两个时刻，什么时候拿到连接，什么时候被服务端调度。</p>
+<p>这也解释不了开头那 11 秒。那次用的是旧脚本，已经取消了连接总数限制。况且 64 个请求连 100 都没到。</p>
+<h3 id="那-23445-呢">那 23,445 呢？</h3>
+<p>我把<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/plot_pareto.py#L135-L166" rel="noopener noreferrer">仓库里那条蓝线</a>也摆在旁边看了看。绘图脚本把上一轮的峰值直接写进了列表。对着 O8b、256 这一档数一遍，光是这两轮，我就能抄出五个数。</p>
+<table>
+<thead>
+<tr>
+<th>这次看哪一段</th>
+<th style="text-align: right;">每秒输出的 Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>之前那轮，画蓝线时取的服务端峰值</td>
+<td style="text-align: right;">23,445.0</td>
+</tr>
+<tr>
+<td>之前那轮，客户端从发出等到整批结束</td>
+<td style="text-align: right;">16,455.7</td>
+</tr>
+<tr>
+<td>这次新跑，服务端日志里的峰值</td>
+<td style="text-align: right;">11,572.0</td>
+</tr>
+<tr>
+<td>这次新跑，日志里 8 条记录的平均值</td>
+<td style="text-align: right;">7,748.6</td>
+</tr>
+<tr>
+<td>这次新跑，客户端等到整批结束</td>
+<td style="text-align: right;">7,289.5</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/O8b_hybrid_fused_moe_mr256_mem68.json" rel="noopener noreferrer">之前那批</a>轮流回答短问题。这次换了<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/bench_b300_deepinfer_aligned.py#L307-L349" rel="noopener noreferrer">同一道技术题</a>，给请求加上循环编号，采样温度从 0 调到 0.6，接口也从流式聊天换成了原生生成。两次都生成了 65,536 个 Token，一次用了 3.983 秒，另一次用了 8.990 秒。要查慢在哪儿，还得固定题目和采样参数重跑。拿上一轮的峰值除以这一轮的平均值，算不出改代码省了多少时间。</p>
+<p>有一个点让我把表往回翻到了<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/deepinfer_decode_O8b_champion.jsonl#L1" rel="noopener noreferrer">第一行</a>。O8b 只接一条请求，日志上每秒 451.3 个 Token，客户端等了 15.57 秒才收完 512 个。拿 512 除一下，摊下来每秒才 <strong>32.9</strong> 个。连接池里又没别的请求，这回总怪不到它头上了。</p>
+<p>五条日志只记下解码时的几个片段。剩下的时间花在了哪儿？我想先看这条请求拿到第一个 Token 的时刻，可惜这行没记。</p>
+<h2 id="读完-4096-个-token等了-3670-毫秒吗">读完 4096 个 Token，等了 36.70 毫秒吗？</h2>
+<p>翻到预填充那张表，4096 这一行有两个时间。<strong>36.70 毫秒和 46.19 毫秒</strong>。要是我只发一个请求，该看哪个？</p>
+<p>这次只让模型回一个 Token。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/bench_b300_deepinfer_aligned.py#L179-L206" rel="noopener noreferrer">单独发一条</a>，每个长度先热身一次，再取四次耗时的平均，O8b 读 4096 个 Token 得到 46.19 毫秒。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/bench_b300_deepinfer_aligned.py#L205-L251" rel="noopener noreferrer">六条一起发</a>，从客户端开始计时到全收齐，大约 220.2 毫秒。把这段时间平摊到六条上，才有了 36.70。</p>
+
+    <figure class="point-sweep" id="prefill-window" aria-labelledby="prefill-title">
+      <figcaption><strong id="prefill-title">读入提示词要多久？</strong><span>B300 · Prefill</span></figcaption>
+      <div class="sweep-canvas" aria-hidden="true">
+        <div class="sweep-unit"><span>未缓存输入吞吐 · Token/s</span><span><i class="o8b"></i>O8b</span><span><i class="a9"></i>A9</span></div>
+        <div class="sweep-grid" style="--steps:4">
+          <div class="sweep-y"><span>120,000</span><span>90,000</span><span>60,000</span><span>30,000</span><span>0</span></div><div class="sweep-x"><span>25</span><span>50</span><span>100</span><span>200</span><span>400</span></div>
+          <i class="sweep-point a9" data-at="2048" style="left:15.4042%;bottom:44.5330%" title="A9 · 2048 · 38.32 / 53439.6"></i><i class="sweep-point a9 chosen" data-at="4096" style="left:18.1315%;bottom:82.5894%" title="A9 · 4096 · 41.33 / 99107.3"></i><i class="sweep-point a9" data-at="8192" style="left:42.8380%;bottom:83.2652%" title="A9 · 8192 · 81.99 / 99918.2"></i><i class="sweep-point a9" data-at="16384" style="left:71.7211%;bottom:74.7652%" title="A9 · 16384 · 182.62 / 89718.3"></i><i class="sweep-point a9" data-at="32768" style="left:99.1414%;bottom:69.9106%" title="A9 · 32768 · 390.59 / 83892.7"></i><i class="sweep-point o8b" data-at="2048" style="left:13.2817%;bottom:47.2352%" title="O8b · 2048 · 36.13 / 56682.2"></i><i class="sweep-point o8b chosen" data-at="4096" style="left:13.8463%;bottom:93.0115%" title="O8b · 4096 · 36.7 / 111614"></i><i class="sweep-point o8b" data-at="8192" style="left:39.2907%;bottom:91.8695%" title="O8b · 8192 · 74.31 / 110243"></i><i class="sweep-point o8b" data-at="16384" style="left:68.3816%;bottom:82.0164%" title="O8b · 16384 · 166.47 / 98419.7"></i><i class="sweep-point o8b" data-at="32768" style="left:95.5397%;bottom:77.2537%" title="O8b · 32768 · 353.47 / 92704.4"></i>
+        </div>
+        <div class="sweep-axis">每条分摊时间 · 毫秒</div>
+      </div>
+      <div class="sweep-note">横轴每格翻一倍。同发 6 条，输入 32K 时同发 4 条。</div>
+      <div class="sweep-pick" role="group" aria-label="每条输入的 Token 数" hidden>
+        <span>每条输入的 Token 数</span><div><button type="button" data-pick="2048" aria-pressed="false">2K</button><button type="button" data-pick="4096" aria-pressed="true">4K</button><button type="button" data-pick="8192" aria-pressed="false">8K</button><button type="button" data-pick="16384" aria-pressed="false">16K</button><button type="button" data-pick="32768" aria-pressed="false">32K</button></div>
+      </div>
+      <div class="sweep-reading" aria-live="polite" aria-atomic="true"><div data-at="2048" hidden><table aria-label="输入 2,048的两套配置"><tr><th scope="col">输入 2,048</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">输入吞吐</th><td>56682.2</td><td>53439.6</td></tr><tr><th scope="row">每条分摊</th><td>36.13 ms</td><td>38.32 ms</td></tr><tr><th scope="row">单发耗时</th><td>45.29 ms</td><td>45.01 ms</td></tr><tr><th scope="row">整批用时约</th><td>216.8 ms</td><td>229.9 ms</td></tr></table><span>同发 6 条，每条输入 2,048 个 Token，回复 1 个。</span></div><div data-at="4096"><table aria-label="输入 4,096的两套配置"><tr><th scope="col">输入 4,096</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">输入吞吐</th><td>111613.8</td><td>99107.3</td></tr><tr><th scope="row">每条分摊</th><td>36.70 ms</td><td>41.33 ms</td></tr><tr><th scope="row">单发耗时</th><td>46.19 ms</td><td>47.81 ms</td></tr><tr><th scope="row">整批用时约</th><td>220.2 ms</td><td>248.0 ms</td></tr></table><span>同发 6 条，每条输入 4,096 个 Token，回复 1 个。</span></div><div data-at="8192" hidden><table aria-label="输入 8,192的两套配置"><tr><th scope="col">输入 8,192</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">输入吞吐</th><td>110243.4</td><td>99918.2</td></tr><tr><th scope="row">每条分摊</th><td>74.31 ms</td><td>81.99 ms</td></tr><tr><th scope="row">单发耗时</th><td>81.37 ms</td><td>85.18 ms</td></tr><tr><th scope="row">整批用时约</th><td>445.8 ms</td><td>491.9 ms</td></tr></table><span>同发 6 条，每条输入 8,192 个 Token，回复 1 个。</span></div><div data-at="16384" hidden><table aria-label="输入 16,384的两套配置"><tr><th scope="col">输入 16,384</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">输入吞吐</th><td>98419.7</td><td>89718.3</td></tr><tr><th scope="row">每条分摊</th><td>166.47 ms</td><td>182.62 ms</td></tr><tr><th scope="row">单发耗时</th><td>169.23 ms</td><td>184.68 ms</td></tr><tr><th scope="row">整批用时约</th><td>998.8 ms</td><td>1095.7 ms</td></tr></table><span>同发 6 条，每条输入 16,384 个 Token，回复 1 个。</span></div><div data-at="32768" hidden><table aria-label="输入 32,768的两套配置"><tr><th scope="col">输入 32,768</th><th scope="col"><i class="o8b"></i>O8b</th><th scope="col"><i class="a9"></i>A9</th></tr><tr><th scope="row">输入吞吐</th><td>92704.4</td><td>83892.7</td></tr><tr><th scope="row">每条分摊</th><td>353.47 ms</td><td>390.59 ms</td></tr><tr><th scope="row">单发耗时</th><td>353.49 ms</td><td>388.20 ms</td></tr><tr><th scope="row">整批用时约</th><td>1413.9 ms</td><td>1562.4 ms</td></tr></table><span>同发 4 条，每条输入 32,768 个 Token，回复 1 个。</span></div></div>
+      <details class="sweep-source">
+        <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>10 组实测记录<svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div>输入长度用 Token，耗时用毫秒，输入吞吐用 Token/s。同发请求数是每批一起发出的请求数。</div><table aria-label="prefill 实测记录">
+<thead>
+<tr>
+<th scope="col">配置</th>
+<th scope="col" style="text-align: right;">输入长度</th>
+<th scope="col" style="text-align: right;">同发请求</th>
+<th scope="col" style="text-align: right;">单发耗时</th>
+<th scope="col" style="text-align: right;">摊到每条</th>
+<th scope="col" style="text-align: right;">输入吞吐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">2048</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">45.01</td>
+<td style="text-align: right;">38.32</td>
+<td style="text-align: right;">53439.6</td>
+</tr>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">4096</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">47.81</td>
+<td style="text-align: right;">41.33</td>
+<td style="text-align: right;">99107.3</td>
+</tr>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">8192</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">85.18</td>
+<td style="text-align: right;">81.99</td>
+<td style="text-align: right;">99918.2</td>
+</tr>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">16384</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">184.68</td>
+<td style="text-align: right;">182.62</td>
+<td style="text-align: right;">89718.3</td>
+</tr>
+<tr>
+<th scope="row">A9</th>
+<td style="text-align: right;">32768</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">388.20</td>
+<td style="text-align: right;">390.59</td>
+<td style="text-align: right;">83892.7</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">2048</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">45.29</td>
+<td style="text-align: right;">36.13</td>
+<td style="text-align: right;">56682.2</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">4096</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">46.19</td>
+<td style="text-align: right;">36.70</td>
+<td style="text-align: right;">111613.8</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">8192</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">81.37</td>
+<td style="text-align: right;">74.31</td>
+<td style="text-align: right;">110243.4</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">16384</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">169.23</td>
+<td style="text-align: right;">166.47</td>
+<td style="text-align: right;">98419.7</td>
+</tr>
+<tr>
+<th scope="row">O8b</th>
+<td style="text-align: right;">32768</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">353.49</td>
+<td style="text-align: right;">353.47</td>
+<td style="text-align: right;">92704.4</td>
+</tr>
+</tbody>
+</table>
+        <button type="button" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>下载这张表 CSV</button>
+      </details>
+    </figure>
+<p>六条一共 24,576 个输入 Token，缓存命中为零。这批的输入吞吐是每秒 <strong>111,613.8</strong> 个 Token。36.70 毫秒能帮我算吞吐，第一条请求等了多久还得单独计时。图里 <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/deepinfer_prefill_A9_baseline.jsonl" rel="noopener noreferrer">A9</a> 和 <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/deepinfer_prefill_O8b_champion.jsonl" rel="noopener noreferrer">O8b</a> 都按这个方法算，最长的 32,768 那档改成四条一起发。</p>
+<p>再点一下 <strong>16,384</strong>。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/README.md#L50-L56" rel="noopener noreferrer">仓库的表</a>里这行同时写着 9.7% 和 18.3%。O8b 每秒读入 98,419.7 个 Token。对着图里打过补丁的 A9（89,718.3）算，快了 9.7%。换回打补丁前的 83,207，就成了 18.3%。</p>
+<p><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/plot_pareto.py#L243-L261" rel="noopener noreferrer">RTX PRO 6000 的图</a>横轴用的是首 Token 等待时间。比如 <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/exp08a_lossless_triton_k3.json#L173-L179" rel="noopener noreferrer">vLLM 那个标着 2048 的用例</a>，实际输入 2008 个 Token，等了 77.16 毫秒。两张图都写毫秒，拿它去比六条平摊的时间就乱了。关于那张卡，我还写过<a href="/posts/paper-planes/" rel="noopener noreferrer">一次多猜几个 Token 的实验</a>。</p>
+<h3 id="还有一次第二遍写得更长">还有一次，第二遍写得更长</h3>
+<p>最后我翻了翻 <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/tests/offline_decode_ppl_b300.json" rel="noopener noreferrer">O8b 的两轮回放</a>。两道短题的输出长度、文本摘要值和生成段困惑度（PPL）都对上了。那个名字里带着 <code>16k</code> 的长样本，实际输入有 24,527 个 Token。第一遍写了 78 个就停了，第二遍碰到了 128 个的长度上限。生成段困惑度也从 1.402747 变成了 1.320589。</p>
+<p>另一个要求返回 JSON 的例子能解析，四个指定字段也都在。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/bench_b300_deepinfer_aligned.py#L477-L488" rel="noopener noreferrer">这几行检查</a>管的是这条回复的格式。要是我只摘一个「通过」，第二遍多写出来的那 50 个 Token 就被我漏掉了。</p></div>
       </div>
       
       <div class="article-end">
-        <div class="tags"><a href="/tech/?tag=B300#entries"># B300</a><a href="/tech/?tag=SGLang#entries"># SGLang</a><a href="/tech/?tag=%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F#entries"># 推理加速</a><a href="/tech/?tag=%E5%B9%B6%E5%8F%91#entries"># 并发</a><a href="/tech/?tag=CUDA%20Graph#entries"># CUDA Graph</a><a href="/tech/?tag=TTFT#entries"># TTFT</a></div><a href="/tech/#notebook" class="book-index"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>《谁在等谁？》第 9–11 页<span>下载合订本 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
+        <div class="tags"><a href="/tech/?tag=B300#entries"># B300</a><a href="/tech/?tag=SGLang#entries"># SGLang</a><a href="/tech/?tag=%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F#entries"># 推理加速</a><a href="/tech/?tag=%E5%B9%B6%E5%8F%91#entries"># 并发</a><a href="/tech/?tag=CUDA%20Graph#entries"># CUDA Graph</a><a href="/tech/?tag=TTFT#entries"># TTFT</a></div><a href="/tech/#notebook" class="book-index"><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>初版收录于《谁在等谁？》第 9–11 页<span>下载合订本 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
       </div>
       
         <div class="path-turn" role="navigation" aria-label="同主题阅读">
@@ -301,7 +716,7 @@
       
     </article>
     <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="45.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+LOxb+AQRl41QQC6vCya6AXSc8NXQC6szWy6AQVQzRQQD+qqqr+AAC+LoAABK/AfdoAKLoS0SgByPO10wALrtSHtQDC246GMAfmEwvlABbD68x4AKOriwhgA/3mESeAPpQZfOABncVORIABq1+kjgDjReaGaAULIyqkACTCnecYARqtSFJAC+D5bzoAVrd0p+AACh5Ot0AGBwCwfQDfTw6fsAAFlOlGgD+PAmK4AQTdhzFAC6uBKP6AXRIuLQgC6KCw7EAQVwDSfgD+Fb+QeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-            data-topic="tech" data-minutes="6" data-script-src="/assets/postcard.js?v=c9f9c2b1d2"
+            data-topic="tech" data-minutes="20" data-script-src="/assets/postcard.js?v=c9f9c2b1d2"
             data-style-href="/assets/postcard.css?v=03ec3f6510">
       <header class="postcard-top">
         <h2 id="postcard-title">分享卡片</h2>

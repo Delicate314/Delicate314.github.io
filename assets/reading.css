@@ -56,6 +56,32 @@
   .contents { margin-bottom: 20px }
 }
 
+.contents .toc-copy {
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:44px;
+  margin:8px 0 0; color:var(--accent); background:var(--tint); border-radius:10px; font-size:14px; font-weight:520;
+}
+.contents .toc-copy .icon { width:16px; height:16px }
+.contents .toc-copy:is(:hover,:focus-visible) { color:var(--aqua) }
+.contents .manual-copy {
+  margin:8px 0 0; padding:0; border:0; gap:4px 8px; background:none; line-height:20px;
+}
+.contents .manual-copy span { grid-column:1/-1; font-size:13px; color:var(--dim) }
+.contents .toc-copy:has(+ .manual-copy) { display:none }
+.contents .manual-copy textarea {
+  grid-column:1; grid-row:2; height:44px; line-height:22px; overflow:hidden; white-space:pre; resize:none;
+}
+.contents .manual-copy button { grid-column:2; grid-row:2; min-width:44px; min-height:44px; padding:0 }
+.contents details:has(.manual-copy) { --copy-prompt:24px }
+@media (min-width:1320px) {
+  .contents .toc-body { max-height:max(48px,calc(100dvh - 218px - var(--copy-prompt,0px))) }
+}
+@media (max-width:1319px) {
+  .contents .toc-body {
+    padding-bottom:0; max-height:max(46px,calc(min(51dvh,380px,100dvh - 143px) - var(--copy-prompt,0px)));
+  }
+  .contents .toc-copy,.contents .manual-copy { margin-bottom:12px }
+}
+
 /* An article about product reduction. Each column reads from input to gradient. */
 .product-study {
   --wire:#ffbd7b; --shade:#1a3156; --label:#b5cbea; --light:#9efaf0; --glass:#102440;
