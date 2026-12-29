@@ -65,11 +65,12 @@
   let records = [], loading = false, incomplete = false;
   const groups = [
     ["all","全部",["小面","GDN","随笔","吉他","星空","开源"]],
-    ["tech","技术",["推理","GDN","TopK","梯度","CSS"]],
+    ["tech","技术",["推理","B300 4K","GDN","TopK","梯度","CSS"]],
     ["life","生活",["随笔","朋友圈","说说","10月4日","年报","红心","吉他"]],
     ["works","作品",["弹唱","单车","像素","校园"]],
     ["about","关于我",["CANN","开源","研究","实习","荣誉"]]
   ];
+  const defaultHint=input.placeholder;
   const scopes=$("#search-scope");
   let scope="all";
   const picks=groups.map(([key,label])=>{
@@ -176,6 +177,82 @@
     }
     return {date, words:[...new Set(rest.match(/\d+\s+\/\s+\d+|\S+/g)||[])]};
   }
+  // Consider complete measured values alongside literal text. Keep the original
+  // query (including dates, punctuation and version numbers) for the rest of the site.
+  function readingQuery(text) {
+    const raw=clean(text).trim();
+    if(!/\d/.test(raw)||raw.length>80)return;
+    const tokens=raw.replace(/\bpro\s+6000\b/g,"pro6000")
+      .replace(/(\d)k\s*tokens?\b/g,"$1k")
+      .replace(/(\d),(?=\d{3}(?:\D|$))/g,"$1")
+      .replace(/(\d)\s+(?=(?:tok(?:ens?)?\/s|tps|ms|s|tokens?)\b|毫秒|秒|并发|个?请求|个)/g,"$1")
+      .replace(/(^|\s)并发\s*(\d+)(?=$|\s)/g,"$1$2并发").split(/\s+/);
+    const filters=[], values=[], profiles=[];
+    for(const token of tokens) {
+      if(/^(a9|o8b|exp\d+[a-z]?)$/.test(token)) { profiles.push(token); continue; }
+      const part=/^(\d+(?:\.\d+)?)(k|并发|个?请求|个|ms|毫秒|s|秒|tokens?|tps|tok(?:ens?)?\/s)?$/.exec(token);
+      if(!part) {filters.push(token);continue;}
+      const [,value,tag=""]=part;
+      const unit=!tag||tag==="个" ? tag : /^(并发|个?请求)$/.test(tag) ? "请求" :
+        /^(ms|毫秒)$/.test(tag) ? "毫秒" : /^(s|秒)$/.test(tag) ? "秒" :
+        /^(k|tokens?)$/.test(tag) ? "Token" : "Token/s";
+      const number=Number(value)*(tag==="k"?1024:1);
+      if(!Number.isFinite(number)||number<=0||value.length>13)return;
+      if(tokens.length===1&&!tag&&!value.includes(".")&&number<16)return;
+      values.push({number,unit});
+    }
+    if(values.length && values.length<=4)return {values,filters,profiles};
+  }
+
+  function readingHit(record,query) {
+    const {fields,rows}=record.readings;
+    const key=record.path.split("#")[1];
+    if(!/^(?:decode-window|prefill-window|pro-decode|pro-prefill)$/.test(key)||
+       !Array.isArray(fields)||!Array.isArray(rows)||!fields.every(f=>Array.isArray(f)&&f.length===2))return;
+    const decode=key.includes("decode"), unit=decode?"请求":"Token";
+    const titlePart=record.title.split(" · ")[0];
+    const subjectWords=clean(titlePart);
+    const scope=clean((record.tags||[]).join(" "));
+    const labels=fields.map(([label])=>clean(label+(label.includes("首段")?" ttft":"")));
+    const tests=[];
+    for(const f of query.filters) {
+      if(subjectWords.includes(f))continue;
+      const indices=labels.map((label,i)=>label.includes(f)?i:-1).filter(i=>i>=0);
+      if(indices.length)tests.push(indices);
+      else if(!scope.includes(f))return;
+    }
+    const valid=labels.map((_,i)=>i).filter(i=>tests.every(indices=>indices.includes(i)));
+    if(!valid.length)return;
+    let matches=[];
+    // No combining a profile on one row with a measurement on another.
+    for(const row of rows) {
+      if(!Array.isArray(row)||row.length!==fields.length+2||!/^[1-9]\d{0,4}$/.test(row[1]))continue;
+      const [name,pick,...cells]=row;
+      if(query.profiles.length&&!query.profiles.includes(clean(name)))continue;
+      const columns=query.values.map(v=>{
+        if((!v.unit||v.unit===unit)&&v.number===Number(pick))return -1;
+        return valid.find(i=>(!v.unit||fields[i][1]===v.unit)&&v.number===Number(cells[i]));
+      });
+      if(columns.includes(undefined))continue;
+      const column=columns.find(i=>i!==-1)??valid[0];
+      matches.push({name,pick,column,value:cells[column],byPick:columns.includes(-1)});
+    }
+    // E.g. "32" can also be the sum of four samples at 8 requests.
+    if(matches.some(r=>r.byPick)&&matches.some(r=>!r.byPick)) {
+      matches=matches.filter(r=>tests.length?!r.byPick:r.byPick);
+    }
+    if(!matches.length || new Set(matches.map(r=>r.pick)).size!==1 ||
+       !query.profiles.every(p=>matches.some(r=>clean(r.name)===p)))return;
+    const {name,pick,column,value}=matches[0];
+    const [metric,suffix]=fields[column];
+    const subject=decode ? (key==="decode-window"?pick+" 个请求":"并发 "+pick)
+      : (key==="pro-prefill"?"目标 ":"输入 ")+pick+" Token"+(+pick%1024?"":" ("+(+pick/1024)+"K)");
+    const title=titlePart+" · "+subject;
+    const line=matches.length===1 ? name+" · "+metric+" "+value+" "+suffix
+      : metric+" · "+matches.map(r=>r.name).join("、");
+    return {key,pick,title,line,values:matches.length===1?[value]:[]};
+  }
+
   function markDate(line, days) {
     const [,month,day] = days[0].split("-");
     const years = days.map(d=>d.slice(0,4)).join("、");
@@ -203,13 +280,22 @@
     }
     return best;
   }
-  function searchRow({record,days,mention},words) {
+  function searchRow({record,days,mention,reading},words) {
     const row=node("a"),badge=node("span"),title=node("strong"),line=node("small");
     const terms=mention ? [mention.token,...words] : words;
     const section=sectionFor(record,terms);
     row.href=record.path;
     row.dataset.path=record.path;
     highlight(badge,record.label,words);
+    if(reading) {
+      row.search="?"+reading.key+"="+reading.pick;
+      row.dataset.reading=reading.key;
+      const labels=terms.filter(t=>!/^\d/.test(t));
+      highlight(title,reading.title,[...labels,reading.pick]);
+      highlight(line,reading.line,[...labels,...reading.values]);
+      row.append(badge,title,line);
+      return row;
+    }
     highlight(title,record.title,terms);
     row.append(badge,title);
     if(section) {
@@ -249,6 +335,7 @@
   },{passive:true});
   function renderResults(keepPlace=false) {
     clearQuery.hidden=!input.value;
+    input.placeholder=scope==="tech" ? "搜文章、配置或实测值…" : defaultHint;
     // The second response can arrive while someone is reading the first results.
     const focused=list.contains(document.activeElement) ? document.activeElement : null;
     const top=list.getBoundingClientRect().top;
@@ -257,10 +344,12 @@
     const delta=anchor ? anchor.getBoundingClientRect().top-top : 0;
     const {date,words}=readQuery(input.value);
     const searching=!!date||!!words.length;
+    const query=!date&&readingQuery(input.value);
     const matches=[];
     const totals={all:0,tech:0,life:0,works:0,about:0};
     for(const record of records) {
-      if(!words.every(w=>record.key.includes(w))) continue;
+      const reading=query&&record.readings&&readingHit(record,query);
+      if(!reading&&!words.every(w=>record.key.includes(w))) continue;
       const days=date ? record.days.filter(d=>d.endsWith(date)) : null;
       const mention=days && !days.length && record.mentions.find(d=>d.key.endsWith(date));
       if(date && !days.length && !mention) continue;
@@ -271,7 +360,8 @@
         rank+=record.name.startsWith(w)?10:record.name.includes(w)?7:
           record.outline.includes(w)?5:record.heading.includes(w)?4:1;
       }
-      matches.push({record,rank,days,mention});
+      if(reading)rank+=80;
+      matches.push({record,rank,days,mention,reading});
     }
     matches.sort((a,b)=>b.rank-a.rank);
     const [,label,choices]=groups.find(([key])=>key===scope);
@@ -307,7 +397,9 @@
       const suggestions=node("div");
       suggestions.className="suggestions";
       for(const tag of choices) {
-        if(!records.some(r=>(scope==="all"||r.group===scope)&&r.key.includes(clean(tag)))) continue;
+        const probe=readingQuery(tag);
+        if(!records.some(r=>(scope==="all"||r.group===scope)&&
+          (r.key.includes(clean(tag))||probe&&r.readings&&readingHit(r,probe)))) continue;
         const btn=node("button",tag);
         btn.type="button";
         btn.addEventListener("click",()=>{input.value=tag;input.focus();renderResults();});
@@ -449,8 +541,15 @@
     if (row && !e.defaultPrevented && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       // Leave the results on this document for the browser's Back action.
       // A jump within this page must instead reveal its destination now.
-      if (row.pathname === location.pathname && row.search === location.search) dialog.close();
-      else row.focus({preventScroll:true});
+      if (row.pathname === location.pathname && row.search === location.search) {
+        // Selecting a link already in the address bar will not reload the page.
+        // Restore this explicit search hit even if the reader changed the chart.
+        if(row.dataset.reading) {
+          const panel=document.getElementById(row.dataset.reading)?.querySelector(".trial-share");
+          panel?.trial?.recall(row.pathname+row.search+row.hash);
+        }
+        dialog.close();
+      } else row.focus({preventScroll:true});
     }
     releasePick();
   });
