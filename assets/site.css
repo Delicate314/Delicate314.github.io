@@ -295,8 +295,17 @@ dialog input[type=search] { color: var(--fg); border: none; background: transpar
 #copy { padding: 5px 0 }
 .post-heading .subtle, .thread-head .subtle { min-height:44px; min-width:44px }
 .post-heading > a.subtle { margin-block:-9px }
-.post-tools { display:flex; align-items:center; justify-content:space-between; gap:7px; margin-block:-9px }
+.post-tools { display:flex; flex-wrap:wrap; align-items:center; gap:0 clamp(12px,3.8vw,24px); margin-block:-9px }
 .post-tools .subtle { margin:0 }
+.post-tools > a.subtle { margin-right:auto }
+.post-tools .shelf-pin.first { margin:0; float:none }
+@media (max-width:380px) {
+  .post-tools { column-gap:10px }
+  .post-tools .subtle { font-size:13px }
+}
+@media (max-width:319px) {
+  .post-tools .shelf-pin span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+}
 #postcard-open { color:var(--accent); white-space:nowrap; gap:6px }
 #postcard-open .icon { width:17px }
 #postcard-open:enabled:hover { color:var(--aqua) }

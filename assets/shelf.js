@@ -232,12 +232,12 @@
     button.type="button";
     button.append(launch.querySelector("svg").cloneNode(true),node("span"));
     button.addEventListener("click",insert);
-    if(mode==="first")place.prepend(button);
+    if(mode==="first"&&!place.classList.contains("post-tools"))place.prepend(button);
     else place.append(button);
     pins.push(button);
   }
   if(path) {
-    pin($(".post-heading"),"first");
+    pin($(".post-tools")||$(".post-heading"),"first");
     pin($(".contents"),"at-contents");
     pin($(".entry-crumb"),"at-entry");
     const copy=$("#link-entry");
