@@ -43,8 +43,20 @@
 #postcard-save .icon,#postcard-retry .icon { width:17px }
 #postcard-save:focus-visible,#postcard-retry:focus-visible { outline-color:currentColor; outline-offset:-4px }
 #postcard-save:hover,#postcard-retry:hover { box-shadow:0 0 0 3px var(--border) }
+/* Only when the open article supplies a valid demo link. */
+.postcard-run:not([hidden]) {
+  display:flex; align-items:center; min-height:44px; gap:9px;
+  padding:6px 19px; font-size:14px; font-weight:600; line-height:1.4;
+  border-bottom:1px solid var(--border); cursor:pointer; user-select:none;
+}
+#postcard-trial { width:18px; height:18px; margin:0; flex:none; cursor:pointer; accent-color:var(--accent) }
+#postcard-trial:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.postcard-run span { margin-left:auto; color:var(--dim); font-size:13px; font-weight:400 }
+#postcard.has-run .postcard-proof::before { width:min(100%,max(130px,calc((94dvh - 226px)*.75))) }
+#postcard.has-run #postcard-shot { max-height:max(170px,calc(94dvh - 226px)) }
 @media(max-width:425px) {
   #postcard { border-radius:17px }
+  .postcard-run:not([hidden]) { padding-inline:14px; gap:7px }
   .postcard-top,.postcard-actions { padding:9px 10px 9px 13px; gap:6px }
   .postcard-proof { padding:12px }
   .postcard-themes button { padding-inline:11px; min-height:41px }
@@ -52,12 +64,20 @@
 }
 @media(max-width:335px) {
   .postcard-top { gap:2px }
+  .postcard-run span { font-size:12px }
   .postcard-top h2 { font-size:15px }
   .postcard-themes button { padding-inline:9px; font-size:13px }
   #postcard-save { padding-inline:10px; font-size:14px }
 }
 @media(max-height:510px) and (min-width:460px) {
   #postcard[open] { display:grid; width:min(94vw,620px); grid-template-columns:46% minmax(0,1fr); grid-template-rows:auto 1fr; align-items:start }
+  #postcard.has-run[open] { grid-template-rows:auto auto minmax(0,1fr) }
+  #postcard.has-run .postcard-proof { grid-row:1/4 }
+  #postcard.has-run .postcard-proof::before { width:min(100%,calc((94dvh - 24px)*.75)) }
+  #postcard.has-run #postcard-shot { max-height:calc(94dvh - 24px) }
+  .postcard-run { grid-column:2 }
+  .postcard-run:not([hidden]) { padding-inline:14px }
+  .postcard-run span { font-size:12px }
   .postcard-proof { grid-column:1; grid-row:1/3; border:none; height:100%; padding:8px }
   .postcard-proof::before { width:min(100%,calc((94dvh - 24px)*.75)) }
   #postcard-shot { max-height:calc(94dvh - 24px) }
@@ -72,6 +92,8 @@
   .postcard-proof { min-height:0; padding:5px }
   .postcard-proof::before { width:min(100%,calc((94dvh - 135px)*.75)) }
   #postcard-shot { max-height:calc(94dvh - 135px) }
+  #postcard.has-run .postcard-proof::before { width:min(100%,calc((94dvh - 179px)*.75)) }
+  #postcard.has-run #postcard-shot { max-height:calc(94dvh - 179px) }
 }
 @media(max-height:300px) and (min-width:460px) {
   .postcard-top,.postcard-actions { padding:4px 10px }

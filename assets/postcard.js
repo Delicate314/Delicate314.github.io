@@ -85,7 +85,7 @@
     }
     return lines;
   }
-  function layout(ctx) {
+  function layout(ctx,run) {
     let heading,pt;
     for(pt=72;pt>=30;pt-=2){
       ctx.font=font(700,pt);
@@ -96,10 +96,11 @@
     const h=Math.round(pt*1.26);
     const remaining=397-heading.length*h-23;
     let paragraph,px;
-    for(px=39;px>=32;px--){
+    const body=run?run.label:lead, min=run?26:32;
+    for(px=39;px>=min;px--){
       ctx.font=font(400,px);
-      paragraph=wrap(ctx,lead,maxText);
-      if(paragraph.length*Math.round(1.51*px)<=remaining||px===32)break;
+      paragraph=wrap(ctx,body,maxText);
+      if(paragraph.length*Math.round(1.51*px)<=remaining||px===min)break;
     }
     const step=Math.round(1.51*px),count=Math.max(1,Math.floor(remaining/step));
     if(paragraph.length>count){
@@ -107,18 +108,22 @@
       let tail=Array.from(paragraph.pop());
       while(tail.length&&ctx.measureText(tail.join("")+"…").width>maxText)tail.pop();
       paragraph.push(tail.join("").replace(/[，、：；\s]$/,"")+"…");
-    }else paragraph=balance(ctx,lead,paragraph);
+    }else paragraph=balance(ctx,body,paragraph);
     return {heading,pt,h,paragraph,px,step};
   }
 
-  function code(ctx) {
+  function code(ctx,grid) {
     // Integer modules, including a four-module quiet zone inside the white paper.
-    const step=Math.floor(240/n),side=n*step,left=906-Math.floor(side/2),top=1276-Math.floor(side/2);
+    const width=grid?grid.length:n;
+    const step=Math.floor((grid?280:240)/width), half=Math.floor(width*step/2);
+    const left=(grid?891:906)-half,top=(grid?1285:1276)-half;
     ctx.save();
-    ctx.fillStyle="#fff";ctx.fillRect(left,top,side,side);
     ctx.fillStyle="#09182b";
-    for(let i=0;i<n*n;i++)if(mask.charCodeAt(i>>3)&(128>>(i&7)))
-      ctx.fillRect(left+i%n*step,top+Math.floor(i/n)*step,step,step);
+    for(let y=0;y<width;y++)for(let x=0;x<width;x++){
+      const i=y*width+x;
+      if(grid?grid[y][x]:mask.charCodeAt(i>>3)&(128>>(i&7)))
+        ctx.fillRect(left+x*step,top+y*step,step,step);
+    }
     ctx.restore();
   }
 
@@ -142,7 +147,7 @@
       ctx.fillRect(x-r,y-1,2*r,2);ctx.fillRect(x-1,y-r,2,r*2);
     }
   }
-  function paint(canvas,cover,cat,stock) {
+  function paint(canvas,cover,cat,stock,run,grid) {
     const ctx=canvas.getContext("2d",{alpha:false});
     if(!ctx)throw Error("canvas");
     const c=palettes[stock], light=stock==="paper";
@@ -175,13 +180,14 @@
     ctx.drawImage(cover,540-w*scale/2,360-h*scale/2,w*scale,h*scale);
     ctx.restore();
     ctx.lineWidth=2;ctx.strokeStyle=c.line;curve(50,115,980,490,19);ctx.stroke();
-    const {heading,pt,h:line,paragraph,px,step}=layout(ctx);
+    const {heading,pt,h:line,paragraph,px,step}=layout(ctx,run);
     const used=heading.length*line+paragraph.length*step+23;
     const offset=Math.max(0,Math.round((397-used)*.27));
     // Editorial labels and real article text, independent of comments and search state.
     text(topic,60,662+offset,font(600,30),c.ink);
     ctx.fillStyle=c.line;ctx.fillRect(207,661+offset,64,2);
     text(modal.dataset.minutes+" 分钟阅读",298,662+offset,font(500,29),c.label);
+    if(run)text("演示参数",1019,662+offset,font(600,30),c.ink,"right");
     let y=705+offset+Math.round(line*.48);
     for(const s of heading){
       text(s,58,y,font(700,pt),c.text);y+=line;
@@ -197,12 +203,64 @@
     text("张辰菁",58,1215,font(600,43),c.text);
     text("Rudy Chaplin",221,1215,'italic 42px Georgia, "Times New Roman", serif',c.ink);
     text(canonical.hostname,61,1280,font(400,28,mono),c.copy);
-    text("扫码阅读原文",61,1332,font(500,27),c.label);
-    ctx.fillStyle="#fff";curve(781,1151,250,250,20);ctx.fill();
-    code(ctx);
+    text(run?"扫码试试这组参数":"扫码阅读原文",61,1332,font(500,27),c.label);
+    ctx.fillStyle="#fff";
+    if(grid)curve(751,1145,280,280,22);
+    else curve(781,1151,250,250,20);
+    ctx.fill();
+    code(ctx,grid);
   }
 
-  // No remote image service, no selection, no input text, and no query strings.
+  // The article card stays available offline once its own art is cached.
+  // Collect exactly one validated demonstration at the time the dialog opens.
+  // Do not copy location.search, the selection, comments or anything from storage.
+  const option=document.createElement("label"), attach=document.createElement("input");
+  const hint=document.createElement("span");
+  option.className="postcard-run";
+  attach.type="checkbox";
+  attach.id="postcard-trial";
+  attach.autocomplete="off";
+  attach.setAttribute("aria-controls",preview.id);
+  hint.setAttribute("aria-hidden","true");
+  option.hidden=true;
+  option.append(attach,"附上这组参数",hint);
+  proof.after(option);
+
+  function selectedRun(){
+    const trial=document.querySelector(".prose .trial-share")?.trial;
+    if(!trial||canonical.origin!=="https://delicate314.github.io"||
+       !/^[a-z]{2,24}$/.test(trial.key))return null;
+    const href=trial.snapshot(), values=href&&trial.parse(href);
+    if(!Array.isArray(values)||values.length<2||values.length>5||
+       !values.every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=9999))return null;
+    const key=trial.key, id=key==="pace"?key:key+"-demo";
+    const path=canonical.pathname+"?"+key+"="+values.join(".")+"#"+id;
+    if(href!==path||trial.root.id!==id)return null;
+    const label=space(trial.describe(values));
+    return label&&label.length<=300?{href:canonical.origin+path,label}:null;
+  }
+
+  // Same-origin, opt-in only. A failed module must not result in an image
+  // that promises a saved configuration but contains just the article URL.
+  let library, misses=0, currentRun;
+  async function runCode(href){
+    if(!library){
+      const path="/assets/uqr-013.js"+(misses?"?retry="+misses:"");
+      library=new Promise((resolve,reject)=>{
+        const t=setTimeout(()=>reject(Error("timeout")),9500);
+        import(path).then(resolve,reject).finally(()=>clearTimeout(t));
+      }).catch(()=>{
+        ++misses;
+        library=null;
+        throw Error("qr");
+      });
+    }
+    const {encode}=await library;
+    const {data,size}=encode(href,{ecc:"Q",border:4});
+    if(size<29||size>61||data.length!==size||data.some(row=>row.length!==size))throw Error("qr");
+    return data;
+  }
+
   function picture(src) {
     const existing=Array.from(document.images).find(img=>{
       if(!img.currentSrc||!img.complete||!img.naturalWidth)return false;
@@ -227,7 +285,9 @@
   }
   async function draw(){
     if(!modal.open)return;
-    const ticket=++generation;
+    if(document.activeElement===retry)(attach.checked?attach:close).focus({preventScroll:true});
+    const ticket=++generation,run=attach.checked&&currentRun;
+    hint.textContent=run?"扫码打开演示":"扫码读原文";
     const active=()=>ticket===generation&&modal.open;
     for(const b of choices)b.setAttribute("aria-pressed",String(b.dataset.stock===stock));
     proof.setAttribute("aria-busy","true");
@@ -236,22 +296,25 @@
     progress.textContent="正在制作卡片…";
     retry.hidden=true;
     status.textContent="";
-    let canvas;
+    let canvas, qrFailed=false;
     try{
-      const [image,cat]=await Promise.all([picture(coverPath),picture(catPath).catch(()=>null)]);
+      const [image,cat,grid]=await Promise.all([
+        picture(coverPath), picture(catPath).catch(()=>null),
+        run?runCode(run.href).catch(e=>{qrFailed=true;throw e}):null
+      ]);
       if(!active())return;
       canvas=document.createElement("canvas");
       canvas.width=1080;canvas.height=1440;
-      paint(canvas,image,cat,stock);
+      paint(canvas,image,cat,stock,run,grid);
       const file=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
       if(!active())return;
       if(!file)throw Error("encode");
       url=URL.createObjectURL(file);
-      preview.alt=title+"，"+topic+"，含原文二维码";
+      preview.alt=topic+"《"+title+"》"+(run?"，扫码打开演示，"+run.label:"，含原文二维码");
       preview.src=url;
       if(preview.decode)await preview.decode();
       if(!active())return;
-      save.download="Delicate314-"+canonical.pathname.split("/")[2]+"-"+stock+".png";
+      save.download="Delicate314-"+canonical.pathname.split("/")[2]+"-"+stock+(run?"-demo":"")+".png";
       save.href=url;
       progress.hidden=true;
       preview.hidden=save.hidden=false;
@@ -259,8 +322,8 @@
     }catch{
       if(!active())return;
       release();
-      progress.textContent="这次没能生成卡片。";
-      status.textContent="可以重试或复制文章链接。";
+      progress.textContent=qrFailed?"演示二维码生成失败。":"这次没能生成卡片。";
+      status.textContent=qrFailed?"可以重试，或取消勾选，分享原文。":"可以重试或复制文章链接。";
       retry.hidden=false;
     }finally{
       if(canvas)canvas.width=canvas.height=0;
@@ -272,7 +335,17 @@
   });
   retry.addEventListener("click",draw);
   close.addEventListener("click",()=>modal.close());
-  modal.addEventListener("close",()=>{if(!modal.open){generation++;release();}});
-  modal.addEventListener("postcardopen",draw);
+  attach.addEventListener("change",draw);
+  modal.addEventListener("close",()=>{
+    if(!modal.open){generation++;release();currentRun=null;attach.checked=false;}
+  });
+  modal.addEventListener("postcardopen",()=>{
+    try{currentRun=selectedRun();}catch{currentRun=null;}
+    option.hidden=!currentRun;
+    option.title=currentRun?.label||"";
+    modal.classList.toggle("has-run",!!currentRun);
+    attach.checked=false;
+    draw();
+  });
   modal.setAttribute("data-ready","");
 })();
