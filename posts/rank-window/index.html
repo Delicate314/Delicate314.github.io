@@ -64,10 +64,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
-  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="9aabe502ed" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="29ec8eb51b" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -191,37 +191,37 @@
 <p>所以表里的 0 只属于刚才那 180 组输入。换掉一张之前没动过的票，结论就变了。真正写回结果之前，遇到不能确定的边界，程序仍要回退。</p>
 <h2 id="把判定写成十几行-python">把判定写成十几行 Python</h2>
 <p>这里从 0 开始编号，用整数分数演示。分数相同，原始下标小的排在前面。返回的是下标，所以 D、F 对应 3 和 5。</p>
-<pre><code class="language-python">def third_and_fourth(scores, width=4):
-    # 至少四张票，width 取 4、6、8
-    assert len(scores) &gt;= 4 and width in (4, 6, 8)
-    bucket = lambda i: scores[i] // 10
-    fine = lambda i: (-scores[i], i)
-    order = sorted(range(len(scores)), key=bucket, reverse=True)
-
-    lo = max(0, 2 - (width - 2) // 2)
-    hi = min(len(order), lo + width)
-    left = lo == 0 or bucket(order[lo]) != bucket(order[2])
-    right = hi == len(order) or bucket(order[hi-1]) != bucket(order[3])
-    if not (left and right):
-        return sorted(order, key=fine)[2:4]
-
-    local = sorted(order[lo:hi], key=fine)
-    return local[2-lo:4-lo]
-
-
-scores = [94, 86, 72, 79, 75, 78, 53, 42]
-assert third_and_fourth(scores) == [3, 5]  # D, F
-scores[5:7] = [74, 78]
-assert third_and_fourth(scores, 6) == [3, 6]  # D, G
-</code></pre>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">22 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">third_and_fourth</span>(scores, width=<span class="c-num">4</span>):
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:4ch">    <span class="c-com"># 至少四张票，width 取 4、6、8</span>
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:4ch">    <span class="c-key">assert</span> <span class="c-fn">len</span>(scores) &gt;= <span class="c-num">4</span> <span class="c-key">and</span> width <span class="c-key">in</span> (<span class="c-num">4</span>, <span class="c-num">6</span>, <span class="c-num">8</span>)
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:4ch">    bucket = <span class="c-key">lambda</span> i: scores[i] // <span class="c-num">10</span>
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:4ch">    fine = <span class="c-key">lambda</span> i: (-scores[i], i)
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:4ch">    order = <span class="c-fn">sorted</span>(<span class="c-fn">range</span>(<span class="c-fn">len</span>(scores)), key=bucket, reverse=<span class="c-key">True</span>)
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:4ch">    lo = <span class="c-fn">max</span>(<span class="c-num">0</span>, <span class="c-num">2</span> - (width - <span class="c-num">2</span>) // <span class="c-num">2</span>)
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:4ch">    hi = <span class="c-fn">min</span>(<span class="c-fn">len</span>(order), lo + width)
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:4ch">    left = lo == <span class="c-num">0</span> <span class="c-key">or</span> <span class="c-fn">bucket</span>(order[lo]) != <span class="c-fn">bucket</span>(order[<span class="c-num">2</span>])
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:4ch">    right = hi == <span class="c-fn">len</span>(order) <span class="c-key">or</span> <span class="c-fn">bucket</span>(order[hi-<span class="c-num">1</span>]) != <span class="c-fn">bucket</span>(order[<span class="c-num">3</span>])
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:4ch">    <span class="c-key">if</span> <span class="c-key">not</span> (left <span class="c-key">and</span> right):
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:8ch">        <span class="c-key">return</span> <span class="c-fn">sorted</span>(order, key=fine)[<span class="c-num">2</span>:<span class="c-num">4</span>]
+</span><span class="code-row" id="code-1-L14" data-n="14" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L15" data-n="15" style="--pad:4ch">    local = <span class="c-fn">sorted</span>(order[lo:hi], key=fine)
+</span><span class="code-row" id="code-1-L16" data-n="16" style="--pad:4ch">    <span class="c-key">return</span> local[<span class="c-num">2</span>-lo:<span class="c-num">4</span>-lo]
+</span><span class="code-row" id="code-1-L17" data-n="17" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L18" data-n="18" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L19" data-n="19" style="--pad:0ch">scores = [<span class="c-num">94</span>, <span class="c-num">86</span>, <span class="c-num">72</span>, <span class="c-num">79</span>, <span class="c-num">75</span>, <span class="c-num">78</span>, <span class="c-num">53</span>, <span class="c-num">42</span>]
+</span><span class="code-row" id="code-1-L20" data-n="20" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">third_and_fourth</span>(scores) == [<span class="c-num">3</span>, <span class="c-num">5</span>]  <span class="c-com"># D, F</span>
+</span><span class="code-row" id="code-1-L21" data-n="21" style="--pad:0ch">scores[<span class="c-num">5</span>:<span class="c-num">7</span>] = [<span class="c-num">74</span>, <span class="c-num">78</span>]
+</span><span class="code-row" id="code-1-L22" data-n="22" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">third_and_fourth</span>(scores, <span class="c-num">6</span>) == [<span class="c-num">3</span>, <span class="c-num">6</span>]  <span class="c-com"># D, G</span>
+</span></code></pre></div>
 <p>有个很短的测试。把每张票的分数限制在 53、64、72、79 里，八张票能组成 65,536 种输入。这里故意让两个分数共用十位数，也允许多张票同分。接着上面的代码运行就行。</p>
-<pre><code class="language-python">from itertools import product
-
-for row in product((53, 64, 72, 79), repeat=8):
-    gold = sorted(range(8), key=lambda i: (-row[i], i))
-    for width in (4, 6, 8):
-        assert third_and_fourth(row, width) == gold[2:4]
-</code></pre>
+<div class="code-wrap snippet" data-example="2"><div class="code-head"><span class="code-language">Python</span><span class="code-total">6 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 2 段 · Python"><code class="language-python"><span class="code-row" id="code-2-L1" data-n="1" style="--pad:0ch"><span class="c-key">from</span> itertools <span class="c-key">import</span> product
+</span><span class="code-row" id="code-2-L2" data-n="2" style="--pad:0ch">
+</span><span class="code-row" id="code-2-L3" data-n="3" style="--pad:0ch"><span class="c-key">for</span> row <span class="c-key">in</span> <span class="c-fn">product</span>((<span class="c-num">53</span>, <span class="c-num">64</span>, <span class="c-num">72</span>, <span class="c-num">79</span>), repeat=<span class="c-num">8</span>):
+</span><span class="code-row" id="code-2-L4" data-n="4" style="--pad:4ch">    gold = <span class="c-fn">sorted</span>(<span class="c-fn">range</span>(<span class="c-num">8</span>), key=<span class="c-key">lambda</span> i: (-row[i], i))
+</span><span class="code-row" id="code-2-L5" data-n="5" style="--pad:4ch">    <span class="c-key">for</span> width <span class="c-key">in</span> (<span class="c-num">4</span>, <span class="c-num">6</span>, <span class="c-num">8</span>):
+</span><span class="code-row" id="code-2-L6" data-n="6" style="--pad:8ch">        <span class="c-key">assert</span> <span class="c-fn">third_and_fourth</span>(row, width) == gold[<span class="c-num">2</span>:<span class="c-num">4</span>]
+</span></code></pre><div class="code-together" hidden><span>这段用到了上面的 third_and_fourth。</span><button type="button" aria-live="polite">一起复制</button></div></div>
 <h2 id="回到-triton-里">回到 Triton 里</h2>
 <p>上面用十位数分桶。实际输入是浮点分数。我在<a href="https://gitcode.com/Delicate02/lightning-indexer-triton/blob/e9e9332cbe507132059263e01b5aa19a69b8e439/kernel.py#L317" rel="noopener noreferrer">单个排序块的一条路径</a>里，把分数的一部分低位暂时借给块内位置，先完成粗排。原始分数和原始下标一起留下来，后面才有机会把同一个桶里的先后排准。</p>
 <p>在<a href="https://gitcode.com/Delicate02/lightning-indexer-triton/blob/e9e9332cbe507132059263e01b5aa19a69b8e439/kernel.py#L527" rel="noopener noreferrer">这条分支</a>里，排序块有 4,096 个位置。一个任务最多写出 128 个名次，通常在两边各留 64 个位置，最多看 256 个。贴近两端时还要处理边界。检查通过就用完整排序键细排这个窗口，过不了就回到整个块上排。跨多个块的归并另有处理。</p>

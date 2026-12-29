@@ -64,10 +64,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
-  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script><link rel="stylesheet" href="/assets/windows.css?v=abfd7c5acc"><script defer src="/assets/windows.js?v=43e228b063"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script><link rel="stylesheet" href="/assets/windows.css?v=abfd7c5acc"><script defer src="/assets/windows.js?v=43e228b063"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="9aabe502ed" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="29ec8eb51b" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -265,35 +265,35 @@
 <p>只剩第三排第三列那一盏，起点就从 <code>(0, 0)</code> 变成了 <code>(128, 128)</code>。从那里再走半个块宽，中心到了 <code>(256, 256)</code>。换回小图是 <code>(4, 4)</code>，已经跑到第四排、第四列之外。刚才关掉的那盏灯，悄悄挪动了整副框。</p>
 <h2 id="用一小段-python-验一遍">用一小段 Python 验一遍</h2>
 <p>这里直接在小图的格子上走。因为这个例子里每一格都恰好对应原图的 64 个像素，块边长也都是 64 的整数倍，所以省掉了来回换算。返回的仍是原图的左上角坐标，先横后纵。</p>
-<pre><code class="language-python">def starts(rows, side=4):
-    lit = [(x, y) for y, row in enumerate(rows)
-           for x, value in enumerate(row) if value == "1"]
-    if not lit:
-        return []
-    xs, ys = zip(*lit)
-    out = []
-    for y in range(min(ys), max(ys) + 1, side):
-        for x in range(min(xs), max(xs) + 1, side):
-            middle = (x + side // 2, y + side // 2)
-            if middle in lit:
-                out.append((64 * x, 64 * y))
-    return out
-
-
-front = ["1111", "1101", "1111", "1111"]
-lower = ["1111", "1111", "1101", "1111"]
-pair = ["1000", "0000", "0010", "0000"]
-last = ["0000", "0000", "0010", "0000"]
-
-assert starts(front) == [(0, 0)]
-assert starts(lower) == []
-assert starts(pair) == [(0, 0)]
-assert starts(last) == []
-assert starts(last, 2) == []
-assert starts(front, 2) == [
-    (0, 0), (128, 0), (0, 128), (128, 128)
-]
-</code></pre>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">28 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">starts</span>(rows, side=<span class="c-num">4</span>):
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:4ch">    lit = [(x, y) <span class="c-key">for</span> y, row <span class="c-key">in</span> <span class="c-fn">enumerate</span>(rows)
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:11ch">           <span class="c-key">for</span> x, value <span class="c-key">in</span> <span class="c-fn">enumerate</span>(row) <span class="c-key">if</span> value == <span class="c-str">&quot;1&quot;</span>]
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:4ch">    <span class="c-key">if</span> <span class="c-key">not</span> lit:
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:8ch">        <span class="c-key">return</span> []
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:4ch">    xs, ys = <span class="c-fn">zip</span>(*lit)
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:4ch">    out = []
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:4ch">    <span class="c-key">for</span> y <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-fn">min</span>(ys), <span class="c-fn">max</span>(ys) + <span class="c-num">1</span>, side):
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:8ch">        <span class="c-key">for</span> x <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-fn">min</span>(xs), <span class="c-fn">max</span>(xs) + <span class="c-num">1</span>, side):
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:12ch">            middle = (x + side // <span class="c-num">2</span>, y + side // <span class="c-num">2</span>)
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:12ch">            <span class="c-key">if</span> middle <span class="c-key">in</span> lit:
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:12ch">                out.<span class="c-fn">append</span>((<span class="c-num">64</span> * x, <span class="c-num">64</span> * y))
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:4ch">    <span class="c-key">return</span> out
+</span><span class="code-row" id="code-1-L14" data-n="14" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L15" data-n="15" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L16" data-n="16" style="--pad:0ch">front = [<span class="c-str">&quot;1111&quot;</span>, <span class="c-str">&quot;1101&quot;</span>, <span class="c-str">&quot;1111&quot;</span>, <span class="c-str">&quot;1111&quot;</span>]
+</span><span class="code-row" id="code-1-L17" data-n="17" style="--pad:0ch">lower = [<span class="c-str">&quot;1111&quot;</span>, <span class="c-str">&quot;1111&quot;</span>, <span class="c-str">&quot;1101&quot;</span>, <span class="c-str">&quot;1111&quot;</span>]
+</span><span class="code-row" id="code-1-L18" data-n="18" style="--pad:0ch">pair = [<span class="c-str">&quot;1000&quot;</span>, <span class="c-str">&quot;0000&quot;</span>, <span class="c-str">&quot;0010&quot;</span>, <span class="c-str">&quot;0000&quot;</span>]
+</span><span class="code-row" id="code-1-L19" data-n="19" style="--pad:0ch">last = [<span class="c-str">&quot;0000&quot;</span>, <span class="c-str">&quot;0000&quot;</span>, <span class="c-str">&quot;0010&quot;</span>, <span class="c-str">&quot;0000&quot;</span>]
+</span><span class="code-row" id="code-1-L20" data-n="20" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L21" data-n="21" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">starts</span>(front) == [(<span class="c-num">0</span>, <span class="c-num">0</span>)]
+</span><span class="code-row" id="code-1-L22" data-n="22" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">starts</span>(lower) == []
+</span><span class="code-row" id="code-1-L23" data-n="23" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">starts</span>(pair) == [(<span class="c-num">0</span>, <span class="c-num">0</span>)]
+</span><span class="code-row" id="code-1-L24" data-n="24" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">starts</span>(last) == []
+</span><span class="code-row" id="code-1-L25" data-n="25" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">starts</span>(last, <span class="c-num">2</span>) == []
+</span><span class="code-row" id="code-1-L26" data-n="26" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">starts</span>(front, <span class="c-num">2</span>) == [
+</span><span class="code-row" id="code-1-L27" data-n="27" style="--pad:4ch">    (<span class="c-num">0</span>, <span class="c-num">0</span>), (<span class="c-num">128</span>, <span class="c-num">0</span>), (<span class="c-num">0</span>, <span class="c-num">128</span>), (<span class="c-num">128</span>, <span class="c-num">128</span>)
+</span><span class="code-row" id="code-1-L28" data-n="28" style="--pad:0ch">]
+</span></code></pre></div>
 <p>把边长换成三格，再把十六扇窗全部点亮。候选框的左上角有四种放法，能留下的只有一个。试着先在纸上圈出四个中心，你会发现其余三个中心至少有一个坐标等于 4。</p>
 <h2 id="入选以后">入选以后</h2>
 <p>算出一个左上角，程序才会<a href="https://github.com/ModelEngine-Group/DataMate/blob/45d19d98a24a55a87b23bb92eef007e3ace4fb2f/runtime/ops/mapper/wsi_enhance_operator/process.py#L295-L303" rel="noopener noreferrer">回到原图读取这一块，再检查背景比例</a>。这里的亮格数只描述小图，和后面在原图像素上计算的背景比例是两回事。</p>

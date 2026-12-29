@@ -413,7 +413,59 @@
     };
   }
   copyButton($("#copy"), $("#copy span"), () => location.origin + location.pathname, "链接已复制", "复制文章链接");
+  const sourceRows = new Map();
   for (const code of $$(".prose pre > code")) {
+    const block = code.closest(".snippet");
+    if (block) {
+      const copy=$(".code-copy",block), wrap=$(".code-break",block);
+      const together=$(".code-together",block);
+      const pre=code.parentNode;
+      copy.hidden=wrap.hidden=false;
+      copyButton(copy,copy,()=>code.textContent,"已复制","复制代码");
+      if(together){
+        const first=$('.snippet[data-example="1"] pre code');
+        if(first){
+          const both=$("button",together);
+          together.hidden=false;
+          copyButton(both,both,()=>first.textContent+"\n"+code.textContent,"已复制两段","复制两段代码");
+        }
+      }
+      wrap.onclick=()=>{
+        const straight=block.classList.toggle("keep-lines");
+        wrap.setAttribute("aria-pressed",String(!straight));
+        if(straight && pre.scrollWidth>pre.clientWidth)pre.tabIndex=0;
+        else {pre.removeAttribute("tabindex");pre.scrollLeft=0;}
+      };
+      // Only one stop in each gutter. Leave the original text and whitespace intact.
+      let current;
+      const change=link=>{
+        if(current)current.tabIndex=-1;
+        current=link;
+        link.tabIndex=0;
+      };
+      const gutter=$$(".code-row",code).map((row,i)=>{
+        const link=document.createElement("a");
+        link.className="line-number";
+        link.href="#"+row.id;
+        link.setAttribute("aria-label","定位到第 "+(i+1)+" 行");
+        link.title="第 "+(i+1)+" 行的链接";
+        link.dataset.n=String(i+1);
+        link.tabIndex=-1;
+        link.addEventListener("focus",()=>change(link));
+        link.addEventListener("keydown",e=>{
+          if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;
+          const next={ArrowUp:i-1,ArrowDown:i+1,Home:0,End:gutter.length-1}[e.key];
+          if(typeof next!=="number")return;
+          e.preventDefault();
+          gutter[next]?.focus();
+        });
+        row.prepend(link);
+        sourceRows.set(link.hash,()=>change(link));
+        return link;
+      });
+      if(gutter.length)change(gutter[0]);
+      continue;
+    }
     const wrapper = document.createElement("div"), pre = code.parentNode;
     const button = document.createElement("button");
     wrapper.className = "code-wrap";
@@ -424,6 +476,11 @@
     pre.before(wrapper);
     wrapper.append(button,pre);
     copyButton(button,button,() => code.textContent,"已复制","复制代码");
+  }
+  if(sourceRows.size){
+    const follow=()=>sourceRows.get(location.hash)?.();
+    follow();
+    addEventListener("hashchange",follow);
   }
   for (const table of $$(".prose table")) {
     const wrapper = document.createElement("div");

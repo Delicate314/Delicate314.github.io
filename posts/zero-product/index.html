@@ -64,10 +64,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
-  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+<link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="9aabe502ed" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="29ec8eb51b" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -213,40 +213,40 @@
 <h2 id="索引打乱了怎么办">索引打乱了怎么办？</h2>
 <p>把一个 4 插到中间，让它去另一个位置。现在 <code>src = [2, 4, 0, 3]</code>，<code>index = [0, 1, 0, 0]</code>。两个位置的数交错在一起。走到 0 的时候，左边明明有 2 和 4，为什么只记 2？</p>
 <p>因为 4 去了位置 1。给每个输出位置各留一个累乘器，按索引取用，走过 4 时只更新它自己的那一份。下面是一段可以单独运行的 Python。为方便对照，它只处理一维、合法索引且各输入长度相符的情形。</p>
-<pre><code class="language-python">def product_grad(src, index, prior, upstream, include_self=False):
-    n = len(prior)
-    left = list(prior) if include_self else [1] * n
-    prefix = []
-    for x, k in zip(src, index):
-        prefix.append(left[k])
-        left[k] *= x
-
-    right = [1] * n
-    grad = [0] * len(src)
-    for i in range(len(src) - 1, -1, -1):
-        k = index[i]
-        grad[i] = upstream[k] * prefix[i] * right[k]
-        right[k] *= src[i]
-    return grad
-
-
-assert product_grad([2, 4, 0, 3], [0, 1, 0, 0],
-                    [5, 7], [1, 1]) == [0, 1, 6, 0]
-</code></pre>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">19 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">product_grad</span>(src, index, prior, upstream, include_self=<span class="c-key">False</span>):
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:4ch">    n = <span class="c-fn">len</span>(prior)
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:4ch">    left = <span class="c-fn">list</span>(prior) <span class="c-key">if</span> include_self <span class="c-key">else</span> [<span class="c-num">1</span>] * n
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:4ch">    prefix = []
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:4ch">    <span class="c-key">for</span> x, k <span class="c-key">in</span> <span class="c-fn">zip</span>(src, index):
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:8ch">        prefix.<span class="c-fn">append</span>(left[k])
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:8ch">        left[k] *= x
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:4ch">    right = [<span class="c-num">1</span>] * n
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:4ch">    grad = [<span class="c-num">0</span>] * <span class="c-fn">len</span>(src)
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:4ch">    <span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-fn">len</span>(src) - <span class="c-num">1</span>, -<span class="c-num">1</span>, -<span class="c-num">1</span>):
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:8ch">        k = index[i]
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:8ch">        grad[i] = upstream[k] * prefix[i] * right[k]
+</span><span class="code-row" id="code-1-L14" data-n="14" style="--pad:8ch">        right[k] *= src[i]
+</span><span class="code-row" id="code-1-L15" data-n="15" style="--pad:4ch">    <span class="c-key">return</span> grad
+</span><span class="code-row" id="code-1-L16" data-n="16" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L17" data-n="17" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L18" data-n="18" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">product_grad</span>([<span class="c-num">2</span>, <span class="c-num">4</span>, <span class="c-num">0</span>, <span class="c-num">3</span>], [<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">0</span>],
+</span><span class="code-row" id="code-1-L19" data-n="19" style="--pad:12ch">                    [<span class="c-num">5</span>, <span class="c-num">7</span>], [<span class="c-num">1</span>, <span class="c-num">1</span>]) == [<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">6</span>, <span class="c-num">0</span>]
+</span></code></pre></div>
 <p>这段只算 <code>src</code> 的梯度。对 <code>self</code>，若某个位置没收到输入，原值原样通过，梯度也原样传回。收到输入时就看开关。关着，原值的梯度为 0。开着，把同组所有 <code>src</code> 的积乘以上游梯度就行，反向走完时这个积正好在 <code>right</code> 里。</p>
 <h2 id="用-pytorch-核对一下">用 PyTorch 核对一下</h2>
 <p>回到开头的例子，可以直接在 CPU 上算一遍。把 <code>include_self</code> 改成 <code>True</code> 再运行一次，留意第二行输出中间的那个数。</p>
-<pre><code class="language-python">import torch
-
-x = torch.tensor([2., 0., 3.], requires_grad=True)
-s = torch.tensor([5., 7.], requires_grad=True)
-idx = torch.tensor([0, 0, 0])
-out = s.scatter_reduce(0, idx, x, "prod", include_self=False)
-out.sum().backward()
-print(out.tolist())     # [0.0, 7.0]
-print(x.grad.tolist())  # [0.0, 6.0, 0.0]
-print(s.grad.tolist())  # [0.0, 1.0]
-</code></pre>
+<div class="code-wrap snippet" data-example="2"><div class="code-head"><span class="code-language">Python</span><span class="code-total">10 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 2 段 · Python"><code class="language-python"><span class="code-row" id="code-2-L1" data-n="1" style="--pad:0ch"><span class="c-key">import</span> torch
+</span><span class="code-row" id="code-2-L2" data-n="2" style="--pad:0ch">
+</span><span class="code-row" id="code-2-L3" data-n="3" style="--pad:0ch">x = torch.<span class="c-fn">tensor</span>([<span class="c-num">2.</span>, <span class="c-num">0.</span>, <span class="c-num">3.</span>], requires_grad=<span class="c-key">True</span>)
+</span><span class="code-row" id="code-2-L4" data-n="4" style="--pad:0ch">s = torch.<span class="c-fn">tensor</span>([<span class="c-num">5.</span>, <span class="c-num">7.</span>], requires_grad=<span class="c-key">True</span>)
+</span><span class="code-row" id="code-2-L5" data-n="5" style="--pad:0ch">idx = torch.<span class="c-fn">tensor</span>([<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>])
+</span><span class="code-row" id="code-2-L6" data-n="6" style="--pad:0ch">out = s.<span class="c-fn">scatter_reduce</span>(<span class="c-num">0</span>, idx, x, <span class="c-str">&quot;prod&quot;</span>, include_self=<span class="c-key">False</span>)
+</span><span class="code-row" id="code-2-L7" data-n="7" style="--pad:0ch">out.<span class="c-fn">sum</span>().<span class="c-fn">backward</span>()
+</span><span class="code-row" id="code-2-L8" data-n="8" style="--pad:0ch"><span class="c-fn">print</span>(out.<span class="c-fn">tolist</span>())     <span class="c-com"># [0.0, 7.0]</span>
+</span><span class="code-row" id="code-2-L9" data-n="9" style="--pad:0ch"><span class="c-fn">print</span>(x.grad.<span class="c-fn">tolist</span>())  <span class="c-com"># [0.0, 6.0, 0.0]</span>
+</span><span class="code-row" id="code-2-L10" data-n="10" style="--pad:0ch"><span class="c-fn">print</span>(s.grad.<span class="c-fn">tolist</span>())  <span class="c-com"># [0.0, 1.0]</span>
+</span></code></pre></div>
 <p>写这篇文章时，我把演示里能调出来的情况都试了一遍。三个数各有 7 种取值，原值参不参与有 2 种选择，上游梯度有 3 档，一共 <code>7³ × 2 × 3 = 2,058</code> 种组合。网页上的输出、<code>src</code> 和 <code>self</code> 的梯度，都和 PyTorch 2.8 在 CPU 上用双精度算出的结果一致。</p>
 <h2 id="回到昇腾上的实现">回到昇腾上的实现</h2>
 <p>例子里只有两个输出位置。换成很长的向量，每个位置一份累乘器，片上空间就未必够用。我在<a href="https://gitcode.com/cann/ops-sparse/merge_requests/802" rel="noopener noreferrer">合入 CANN 的实现</a>里，按输出位置数、归约长度、可并行的切片数等条件选择路径。小规模时，累乘器可以放在片上，两趟扫描在一个内核里完成。归约很长、独立切片又少时，可以把同一条长序列分段，再把段外的积带进来。</p>

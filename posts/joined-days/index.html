@@ -64,10 +64,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
-  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="9aabe502ed" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="29ec8eb51b" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -208,37 +208,37 @@
 <p>这就是第四个数 <strong>长度</strong> 的用处。拿它和前缀一比，就知道这一整段是否全亮。</p>
 <h2 id="写一个能继续合并的函数">写一个能继续合并的函数</h2>
 <p>下面的四元组依次保存长度、连续前缀、连续后缀和最长连续段。长度为 0 的空记录可以直接拿来做初值。</p>
-<pre><code class="language-python">def join(a, b):
-    n, head, tail, best = a
-    m, front, back, longest = b
-    return (
-        n + m,
-        head + front if head == n else head,
-        back + tail if back == m else back,
-        max(best, longest, tail + front),
-    )
-
-def summary(bits):
-    state = (0, 0, 0, 0)
-    for bit in bits:
-        v = int(bit)
-        state = join(state, (1, v, v, v))
-    return state
-
-may = "1111111110111111011111111111111"
-june = "111111111111111111111111111010"
-assert summary(may) == (31, 9, 14, 14)
-assert summary(june) == (30, 27, 0, 27)
-assert join(summary(may), summary(june)) == (61, 9, 0, 41)
-</code></pre>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">22 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">join</span>(a, b):
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:4ch">    n, head, tail, best = a
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:4ch">    m, front, back, longest = b
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:4ch">    <span class="c-key">return</span> (
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:8ch">        n + m,
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:8ch">        head + front <span class="c-key">if</span> head == n <span class="c-key">else</span> head,
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:8ch">        back + tail <span class="c-key">if</span> back == m <span class="c-key">else</span> back,
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:8ch">        <span class="c-fn">max</span>(best, longest, tail + front),
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:4ch">    )
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">summary</span>(bits):
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:4ch">    state = (<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>)
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:4ch">    <span class="c-key">for</span> bit <span class="c-key">in</span> bits:
+</span><span class="code-row" id="code-1-L14" data-n="14" style="--pad:8ch">        v = <span class="c-fn">int</span>(bit)
+</span><span class="code-row" id="code-1-L15" data-n="15" style="--pad:8ch">        state = <span class="c-fn">join</span>(state, (<span class="c-num">1</span>, v, v, v))
+</span><span class="code-row" id="code-1-L16" data-n="16" style="--pad:4ch">    <span class="c-key">return</span> state
+</span><span class="code-row" id="code-1-L17" data-n="17" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L18" data-n="18" style="--pad:0ch">may = <span class="c-str">&quot;1111111110111111011111111111111&quot;</span>
+</span><span class="code-row" id="code-1-L19" data-n="19" style="--pad:0ch">june = <span class="c-str">&quot;111111111111111111111111111010&quot;</span>
+</span><span class="code-row" id="code-1-L20" data-n="20" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">summary</span>(may) == (<span class="c-num">31</span>, <span class="c-num">9</span>, <span class="c-num">14</span>, <span class="c-num">14</span>)
+</span><span class="code-row" id="code-1-L21" data-n="21" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">summary</span>(june) == (<span class="c-num">30</span>, <span class="c-num">27</span>, <span class="c-num">0</span>, <span class="c-num">27</span>)
+</span><span class="code-row" id="code-1-L22" data-n="22" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">join</span>(<span class="c-fn">summary</span>(may), <span class="c-fn">summary</span>(june)) == (<span class="c-num">61</span>, <span class="c-num">9</span>, <span class="c-num">0</span>, <span class="c-num">41</span>)
+</span></code></pre></div>
 <p>我喜欢用一条很笨的办法验算。把五月和六月的 61 天摊开，用 <code>0</code> 分隔，最长的那串 <code>1</code> 就是答案。然后把分界线从最左边一路挪到最右边，连同两端各有一边为空的情况，一共核对 62 次。</p>
-<pre><code class="language-python">days = may + june
-answer = max(map(len, days.split("0")))
-for cut in range(len(days) + 1):
-    left = summary(days[:cut])
-    right = summary(days[cut:])
-    assert join(left, right)[3] == answer
-</code></pre>
+<div class="code-wrap snippet" data-example="2"><div class="code-head"><span class="code-language">Python</span><span class="code-total">6 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 2 段 · Python"><code class="language-python"><span class="code-row" id="code-2-L1" data-n="1" style="--pad:0ch">days = may + june
+</span><span class="code-row" id="code-2-L2" data-n="2" style="--pad:0ch">answer = <span class="c-fn">max</span>(<span class="c-fn">map</span>(len, days.<span class="c-fn">split</span>(<span class="c-str">&quot;0&quot;</span>)))
+</span><span class="code-row" id="code-2-L3" data-n="3" style="--pad:0ch"><span class="c-key">for</span> cut <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-fn">len</span>(days) + <span class="c-num">1</span>):
+</span><span class="code-row" id="code-2-L4" data-n="4" style="--pad:4ch">    left = <span class="c-fn">summary</span>(days[:cut])
+</span><span class="code-row" id="code-2-L5" data-n="5" style="--pad:4ch">    right = <span class="c-fn">summary</span>(days[cut:])
+</span><span class="code-row" id="code-2-L6" data-n="6" style="--pad:4ch">    <span class="c-key">assert</span> <span class="c-fn">join</span>(left, right)[<span class="c-num">3</span>] == answer
+</span></code></pre><div class="code-together" hidden><span>这段用到了上面的 summary 和 join。</span><button type="button" aria-live="polite">一起复制</button></div></div>
 <h2 id="能换括号能换顺序吗">能换括号，能换顺序吗？</h2>
 <p>把三段相邻记录依次叫作 A、B、C。上面的合并规则每次都能得到拼接后那一整段的四个数。因此先合 A、B，或者先合 B、C，最后算出的都是 ABC 这段记录的摘要。这就是结合律。</p>
 <p>顺序还得留着。把 <code>011</code> 和 <code>10</code> 拼在一起，得到 <code>01110</code>，最长是 3。反过来是 <code>10011</code>，最长就只剩 2。</p>

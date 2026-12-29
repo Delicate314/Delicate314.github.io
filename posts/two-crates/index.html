@@ -64,10 +64,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
-  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="9aabe502ed" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="29ec8eb51b" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -244,20 +244,20 @@
 <p>表里的数是这家小店里遇到的次数。后两列互不重叠。现实中一首歌有多个署名、同一首歌有多个版本，年报怎么归并要看平台的统计口径。</p>
 <h2 id="把小满的两首歌放到一起">把小满的两首歌放到一起</h2>
 <p>如果要排的是歌手，我会先让两只箱子把<strong>每位歌手的小计</strong>都交出来。再把同一个人的次数加完，最后挑第一名。</p>
-<pre><code class="language-python">from collections import Counter
-
-left = [("南风", 10), ("星野", 8), ("小满", 6)]
-right = [("向晚", 9), ("千帆", 7), ("小满", 6)]
-
-def subtotal(songs):
-    plays = Counter()
-    for artist, count in songs:
-        plays[artist] += count
-    return plays
-
-all_plays = subtotal(left) + subtotal(right)
-assert all_plays.most_common(1) == [("小满", 12)]
-</code></pre>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">13 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">from</span> collections <span class="c-key">import</span> Counter
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:0ch">left = [(<span class="c-str">&quot;南风&quot;</span>, <span class="c-num">10</span>), (<span class="c-str">&quot;星野&quot;</span>, <span class="c-num">8</span>), (<span class="c-str">&quot;小满&quot;</span>, <span class="c-num">6</span>)]
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:0ch">right = [(<span class="c-str">&quot;向晚&quot;</span>, <span class="c-num">9</span>), (<span class="c-str">&quot;千帆&quot;</span>, <span class="c-num">7</span>), (<span class="c-str">&quot;小满&quot;</span>, <span class="c-num">6</span>)]
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">subtotal</span>(songs):
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:4ch">    plays = <span class="c-fn">Counter</span>()
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:4ch">    <span class="c-key">for</span> artist, count <span class="c-key">in</span> songs:
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:8ch">        plays[artist] += count
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:4ch">    <span class="c-key">return</span> plays
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:0ch">all_plays = <span class="c-fn">subtotal</span>(left) + <span class="c-fn">subtotal</span>(right)
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:0ch"><span class="c-key">assert</span> all_plays.<span class="c-fn">most_common</span>(<span class="c-num">1</span>) == [(<span class="c-str">&quot;小满&quot;</span>, <span class="c-num">12</span>)]
+</span></code></pre></div>
 <p>还有种分箱办法。规定同一位歌手的所有歌都进同一只箱子。每箱先加好每个人的总次数，这时每箱只报一位冠军就够了。因为小满不会再从另一箱多出 6 次。</p>
 <h2 id="回到那一行-4096-个数">回到那一行 4,096 个数</h2>
 <p>我在 <a href="https://github.com/ict-agent/klineage/pull/5" rel="noopener noreferrer">KLineage 的 TopK 实验</a>里，给昇腾上的一组输入做过分段。64 行，每行 4,096 个数，各取最大的 512 个，同时保留原来的列下标。</p>

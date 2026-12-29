@@ -64,10 +64,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
-  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="9aabe502ed" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="29ec8eb51b" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -201,27 +201,27 @@
 <p>演示里的第二组把 1 到 6 倒过来摆，两行分别是 6、5、4 和 3、2、1。切到第二组，列距仍是 4，正确结果换成 <code>[9, 3]</code>。<strong>这里的 9 恰好是算出来的。</strong> 只靠在答案里找 9，还是会误判。</p>
 <h2 id="把两种布局放在一起测">把两种布局放在一起测</h2>
 <p>下面把右矩阵固定为一列，取 <code>α = 1</code>、<code>β = 0</code>，用 Python 只模拟取数和乘加。缓冲区按例子给足长度。</p>
-<pre><code class="language-python">def multiply(buf, lda, transposed=False):
-    m, k = 2, 3
-    if lda &lt; (k if transposed else m):
-        raise ValueError("列距太小")
-    b = [1, -1, 2]
-
-    def read(i, j):
-        return buf[j + i * lda] if transposed else buf[i + j * lda]
-
-    return [sum(read(i, j) * b[j] for j in range(k))
-            for i in range(m)]
-
-
-normal = [1, 4, 9, 9, 2, 5, 9, 9, 3, 6, 9, 9]
-stored_t = [1, 2, 3, 9, 4, 5, 6, 9]
-
-assert multiply(normal, 4) == [5, 11]
-assert multiply(normal, 2) == [-4, 5]
-assert multiply(stored_t, 4, True) == [5, 11]
-assert multiply(stored_t, 3, True) == [5, 15]
-</code></pre>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">20 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">multiply</span>(buf, lda, transposed=<span class="c-key">False</span>):
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:4ch">    m, k = <span class="c-num">2</span>, <span class="c-num">3</span>
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:4ch">    <span class="c-key">if</span> lda &lt; (k <span class="c-key">if</span> transposed <span class="c-key">else</span> m):
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:8ch">        <span class="c-key">raise</span> <span class="c-fn">ValueError</span>(<span class="c-str">&quot;列距太小&quot;</span>)
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:4ch">    b = [<span class="c-num">1</span>, -<span class="c-num">1</span>, <span class="c-num">2</span>]
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:4ch">    <span class="c-key">def</span> <span class="c-fn">read</span>(i, j):
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:8ch">        <span class="c-key">return</span> buf[j + i * lda] <span class="c-key">if</span> transposed <span class="c-key">else</span> buf[i + j * lda]
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:4ch">    <span class="c-key">return</span> [<span class="c-fn">sum</span>(<span class="c-fn">read</span>(i, j) * b[j] <span class="c-key">for</span> j <span class="c-key">in</span> <span class="c-fn">range</span>(k))
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:12ch">            <span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(m)]
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L14" data-n="14" style="--pad:0ch">normal = [<span class="c-num">1</span>, <span class="c-num">4</span>, <span class="c-num">9</span>, <span class="c-num">9</span>, <span class="c-num">2</span>, <span class="c-num">5</span>, <span class="c-num">9</span>, <span class="c-num">9</span>, <span class="c-num">3</span>, <span class="c-num">6</span>, <span class="c-num">9</span>, <span class="c-num">9</span>]
+</span><span class="code-row" id="code-1-L15" data-n="15" style="--pad:0ch">stored_t = [<span class="c-num">1</span>, <span class="c-num">2</span>, <span class="c-num">3</span>, <span class="c-num">9</span>, <span class="c-num">4</span>, <span class="c-num">5</span>, <span class="c-num">6</span>, <span class="c-num">9</span>]
+</span><span class="code-row" id="code-1-L16" data-n="16" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L17" data-n="17" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">multiply</span>(normal, <span class="c-num">4</span>) == [<span class="c-num">5</span>, <span class="c-num">11</span>]
+</span><span class="code-row" id="code-1-L18" data-n="18" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">multiply</span>(normal, <span class="c-num">2</span>) == [-<span class="c-num">4</span>, <span class="c-num">5</span>]
+</span><span class="code-row" id="code-1-L19" data-n="19" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">multiply</span>(stored_t, <span class="c-num">4</span>, <span class="c-key">True</span>) == [<span class="c-num">5</span>, <span class="c-num">11</span>]
+</span><span class="code-row" id="code-1-L20" data-n="20" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">multiply</span>(stored_t, <span class="c-num">3</span>, <span class="c-key">True</span>) == [<span class="c-num">5</span>, <span class="c-num">15</span>]
+</span></code></pre></div>
 <p>写这篇文章时，我把 1 到 6 的 720 种排列都试了一遍。每张矩阵分别按 N 和 T 存储，各做紧密排列和每列四格两份，再把填充值设为 9 或 −31。紧密排列时没有空位，两次输入相同。</p>
 <p>实际列距和传入值一致时，本机 Apple Accelerate 的单精度矩阵乘法与上面这段 Python 都给出了预期结果。这个对照只检查地址和计算规则，没用它推断昇腾上的性能。</p>
 <p>输出端还可以反过来查。给 C 每列末尾的空位做上记号，执行完再看记号还在不在。输入侧怕多读，输出侧怕多写，同一排空格子正好能帮着查两件事。</p>

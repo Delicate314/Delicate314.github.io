@@ -64,10 +64,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
-  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="9aabe502ed" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="29ec8eb51b" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -216,16 +216,16 @@
 <h2 id="先逐格相减再找最大值">先逐格相减，再找最大值</h2>
 <p>我给每个位置记一个带正负号的数，叫 <code>excess</code>。用这一格的绝对误差，减去这一格允许的误差。正数表示超了，负数表示还有余量，刚好为零也能过。</p>
 <p>把刚才的例子写成几行 Python。为方便手算，参考值按百分之一记，误差按万分之一记。于是 0.01 这份固定额度占 100 格，参考值 0.10 带来的那份再占 10 格。</p>
-<pre><code class="language-python">def check(errors):
-    limits = [100 + ref for ref in (10, 20)]
-    a, b = errors
-    excess = (a - limits[0], b - limits[1])
-    return max(excess), all(x &lt;= 0 for x in excess)
-
-print(check((109, 117)))  # (-1, True)
-print(check((117, 109)))  # (7, False)
-print(check((110, 120)))  # (0, True)
-</code></pre>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">9 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">check</span>(errors):
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:4ch">    limits = [<span class="c-num">100</span> + ref <span class="c-key">for</span> ref <span class="c-key">in</span> (<span class="c-num">10</span>, <span class="c-num">20</span>)]
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:4ch">    a, b = errors
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:4ch">    excess = (a - limits[<span class="c-num">0</span>], b - limits[<span class="c-num">1</span>])
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:4ch">    <span class="c-key">return</span> <span class="c-fn">max</span>(excess), <span class="c-fn">all</span>(x &lt;= <span class="c-num">0</span> <span class="c-key">for</span> x <span class="c-key">in</span> excess)
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:0ch"><span class="c-fn">print</span>(<span class="c-fn">check</span>((<span class="c-num">109</span>, <span class="c-num">117</span>)))  <span class="c-com"># (-1, True)</span>
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:0ch"><span class="c-fn">print</span>(<span class="c-fn">check</span>((<span class="c-num">117</span>, <span class="c-num">109</span>)))  <span class="c-com"># (7, False)</span>
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:0ch"><span class="c-fn">print</span>(<span class="c-fn">check</span>((<span class="c-num">110</span>, <span class="c-num">120</span>)))  <span class="c-com"># (0, True)</span>
+</span></code></pre></div>
 <p>这段整数算例能把等号看得很清楚。实际脚本按浮点数比较，打印出来一样的两个小数，末位仍可能有差别。</p>
 <h2 id="从一张汇总表还能读出什么">从一张汇总表还能读出什么</h2>
 <p>回到开头那一行。原始记录多留了一列 <code>max_excess</code>，约为 <strong>−0.000968</strong>。连最靠近上限的那一格，都还留着这么多余量。这就是超限个数为零的原因。</p>

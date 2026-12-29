@@ -64,10 +64,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
-  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="9aabe502ed" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="29ec8eb51b" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -150,31 +150,31 @@
 <p>样例里的 <code>0x3c</code> 是按字节填的，两个字节拼起来是 <code>0x3c3c</code>，按 FP16 读是 1.05859375。这里把它换成醒目的 9，方便一眼认出旧值。</p>
 <h2 id="别让两边犯同一个错">别让两边犯同一个错</h2>
 <p>验证时可以把计算顺序反过来。待测的写法先按索引挑行，只算三行，再散回去。参照结果把五行全算一遍，最后按掩码抹掉多余的行。两边不用共用一段散写逻辑。</p>
-<pre><code class="language-python">import torch
-
-A = torch.tensor([[1, 2], [0, 3], [2, 1], [3, 2], [2, 0]])
-B = torch.tensor([[2, 1], [1, -1]])
-idx = torch.tensor([4, 0, 2])
-small = A.index_select(0, idx) @ B
-
-# 参照结果换个方向算，先算所有行，再把不需要的行置零
-keep = torch.zeros(A.size(0), dtype=torch.bool)
-keep[idx] = True
-expected = A @ B
-expected[~keep] = 0
-
-def write_back(initial, clear):
-    out = torch.full_like(expected, initial)
-    if clear:
-        out.zero_()
-    return out.index_copy_(0, idx, small)
-
-bad = write_back(9, False)
-assert torch.equal(bad[keep], expected[keep])
-assert (bad != expected).any(dim=1).nonzero().flatten().tolist() == [1, 3]
-assert torch.equal(write_back(0, False), expected)
-assert torch.equal(write_back(9, True), expected)
-</code></pre>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">24 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">import</span> torch
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:0ch">A = torch.<span class="c-fn">tensor</span>([[<span class="c-num">1</span>, <span class="c-num">2</span>], [<span class="c-num">0</span>, <span class="c-num">3</span>], [<span class="c-num">2</span>, <span class="c-num">1</span>], [<span class="c-num">3</span>, <span class="c-num">2</span>], [<span class="c-num">2</span>, <span class="c-num">0</span>]])
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:0ch">B = torch.<span class="c-fn">tensor</span>([[<span class="c-num">2</span>, <span class="c-num">1</span>], [<span class="c-num">1</span>, -<span class="c-num">1</span>]])
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:0ch">idx = torch.<span class="c-fn">tensor</span>([<span class="c-num">4</span>, <span class="c-num">0</span>, <span class="c-num">2</span>])
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:0ch">small = A.<span class="c-fn">index_select</span>(<span class="c-num">0</span>, idx) @ B
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:0ch"><span class="c-com"># 参照结果换个方向算，先算所有行，再把不需要的行置零</span>
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:0ch">keep = torch.<span class="c-fn">zeros</span>(A.<span class="c-fn">size</span>(<span class="c-num">0</span>), dtype=torch.bool)
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:0ch">keep[idx] = <span class="c-key">True</span>
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:0ch">expected = A @ B
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:0ch">expected[~keep] = <span class="c-num">0</span>
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L14" data-n="14" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">write_back</span>(initial, clear):
+</span><span class="code-row" id="code-1-L15" data-n="15" style="--pad:4ch">    out = torch.<span class="c-fn">full_like</span>(expected, initial)
+</span><span class="code-row" id="code-1-L16" data-n="16" style="--pad:4ch">    <span class="c-key">if</span> clear:
+</span><span class="code-row" id="code-1-L17" data-n="17" style="--pad:8ch">        out.<span class="c-fn">zero_</span>()
+</span><span class="code-row" id="code-1-L18" data-n="18" style="--pad:4ch">    <span class="c-key">return</span> out.<span class="c-fn">index_copy_</span>(<span class="c-num">0</span>, idx, small)
+</span><span class="code-row" id="code-1-L19" data-n="19" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L20" data-n="20" style="--pad:0ch">bad = <span class="c-fn">write_back</span>(<span class="c-num">9</span>, <span class="c-key">False</span>)
+</span><span class="code-row" id="code-1-L21" data-n="21" style="--pad:0ch"><span class="c-key">assert</span> torch.<span class="c-fn">equal</span>(bad[keep], expected[keep])
+</span><span class="code-row" id="code-1-L22" data-n="22" style="--pad:0ch"><span class="c-key">assert</span> (bad != expected).<span class="c-fn">any</span>(dim=<span class="c-num">1</span>).<span class="c-fn">nonzero</span>().<span class="c-fn">flatten</span>().<span class="c-fn">tolist</span>() == [<span class="c-num">1</span>, <span class="c-num">3</span>]
+</span><span class="code-row" id="code-1-L23" data-n="23" style="--pad:0ch"><span class="c-key">assert</span> torch.<span class="c-fn">equal</span>(<span class="c-fn">write_back</span>(<span class="c-num">0</span>, <span class="c-key">False</span>), expected)
+</span><span class="code-row" id="code-1-L24" data-n="24" style="--pad:0ch"><span class="c-key">assert</span> torch.<span class="c-fn">equal</span>(<span class="c-fn">write_back</span>(<span class="c-num">9</span>, <span class="c-key">True</span>), expected)
+</span></code></pre></div>
 <p>还有个不用再算一次答案的检查。把索引倒过来，三份中间结果也该跟着倒过来，但写回原位之后，两张 D 要完全一样。回到演示里点“倒序”，沿着连线看一遍就明白了。</p>
 <p>如果重复选择同一行，两个逻辑位置会指向同一处。这个样例要求调用方提供合法且不重复的索引。为了让每次操作都符合这个前提，演示里选到已有行号时，会把两个位置对调。</p>
 <h2 id="融合以后清零和写回谁先到">融合以后，清零和写回谁先到？</h2>

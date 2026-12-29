@@ -64,10 +64,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
-  <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="9aabe502ed" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="29ec8eb51b" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -216,20 +216,20 @@
 <p>把模式切回「移动整层」，拖到第 30 秒。下方那片斜线就是图层没能盖住的地方。再拖到第 60 秒，这一层就完全移出去了。</p>
 <h2 id="把八秒还给它">把八秒还给它</h2>
 <p>我想保留原来每秒 10 像素的速度。补完剩下的 80 像素，得再给它 8 秒。下面这段 CSS 固定了平铺高度，一轮刚好走过一张图。</p>
-<pre><code class="language-css">.stars {
-  --tile: 1080px;
-  position: absolute;
-  inset: 0;
-  background: url("stars.png") repeat;
-  background-size: auto var(--tile);
-  animation: drift 108s linear infinite;
-}
-
-@keyframes drift {
-  from { background-position: 0 0; }
-  to   { background-position: 0 calc(-1 * var(--tile)); }
-}
-</code></pre>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">CSS</span><span class="code-total">13 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · CSS"><code class="language-css"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch"><span class="c-key">.stars</span> {
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:2ch">  <span class="c-key">--tile</span>: <span class="c-num">1080px</span>;
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:2ch">  <span class="c-fn">position</span>: absolute;
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:2ch">  <span class="c-fn">inset</span>: <span class="c-num">0</span>;
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:2ch">  <span class="c-fn">background</span>: <span class="c-fn">url</span>(<span class="c-str">&quot;stars.png&quot;</span>) repeat;
+</span><span class="code-row" id="code-1-L6" data-n="6" style="--pad:2ch">  <span class="c-fn">background-size</span>: auto <span class="c-fn">var</span>(<span class="c-key">--tile</span>);
+</span><span class="code-row" id="code-1-L7" data-n="7" style="--pad:2ch">  <span class="c-fn">animation</span>: drift <span class="c-num">108s</span> linear infinite;
+</span><span class="code-row" id="code-1-L8" data-n="8" style="--pad:0ch">}
+</span><span class="code-row" id="code-1-L9" data-n="9" style="--pad:0ch">
+</span><span class="code-row" id="code-1-L10" data-n="10" style="--pad:0ch"><span class="c-key">@keyframes</span> drift {
+</span><span class="code-row" id="code-1-L11" data-n="11" style="--pad:2ch">  from { <span class="c-fn">background-position</span>: <span class="c-num">0</span> <span class="c-num">0</span>; }
+</span><span class="code-row" id="code-1-L12" data-n="12" style="--pad:2ch">  to   { <span class="c-fn">background-position</span>: <span class="c-num">0</span> <span class="c-fn">calc</span>(-<span class="c-num">1</span> * <span class="c-fn">var</span>(<span class="c-key">--tile</span>)); }
+</span><span class="code-row" id="code-1-L13" data-n="13" style="--pad:0ch">}
+</span></code></pre></div>
 <p>三层的速度都保留下来，时间就从 100、200、300 秒变成了 108、216、324 秒。如果设计上想保留原来的三个时长，也可以把背景高度和位移一起改为 1,000 像素。图案会跟着缩小一点。</p>
 <p>这里用的是背景画到屏幕上的高度。把一张 1,080 像素高的图缩到 540 个 CSS 像素，一轮就走 540。至于图案本身的上下两条边能不能拼好，还得把两张图接起来看。</p>
 <h2 id="现在的那片夜空">现在的那片夜空</h2>
