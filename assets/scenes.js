@@ -59,14 +59,15 @@
     preview.hidden = true;
     canvas.before(preview);
     artFrame.prepend(full);
-    let visibleImage = pictures[0], pending = 0;
+    // Opening a new photo and actually displaying it can be seconds apart.
+    let visibleImage = pictures[0], shown = 0, pending = 0;
     let cancelPending = () => {};
     const pane = $(".art-window",gallery), zoom = $("#art-size");
     function caption() {
       if (!zoom) return;
-      $("#art-name").textContent = pictures[pending].dataset.name;
+      $("#art-name").textContent = pictures[shown].dataset.name;
       const number = n => String(n).padStart(2,"0");
-      $("#art-count").textContent = number(pending+1)+" / "+number(pictures.length);
+      $("#art-count").textContent = number(shown+1)+" / "+number(pictures.length);
     }
     if (pane && zoom) {
       // The plate, weather and portrait occupy the same scrollable surface.
@@ -144,6 +145,7 @@
     };
     function feedback() {
       const failed = buttons[pending].dataset.fetch === "failed";
+      retry.textContent = shown === pending ? "重试加载高清图" : "重试「"+pictures[pending].dataset.name+"」";
       retry.hidden = !gallery.open || !failed;
       status.hidden = !status.textContent || !retry.hidden;
     }
@@ -186,65 +188,85 @@
       const again = manual && index === pending && ["failed","slow"].includes(button.dataset.fetch);
       cancelPending();
       pending = index;
-      if (manual) {
-        choice = index;
-        keepChoice();
-      }
-      select(thumbs,button);
-      title.textContent = next.dataset.name;
-      if (gallery.open) {
-        caption();
-        if (enlarged) layoutView(true);
-      }
+      // A missing thumbnail shouldn't clear a working cover or name the
+      // wrong picture in the lightbox. Only commit a choice we can show.
+      const present = (image, isSmall) => {
+        const changed = shown !== index;
+        shown = index;
+        if (manual && image.hasAttribute("src")) {
+          choice = index;
+          keepChoice();
+        }
+        select(thumbs,button);
+        title.textContent = next.dataset.name;
+        if (changed && gallery.open && enlarged) layoutView(true);
+        display(image,isSmall);
+      };
       let timer;
-      const report = (state, message) => {
+      const report = state => {
         if (state) button.dataset.fetch = state;
         else delete button.dataset.fetch;
         button.setAttribute("aria-busy", String(state === "loading" || state === "slow"));
         button.setAttribute("aria-label",next.dataset.name + (state === "failed" ? "，重试加载" : ""));
+        let message = "";
+        if (state && shown !== pending) {
+          const name = next.dataset.name;
+          message = state === "failed" ? name+"加载失败 · 点缩略图重试" :
+                    state === "slow" ? "还在等「"+name+"」" : "正在加载「"+name+"」";
+        } else if (state) {
+          message = state === "failed" ? "高清图加载失败 · 再点缩略图重试" :
+                    state === "slow" ? "高清图加载较慢 · 仍在等待" :
+                    manual || index ? "正在加载高清图…" : "";
+        }
         status.textContent = message;
         feedback();
       };
       const presentSmall = () => {
-        if (!imageReady(small) || (visibleImage === preview && preview.dataset.key === next.dataset.key && preview.hasAttribute("src"))) return;
-        preview.dataset.key = next.dataset.key;
-        preview.src = small.currentSrc || small.src;
-        preview.alt = next.alt;
-        display(preview,true);
+        if (!imageReady(small)) return;
+        if (visibleImage !== preview || preview.dataset.key !== next.dataset.key || !preview.hasAttribute("src")) {
+          preview.dataset.key = next.dataset.key;
+          preview.src = small.currentSrc || small.src;
+          preview.alt = next.alt;
+          present(preview,true);
+        }
+        // A preview can still arrive after the high-resolution request failed.
+        report(button.dataset.fetch || "loading");
       };
       function done() {
         if (!imageReady(next)) return failed();
         if (small.complete && !small.naturalWidth && small.src !== next.src) small.src = next.src;
         cancelPending();
-        display(next,false);
+        present(next,false);
       }
       function failed() {
         clearTimeout(timer);
         next.removeEventListener("load",done);
         next.removeEventListener("error",failed);
-        report("failed","高清图加载失败 · 再点缩略图重试");
+        report("failed");
       }
       cancelPending = () => {
         clearTimeout(timer);
         small.removeEventListener("load",presentSmall);
         next.removeEventListener("load",done);
         next.removeEventListener("error",failed);
-        report("","");
+        report("");
         cancelPending = () => {};
       };
       if (imageReady(next)) return done();
-      report("loading",manual || index ? "正在加载高清图…" : "");
       if (imageReady(small)) presentSmall();
       else {
-        preview.dataset.key = next.dataset.key;
-        preview.removeAttribute("src");
-        preview.alt = next.alt;
-        display(preview,true);
+        if (!imageReady(visibleImage)) {
+          preview.dataset.key = next.dataset.key;
+          preview.removeAttribute("src");
+          preview.alt = next.alt;
+          present(preview,true);
+        }
+        report("loading");
         small.addEventListener("load",presentSmall,{once:true});
       }
       next.addEventListener("load",done);
       next.addEventListener("error",failed);
-      timer = setTimeout(() => report("slow","高清图加载较慢 · 仍在等待"),8000);
+      timer = setTimeout(() => report("slow"),8000);
       next.fetchPriority = "high";
       next.loading = "eager";
       // Explicitly assign the URL on demand. Some mobile engines defer a
