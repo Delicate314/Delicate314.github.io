@@ -227,6 +227,86 @@
 
   // Keep the same requests, colors and axes across all three clocks. A hollow
   // symbol describes the log filter only, never an endpoint time measurement.
+  // A point can only displace another point in its own output-length group.
+  // Keep the comparisons on the displayed precision. The extra local selection
+  // picks a row to explain, while the original query still reproduces both axes.
+  function comparePeers(root,points,show,clocks){
+    const panel=root.querySelector(".peer-pad");
+    if(!panel||points.some(p=>!p.dot.dataset.tokens))return;
+    const fold=panel.closest("details");
+    const reveal=()=>{if(location.hash==="#"+fold.id)fold.open=true};
+    reveal();
+    window.addEventListener("hashchange",reveal);
+    panel.querySelector(".peer-up").addEventListener("click",()=>{
+      clocks.find(b=>b.getAttribute("aria-pressed")==="true")?.focus({preventScroll:true});
+      root.scrollIntoView({block:"start"});
+    });
+    const lengths=[...panel.querySelectorAll("[data-length]")];
+    const times=[...panel.querySelectorAll("[data-time]")];
+    const body=panel.querySelector("tbody"), verdict=panel.querySelector(".peer-detail");
+    const length=p=>p.dot.dataset.tokens, key=p=>p.tag+" × "+p.n;
+    const rows=new Map();
+    let focusTag="O8b";
+    for(const p of points.slice().sort((a,b)=>a.n-b.n||a.tag.localeCompare(b.tag))){
+      const tr=document.createElement("tr"), head=document.createElement("th");
+      const button=document.createElement("button");
+      head.scope="row";
+      button.type="button";
+      button.textContent=key(p);
+      button.addEventListener("click",()=>{focusTag=p.tag;show(p.n)});
+      head.append(button);tr.append(head);
+      const cells=Array.from({length:3},()=>tr.insertCell());
+      rows.set(p,{tr,button,cells});
+      body.append(tr);
+    }
+    const examples={"256":"256","384":"64","512":"8"};
+    lengths.forEach(b=>b.addEventListener("click",()=>{
+      if(b.getAttribute("aria-pressed")==="true")return;
+      focusTag="O8b";show(examples[b.dataset.length]);
+    }));
+    times.forEach((b,i)=>b.addEventListener("click",()=>clocks[i].click()));
+    panel.hidden=false;
+    return (clock,rate,total,records)=>{
+      const here=records.find(p=>p.tag===focusTag)||records[0];
+      focusTag=here.tag;
+      const tokens=length(here), peers=[...rows.keys()].filter(p=>length(p)===tokens);
+      const higher=p=>peers.filter(q=>Number(rate(q))>=Number(rate(p))&&Number(total(q))>=Number(total(p))&&
+        (Number(rate(q))>Number(rate(p))||Number(total(q))>Number(total(p))));
+      for(const b of lengths)b.setAttribute("aria-pressed",String(b.dataset.length===tokens));
+      times.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===clock)));
+      const frontier=peers.filter(p=>!higher(p).length);
+      panel.querySelector("caption").textContent=clocks[clock].textContent+" · "+peers.length+" 档里有 "+frontier.length+" 档在前沿 · Token/s";
+      for(const [p,{tr,button,cells}] of rows){
+        tr.hidden=length(p)!==tokens;
+        button.setAttribute("aria-pressed",String(p===here));
+        if(tr.hidden)continue;
+        const others=higher(p);
+        tr.dataset.edge=String(!others.length);
+        cells[0].textContent=rate(p);
+        cells[1].textContent=total(p);
+        cells[2].textContent=others.length?others.length+" 档":"无";
+      }
+      const ahead=higher(here);
+      const below=peers.filter(p=>higher(p).includes(here));
+      const list=group=>group.map(key).join("、");
+      const who=key(here);
+      const brief=here.n+" 个请求 · 每条生成 "+tokens+" 个 Token";
+      panel.querySelector(".peer-up").setAttribute("aria-label","回到图上看"+brief);
+      let line;
+      if(ahead.length){
+        const rival=ahead.find(p=>p.n===here.n)||ahead.reduce((a,b)=>
+          Math.abs(a.n-here.n)<=Math.abs(b.n-here.n)?a:b);
+        const dx=(Number(rate(rival))-Number(rate(here))).toFixed(clock===2?2:1);
+        const dy=(Number(total(rival))-Number(total(here))).toFixed(1);
+        const lead=ahead.length===1?"":who+" 的右上方有 "+list(ahead)+"。";
+        line=lead+key(rival)+" 比 "+who+" 的单条速度高 "+dx+" Token/s，整卡吞吐高 "+dy+" Token/s。";
+      }else{
+        line=who+" 在前沿。"+(below.length?"它的单条速度和整卡吞吐都超过 "+list(below)+"。":"同组其他档位各有取舍。");
+      }
+      if(verdict.textContent!==line)verdict.textContent=line;
+    };
+  }
+
   function speedClocks(root, choices, dots, show, current){
     const tabs=root.querySelector(".speed-tabs");
     if(root.id!=="decode-window"||!tabs)return;
@@ -244,12 +324,14 @@
     const yLabels=[yText.textContent,"整批输出吞吐 · Token/s"];
     const notes=[note.textContent,"横轴每格翻一倍。每条回复的输出量除以各自的用时，算完再取平均。纵轴看整批。", ""];
     const read=$(".speed-now"), eight=$(".speed-eight");
+    const compare=comparePeers(root,points,show,buttons);
     let clock=0;
     const draw=()=>{
       const n=current(), on=p=>p.n===n;
       const records=points.filter(on);
       const rate=p=>p.rates[[0,2,3][clock]];
       const total=p=>p.rates[clock?4:1];
+      compare?.(clock,rate,total,records);
       root.dataset.clock=String(clock);
       for(const [i,b] of buttons.entries())b.setAttribute("aria-pressed",String(i===clock));
       for(const p of points){
