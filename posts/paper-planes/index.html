@@ -65,9 +65,9 @@
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
   <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=192409b69a"><script defer src="/assets/labs.js?v=3e43b5c843"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="51451eb928" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="9aabe502ed" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -191,7 +191,7 @@
       </div>
       <div class="flight-list" role="table" aria-labelledby="mtp-unit" aria-describedby="mtp-budget">
         <div class="runway flight-title" role="row">
-          <span role="columnheader">草稿</span><span class="wake" aria-hidden="true"></span>
+          <span role="columnheader">草稿</span><span role="columnheader" class="mtp-compare">变化</span>
           <span role="columnheader">Token/s</span>
           <span role="columnheader" id="mtp-metric">平均 ms</span>
           <span role="columnheader">筛选</span>
@@ -199,54 +199,72 @@
         
           <div class="runway" role="row" data-k="0" data-pass="in">
             <span role="rowheader">关闭</span>
-            <span class="wake" aria-hidden="true"><i style="width:94.48326%">
-              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
-            </i></span>
+            <span role="cell" class="mtp-compare">
+              <span class="mtp-delta" data-change="base">基准</span>
+              <span class="wake" aria-hidden="true"><i style="width:94.48326%">
+                <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+              </i></span>
+            </span>
             <span class="mtp-rate" role="cell">4615.63</span>
             <span class="mtp-time" role="cell">1131.45</span>
             <span class="mtp-state" role="cell">可选</span>
           </div>
           <div class="runway" role="row" data-k="1" data-pass="first">
             <span role="rowheader">k=1</span>
-            <span class="wake" aria-hidden="true"><i style="width:100.00000%">
-              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
-            </i></span>
+            <span role="cell" class="mtp-compare">
+              <span class="mtp-delta" data-change="up">+5.8%</span>
+              <span class="wake" aria-hidden="true"><i style="width:100.00000%">
+                <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+              </i></span>
+            </span>
             <span class="mtp-rate" role="cell">4885.13</span>
             <span class="mtp-time" role="cell">1679.04</span>
             <span class="mtp-state" role="cell">选中</span>
           </div>
           <div class="runway" role="row" data-k="2" data-pass="in">
             <span role="rowheader">k=2</span>
-            <span class="wake" aria-hidden="true"><i style="width:92.22027%">
-              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
-            </i></span>
+            <span role="cell" class="mtp-compare">
+              <span class="mtp-delta" data-change="down">−2.4%</span>
+              <span class="wake" aria-hidden="true"><i style="width:92.22027%">
+                <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+              </i></span>
+            </span>
             <span class="mtp-rate" role="cell">4505.08</span>
             <span class="mtp-time" role="cell">6411.75</span>
             <span class="mtp-state" role="cell">可选</span>
           </div>
           <div class="runway" role="row" data-k="3" data-pass="in">
             <span role="rowheader">k=3</span>
-            <span class="wake" aria-hidden="true"><i style="width:81.03039%">
-              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
-            </i></span>
+            <span role="cell" class="mtp-compare">
+              <span class="mtp-delta" data-change="down">−14.2%</span>
+              <span class="wake" aria-hidden="true"><i style="width:81.03039%">
+                <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+              </i></span>
+            </span>
             <span class="mtp-rate" role="cell">3958.44</span>
             <span class="mtp-time" role="cell">8437.68</span>
             <span class="mtp-state" role="cell">可选</span>
           </div>
           <div class="runway" role="row" data-k="4" data-pass="in">
             <span role="rowheader">k=4</span>
-            <span class="wake" aria-hidden="true"><i style="width:70.56394%">
-              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
-            </i></span>
+            <span role="cell" class="mtp-compare">
+              <span class="mtp-delta" data-change="down">−25.3%</span>
+              <span class="wake" aria-hidden="true"><i style="width:70.56394%">
+                <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+              </i></span>
+            </span>
             <span class="mtp-rate" role="cell">3447.14</span>
             <span class="mtp-time" role="cell">11922.84</span>
             <span class="mtp-state" role="cell">可选</span>
           </div>
           <div class="runway" role="row" data-k="5" data-pass="in">
             <span role="rowheader">k=5</span>
-            <span class="wake" aria-hidden="true"><i style="width:59.93003%">
-              <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
-            </i></span>
+            <span role="cell" class="mtp-compare">
+              <span class="mtp-delta" data-change="down">−36.6%</span>
+              <span class="wake" aria-hidden="true"><i style="width:59.93003%">
+                <svg viewBox="0 0 24 18" fill="currentColor"><path d="M1 1l22 8-22 8 3-6 13-2L4 7Z"/></svg>
+              </i></span>
+            </span>
             <span class="mtp-rate" role="cell">2927.66</span>
             <span class="mtp-time" role="cell">14991.89</span>
             <span class="mtp-state" role="cell">可选</span>
@@ -256,7 +274,8 @@
         <b id="mtp-choice">6 组可选，猜 1 个的整批吞吐最高。</b>
         <p id="mtp-info">4885.13 Token/s，首 Token 平均等待 1679.04 ms。</p>
       </div>
-      <small id="mtp-foot">每条横线的长度按当前并发的最高速度归一化。超过等待上限的行保留供比较。</small>
+      <small id="mtp-foot">以同一并发下关闭预测的吞吐为基准。飞机飞得越远，吞吐越高。</small>
+      <button type="button" class="mtp-save" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg> 36 组数据 CSV</button>
     </figure>
 
 <h2 id="首个-token-能等多久">首个 Token 能等多久</h2>
