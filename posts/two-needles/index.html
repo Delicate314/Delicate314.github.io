@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>没动过的 17.54% · Delicate314</title>
+  <meta name="description" content="我把 B300 的表格按吞吐排了两遍。看整批，O3b 在前。看峰值，O8b 在前。再往右看，四个格子里怎么全是 17.54%？">
+  <meta property="og:title" content="没动过的 17.54% · Delicate314">
+  <meta property="og:description" content="我把 B300 的表格按吞吐排了两遍。看整批，O3b 在前。看峰值，O8b 在前。再往右看，四个格子里怎么全是 17.54%？">
+  <meta property="og:url" content="https://delicate314.github.io/posts/two-needles/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/card-cab-gauges-107a3821d4-1200.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="列车沿海湾驶向灯塔。驾驶室里，蓝猫守在两只黄铜表盘旁。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://delicate314.github.io/assets/card-cab-gauges-107a3821d4-1200.webp">
+  <meta name="twitter:image:alt" content="列车沿海湾驶向灯塔。驾驶室里，蓝猫守在两只黄铜表盘旁。">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"没动过的 17.54% · Delicate314","description":"我把 B300 的表格按吞吐排了两遍。看整批，O3b 在前。看峰值，O8b 在前。再往右看，四个格子里怎么全是 17.54%？","url":"https://delicate314.github.io/posts/two-needles/","image":"https://delicate314.github.io/assets/cab-gauges.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"没动过的 17.54%","datePublished":"2026-12-30","keywords":["大模型推理","B300","MFU","投机解码","Qwen4"],"mainEntityOfPage":"https://delicate314.github.io/posts/two-needles/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/two-needles/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 · 技术博客" href="/tech.xml">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 · 生活日记" href="/life.xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/cat-48.png">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/cat-180.png">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    // The page can arrive at a CDN edge before its two smaller card images.
+    // Drop the candidates only once. The unchanged src still names the full cover.
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
+        && el.getAttribute("src")?.startsWith("/assets/")) {
+      el.removeAttribute("srcset");
+      el.removeAttribute("sizes");
+      return;
+    }
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|sweeps|snippets|offsets|cluster|boats|erqa|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    // A slow navigation retry must not stall every independent demo behind it.
+    // Keep relative ordering for other retried dependencies.
+    replacement.async=url.pathname==="/assets/site.js";
+    replacement.src=url.href;
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  
+  <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
+  <link rel="stylesheet" href="/assets/reading.css?v=753b859212">
+  <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
+  <script src="/assets/site.js?v=3f2b68a29c" defer></script>
+  <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/meters.css?v=d1be921ce1"><script defer src="/assets/meters.js?v=27df618769"></script><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
+</head>
+<body class="inner" data-revision="7a514a9e82" data-search-revision="21bd716e59">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button type="button" class="icon-btn" id="shelf-open" aria-haspopup="dialog" aria-controls="shelf" aria-label="我的书签" title="我的书签" hidden><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading">
+        <div class="post-tools"><a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+          <button type="button" id="postcard-open" class="subtle" aria-haspopup="dialog" aria-controls="postcard" hidden>
+            <svg class="icon i-picture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="9.2" r="1.7"/><path d="M3 17l5-4 3.2 2.6 5.4-5.3 4.4 4.1"/></svg><span aria-live="polite">分享卡片</span>
+          </button>
+        </div><div class="paper-source" hidden><strong>张辰菁 · 技术博客</strong><a href="https://delicate314.github.io/posts/two-needles/">delicate314.github.io/posts/two-needles/</a></div>
+        <h1>没动过的 17.54%</h1>
+        <div class="meta"><time datetime="2026-12-30">2026.12.30</time><i></i>5 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <a class="cover-window" href="/life/blue-cat/#cat-two-needles" aria-label="找蓝猫，在《封面里的蓝猫》中放大这张插画"><img class="wide" srcset="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e 560w, /assets/card-cab-gauges-107a3821d4-960.webp?v=104e11e8b6 960w, /assets/card-cab-gauges-107a3821d4-1200.webp?v=88c61e93b1 1200w, /assets/cab-gauges.webp?v=107a3821d4 1774w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/cab-gauges.webp" alt="列车沿海湾驶向灯塔。驾驶室里，蓝猫守在两只黄铜表盘旁。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E6%8A%8A%E4%B8%A4%E6%A0%B9%E8%A1%A8%E9%92%88%E5%88%86%E5%BC%80%E7%9C%8B">把两根表针分开看</a><a class="level-2" href="#3685-%E6%AF%AB%E7%A7%92%E6%98%AF%E5%93%AA%E5%84%BF%E6%9D%A5%E7%9A%84">36.85 毫秒是哪儿来的</a><a class="level-2" href="#o7-%E7%9A%84%E5%8F%B3%E9%92%88%E6%80%8E%E4%B9%88%E5%8A%A8%E4%BA%86">O7 的右针怎么动了</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>只看 23,445，我会选 O8b。可要是今晚有 256 条问题等着跑，想让它们早点跑完呢？</p>
+<table>
+<thead>
+<tr>
+<th>Qwen4-35B-A3B</th>
+<th style="text-align: right;">整批吞吐</th>
+<th style="text-align: right;">服务端峰值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/O3b_replayssm_bf16kv_mr256.json#L165-L179" rel="noopener noreferrer">O3b</a></td>
+<td style="text-align: right;">16,699.8</td>
+<td style="text-align: right;">18,206.2</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/O8b_hybrid_fused_moe_mr256_mem68.json#L165-L179" rel="noopener noreferrer">O8b</a></td>
+<td style="text-align: right;">16,455.7</td>
+<td style="text-align: right;">23,445.0</td>
+</tr>
+</tbody>
+</table>
+<p>单位都是 Token/s。左列取客户端 256 并发那一行。两批分别花了 3.924 秒和 3.983 秒，差 59 毫秒。右列取文件末尾单独记的服务端最高值。只看这个数，找不到它出现在第几秒，也不知道它维持了多久。</p>
+<p>这是 B300 上<a href="https://delicate314.github.io/posts/batch-cliff/#%E9%82%A3-23445-%E5%91%A2" rel="noopener noreferrer">之前画蓝线用的那轮</a>。我顺手翻到<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/docs/B300_MFU_MBU_OPT_REPORT.md#L53-L54" rel="noopener noreferrer">算力利用率那张表</a>。每版各算整批和峰值两遍。按输出算，四个数各不相同。按执行算，连小数点后第二位都没动过。</p>
+<h2 id="把两根表针分开看">把两根表针分开看</h2>
+<p>先选 O8b，在「整批」和「峰值」之间来回点两下。再换到 O7，做同样的事。</p>
+
+    <figure id="meters-demo" class="article-lab meters" aria-labelledby="meters-title" data-meter-rows="[[&quot;O8b&quot;,256,36.85,[[16455.7,3.5],[23445.0,3.62]],304,625],[&quot;O3b&quot;,256,36.85,[[16699.8,3.5],[18206.2,4.06]],289,372],[&quot;O7&quot;,128,null,[[12066.4,3.5],[16554.0,4.03]],295,464]]">
+      <figcaption>
+        <strong id="meters-title"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 两根表针</strong>
+        <button type="button" class="lab-reset" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>还原</button>
+      </figcaption>
+      <div class="meters-picks" hidden>
+        <div class="lab-pills" role="group" aria-label="版本"><button type="button" aria-pressed="true">O8b</button><button type="button" aria-pressed="false">O3b</button><button type="button" aria-pressed="false">O7</button></div>
+        <div class="lab-pills" role="group" aria-label="吞吐口径"><button type="button" aria-pressed="true">整批</button><button type="button" aria-pressed="false">峰值</button></div>
+      </div>
+      <div class="meters-box">
+        <div id="meters-reading">O8b · 256 并发 · 整批</div>
+        <div class="meters-pair">
+          
+        <div class="meters-unit meters-out">
+          <span>输出 MFU</span>
+          <svg viewBox="0 0 192 192" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="meters-out-rim" x2=".3" y2="1">
+                <stop stop-color="#fff1ae"/><stop offset=".23" stop-color="#dba063"/>
+                <stop offset=".48" stop-color="#91633c"/><stop offset=".74" stop-color="#f6ca88"/>
+                <stop offset="1" stop-color="#8f613a"/>
+              </linearGradient>
+              <radialGradient id="meters-out-face" cx=".44" cy=".59" r=".58">
+                <stop stop-color="#fff7dd"/><stop offset=".81" stop-color="#f8e8be"/>
+                <stop offset="1" stop-color="#c29d62"/>
+              </radialGradient>
+            </defs>
+            <circle cx="96" cy="96" r="93" stroke="#020c1a" stroke-width="4" fill="url(#meters-out-rim)"/>
+            <circle cx="96" cy="96" r="81" stroke="#6b4625" stroke-width="3" fill="url(#meters-out-face)"/>
+            <g stroke="#374352" fill="none" text-anchor="middle" stroke-linecap="round"><path transform="rotate(-115.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="37.09" y="128.47">0</text><path transform="rotate(-105.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-96.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-87.4 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-78.2 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-69.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="35.32" y="77.71">5</text><path transform="rotate(-59.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-50.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-41.4 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-32.2 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-23.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="70.60" y="41.17">10</text><path transform="rotate(-13.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-4.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(4.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(13.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(23.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="121.40" y="41.17">15</text><path transform="rotate(32.2 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(41.4 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(50.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(59.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(69.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="156.68" y="77.71">20</text><path transform="rotate(78.2 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(87.4 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(96.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(105.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(115.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="154.91" y="128.47">25</text></g>
+            <text x="96" y="139" text-anchor="middle">%</text>
+            <path class="meters-hand" style="transform:rotate(-79.3040deg)" d="M96 43 99 94 100 108 92 108 93 94Z"/>
+            <circle cx="96" cy="96" r="9" fill="#5c3824"/>
+            <circle cx="96" cy="96" r="6.5" fill="url(#meters-out-rim)"/>
+          </svg>
+          <b>3.88%</b><small>16,455.7 Token/s</small>
+        </div>
+          
+        <div class="meters-unit meters-run">
+          <span>执行 MFU</span>
+          <svg viewBox="0 0 192 192" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="meters-run-rim" x2=".3" y2="1">
+                <stop stop-color="#fff1ae"/><stop offset=".23" stop-color="#dba063"/>
+                <stop offset=".48" stop-color="#91633c"/><stop offset=".74" stop-color="#f6ca88"/>
+                <stop offset="1" stop-color="#8f613a"/>
+              </linearGradient>
+              <radialGradient id="meters-run-face" cx=".44" cy=".59" r=".58">
+                <stop stop-color="#fff7dd"/><stop offset=".81" stop-color="#f8e8be"/>
+                <stop offset="1" stop-color="#c29d62"/>
+              </radialGradient>
+            </defs>
+            <circle cx="96" cy="96" r="93" stroke="#020c1a" stroke-width="4" fill="url(#meters-run-rim)"/>
+            <circle cx="96" cy="96" r="81" stroke="#6b4625" stroke-width="3" fill="url(#meters-run-face)"/>
+            <g stroke="#374352" fill="none" text-anchor="middle" stroke-linecap="round"><path transform="rotate(-115.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="37.09" y="128.47">0</text><path transform="rotate(-105.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-96.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-87.4 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-78.2 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-69.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="35.32" y="77.71">5</text><path transform="rotate(-59.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-50.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-41.4 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-32.2 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-23.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="70.60" y="41.17">10</text><path transform="rotate(-13.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(-4.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(4.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(13.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(23.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="121.40" y="41.17">15</text><path transform="rotate(32.2 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(41.4 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(50.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(59.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(69.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="156.68" y="77.71">20</text><path transform="rotate(78.2 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(87.4 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(96.6 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(105.8 96 96)" d="M96 41v4" stroke-width="1.3"/><path transform="rotate(115.0 96 96)" d="M96 41v9" stroke-width="2.3"/><text x="154.91" y="128.47">25</text></g>
+            <text x="96" y="139" text-anchor="middle">%</text>
+            <path class="meters-hand" style="transform:rotate(46.3680deg)" d="M96 43 99 94 100 108 92 108 93 94Z"/>
+            <circle cx="96" cy="96" r="9" fill="#5c3824"/>
+            <circle cx="96" cy="96" r="6.5" fill="url(#meters-run-rim)"/>
+          </svg>
+          <b>17.54%</b><small>55,577 位置/s</small>
+        </div>
+        </div>
+      </div>
+      <div class="meters-extra" hidden>
+        <div class="lab-pills" role="group" aria-label="混合精度算力上限"><button type="button" aria-pressed="true">规格上限</button><button type="button" aria-pressed="false">经验上限</button></div>
+        <button class="meters-infer" type="button" role="switch" aria-checked="false" aria-describedby="meters-method"><i aria-hidden="true"></i>留空步时</button>
+      </div>
+      <div class="meters-notes" aria-live="polite" aria-atomic="true">
+        <span id="meters-method">原表给定 · 256 × 8 个位置 ÷ 36.85 毫秒</span>
+        <span id="meters-compare">换到峰值，左针从 3.88% 走到 5.53%，右针停在 17.54%。</span>
+        <span class="meters-limits">规格 · BF16 / NVFP4 · 2,250 / 6,750 TFLOP/s</span>
+      </div>
+      <div class="meters-foot">
+        <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L304" target="_blank" rel="noopener noreferrer">输入参数 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/end_to_end_mfu_mbu_summary.json#L625-L646" target="_blank" rel="noopener noreferrer">原表这行 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <button class="meters-file" type="button" hidden>下载 6 行 CSV <svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg></button>
+      </div>
+      <div data-trial-host></div>
+    </figure>
+
+<p>MFU 是模型算力利用率。这里的算法是先估一秒做了多少浮点运算，再看这些工作按给定的算力上限，得花掉一秒里的几分之几。</p>
+<p>左边按输出 Token 计数。按<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L72-L84" rel="noopener noreferrer">脚本里的计数方法</a>，主模型每输出一个 Token，稠密部分算 4.6335 GFLOP。专家部分从 256 个里选 8 个，约 2.0133 GFLOP。两部分精度不同，分开除以<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L58-L68" rel="noopener noreferrer">各自的上限</a>，再把时间加在一起。</p>
+<p>拿 O8b 整批的 16,455.7 来算。稠密部分按 BF16 的 2,250 TFLOP/s 算，约要 33.89 毫秒。专家部分按 NVFP4 的 6,750 TFLOP/s 算，约要 4.91 毫秒。加起来，一秒里占了 38.80 毫秒，约 3.88%。换成 23,445，左针就走到 5.53%。</p>
+<p>同一行还有个 4.86%。把两笔工作都按 BF16 折算，109.4 TFLOP/s 除以 2,250，就会得到它。表盘里选「经验上限」又是另一种算法，两笔仍分开算，上限换成了脚本里的 1,727.3 和 5,186.7。仍选整批，左针就会走到 5.05%。</p>
+<h2 id="3685-毫秒是哪儿来的">36.85 毫秒是哪儿来的</h2>
+<p>投机解码会让小模型先写几个候选，主模型一次验一段。验过的未必都能留下。右边这根针把验证位置都算上，还加了草稿模型和输出层的工作量。</p>
+<p>去看<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L304-L305" rel="noopener noreferrer">传给函数的两行参数</a>。输出速度变了，每轮平均接收的 Token 数（<code>acc_len</code>）也从 3.50 换成了 3.62。这两个数取自脚本参数。两行却都传了同一个 <code>step_ms=36.85</code>。</p>
+<p>于是<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L154-L164" rel="noopener noreferrer">执行侧</a>两次拿到的都是这道除法。</p>
+<p><code>256 × 8 ÷ 0.03685 ≈ 55,577 个位置/秒</code></p>
+<p>这里按每步 256 条都在场，每条验 8 个位置算。每个位置仍算主模型那两笔，BF16 这一笔再加上草稿的 0.78 和输出层的 1.0171 GFLOP。按同一对上限一折算，就是 17.54%。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L289-L290" rel="noopener noreferrer">O3b 那两行</a>也填了 36.85。四个格子就这么对上了。</p>
+<p>顺便往旁边看一格，带宽利用率也都是 14.7%。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/end_to_end_mfu_mbu_summary.json#L625-L669" rel="noopener noreferrer">每步约 43.34 GB</a> 除以同样的步时，约 1,176 GB/s，再除以 8,000 GB/s。这里的字节数来自<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L112-L144" rel="noopener noreferrer">权重、状态和缓存的读写估算</a>。要知道显存总线实际跑了多少，还得看硬件计数器。</p>
+<h2 id="o7-的右针怎么动了">O7 的右针怎么动了</h2>
+<p><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L295-L296" rel="noopener noreferrer">O7 的参数</a>里，步时留空了。只有这时，<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L107-L112" rel="noopener noreferrer">函数</a>才会用并发数乘以平均接受长度，再除以吞吐，反推一步用了多久。</p>
+<p><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/O7_flashinfer_megamoe_bf16kv.json#L147-L161" rel="noopener noreferrer">128 并发</a>的两行，反推出来分别是 37.13 和 31.16 毫秒。右边也就从 8.71% 走到了 10.37%。</p>
+<p>把表盘切回 O8b，试试也把这格留空。整批会算出 54.45 毫秒，峰值会算出 39.53 毫秒。两次都离 36.85 有一段距离。拿整批时间摊到每一步，就把开头等第一段回复、末尾陆续收尾的时间也摊了进去。这么算，没法还原中间某一步的耗时。</p>
+<p>要是有人问我，这两版跑完 256 条，哪版先交卷？我会回到第一张表。那次是 O3b 先到，早了 59 毫秒。至于两根表针之间差的那一截，里面连计数的对象都换了，直接相减可算不出浪费了多少算力。</p></div>
+      </div>
+      
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%8E%A8%E7%90%86#entries"># 大模型推理</a><a href="/tech/?tag=B300#entries"># B300</a><a href="/tech/?tag=MFU#entries"># MFU</a><a href="/tech/?tag=%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81#entries"># 投机解码</a><a href="/tech/?tag=Qwen4#entries"># Qwen4</a></div>
+      </div>
+      
+        <div class="path-turn" role="navigation" aria-label="同主题阅读">
+          <div class="path-caption">
+            <a href="/#topic-timing"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>推理计时<span> · 主题目录</span></a>
+            <span>09 / 10</span>
+          </div>
+          <div class="path-neighbors">
+              <a class="turn-left" href="/posts/late-papers/">
+                <small><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>上一篇</small><strong>GPQA 那 32 道没答完的题</strong>
+              </a>
+              <a class="turn-right" href="/tech/#estimate">
+                <small><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>接着读</small><strong>整次请求能省多少时间？</strong>
+              </a></div>
+        </div>
+      
+    <section class="comments" id="comments" data-post="two-needles" data-url="https://124.221.220.86/api/comments/two-needles" aria-labelledby="thread-title">
+      <div class="thread-head">
+        <h2 id="thread-title"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+        
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <p id="thread-help">留言区还没加载好。请稍后刷新，或检查浏览器是否允许 JavaScript。</p>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="你会先看整批用时，还是每秒能冲到多少？"></textarea></label>
+        <p>我审核通过后，昵称和留言会一起公开。别留下联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+      
+    </section>
+      
+    </article>
+    <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="45.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+iE4T+AQXzKPQQC680kq6AXXN5EXQC6ha9a6AQTiFnQQD+qqqr+AAH7CRAABrXBWS+AbvbGCkQDaxkDCeAFDmbOkQCTnvzHUALiy2ZTwD/lSKHOAEEjL5ogBaEttbWAZiWjp4wBSIDZH+AIrsztqgBqa2zPSACl+MYSwCn3QoquAQjQf8AgD2OYW6kAPPsCfKwCiXDgbSAPo4b5WQC6KxzfkAAHT4TEQD+56Q6uAQRU47EAC6nMDPyAXSWK1mQC6+UHNyAQUtKfWgD+Oy35WAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            data-topic="tech" data-minutes="5" data-script-src="/assets/postcard.js?v=842cd7ee0a"
+            data-style-href="/assets/postcard.css?v=31fce25c76">
+      <header class="postcard-top">
+        <h2 id="postcard-title">分享卡片</h2>
+        <div class="postcard-themes" role="group" aria-label="卡片配色">
+          <button type="button" data-stock="ink" aria-pressed="true">深蓝</button>
+          <button type="button" data-stock="paper" aria-pressed="false">米白</button>
+        </div>
+        <button type="button" id="postcard-close" aria-label="关闭卡片" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </header>
+      <div class="postcard-proof" aria-busy="true">
+        <img id="postcard-shot" hidden alt="">
+        <div id="postcard-wait"><svg class="icon i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8h8a2.5 2.5 0 1 0-2.4-3.3M2 12h16a3.1 3.1 0 1 0-3-4M5 16h9a2.5 2.5 0 1 1-2.4 3.3"/></svg> 正在制作卡片…</div>
+      </div>
+      <div class="postcard-actions">
+        <span id="postcard-status" role="status"></span>
+        <button id="postcard-retry" type="button" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>重试</button>
+        <a id="postcard-save" download="Delicate314-two-needles.png" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>保存图片</a>
+      </div>
+    </dialog></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" hidden aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    
+    <details id="rss-fallback">
+      <summary><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</summary>
+      <div><p>复制下面的地址，粘贴到 RSS 阅读器。</p><label>全部<input value="https://delicate314.github.io/feed.xml" readonly spellcheck="false"></label><label>技术<input value="https://delicate314.github.io/tech.xml" readonly spellcheck="false"></label><label>日记<input value="https://delicate314.github.io/life.xml" readonly spellcheck="false"></label></div>
+    </details>
+    <span class="foot-quick">
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+      <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </span>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把地址粘贴到 RSS 阅读器。<br>以后就能收到新文章的标题和摘要。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，28 篇">全部<span>28</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，22 篇">技术<span>22</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a id="rss-feedly" href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a id="rss-inoreader" href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3 id="rss-heading" aria-live="polite">最新文章</h3>
+      <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/two-needles/" data-feed-item="tech">
+          <img srcset="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e 560w, /assets/card-cab-gauges-107a3821d4-960.webp?v=104e11e8b6 960w" sizes="auto, 76px" src="/assets/cab-gauges.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>没动过的 17.54%</strong>
+            <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/late-papers/" data-feed-item="tech">
+          <img srcset="/assets/card-exam-tray-a805983e55-560.webp?v=bf8e6ed192 560w, /assets/card-exam-tray-a805983e55-960.webp?v=84c3cbef05 960w" sizes="auto, 76px" src="/assets/exam-tray.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>GPQA 那 32 道没答完的题</strong>
+            <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/slow-beat/" data-feed-item="tech">
+          <img srcset="/assets/card-metronome-58403eb96a-560.webp?v=dc0b373a16 560w, /assets/card-metronome-58403eb96a-960.webp?v=5d03f2fba0 960w" sizes="auto, 76px" src="/assets/metronome.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>哪一步跑了 5.01 毫秒？</strong>
+            <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/last-set/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, 76px" src="/assets/bench.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>我都要走了，健身房才上新</strong>
+            <small>生活日志 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/three-days/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>小面挺好吃，顺便帮我看看网页</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/blue-picks/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, 76px" src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>给博客挑一种蓝</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <p id="rss-journal" hidden>这里收的是日记。随笔、相册和年报在<a href="/life/">生活日志</a>里。</p>
+    </div>
+  </dialog>
+  
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/posts/two-needles/" data-name="没动过的 17.54%" data-kind="技术博客" data-stops="">
+    <div class="shelf-heading">
+      <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
+        <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
+      <button type="button" class="icon-btn" id="shelf-close" aria-label="关闭书签" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="shelf-inner">
+      <button type="button" id="shelf-add" hidden>
+        <span><small>这页还没夹书签</small><strong>没动过的 17.54%</strong></span>
+        <b><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>夹书签</b>
+      </button>
+      <div id="shelf-empty" hidden>
+        <div class="shelf-night" aria-hidden="true"><img src="/assets/cat.svg" width="42" height="39" alt=""></div>
+        <strong>下一次，从这里接着读。</strong>
+        <p>读文章或翻日志时，点「夹书签」就能把它留在这儿。</p>
+        <a href="/tech/#entries">逛逛技术博客</a><a href="/life/#entries">翻翻生活日志</a>
+      </div>
+      <ol id="shelf-list"></ol>
+    </div>
+    <div id="shelf-note" hidden><span role="status"></span><button type="button" hidden>撤销</button></div>
+  </dialog>
+  <div id="shelf-tip" role="status"></div>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+    <script id="trial-link">// Print and share follow a deliberate jump to a different experiment too.
+// Keep the in-page selection intact. URL settings are only read on initial load.
+function activateExperiment(panel) {
+  if (panel.hasAttribute("data-current")) return;
+  document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
+  panel.setAttribute("data-current","");
+}
+if (document.querySelector(".prose .point-sweep")) {
+  const follow=()=>{
+    if(!location.hash)return;
+    const root=document.getElementById(location.hash.slice(1));
+    const panel=root?.querySelector(".trial-share");
+    if(panel && panel.trial?.root===root)activateExperiment(panel);
+  };
+  addEventListener("hashchange",follow);
+  // Reopening the same search hit after trying another chart produces no hashchange.
+  addEventListener("click",event=>{
+    if(!location.hash||event.defaultPrevented||event.button||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    const link=event.target.closest?.("a[href]");
+    if(link && link.href===location.href && (!link.target||link.target==="_self") && !link.hasAttribute("download"))follow();
+  });
+}
+
+function currentArticleExperiment() {
+  const active=document.querySelector(".prose .trial-share[data-current]");
+  return (active||document.querySelector(".prose .trial-share"))?.trial;
+}
+
+// Share only the numeric settings of one demonstration. Never forward the current query.
+function addExperimentLink(root, fields, valid, restore, current, repaint) {
+  const template=document.getElementById("experiment-copy");
+  if (!template) return;
+  const key=root.id.replace(/-demo$/, "");
+  const filterable=key==="pro-decode"&&Array.isArray(fields)&&fields.includes(3);
+  const timed=key==="decode-window"&&Array.isArray(fields)&&fields.includes(2);
+  const flight=key==="pro-flight"&&Array.isArray(fields)&&fields.includes(2);
+  const sweep=(fields===1||filterable||timed||flight) && /^(?:pro-(?:decode|prefill|flight)|decode-window|prefill-window)$/.test(key) && root.matches("figure.point-sweep");
+  function describe([a,b,c,d,e]) {
+    switch(key) {
+      case "estimate": {
+        const links=document.querySelectorAll(".bench-picks a");
+        return (links[a]?.textContent.trim()||"算子 "+(a+1))+" · 用时占比 "+b+"%";
+      }
+      case "ppl": return "前两步各 "+a+"% · 第三步 "+b+"% · PPL "+(100/a).toFixed(3)+" → "+(100/Math.cbrt(a*a*b)).toFixed(3);
+      case "meters": return ["O8b","O3b","O7"][a]+" · "+(b?"服务端峰值":"整批")+" · "+(c?"经验上限":"规格上限")+(d?" · 反推试算":a===2?" · 原表反推":" · 原表步时");
+      case "grade": return (a?"只看正常结束":"全部计入")+" · GPQA/"+b;
+      case "pulse": return (b===501?"每一步":"第 "+a+" 步")+" "+(b/100).toFixed(2)+" ms · 共 50.10 ms";
+      case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];
+      case "boats": {
+        if(d!==undefined)return "B300 · 总计 "+c+" 次，限定 "+(d?"Neon":"Astra")+" 的耗时之和更低";
+        if(c!==undefined)return "B300 · 预填充 8K × 1，分块 257 × "+c;
+        const sets=document.querySelectorAll('.boat-course[data-device="'+a+'"] .boat-key span');
+        const rows=Array.from(sets).filter((_,i)=>b&(1<<i));
+        let names=rows.length<=2?rows.map(el=>el.textContent).join("、"):rows.length+" 组输入";
+        if(rows.length>2&&rows.length<sets.length){
+          const ids=Array.from(sets,(_,i)=>b&(1<<i)?i+1:"").filter(Boolean);
+          names+=" · 第 "+ids.join("、")+" 行";
+        }
+        return (a?"910B3":"B300")+" · "+names;
+      }
+      case "cluster": {
+        const order=document.querySelector('#cluster-order option[value="'+a+'.'+b+'"]');
+        return (order?order.textContent:a+" 只")+" · "+(c?"第 "+c+" 步":"开始前");
+      }
+      case "offset": return "换行 "+a+" 个 · 吉他 "+b+" 把 · "+(c?"计入":"跳过")+"换行 · "+(d?"UTF-16":"码点");
+      case "pro-decode": return "RTX PRO 6000 · "+a+" 并发"+
+        (b||c?(b?" · 首段 P95 ≤ "+b/100+" ms":"")+(c?" · 单条 ≥ "+c/100+" Token/s":""):" · 单条解码和整批吞吐");
+      case "pro-flight": return "RTX PRO 6000 · SGLang · "+a+" 并发"+(b===undefined?"":" · 96 个请求分批试算 · 间隔 "+b+" ms");
+      case "pro-prefill": return "RTX PRO 6000 · 目标 "+a+" 个 Token · 实际长度和首段时间";
+      case "decode-window": return "B300 · 发起 "+a+" 个请求 · "+
+        (b===1?"逐条计时":b===2?"整批平摊":"解码日志和整批吞吐");
+      case "prefill-window": return "B300 · 输入 "+a+" 个 Token · 单发耗时和每条分摊";
+      case "trace": return "A"+a+" 和 A"+b+" · "+c+" 并发 · "+["总吞吐","整批用时","平均首字","首字 P95"][d];
+      case "windows": {
+        const mask=a+b*256,side=c+" × "+c+" 窗口";
+        if(!mask)return "全部熄灯 · "+side;
+        if(mask===65535)return "十六扇窗全亮 · "+side+" · 第 "+(d+1)+" 块";
+        const lit=[],dark=[];
+        for(let i=0;i<16;i++)(mask&(1<<i)?lit:dark).push(i);
+        const few=lit.length>8?dark:lit;
+        const where=few.map(i=>(Math.floor(i/4)+1)+" 排 "+(i%4+1)+" 列").join("、");
+        return side+" · 第 "+(d+1)+" 块 · "+(few===dark?"暗窗":"亮窗")+"在 "+where;
+      }
+      case "linear": if (!a) return "棋盘上有 "+b+" 格白色";
+      // fall through to a sample from a photograph
+      case "swatch": return "照片 "+a+" · 坐标 ("+b+", "+c+") · "+d+" × "+d+" 取色";
+      case "crate": return "每箱取 "+a+" 首 · C 播了 "+b+" 次，F 播了 "+c+" 次";
+      case "tide": return "甲 "+(a/10000).toFixed(4)+" · 乙 "+(b/10000).toFixed(4);
+      case "streak": return a+" 月和 "+(a+1)+" 月 · 第 "+b+" 天后分段";
+      case "tile": return a+" × "+b+" 分块 · "+["一步","一个输出块","整次乘法"][c]+" · 列下标 "+d;
+      case "stars": return ["移动整层","只移背景","对齐周期"][a]+" · "+(b/10)+" 秒";
+      case "mtp": return a+" 并发 · 首字用"+["","平均值","P95","最长时间"][b]+(c?" · 上限 "+c+" ms":" · 不限时");
+      case "stride": return "第 "+(a+1)+" 组 · "+(b?"转置":"原样")+" · lda = "+c+" · 看 ["+Math.floor(d/3)+", "+d%3+"]";
+      case "gather": return "行下标 ["+[a,b,c].join(", ")+"] · "+["原来是 0","原来是 9","先清零"][d]+" · 看第 "+[a,b,c][e]+" 行";
+      case "rank": {
+        const scene=root.querySelector('[data-scene="'+a+'"]');
+        return (scene?.textContent.trim()||"第 "+(a+1)+" 组")+" · 窗口 "+b+" 张 · F 的分数 "+c;
+      }
+      case "product": return "因子 "+[a,b,c].join("、")+" · "+(d?"计入":"不计")+"原值 · 上游梯度 "+e;
+      case "sync": return "路径 A / B 后半段 "+a+" / "+b+" · "+(c?"A 要等 B":"独立计算")+" · "+(d?"分块通知":"全局同步");
+      case "pace": return c+" 个 Token · 首字 "+a+" ms"+(c>1?" · 后续 "+b+" ms"+(d?" · 中途停顿":""):"");
+      case "starry": return (a/10)+" 秒 · "+(b?"分层":"同速");
+      default: return "打开当时的演示";
+    }
+  }
+
+  const params=new URLSearchParams(location.search).getAll(key);
+  const panel=template.content.firstElementChild.cloneNode(true);
+  const action=panel.querySelector("button"), label=action.querySelector("span");
+  const note=panel.querySelector(".trial-notice");
+  if(sweep){
+    label.textContent="复制这档";
+    action.title="复制当前选中读数的链接";
+    panel.setAttribute("role","group");
+    panel.setAttribute("aria-label",root.querySelector("figcaption strong").textContent+"，保存和分享");
+  }
+  const activate=()=>activateExperiment(panel);
+  const lengths=Array.isArray(fields)?fields:[fields];
+  const isValid=values=>lengths.includes(values.length) && values.every(Number.isSafeInteger) && valid(values);
+  const decode=value=>{
+    if(sweep && !/^[1-9]\d{0,4}$/.test(value) &&
+       !(flight&&/^[1-9]\d?\.(?:0|[1-9]\d{0,2})$/.test(value))&&
+       !(timed&&/^[1-9]\d{0,2}\.[12]$/.test(value))&&
+       !(filterable&&/^[1-9]\d{0,2}\.(?:0|[1-9]\d{0,6})\.(?:0|[1-9]\d{0,4})$/.test(value)))return null;
+    if(!sweep && !/^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value))return null;
+    const values=value.split(".").map(Number);
+    return isValid(values)?values:null;
+  };
+  const address=()=>{
+    const settings=current();
+    if(!isValid(settings))return "";
+    const link=new URL(location.pathname,location.origin);
+    link.searchParams.set(key,settings.join("."));
+    link.hash=root.id;
+    return link.href;
+  };
+  if (location.hash==="#"+root.id && params.length) {
+    const values=params.length===1 && decode(params[0]);
+    if(values){
+      restore(values);
+      note.textContent="已载入链接中的设置";
+    } else {
+      note.textContent="链接参数无效，已用示例值";
+    }
+  }
+  const host=root.querySelector(".estimate-controls,[data-trial-host]") || root;
+  host.append(panel);
+  if(location.hash==="#"+root.id)activate();
+  // The very same canonical path is used by the copy button, print, comments
+  // and explicit saved experiments. Never read unrelated query parameters.
+  {
+    const prefix=location.pathname+"?"+key+"=", end="#"+root.id;
+    const path=values=>prefix+values.join(".")+end;
+    panel.trial={
+      key, root, describe, sweep,
+      recall(text){
+        const values=this.parse(text);
+        if(!values)return false;
+        reset();
+        activate();
+        restore(values);
+        if(repaint)repaint();
+        note.textContent="已恢复这组设置";
+        return true;
+      },
+      snapshot:()=>{
+        const values=current();
+        return isValid(values)?path(values):"";
+      },
+      parse:text=>{
+        if(!text.startsWith(prefix)||!text.endsWith(end))return null;
+        const values=decode(text.slice(prefix.length,-end.length));
+        return values&&path(values)===text?values:null;
+      }
+    };
+    panel.dispatchEvent(new Event("trialready",{bubbles:true}));
+  }
+  const initial=label.textContent;
+  let timer, fallback;
+  const reset=()=>{
+    clearTimeout(timer);
+    note.textContent="";
+    label.textContent=initial;
+    if(fallback)fallback.hidden=true;
+  };
+  for (const type of ["input","change","click"]) {
+    root.addEventListener(type,event=>{
+      activate();
+      if(!panel.contains(event.target)) reset();
+    });
+  }
+  root.addEventListener("keydown",event=>{
+    if(event.defaultPrevented&&["Home","End","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key)){
+      activate();
+      reset();
+    }
+  });
+  action.addEventListener("click", async()=>{
+    reset();
+    const link=address();
+    if(!link){
+      note.textContent="请重新选择一组参数";
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      if (link!==address()) return;
+      label.textContent=sweep?"已复制":"演示链接已复制";
+      timer=setTimeout(reset,2200);
+    } catch {
+      if(link!==address())return;
+      if(!fallback){
+        fallback=document.createElement("input");
+        fallback.readOnly=true;
+        fallback.setAttribute("aria-label","当前演示链接");
+        panel.append(fallback);
+        fallback.addEventListener("keydown",e=>{
+          if(e.key==="Escape"){reset();action.focus();}
+        });
+      }
+      note.textContent="请手动复制";
+      fallback.value=link;
+      fallback.hidden=false;
+      fallback.focus();
+      fallback.select();
+    }
+  });
+  return reset;
+}
+</script>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜文章、歌名或日期…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <div class="search-notice">
+      <p id="search-count" role="status"></p>
+      <button type="button" id="search-again" hidden>重试</button>
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+    </div>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

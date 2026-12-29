@@ -1,0 +1,104 @@
+/* Two gauges share one 0–25% scale. Numbers and source links work without JS. */
+.article-lab.meters {
+  --rim:#ebc38b;
+  container-type:inline-size;
+  background:radial-gradient(ellipse at 30% 0%,#214270,transparent 73%),#0d223c;
+}
+.meters .meters-picks,.meters .meters-extra,.meters-foot { display:flex; gap:10px; align-items:center }
+.meters .lab-pills { min-width:0 }
+.meters .lab-pills button { min-height:40px; white-space:nowrap }
+.meters .meters-picks { margin:11px 0 0 }
+.meters-picks .lab-pills:first-child { flex:1.3 }
+.meters .meters-box {
+  border:1px solid #7998b75c; border-radius:16px; margin:13px 0;
+  background:linear-gradient(115deg,#0e253f,#183859 48%,#102640);
+  box-shadow:inset 0 5px 10px #000e2273,0 1px #adcaff42;
+  padding:15px 0 17px; position:relative;
+}
+.meters-box::before,.meters-box::after {
+  content:""; position:absolute; top:17px; left:16px; height:8px; width:8px;
+  border-radius:50%; box-shadow:0 0 0 2px #031124;
+  background:linear-gradient(134deg,#bbcad5 8%,#456585 39%,#192e48 40% 56%,#8096af 57%,#324865 97%);
+}
+.meters-box::after { right:16px; left:auto; transform:rotate(-73deg) }
+#meters-reading { text-align:center; padding:0 30px; letter-spacing:.045em; color:#ffdfab; font-size:13px; line-height:1.65 }
+.meters-pair { display:grid; grid-template-columns:1fr 1fr; max-width:506px; margin:9px auto 0 }
+.meters-unit { display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; font-variant-numeric:tabular-nums }
+.meters-out { --meter-ink:#83ecdc; --pin:#08655e }
+.meters-run { --meter-ink:#ffd19a; --pin:#a13c16 }
+.meters-unit span { font-size:15px; font-weight:550 }
+.meters .meters-unit b { font-size:clamp(24px,6.6cqi,34px); line-height:1.2; color:var(--meter-ink); letter-spacing:-.02em }
+.meters .meters-unit small { font-size:14px; color:#daebff; line-height:1.5 }
+.meters .meters-unit svg { display:block; width:92%; max-width:192px; height:auto; margin:2px 0 0 }
+.meters-unit text { font:650 16px/1 -apple-system,BlinkMacSystemFont,sans-serif; fill:#26354a; stroke:none }
+.meters svg .meters-hand {
+  transform-origin:96px 96px; transform-box:view-box; fill:var(--pin);
+  transition:transform .5s cubic-bezier(.24,.84,.25,1);
+}
+.meters .meters-extra { justify-content:space-between; gap:14px }
+.meters-extra .lab-pills { max-width:310px }
+.meters .meters-infer { flex:0 0 auto; gap:8px; padding:0 3px; min-height:44px }
+.meters-infer i { width:34px; height:20px; box-sizing:border-box; background:#456389; border-radius:13px; position:relative }
+.meters-infer i::after { content:""; width:14px; height:14px; border-radius:50%; background:#f8fbff; position:absolute; left:3px; top:3px; transition:transform .17s }
+.meters-infer[aria-checked=true] i { background:var(--accent-lab) }
+.meters-infer[aria-checked=true] i::after { transform:translateX(14px); background:#0d2d40 }
+.meters-infer:disabled { cursor:default; color:#b2c5db }
+.meters-infer:disabled i { background:#9db0cd }
+.meters .meters-notes { margin-top:16px; display:grid; gap:6px; text-wrap:pretty; font-variant-numeric:tabular-nums }
+#meters-method { color:var(--accent-lab); font-weight:600 }
+.meters[data-mode=inferred] #meters-method { color:var(--cream) }
+.meters .meters-limits { color:var(--label); font-size:13px }
+.meters .meters-foot { flex-wrap:wrap; margin:9px 0 -5px; gap:1px 19px }
+.meters .meters-foot :is(a,button) { color:#98d7ff; text-decoration:none; display:inline-flex; align-items:center; gap:4px; padding:0; min-height:42px; font-size:14px }
+.meters .meters-foot svg { width:16px; height:16px }
+.meters .meters-foot button { margin-left:auto }
+.meters .meters-foot :is(a,button):hover { text-decoration:underline; text-underline-offset:3px }
+.meters [hidden] { display:none!important }
+@container(max-width:473px) {
+  #meters-compare { min-height:3.1em }
+}
+@container(max-width:400px) {
+  #meters-method { min-height:3.1em; text-wrap:balance }
+}
+@container(max-width:273px) {
+  .meters .meters-limits { min-height:3.1em; text-wrap:balance }
+}
+@container(max-width:250px) {
+  #meters-compare { min-height:4.65em }
+}
+@container(max-width:420px){
+  .meters .meters-picks,.meters .meters-extra { gap:6px }
+  .meters .lab-pills { gap:1px; padding:3px }
+  .meters .lab-pills button { font-size:13px; padding:0 3px; min-height:42px }
+  .meters .meters-box { padding:12px 0 14px }
+  #meters-reading { padding:0 17px; font-size:12px; letter-spacing:0 }
+  .meters-box::before { top:16px; left:8px; width:6px; height:6px }
+  .meters-box::after { top:16px; right:8px; width:6px; height:6px }
+  .meters .meters-infer { font-size:13px; gap:5px }
+  .meters-unit span { font-size:14px }
+  .meters .meters-unit small { font-size:12px; letter-spacing:-.01em }
+  .meters .meters-limits { font-size:12px }
+  .meters .meters-foot { gap:0 10px; justify-content:space-between }
+  .meters .meters-foot :is(a,button) { font-size:13px; margin:0; gap:2px }
+  .meters .meters-foot svg { width:14px }
+}
+@container(max-width:284px) {
+  .meters .meters-extra,.meters .meters-picks { display:grid; grid-template-columns:minmax(0,1fr); gap:5px }
+  .meters .meters-infer { justify-self:center }
+  .meters .meters-unit small { font-size:11px }
+  .meters .meters-limits { text-wrap:balance }
+}
+@media (prefers-reduced-motion:reduce) {
+  .meters svg .meters-hand,.meters-infer i::after { transition:none }
+}
+@media print {
+  .meters .meters-picks,.meters .meters-extra,.meters .meters-foot,.meters-box::before,.meters-box::after { display:none!important }
+  .meters .meters-unit svg { width:92pt }
+  .meters .meters-unit b { font-size:17pt }
+  .meters #meters-method,.meters #meters-compare,.meters .meters-limits { min-height:0 }
+  .meters .meters-box { padding:5pt 0; margin:5pt 0; border-color:#a4acba }
+  .meters .meters-notes { margin-top:5pt; font-size:10pt; gap:2pt }
+  .meters-pair { max-width:285pt; margin-top:2pt }
+  .meters-unit { gap:1pt }
+  .meters svg .meters-hand { transition:none }
+}
