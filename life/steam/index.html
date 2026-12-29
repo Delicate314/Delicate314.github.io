@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|traces|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -61,13 +61,13 @@
   },true);
   </script>
   
-  <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
-  <link rel="stylesheet" href="/assets/folio.css?v=b65cbd8ce6">
+  <link rel="stylesheet" href="/assets/site.css?v=c61eba19ae">
+  <link rel="stylesheet" href="/assets/folio.css?v=347e3a0fa6">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
   <link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=5944d9ced0"></script><link rel="stylesheet" href="/assets/replay.css?v=93f395078d"><script defer src="/assets/replay.js?v=432bfd7012"></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
   <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner life-entry" data-revision="218712d19e" data-search-revision="c68be5993f">
+<body class="inner life-entry" data-revision="18bb332d6c" data-search-revision="c68be5993f">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">

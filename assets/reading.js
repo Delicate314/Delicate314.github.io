@@ -6,6 +6,72 @@
   const $$ = (s, scope = document) => Array.from(scope.querySelectorAll(s));
   document.documentElement.dataset.reader = "ready";
 
+  // Fetch the card renderer only after a reader asks for a card.
+  function postcards() {
+    const modal=$("#postcard"), button=$("#postcard-open");
+    if(!button || typeof modal?.showModal!=="function" ||
+      typeof HTMLCanvasElement.prototype.toBlob!=="function" || typeof URL.createObjectURL!=="function")return;
+    let busy=false, script, style, dismissed=false;
+    function load(kind) {
+      const sheet=kind==="style";
+      const url=new URL(modal.dataset[sheet?"styleHref":"scriptSrc"],location.origin);
+      if(url.origin!==location.origin||url.pathname!=="/assets/postcard."+(sheet?"css":"js"))throw Error("asset");
+      return new Promise((resolve,reject)=>{
+        const request=(attempt)=>{
+          const node=document.createElement(sheet?"link":"script");
+          const fail=()=>{
+            clearTimeout(clock);
+            node.onload=node.onerror=null;
+            node.remove();
+            if(attempt)reject(new Error(kind));
+            else request(1);
+          };
+          const clock=setTimeout(fail,8000);
+          node.onload=()=>{clearTimeout(clock);resolve();};
+          node.onerror=fail;
+          if(attempt)url.searchParams.set("retry","1");
+          if(sheet){node.rel="stylesheet";node.href=url.href;}
+          else node.src=url.href;
+          document.head.append(node);
+        };
+        request(0);
+      });
+    }
+    const cancel=()=>{dismissed=true;};
+    const abandon=event=>{if(event.key==="Escape")cancel();};
+    button.addEventListener("click",async()=>{
+      if(busy || modal.open)return;
+      const caption=$("span",button);
+      dismissed=false;
+      busy=true;
+      button.setAttribute("aria-busy","true");
+      addEventListener("pagehide",cancel,{once:true});
+      addEventListener("keydown",abandon);
+      try {
+        if(!style||!script)caption.textContent="制作中…";
+        if(!style)style=load("style").catch(e=>{style=null;throw e;});
+        if(!script)script=load("script").catch(e=>{script=null;throw e;});
+        await Promise.all([style,script]);
+        if(!modal.hasAttribute("data-ready")){script=null;throw Error("painter");}
+        caption.textContent="分享卡片";
+        if(!dismissed&&!document.hidden&&modal.isConnected&&!$("dialog[open]")){
+          modal.showModal();
+          modal.dispatchEvent(new Event("postcardopen"));
+        }
+      }catch{
+        caption.textContent="重试制卡";
+      }finally{
+        busy=false;
+        button.removeAttribute("aria-busy");
+        removeEventListener("pagehide",cancel);
+        removeEventListener("keydown",abandon);
+      }
+    });
+    button.hidden=false;
+  }
+  postcards();
+
+
   function select(group, button) {
     for (const btn of $$("button",group)) btn.setAttribute("aria-pressed", String(btn === button));
   }
@@ -306,16 +372,42 @@
     $$("[hidden]",pace).forEach(el=>{el.hidden=false;});
   }
 
+  let clearManual,copySequence=0;
+  function manualCopy(button, label, payload) {
+    clearManual?.();
+    const helper=document.createElement("div"), input=document.createElement("textarea");
+    const note=document.createElement("span"), close=document.createElement("button");
+    helper.className="manual-copy";
+    note.textContent="浏览器没有自动复制，请手动复制已选中的内容。";
+    close.type="button";
+    close.textContent="收起";
+    input.readOnly=true;
+    input.spellcheck=false;
+    input.setAttribute("aria-label",label);
+    input.rows=Math.min(6,Math.max(2,payload.split("\n").length));
+    input.value=payload;
+    helper.append(note,close,input);
+    (button.closest(".post-heading,.code-wrap,.day-pairs header")||button).after(helper);
+    input.focus();input.select();input.setSelectionRange(0,payload.length);
+    clearManual=()=>{helper.remove();clearManual=null;};
+    const dismiss=()=>{clearManual?.();button.focus();};
+    close.addEventListener("click",dismiss);
+    helper.addEventListener("keydown",e=>{if(e.key==="Escape")dismiss();});
+  }
   function copyButton(button, caption, text, copied, label) {
     const original = caption.textContent;
     let timer;
     button.onclick = async () => {
       clearTimeout(timer);
+      const payload=text(), sequence=++copySequence;
+      clearManual?.();
+      caption.textContent=original;
       try {
-        await navigator.clipboard.writeText(text());
+        await navigator.clipboard.writeText(payload);
+        if(sequence!==copySequence||payload!==text())return;
         caption.textContent = copied;
       } catch {
-        window.prompt(label,text());
+        if(sequence===copySequence&&payload===text())manualCopy(button,label,payload);
       }
       timer = setTimeout(() => { caption.textContent = original; },1800);
     };
