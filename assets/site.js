@@ -613,8 +613,24 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
   input.addEventListener("compositionend",()=>{composing=false;renderResults();});
   input.oninput = e => { if(!composing&&!e.isComposing)renderResults(); };
   list.addEventListener("click",e => {
-    if (e.target.closest("a") && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) dialog.close();
+    const row = e.target.closest("a");
+    if (row && !e.defaultPrevented && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      // Leave the results on this document for the browser's Back action.
+      // A jump within this page must instead reveal its destination now.
+      if (row.pathname === location.pathname && row.search === location.search) dialog.close();
+      else row.focus({preventScroll:true});
+    }
     releasePick();
+  });
+  addEventListener("pageshow",e=>{
+    if(!e.persisted || !dialog.open)return;
+    fitSearch();
+    // On return, the results panel may be shorter than it was at the tap.
+    const row=document.activeElement;
+    if(!list.contains(row))return;
+    const panel=list.getBoundingClientRect(),box=row.getBoundingClientRect();
+    if(box.top<panel.top || box.bottom>panel.bottom)
+      list.scrollTop+=box.top-panel.top-Math.max(0,(panel.height-box.height)/2);
   });
   $("form",dialog).onsubmit = e => {
     e.preventDefault();
@@ -1018,8 +1034,12 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
   // A history entry can come back with one column where there used to be three.
   // Keep the place on this entry only. Leave new links and other tabs alone.
   function returnToCard() {
-    const selector = ".log-card h3 a[href], .cards > .card > a[href], .card .short-demos a[href], #directory .dir-row";
-    const frame = link => (link.closest(".log-card") || link).getBoundingClientRect();
+    const areas = [".log-card h3 a[href]", ".cards > .card > a[href]", ".card .short-demos a[href]",
+                   "#directory .dir-row", ".path-panel ol a[href]", ".route-grid .route[href]", "#demos a[data-try]"];
+    const selector = areas.join(", ");
+    // The same entry can appear in several sections. A cover can also move
+    // above a title on a narrow screen. Follow the title in its original list.
+    const heading = link => (link.querySelector("h3, strong") || link).getBoundingClientRect();
     const save = value => {
       try {
         const state = {...history.state};
@@ -1032,10 +1052,12 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
       if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       const link = event.target.closest(selector);
       if (!link || link.target || link.hasAttribute("download") || link.origin !== location.origin) return;
-      const rect = frame(link);
+      if (link.pathname === location.pathname) return;
+      const rect = (link.closest(".log-card") || link).getBoundingClientRect();
       if (!rect.height || rect.bottom <= 0 || rect.top >= innerHeight) return;
-      save({path:link.pathname, jump:link.hash, hash:location.hash, top:Math.round(rect.top), width:innerWidth,
-            height:innerHeight, keyboard:event.detail === 0});
+      const area = areas.findIndex(s=>link.matches(s));
+      save({path:link.pathname, jump:link.hash, hash:location.hash, area, top:Math.round(heading(link).top),
+            width:innerWidth, height:innerHeight, keyboard:event.detail === 0});
     });
     addEventListener("pageshow", event => {
       const mark = history.state?.returnCard;
@@ -1051,14 +1073,15 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
       requestAnimationFrame(() => requestAnimationFrame(() => {
         for (const name of inputs) removeEventListener(name,stop);
         if (moved || location.hash !== mark.hash || $("dialog[open]")) return;
-        const candidates = $$(selector).filter(a => a.pathname===mark.path && a.getClientRects().length);
-        const card = candidates.find(a=>a.hash===mark.jump)||candidates[0];
+        const candidates = $$(areas[mark.area] || selector);
+        const card = candidates.find(a=>a.pathname===mark.path && a.hash===mark.jump && a.getClientRects().length);
         if (!card) return;
-        const box = frame(card);
+        const box = heading(card);
         if (mark.keyboard && document.activeElement === document.body) card.focus({preventScroll:true});
-        const goal = Math.max(12, Math.min(mark.top * innerHeight / mark.height, innerHeight * .48));
         if (innerWidth === mark.width && Math.abs(box.top - mark.top) < 32 &&
-            box.bottom > 80 && box.top < innerHeight - 80) return;
+            box.top >= 0 && box.bottom <= innerHeight) return;
+        const goal = Math.max(16, Math.min(mark.top * innerHeight / mark.height,
+          innerHeight * .7, innerHeight - box.height - 16));
         if (Math.abs(box.top - goal) > 8) scrollBy({top:box.top - goal,behavior:"instant"});
       }));
     });
