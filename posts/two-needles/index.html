@@ -72,9 +72,9 @@
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
   <script src="/assets/site.js?v=9392cdf71f" defer></script>
   <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/meters.css?v=d1be921ce1"><script defer src="/assets/meters.js?v=27df618769"></script><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/meters.css?v=a31d327aa2"><script defer src="/assets/meters.js?v=a944275386"></script><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner" data-revision="5373577e3c" data-search-revision="21bd716e59">
+<body class="inner" data-revision="b7fb311107" data-search-revision="21bd716e59">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -111,7 +111,7 @@
       <aside class="contents" aria-label="文章目录">
         <details open>
           <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="toc-body"><a class="level-2" href="#%E6%8A%8A%E4%B8%A4%E6%A0%B9%E8%A1%A8%E9%92%88%E5%88%86%E5%BC%80%E7%9C%8B">把两根表针分开看</a><a class="level-2" href="#3685-%E6%AF%AB%E7%A7%92%E6%98%AF%E5%93%AA%E5%84%BF%E6%9D%A5%E7%9A%84">36.85 毫秒是哪儿来的</a><a class="level-2" href="#o7-%E7%9A%84%E5%8F%B3%E9%92%88%E6%80%8E%E4%B9%88%E5%8A%A8%E4%BA%86">O7 的右针怎么动了</a></div>
+          <div class="toc-body"><a class="level-2" href="#%E6%8A%8A%E4%B8%A4%E6%A0%B9%E8%A1%A8%E9%92%88%E5%88%86%E5%BC%80%E7%9C%8B">把两根表针分开看</a><a class="level-2" href="#3685-%E6%AF%AB%E7%A7%92%E6%98%AF%E5%93%AA%E5%84%BF%E6%9D%A5%E7%9A%84">36.85 毫秒是哪儿来的</a><a class="level-2" href="#o7-%E7%9A%84%E5%8F%B3%E9%92%88%E6%80%8E%E4%B9%88%E5%8A%A8%E4%BA%86">O7 的右针怎么动了</a><a class="level-2" href="#prefill-traffic">省了 27 毫秒，带宽利用率怎么还降了？</a></div>
         </details>
       </aside>
         <div class="prose" id="article-content"><p>只看 23,445，我会选 O8b。可要是今晚有 256 条问题等着跑，想让它们早点跑完呢？</p>
@@ -237,7 +237,63 @@
 <p><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L295-L296" rel="noopener noreferrer">O7 的参数</a>里，步时留空了。只有这时，<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L107-L112" rel="noopener noreferrer">函数</a>才会用并发数乘以平均接受长度，再除以吞吐，反推一步用了多久。</p>
 <p><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/O7_flashinfer_megamoe_bf16kv.json#L147-L161" rel="noopener noreferrer">128 并发</a>的两行，反推出来分别是 37.13 和 31.16 毫秒。右边也就从 8.71% 走到了 10.37%。</p>
 <p>把表盘切回 O8b，试试也把这格留空。整批会算出 54.45 毫秒，峰值会算出 39.53 毫秒。两次都离 36.85 有一段距离。拿整批时间摊到每一步，就把开头等第一段回复、末尾陆续收尾的时间也摊了进去。这么算，没法还原中间某一步的耗时。</p>
-<p>要是有人问我，这两版跑完 256 条，哪版先交卷？我会回到第一张表。那次是 O3b 先到，早了 59 毫秒。至于两根表针之间差的那一截，里面连计数的对象都换了，直接相减可算不出浪费了多少算力。</p></div>
+<p>要是有人问我，这两版跑完 256 条，哪版先交卷？我会回到第一张表。那次是 O3b 先到，早了 59 毫秒。至于两根表针之间差的那一截，里面连计数的对象都换了，直接相减可算不出浪费了多少算力。</p>
+    <h2 id="prefill-traffic">省了 27 毫秒，带宽利用率怎么还降了？</h2>
+    <p>最后我又翻了翻同一份报告的<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/docs/B300_MFU_MBU_OPT_REPORT.md#L133-L143" rel="noopener noreferrer">预填充部分</a>。同样是 B300 读 14,503 个 Token，A9 用了 174.3 毫秒，O8 用了 147.3 毫秒。再看估算的显存带宽利用率（MBU），却从 6.82% 降到了 6.22%。</p>
+    <p>我先把用时改成 147.3 毫秒，搬运量还填 A9 的 95.06 GB。按<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L58-L68" rel="noopener noreferrer">表里的带宽上限</a>，每毫秒能搬 8 GB。算出来是 8.07%，比原来还高。在下面勾上「固定 A9 的搬运量」就能看到。</p>
+    <figure id="traffic-demo" class="article-lab meters traffic" aria-labelledby="traffic-title" data-volumes="[[&quot;A9&quot;,174.3,2,23081378720,44880093280,95060473280],[&quot;O3b&quot;,154.6,1,23081378720,23081378720,73261758720],[&quot;O8&quot;,147.3,1,23081378720,23081378720,73261758720]]">
+      <figcaption>
+        <strong id="traffic-title"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg> 这次算多少字节？</strong>
+        <button type="button" class="lab-reset" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>还原</button>
+      </figcaption>
+      <div class="traffic-controls" hidden>
+        <div class="lab-pills" role="group" aria-label="估算搬运量的方式">
+          <button type="button" aria-pressed="false">只算一遍</button>
+          <button type="button" aria-pressed="false">按块算</button>
+          <button type="button" aria-pressed="true">再加激活</button>
+        </div>
+        <label><input type="checkbox" id="traffic-hold">固定 A9 的搬运量，只换用时</label>
+      </div>
+      <div class="traffic-panel">
+        <div class="traffic-top"><small>估算 MBU</small><span id="traffic-state">再加激活 · 原表</span></div>
+        <div class="traffic-axis" aria-hidden="true"><span>0</span><span>5%</span><span>10%</span></div>
+        <ul class="traffic-lines">
+          <li>
+            <div class="traffic-item"><strong>A9</strong><span>2 块</span><small>174.3 ms</small></div>
+            <div class="traffic-bar" aria-hidden="true"><i style="width:68.1730%"></i></div>
+            <div class="traffic-stat"><span>95.06 GB</span><b>6.82%</b></div>
+          </li>
+          <li>
+            <div class="traffic-item"><strong>O3b</strong><span>1 块</span><small>154.6 ms</small></div>
+            <div class="traffic-bar" aria-hidden="true"><i style="width:59.2349%"></i></div>
+            <div class="traffic-stat"><span>73.26 GB</span><b>5.92%</b></div>
+          </li>
+          <li>
+            <div class="traffic-item"><strong>O8</strong><span>1 块</span><small>147.3 ms</small></div>
+            <div class="traffic-bar" aria-hidden="true"><i style="width:62.1705%"></i></div>
+            <div class="traffic-stat"><span>73.26 GB</span><b>6.22%</b></div>
+          </li></ul>
+      </div>
+      <div class="traffic-readout" role="status" aria-atomic="true">
+        <strong id="traffic-calc">O8 · 73.26 GB ÷ 147.3 ms ÷ 8 GB/ms ≈ 6.22%</strong>
+        <span id="traffic-why">三行各加约 50.18 GB 的激活读写。O8 比 A9 少搬约 21.80 GB。</span>
+      </div>
+      <div class="meters-foot">
+        <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L220-L259" rel="noopener noreferrer">怎么算的 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/end_to_end_mfu_mbu_summary.json#L810-L878" rel="noopener noreferrer">原表三行 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <button type="button" id="traffic-file" hidden>下载 3 行 CSV <svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg></button>
+      </div>
+      <div data-trial-host></div>
+    </figure>
+    <p>再把勾去掉，留意一下 A9 和 O8 各自的 GB 数。A9 把输入拆成两块，<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L317-L319" rel="noopener noreferrer">脚本</a>给它算了两遍稠密层和专家权重的读取，O8 只算一遍。连同分块多出来的状态读写，正好差了约 21.80 GB。</p>
+    <p>按这套估算，搬运量从 95.06 GB 减到 73.26 GB，少了约 23%。用时少了约 15%。每毫秒搬的字节数就少了。换到「只算一遍」，三行都按 23.08 GB 算，越快的那行又越高了。</p>
+    <p>这里的 GB 是把各项读写加出来的。光是激活值，脚本就按每个 Token 3.46 MB 估算。要量显存总线实际传了多少字节，得另外采硬件计数器。</p>
+    <p>同一行还有两个算力利用率。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/docs/B300_MFU_MBU_OPT_REPORT.md#L139-L143" rel="noopener noreferrer">39.1%</a> 只看 NVFP4 专家计算，分母里用的是那 11.07 毫秒。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L205-L220" rel="noopener noreferrer">20.8%</a> 把 BF16 和 NVFP4 的工作量各按对应峰值折算，将折算出的时间相加，再除以整段的 147.3 毫秒。要跟 39.1% 比，我还得看看另一行的专家计算包不包括最后的结果合并。比如 O3b 那行，14.99 毫秒之外还单列了 3.54 毫秒。</p>
+    <details id="traffic-clocks" class="traffic-clocks">
+      <summary>O8 还有两个时间，161.892 和 168.808 毫秒<svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>我在 <a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/b300/nsys_b300_o8_analysis.json#L1517-L1521" rel="noopener noreferrer">Nsight Systems 的汇总</a>里找到了这两个数。把采集窗口内的内核时间逐个相加是 168.808 毫秒，先把重叠的区间<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/profile_b300_live_nsys_o8.py#L181-L205" rel="noopener noreferrer">合并</a>再算是 161.892 毫秒。差的 6.916 毫秒是重叠时多算的那部分。</p>
+      <p>上图用的是<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/compute_end_to_end_mfu_mbu.py#L319" rel="noopener noreferrer">脚本单独填入的 147.3 毫秒</a>。它对应报告标出的纯预填充时间。只凭那两个汇总数，我切不出这段时间，也没法用它代替首字等待。</p>
+    </details></div>
       </div>
       
       <div class="article-end">
@@ -412,7 +468,7 @@ function activateExperiment(panel) {
   document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
   panel.setAttribute("data-current","");
 }
-if (document.querySelector(".prose .point-sweep, .prose #clips-demo")) {
+if (document.querySelector(".prose .point-sweep, .prose #clips-demo, .prose #traffic-demo")) {
   const follow=()=>{
     if(!location.hash)return;
     const root=document.getElementById(location.hash.slice(1));
@@ -451,6 +507,7 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
       case "schema": return (!a&&!b?"原答卷":"手动改写")+" · "+
         (a===4?"删掉 verified":"verified = "+["true",'"true"',"false","1"][a])+(b?" · 加了 note":"");
       case "ppl": return "前两步各 "+a+"% · 第三步 "+b+"% · PPL "+(100/a).toFixed(3)+" → "+(100/Math.cbrt(a*a*b)).toFixed(3);
+      case "traffic": return "B300 · "+["只算一遍","按块算","再加激活"][a]+(b?" · 固定 A9 试算":" · 原表");
       case "meters": return ["O8b","O3b","O7"][a]+" · "+(b?"服务端峰值":"整批")+" · "+(c?"经验上限":"规格上限")+(d?" · 反推试算":a===2?" · 原表反推":" · 原表步时");
       case "clips": {
         const row=JSON.parse(root.dataset.films)[a];

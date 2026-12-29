@@ -102,3 +102,101 @@
   .meters-unit { gap:1pt }
   .meters svg .meters-hand { transition:none }
 }
+
+/* Comparable bars with a common, zero-based scale. */
+.article-lab.traffic {
+  --a9:#ffc28c; --o3:#8fcafa; --o8:#84eed7;
+  background:linear-gradient(148deg,#122f50,#10203b 72%);
+}
+.traffic [hidden] { display:none!important }
+.traffic-controls { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; justify-content:space-between; margin:13px 0 5px }
+.traffic-controls label {
+  display:inline-flex; align-items:center; color:#dcefff; font-size:14px;
+  min-height:44px; gap:7px; cursor:pointer; line-height:1.5;
+}
+.traffic .lab-pills button { min-height:44px }
+.traffic-controls input { width:18px; height:18px; margin:0; accent-color:var(--o8) }
+.traffic-panel { border:1px solid #8cc2f345; background:#081930; padding:14px 20px 10px; border-radius:16px; margin-top:10px }
+.traffic-top,.traffic-axis,.traffic-stat,.traffic-item { display:flex; align-items:center }
+.traffic-top { justify-content:space-between; gap:6px; margin:0 0 7px; font-size:14px }
+.traffic-top small { color:#c9e2fa; font:14px/1.6 var(--mono) }
+.traffic-top span { color:var(--o8) }
+.traffic[data-locked=true] .traffic-top span { color:var(--a9) }
+.traffic-axis { justify-content:space-between; position:relative; margin:0 163px 0 175px; color:#aac6e3; font:12px/1.8 var(--mono) }
+.traffic-axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.traffic .traffic-lines { padding:0; margin:0; list-style:none }
+.traffic .traffic-lines li {
+  --series:var(--a9); display:grid; grid-template-columns:163px minmax(0,1fr) 151px;
+  gap:12px; align-items:center; margin:0; padding:10px 0; color:#eef9ff;
+  font-variant-numeric:tabular-nums; line-height:1.55;
+}
+.traffic .traffic-lines li::before { content:none }
+.traffic .traffic-lines li:nth-child(2) { --series:var(--o3) }
+.traffic .traffic-lines li:nth-child(3) { --series:var(--o8) }
+.traffic .traffic-lines li+li { border-top:1px solid #badcff22 }
+.traffic-item,.traffic-stat { gap:8px; justify-content:space-between; color:#d6eaff; font-size:13px }
+.traffic-item strong,.traffic-stat b { color:var(--series); font:600 16px/1.35 var(--mono) }
+.traffic-item strong { min-width:3.2ch }
+.traffic-item small { font-size:inherit }
+.traffic-bar { background:#1c3756; border-radius:4px; height:12px; position:relative }
+.traffic-bar::after { content:""; position:absolute; inset:-4px auto -4px 50%; border-left:1px dashed #c9e6ff99 }
+.traffic-bar i { display:block; background:var(--series); height:100%; border-radius:4px }
+@media(prefers-reduced-motion:no-preference) {
+  .traffic-bar i { transition:width .35s ease-out }
+}
+.traffic-readout { display:grid; gap:4px; margin:13px 0 0; line-height:1.65 }
+.traffic-readout strong { color:var(--o8); font:600 15px/1.6 var(--mono) }
+.traffic[data-locked=true] .traffic-readout strong { color:var(--a9) }
+.traffic-readout span { color:#d6e6fb; font-size:14px }
+.traffic .meters-foot { gap:0 16px; flex-wrap:wrap }
+.traffic-clocks { border-block:1px solid var(--border); margin:1.35em 0; scroll-margin-top:90px }
+.traffic-clocks summary { display:flex; justify-content:space-between; align-items:center; gap:12px; list-style:none; padding:13px 0; font-size:16px; font-weight:600; cursor:pointer; color:var(--accent) }
+.traffic-clocks summary::-webkit-details-marker { display:none }
+.traffic-clocks summary svg { flex:none; width:18px; height:18px }
+.traffic-clocks[open] summary svg { transform:rotate(180deg) }
+.prose .traffic-clocks p { margin:0 0 15px; font-size:16px; line-height:1.85 }
+@container(max-width:560px){
+  .traffic .traffic-controls { display:grid; grid-template-columns:minmax(0,1fr); width:100%; gap:0 }
+  .traffic .traffic-controls .lab-pills { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100% }
+  .traffic .traffic-controls .lab-pills button { padding-inline:0; min-width:0; min-height:44px }
+  .traffic-controls label { min-height:46px; margin-top:3px }
+  .traffic-panel { margin-top:0; padding:13px 14px 8px }
+  .traffic-top { flex-wrap:wrap; margin-bottom:3px }
+  .traffic-axis { margin-inline:0 }
+  .traffic .traffic-lines li { grid-template-columns:1fr 1fr; gap:7px 0 }
+  .traffic-item,.traffic-stat { gap:7px }
+  .traffic-item { justify-content:start }
+  .traffic-stat { justify-content:end }
+  .traffic-item span { display:none }
+  .traffic-item strong { min-width:0 }
+  .traffic-bar { grid-column:1/-1; grid-row:2; height:9px }
+  .traffic-readout strong { font:600 14px/1.7 var(--sans,sans-serif); font-variant-numeric:tabular-nums }
+  .traffic .meters-foot { gap:0 8px; justify-content:space-between }
+  .traffic .meters-foot :is(a,button) { font-size:13px; margin-left:0 }
+  .traffic .meters-foot svg { display:none }
+}
+@container(max-width:295px) {
+  .traffic-panel { padding-inline:10px }
+  .traffic-top,.traffic-top small,.traffic-controls label { font-size:13px }
+  .traffic-item,.traffic-stat { gap:5px; font-size:12px }
+  .traffic-item strong,.traffic-stat b { font-size:14px }
+  .traffic .meters-foot :is(a,button) { font-size:12px }
+}
+@media print {
+  .prose #prefill-traffic { break-before:page; margin-top:0 }
+  .traffic .traffic-controls,.traffic-clocks summary svg { display:none!important }
+  .traffic-panel { padding:2mm 3mm; border-color:#aec4d7; background:white; margin:1mm 0 }
+  .traffic-top,.traffic-readout { margin:1mm 0; color:#143c5c }
+  .traffic .traffic-lines li { grid-template-columns:131pt 1fr 119pt; gap:8pt; padding:3pt 0 }
+  .traffic-panel .traffic-axis { margin:0 127pt 0 139pt; color:#2d4763 }
+  .traffic-item,.traffic-stat { justify-content:space-between }
+  .traffic .traffic-item span { display:inline }
+  .traffic-bar { grid-column:auto; grid-row:auto; background:#e2edf7; height:6pt }
+  .traffic .traffic-bar i { height:0; border-top:5pt solid #26619b; transition:none }
+  .traffic .traffic-bar::after { border-color:#55738c }
+  .traffic .traffic-bar { border-inline:1px solid #859cb3; border-radius:0 }
+  .traffic .traffic-lines li,.traffic .traffic-top span,.traffic .traffic-readout strong,.traffic .traffic-readout span { color:#122c4b }
+  .traffic-clocks { margin:1.5mm 0; break-inside:avoid }
+  .traffic-clocks summary { color:#123d67; padding:1mm 0; font-size:11pt }
+  .prose .traffic-clocks p { margin:1.5mm 0; font-size:10pt; line-height:1.5 }
+}
