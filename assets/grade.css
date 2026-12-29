@@ -1,0 +1,98 @@
+/* The two scoring rules share the same set of submitted answers. */
+.grade {
+  --grade-yes:#8debd6; --grade-no:#ffc995; --grade-cut:#c1d1e9;
+  --paper-line:#89bdf738;
+  container-type:inline-size;
+}
+.grade [data-mark=P] { --ink:var(--grade-yes); --wash:#17434d }
+.grade [data-mark=F] { --ink:var(--grade-no); --wash:#463746 }
+.grade [data-mark=L] { --ink:var(--grade-cut); --wash:#203650 }
+.grade .lab-pills button { min-height:42px }
+.grade .lab-pills button[aria-pressed=true] { background:#2a578b }
+.grade-board { margin-top:17px; padding-block:4px 17px; border-bottom:1px solid var(--paper-line) }
+.grade-pair { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; text-align:center }
+.grade-pair>.icon { width:25px; height:25px; color:var(--label) }
+.grade-score { color:var(--label); font-size:14px }
+.grade-score b { display:block; margin:2px 0 5px; font:650 clamp(26px,7cqw,40px)/1.22 var(--mono); letter-spacing:-.05em; color:#fff }
+.grade [data-score=final] b { color:var(--grade-yes) }
+.grade[data-finished=true] [data-score=final] b { color:var(--grade-no) }
+.grade-ratio { font-size:13px; letter-spacing:.04em }
+.grade-reason { text-align:center; margin:14px auto 0; color:#e5effe; text-wrap:balance; line-height:1.65 }
+.grade-key,.grade-current,.grade-foot { display:flex; align-items:center; flex-wrap:wrap }
+.grade-key { margin:18px 0 10px; gap:6px 18px; font-size:13px; font-weight:540 }
+.grade-key>span:first-child { margin-right:auto; font-weight:630; font-size:15px }
+.grade-key [data-mark] { color:var(--ink) }
+.grade-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:7px }
+.grade-grid button {
+  position:relative; flex-direction:column; background:var(--wash); color:var(--ink);
+  border:1px solid #d1ecff38; border-radius:9px; gap:2px; line-height:1.1;
+  padding:5px 0; min-height:48px; font:570 14px/1.22 var(--mono);
+  transition:background-color .15s, box-shadow .15s;
+}
+.grade-grid button[data-mark=L] { border-style:dashed }
+.grade-grid button span { font:700 16px/16px system-ui,sans-serif }
+.grade[data-finished=true] .grade-grid button[data-mark=L]:not([aria-checked=true]) {
+  background:repeating-linear-gradient(135deg,transparent, transparent 5px,#839cbd20 5px, #839cbd20 6px);
+  color:#acbbd2;
+}
+.grade .grade-grid button[aria-checked=true] {
+  background:var(--ink); color:#091a30; border-color:#0b213c;
+  box-shadow:0 0 0 1.5px var(--ink);
+}
+.grade-grid button:focus-visible { z-index:2; outline-offset:1px }
+.grade-grid button:hover:not([aria-checked=true]) { border-color:var(--ink) }
+.grade-current { justify-content:center; gap:10px; margin:13px 0 8px }
+.grade-current button { width:44px; min-height:44px; border:1px solid var(--paper-line); border-radius:50%; background:var(--control); color:#d8eeff }
+.grade-current button:hover { background:#25497c }
+.grade-current .icon { width:18px; height:18px }
+.grade .grade-record {
+  display:inline-flex; justify-content:center; align-items:center; gap:6px; color:#97d6ff;
+  margin:0; font-size:13px; text-decoration:none; min-height:44px; min-width:15em;
+}
+.grade .grade-record span { font:630 16px/1.2 var(--mono); color:white; margin-right:7px }
+.grade .grade-record .icon { width:14px; height:14px }
+.grade .grade-record:hover { color:#cbf8ff; text-decoration:underline; text-underline-offset:3px }
+.grade-measure { padding:19px 17px 14px; background:var(--control); border-radius:13px }
+.grade-track { height:11px; position:relative; border-radius:3px; background:linear-gradient(90deg,#2f5275 50%,#243956 50%) }
+.grade-track::after { content:""; position:absolute; top:-5px; bottom:-5px; left:50%; border-left:2px solid white }
+.grade-track i { background:var(--ink); display:block; border-radius:3px; height:100%; transition:width .25s ease-out }
+.grade-scale { display:grid; grid-template-columns:1fr auto 1fr; margin-top:8px; color:var(--label); font-size:12px }
+.grade-scale span:last-child { text-align:right }
+#grade-outcome { margin-top:9px; color:#ecf5ff; line-height:1.65 }
+.grade-foot { margin:7px 0 0; justify-content:space-between; color:var(--label); font-size:13px; gap:0 12px }
+.grade-foot .grade-file { color:var(--grade-yes); min-height:44px; font-size:13px }
+.grade-file .icon { width:15px; height:15px }
+@container (max-width:480px) {
+  .grade-board { margin-top:14px; padding-bottom:13px }
+  .grade-key { gap:5px 10px; margin-top:14px }
+  .grade-key>span:first-child { font-size:13px }
+  .grade-score { font-size:13px }
+  .grade-pair { gap:4px }
+  .grade-pair>.icon { width:19px; height:19px }
+  .grade-reason { font-size:13px; min-height:3.3em; margin-top:10px; display:grid; align-items:center }
+  .grade-grid { gap:6px 4px }
+  .grade .grade-grid button { font-size:12px; min-height:44px; border-radius:6px; gap:1px }
+  .grade .grade-record { min-width:0; flex:1; gap:4px; font-size:12px }
+  .grade .grade-record span { margin-right:2px; font-size:14px }
+  .grade-current { width:100%; gap:2px; margin:9px 0 }
+  .grade-measure { padding:15px 12px 10px }
+  #grade-outcome { min-height:3.3em; font-size:13px; text-wrap:pretty }
+}
+@container (max-width:305px) {
+  .grade-key { gap:4px 10px; justify-content:space-between }
+  .grade-key>span:first-child { flex-basis:100% }
+  .grade .grade-grid button { font-size:11px }
+  .grade .grade-record span { font-size:13px }
+}
+@media(max-width:620px) {
+  .prose:has(.grade) :is(th,td):first-child { text-wrap:balance }
+}
+@media (prefers-reduced-motion:reduce) {
+  .grade-track i,.grade-grid button { transition:none }
+}
+@media print {
+  .grade { display:block; border:1px solid #becddb }
+  .grade-grid,.grade-key,.grade-foot,.grade-track,.grade-scale,.grade-current,.grade-drawer { display:none!important }
+  .grade .grade-board { border:none; margin-top:4px; padding-bottom:0 }
+  .grade .grade-score b { font-size:17pt }
+}
