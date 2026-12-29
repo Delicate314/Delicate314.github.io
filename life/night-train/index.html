@@ -39,7 +39,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -63,14 +63,14 @@
   },true);
   </script>
   
-  <link rel="stylesheet" href="/assets/site.css?v=a66a38a741">
+  <link rel="stylesheet" href="/assets/site.css?v=425d82730e">
   <link rel="stylesheet" href="/assets/folio.css?v=4d007b1dfe">
   <link rel="stylesheet" href="/assets/sketches.css?v=210fa47487">
-  <script src="/assets/site.js?v=d5191e4f10" defer></script>
+  <script src="/assets/site.js?v=913d383eba" defer></script>
   <link rel="stylesheet" href="/assets/life.css?v=9e87d0e6ec"><script defer src="/assets/life.js?v=d76ac735e8"></script><script src="/assets/shelf.js?v=0c6cca7f66" defer></script>
   <script defer src="/assets/comments.js?v=9447dc5064"></script>
 </head>
-<body class="inner life-entry" data-revision="00267058e4" data-search-revision="3f365f9257">
+<body class="inner life-entry" data-revision="3d51d989a0" data-search-revision="3f365f9257">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -160,7 +160,10 @@
       <summary><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</summary>
       <div><p>复制下面的地址，粘贴到 RSS 阅读器。</p><label>全部<input value="https://delicate314.github.io/feed.xml" readonly spellcheck="false"></label><label>技术<input value="https://delicate314.github.io/tech.xml" readonly spellcheck="false"></label><label>日记<input value="https://delicate314.github.io/life.xml" readonly spellcheck="false"></label></div>
     </details>
-    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    <span class="foot-quick">
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+      <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </span>
   </footer>
   
   <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
@@ -271,6 +274,7 @@
     <div class="search-notice">
       <p id="search-count" role="status"></p>
       <button type="button" id="search-again" hidden>重试</button>
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
     </div>
     <div id="search-results"></div>
     <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>

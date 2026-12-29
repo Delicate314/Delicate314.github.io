@@ -506,6 +506,11 @@ function addExperimentLink(root, fields, valid, restore, current) {
     loadIndexes();
   }
   $("#find").onclick = openSearch;
+  const lostSearch = $("#lost-search");
+  if (lostSearch && typeof dialog.showModal === "function") {
+    lostSearch.onclick = openSearch;
+    lostSearch.hidden = false;
+  }
   window.visualViewport?.addEventListener("resize",fitSearch);
   window.visualViewport?.addEventListener("scroll",fitSearch);
   retrySearch.addEventListener("click",()=>{
@@ -905,10 +910,29 @@ function addExperimentLink(root, fields, valid, restore, current) {
   const homePosts=$("#posts.latest");
   if(homePosts) readingPaths(homePosts);
 
+  // The drawing button remains a normal link, including for new tabs.
+  // Store just the last draw on this history entry so Back offers another.
+  const draw = $("#dir-draw");
+  if (draw) {
+    const links = $$("#directory .dir-row").map(a=>a.getAttribute("href"));
+    function deal() {
+      const others=links.filter(path=>path!==history.state?.drawn);
+      const group=others.length ? others : links;
+      if (!group.length) return;
+      draw.href=group[Math.floor(Math.random()*group.length)];
+      draw.hidden=false;
+    }
+    draw.addEventListener("click",()=>{
+      try { history.replaceState({...history.state,drawn:draw.getAttribute("href")},""); } catch {}
+    });
+    addEventListener("pageshow",e=>{ if(e.persisted)deal(); });
+    deal();
+  }
+
   // A history entry can come back with one column where there used to be three.
   // Keep the place on this entry only. Leave new links and other tabs alone.
   function returnToCard() {
-    const selector = ".log-card > a[href], .cards > .card > a[href], .card .short-demos a[href]";
+    const selector = ".log-card > a[href], .cards > .card > a[href], .card .short-demos a[href], #directory .dir-row";
     const save = value => {
       try {
         const state = {...history.state};
@@ -952,7 +976,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
       }));
     });
   }
-  if ($(".cards, .journal-list")) returnToCard();
+  if ($(".cards, .journal-list, #directory")) returnToCard();
 
   root.dataset.ui = "ready";
 

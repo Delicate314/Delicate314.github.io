@@ -10,7 +10,7 @@
   <meta property="og:description" content="页面未找到">
   <meta property="og:url" content="https://delicate314.github.io/404.html">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://delicate314.github.io/assets/night.webp">
+  <meta property="og:image" content="https://delicate314.github.io/assets/mapcat.webp">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="Delicate314">
   <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -63,12 +63,12 @@
   },true);
   </script>
   
-  <link rel="stylesheet" href="/assets/site.css?v=a66a38a741">
+  <link rel="stylesheet" href="/assets/site.css?v=425d82730e">
   <link rel="stylesheet" href="/assets/folio.css?v=4d007b1dfe">
-  <script src="/assets/site.js?v=d5191e4f10" defer></script>
-  
+  <script src="/assets/site.js?v=913d383eba" defer></script>
+  <link rel="stylesheet" href="/assets/lost.css?v=1215a458dd"><script defer src="/assets/lost.js?v=b0bd043ea1"></script>
 </head>
-<body class="inner" data-revision="00267058e4" data-search-revision="3f365f9257">
+<body class="inner" data-revision="3d51d989a0" data-search-revision="3f365f9257">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -85,8 +85,26 @@
       </div>
     </header>
   <main id="main">
-      <div class="wrap page-lead lost"><img src="/assets/cat.svg" width="70" alt="">
-      <h1>404 · 这一页走丢了</h1><a class="btn primary" href="/">返回首页</a></div></main>
+    <section id="lost" class="wrap" aria-labelledby="lost-title">
+      <figure class="lost-picture">
+        <img src="/assets/mapcat.webp?v=634ffd4f2b" width="1140" height="760" fetchpriority="high"
+             alt="海边的长椅上，一只蓝猫坐在地图上看灯塔。路线刚好画到它的爪子底下。">
+        <figcaption><a href="/life/blue-cat/">它还去过哪儿？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></figcaption>
+      </figure>
+      <div class="lost-copy">
+        <p class="lost-label"><b>404</b> 页面未找到</p>
+        <h1 id="lost-title">猫把地图坐住了。</h1>
+        <p>我让它挪一下。它挪了一下尾巴。</p>
+        <a id="lost-match" data-routes="{&quot;/&quot;:&quot;首页&quot;,&quot;/tech/&quot;:&quot;技术博客&quot;,&quot;/life/&quot;:&quot;生活日志&quot;,&quot;/life/night-train/&quot;:&quot;耳机里还有一列火车&quot;,&quot;/life/subway/&quot;:&quot;三十秒，半个小时&quot;,&quot;/life/not-moon/&quot;:&quot;四月一日，拍到一轮飞机&quot;,&quot;/life/first-chord/&quot;:&quot;后来，弹《普通朋友》的人换成了我&quot;,&quot;/life/ten-seconds/&quot;:&quot;片头曲放了两个小时&quot;,&quot;/life/preface/&quot;:&quot;第十六周，想起了第一页&quot;,&quot;/life/moments/&quot;:&quot;朋友圈与说说&quot;,&quot;/life/steam/&quot;:&quot;今年，帕鲁挤掉了 CS&quot;,&quot;/life/same-day/&quot;:&quot;把年份盖住&quot;,&quot;/life/warm-water/&quot;:&quot;我居然夸过洗碗&quot;,&quot;/life/november/&quot;:&quot;两个十一月&quot;,&quot;/life/music/&quot;:&quot;两小时，三分二十三秒&quot;,&quot;/life/films/&quot;:&quot;后来，我把像素放大了&quot;,&quot;/life/blue-cat/&quot;:&quot;封面里的蓝猫&quot;,&quot;/life/likes/&quot;:&quot;把红心拼成一片晚霞&quot;,&quot;/life/starry/&quot;:&quot;一千像素的夜空&quot;,&quot;/life/booklet/&quot;:&quot;从考场到夜车&quot;,&quot;/life/album/&quot;:&quot;照片背面&quot;,&quot;/life/2026/&quot;:&quot;刚好，314 天 · 2026 听歌报告&quot;,&quot;/about/&quot;:&quot;关于我&quot;,&quot;/posts/&quot;:&quot;全站目录&quot;,&quot;/posts/noise-label/&quot;:&quot;只换个顺序，怎么多出两个噪声点？&quot;,&quot;/posts/cat-offset/&quot;:&quot;搜的是「蓝猫」，为什么圈出了「有只」？&quot;,&quot;/posts/last-set/&quot;:&quot;我都要走了，健身房才上新&quot;,&quot;/posts/batch-cliff/&quot;:&quot;32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？&quot;,&quot;/posts/three-days/&quot;:&quot;小面挺好吃，顺便帮我看看网页&quot;,&quot;/posts/window-center/&quot;:&quot;同样亮了十五扇窗，怎么漏掉了一整块？&quot;,&quot;/posts/blue-picks/&quot;:&quot;给博客挑一种蓝&quot;,&quot;/posts/light-average/&quot;:&quot;一半黑，一半白，缩成一格怎么是 188？&quot;,&quot;/posts/sky-plus/&quot;:&quot;抬头，又是一个加号&quot;,&quot;/posts/two-crates/&quot;:&quot;两张单曲榜，能拼出年度歌手吗？&quot;,&quot;/posts/error-pairs/&quot;:&quot;0.0117 大于 0.01，测试却通过了&quot;,&quot;/posts/joined-days/&quot;:&quot;连听了 41 天，按月一算怎么只剩 27 天？&quot;,&quot;/posts/tile-turn/&quot;:&quot;把分块竖起来，矩阵乘法怎么慢了三成？&quot;,&quot;/posts/star-loop/&quot;:&quot;星空走了一千像素，怎么还差八十？&quot;,&quot;/posts/paper-planes/&quot;:&quot;一次多猜几个 Token，会更快吗？&quot;,&quot;/posts/heard-myself/&quot;:&quot;电影院这么响，我怎么还能听见自己？&quot;,&quot;/posts/column-stride/&quot;:&quot;lda 填了合法的值，矩阵怎么还会乘错？&quot;,&quot;/posts/untouched-rows/&quot;:&quot;只算三行，为什么还要验另外两行？&quot;,&quot;/posts/rank-window/&quot;:&quot;排在第六，怎么进了 Top 4？&quot;,&quot;/posts/zero-product/&quot;:&quot;乘积是 0，梯度怎么会是 6？&quot;,&quot;/posts/gdn-sync/&quot;:&quot;GDN 算子里，谁在等谁？&quot;,&quot;/posts/first-page/&quot;:&quot;把第一篇日志留给这片夜空&quot;,&quot;/posts/inference-timing/&quot;:&quot;推理快了多少？先看怎么计时&quot;}" hidden>
+          <span><small>你找的是这页吗？</small><strong></strong></span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <div class="lost-actions">
+          <button type="button" class="btn primary" id="lost-search" aria-haspopup="dialog" hidden><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>站内搜索</button>
+          <a class="btn" href="/">回到首页 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <nav aria-label="其他去处"><a href="/tech/#entries">技术博客</a><a href="/life/#entries">生活日志</a><a href="/about/">关于我</a></nav>
+      </div>
+    </section></main>
   <footer class="wrap">
     <div class="copyright">© 2026 Delicate314</div>
     <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
@@ -96,7 +114,10 @@
       <summary><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</summary>
       <div><p>复制下面的地址，粘贴到 RSS 阅读器。</p><label>全部<input value="https://delicate314.github.io/feed.xml" readonly spellcheck="false"></label><label>技术<input value="https://delicate314.github.io/tech.xml" readonly spellcheck="false"></label><label>日记<input value="https://delicate314.github.io/life.xml" readonly spellcheck="false"></label></div>
     </details>
-    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    <span class="foot-quick">
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+      <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </span>
   </footer>
   
   <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
@@ -169,6 +190,7 @@
     <div class="search-notice">
       <p id="search-count" role="status"></p>
       <button type="button" id="search-again" hidden>重试</button>
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
     </div>
     <div id="search-results"></div>
     <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>

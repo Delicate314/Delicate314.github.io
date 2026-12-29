@@ -308,7 +308,6 @@ footer.wrap { position:relative }
 .page-lead h1,.reading h1 { margin: 12px 0 15px; font-size: clamp(34px,3.4vw,52px); letter-spacing: -.04em; line-height: 1.35 }
 .page-lead h1 small { font-weight: 450; font-size: .52em; color: var(--dim); letter-spacing: -.02em; margin-left: 6px }
 .page-lead p { color: var(--copy); font-size: 17px; line-height: 1.9 }
-.lost { min-height: 60vh; display: grid; justify-items: center; align-content: center; gap: 18px }
 .resume { max-width: 930px }
 .resume .page-lead { border-bottom: 1px solid var(--border) }
 .skills,.tags { gap: 9px; margin-top: 20px; flex-wrap: wrap; color: var(--copy); font-size: 13px }
@@ -730,12 +729,23 @@ details[open] > summary .i-chevron { transform: rotate(180deg) }
 footer .profile-links { margin: 0; gap: 19px }
 footer .profile-links a { font-size: inherit; gap: 3px }
 footer a { min-height: 36px }
-@media screen and (max-width: 610px) {
+.foot-quick, .dir-link { display: inline-flex; align-items: center; gap: 6px }
+.foot-quick { flex: none; gap: 21px }
+.dir-link { white-space: nowrap }
+.search-notice .dir-link { flex: none; min-height: 34px; color: var(--accent); font-size: 13px }
+.search-notice .dir-link:hover { text-decoration: underline; text-underline-offset: 4px }
+@media screen and (max-width: 750px) {
   footer { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px }
   footer .profile-links { grid-area: 1 / 1; gap: 14px }
   footer .copyright { grid-area: 2 / 1 }
   footer #rss-open,footer #rss-fallback { grid-area: 1 / 2; justify-self: end }
-  footer .backtop { grid-area: 2 / 2; justify-self: end }
+  footer .foot-quick { grid-area: 2 / 2; justify-self: end; gap: 14px }
+}
+@media screen and (max-width: 354px) {
+  footer .foot-quick, footer .profile-links { gap: 8px }
+  footer .dir-link .icon { display: none }
+  footer .copyright { font-size: 12px }
+  .search-notice .dir-link .icon { display:none }
 }
 
 .sample-record summary,.contents summary { display: flex; align-items: center; gap: 9px; color: var(--copy); font-size: 14px; padding: 15px 1px }

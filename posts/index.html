@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>全站目录 · Delicate314</title>
+  <meta name="description" content="按标题浏览技术博客、日记与随笔、生活专题。">
+  <meta property="og:title" content="全站目录 · Delicate314">
+  <meta property="og:description" content="按标题浏览技术博客、日记与随笔、生活专题。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://delicate314.github.io/assets/mapcat.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"全站目录 · Delicate314","description":"按标题浏览技术博客、日记与随笔、生活专题。","url":"https://delicate314.github.io/posts/","image":"https://delicate314.github.io/assets/mapcat.webp","@type":"CollectionPage","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]}}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 · 技术博客" href="/tech.xml">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 · 生活日记" href="/life.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    // The page can arrive at a CDN edge before its two smaller card images.
+    // Drop the candidates only once. The unchanged src still names the full cover.
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
+        && el.getAttribute("src")?.startsWith("/assets/")) {
+      el.removeAttribute("srcset");
+      el.removeAttribute("sizes");
+      return;
+    }
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  
+  <link rel="stylesheet" href="/assets/site.css?v=425d82730e">
+  <link rel="stylesheet" href="/assets/directory.css?v=ecb5197b29">
+  <link rel="stylesheet" href="/assets/folio.css?v=4d007b1dfe">
+  <script src="/assets/site.js?v=913d383eba" defer></script>
+  <script src="/assets/shelf.js?v=0c6cca7f66" defer></script>
+</head>
+<body class="inner" data-revision="3d51d989a0" data-search-revision="3f365f9257">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button type="button" class="icon-btn" id="shelf-open" aria-haspopup="dialog" aria-controls="shelf" aria-label="我的书签" title="我的书签" hidden><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div class="wrap" id="directory">
+      <header>
+        <div><span>CONTENTS</span><h1>全站目录</h1></div>
+        <a id="dir-draw" hidden><svg class="icon i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="rotate(-12 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 8.5h.1m3.4 3.5h.1m3.4 3.5h.1" stroke-width="2.8"/></g></svg>随便翻一篇</a>
+        <svg class="dir-books" aria-hidden="true" viewBox="0 0 210 88" width="210" height="88">
+          <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" stroke="currentColor">
+            <g fill="#abd5f0" stroke="#4676a2">
+              <path d="M47 79h146V65H47a7 7 0 0 0 0 14Z"/>
+              <path d="M60 65h139V51H60a7 7 0 0 0 0 14Z" fill="#8de0d5"/>
+              <path d="M187 69H69m96-14H82" fill="none" stroke="#fff"/>
+              <path d="M82 65v18l7-4 7 4V65" fill="#fa9a9d"/>
+            </g>
+            <g stroke="#426593" fill="#94adc8">
+              <path d="M88 44c4-19 21-30 47-30 18 0 32 9 40 20 6 8 0 16-14 16h-56Z"/>
+              <path d="M160 37c-30-15-57 5-33 12 21 5 44-4 55 14 5 8 4 16-3 16-7 0-4-7-10-11-10-8-32 0-49-9-28-16 11-43 43-31"/>
+              <path d="m44 21 6-17 14 10c7-2 13-2 20 1l13-8 2 21q5 23-24 23H52Q31 49 44 21Z"/>
+              <path d="M52 45c-17-8-31 3-22 10 6 4 13 2 19-1m57-9c8-3 14 4 8 9-4 3-12 2-16 0"/>
+            </g>
+            <path d="M49 35q5 4 11 0m15 0q5 4 11 0M65 39h3" stroke="#1b355b" fill="none"/>
+            <path d="M11 14h11l-10 9h11m2-20h7l-7 6h9" stroke="var(--accent)" fill="none"/>
+          </g>
+        </svg>
+        <p class="dir-print">Delicate314 · delicate314.github.io/posts/</p>
+      </header>
+      <nav class="dir-jumps" aria-label="目录分栏"><a href="#dir-tech">技术博客</a><a href="#dir-stories">日记与随笔</a><a href="#dir-albums">生活专题</a></nav>
+      <div class="dir-columns">
+          <section id="dir-tech" aria-labelledby="dir-name-tech">
+            <h2 id="dir-name-tech"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客 <small>17</small></h2>
+            <h3>推理性能</h3><ul><li><a class="dir-row" href="/posts/batch-cliff/"><span>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</span><small>6 分钟</small></a></li><li><a class="dir-row" href="/posts/paper-planes/"><span>一次多猜几个 Token，会更快吗？</span><small>6 分钟</small></a></li><li><a class="dir-row" href="/posts/gdn-sync/"><span>GDN 算子里，谁在等谁？</span><small>3 分钟</small></a></li><li><a class="dir-row" href="/posts/inference-timing/"><span>推理快了多少？先看怎么计时</span><small>3 分钟</small></a></li></ul><h3>算子开发</h3><ul><li><a class="dir-row" href="/posts/error-pairs/"><span>0.0117 大于 0.01，测试却通过了</span><small>6 分钟</small></a></li><li><a class="dir-row" href="/posts/tile-turn/"><span>把分块竖起来，矩阵乘法怎么慢了三成？</span><small>5 分钟</small></a></li><li><a class="dir-row" href="/posts/column-stride/"><span>lda 填了合法的值，矩阵怎么还会乘错？</span><small>6 分钟</small></a></li><li><a class="dir-row" href="/posts/untouched-rows/"><span>只算三行，为什么还要验另外两行？</span><small>6 分钟</small></a></li><li><a class="dir-row" href="/posts/rank-window/"><span>排在第六，怎么进了 Top 4？</span><small>8 分钟</small></a></li><li><a class="dir-row" href="/posts/zero-product/"><span>乘积是 0，梯度怎么会是 6？</span><small>9 分钟</small></a></li></ul><h3>图像与动效</h3><ul><li><a class="dir-row" href="/posts/window-center/"><span>同样亮了十五扇窗，怎么漏掉了一整块？</span><small>6 分钟</small></a></li><li><a class="dir-row" href="/posts/light-average/"><span>一半黑，一半白，缩成一格怎么是 188？</span><small>6 分钟</small></a></li><li><a class="dir-row" href="/posts/star-loop/"><span>星空走了一千像素，怎么还差八十？</span><small>4 分钟</small></a></li></ul><h3>数据处理</h3><ul><li><a class="dir-row" href="/posts/noise-label/"><span>只换个顺序，怎么多出两个噪声点？</span><small>7 分钟</small></a></li><li><a class="dir-row" href="/posts/cat-offset/"><span>搜的是「蓝猫」，为什么圈出了「有只」？</span><small>6 分钟</small></a></li><li><a class="dir-row" href="/posts/two-crates/"><span>两张单曲榜，能拼出年度歌手吗？</span><small>6 分钟</small></a></li><li><a class="dir-row" href="/posts/joined-days/"><span>连听了 41 天，按月一算怎么只剩 27 天？</span><small>7 分钟</small></a></li></ul>
+            <a class="dir-up" href="#directory">回到目录顶部 <svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+          </section>
+          <section id="dir-stories" aria-labelledby="dir-name-stories">
+            <h2 id="dir-name-stories"><svg class="icon i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 15 12-12c2-2 7 3 5 5L9 20l-7 2 2-7Zm0 0 5 5m5-15 5 5M3 19l2 2"/></svg>日记与随笔 <small>15</small></h2>
+            <h3>日记</h3><ul><li><a class="dir-row" href="/posts/last-set/"><span>我都要走了，健身房才上新</span><small>2026.12.29</small></a></li><li><a class="dir-row" href="/posts/three-days/"><span>小面挺好吃，顺便帮我看看网页</span><small>2026.12.27</small></a></li><li><a class="dir-row" href="/posts/blue-picks/"><span>给博客挑一种蓝</span><small>2026.12.27</small></a></li><li><a class="dir-row" href="/posts/sky-plus/"><span>抬头，又是一个加号</span><small>2026.12.26</small></a></li><li><a class="dir-row" href="/posts/heard-myself/"><span>电影院这么响，我怎么还能听见自己？</span><small>2026.12.26</small></a></li><li><a class="dir-row" href="/posts/first-page/"><span>把第一篇日志留给这片夜空</span><small>2026.12.21</small></a></li></ul><h3>随笔与小记</h3><ul><li><a class="dir-row" href="/life/warm-water/"><span>我居然夸过洗碗</span><small>2026.12</small></a></li><li><a class="dir-row" href="/life/november/"><span>两个十一月</span><small>2021 / 2026</small></a></li><li><a class="dir-row" href="/life/starry/"><span>一千像素的夜空</span><small>2024.07</small></a></li><li><a class="dir-row" href="/life/night-train/"><span>耳机里还有一列火车</span><small>2023.12.31</small></a></li><li><a class="dir-row" href="/life/subway/"><span>三十秒，半个小时</span><small>2023.10.04</small></a></li><li><a class="dir-row" href="/life/preface/"><span>第十六周，想起了第一页</span><small>2023.06.09</small></a></li><li><a class="dir-row" href="/life/first-chord/"><span>后来，弹《普通朋友》的人换成了我</span><small>2023.05.18</small></a></li><li><a class="dir-row" href="/life/not-moon/"><span>四月一日，拍到一轮飞机</span><small>2022.04.01</small></a></li><li><a class="dir-row" href="/life/ten-seconds/"><span>片头曲放了两个小时</span><small>2020.12.26</small></a></li></ul>
+            <a class="dir-up" href="#directory">回到目录顶部 <svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+          </section>
+          <section id="dir-albums" aria-labelledby="dir-name-albums">
+            <h2 id="dir-name-albums"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>生活专题 <small>10</small></h2>
+            <ul><li><a class="dir-row" href="/life/moments/"><span>朋友圈与说说</span><small>135 天的记录</small></a></li><li><a class="dir-row" href="/life/steam/"><span>Steam 年度回顾</span><small>今年，帕鲁挤掉了 CS</small></a></li><li><a class="dir-row" href="/life/2026/"><span>网易云听歌报告</span><small>刚好，314 天</small></a></li><li><a class="dir-row" href="/life/same-day/"><span>同月同日</span><small>17 组对照</small></a></li><li><a class="dir-row" href="/life/album/"><span>照片背面</span><small>16 张照片</small></a></li><li><a class="dir-row" href="/life/booklet/"><span>随笔小册</span><small>6 篇选集</small></a></li><li><a class="dir-row" href="/life/music/"><span>练琴手记</span><small>弹唱与翻唱</small></a></li><li><a class="dir-row" href="/life/likes/"><span>红心唱片架</span><small>9 位歌手</small></a></li><li><a class="dir-row" href="/life/films/"><span>影像作品</span><small>3 部短片</small></a></li><li><a class="dir-row" href="/life/blue-cat/"><span>封面里的蓝猫</span><small>露一只爪子，也算出镜</small></a></li></ul>
+            <a class="dir-up" href="#directory">回到目录顶部 <svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+          </section></div>
+    </div></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" hidden aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    
+    <details id="rss-fallback">
+      <summary><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</summary>
+      <div><p>复制下面的地址，粘贴到 RSS 阅读器。</p><label>全部<input value="https://delicate314.github.io/feed.xml" readonly spellcheck="false"></label><label>技术<input value="https://delicate314.github.io/tech.xml" readonly spellcheck="false"></label><label>日记<input value="https://delicate314.github.io/life.xml" readonly spellcheck="false"></label></div>
+    </details>
+    <span class="foot-quick">
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+      <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </span>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把地址粘贴到 RSS 阅读器。<br>以后就能收到新文章的标题和摘要。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，23 篇">全部<span>23</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，17 篇">技术<span>17</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a id="rss-feedly" href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a id="rss-inoreader" href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3 id="rss-heading" aria-live="polite">最新文章</h3>
+      <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/noise-label/" data-feed-item="tech">
+          <img srcset="/assets/card-fireflies-dd999529d1-560.webp?v=4ec7c2cc97 560w, /assets/card-fireflies-dd999529d1-960.webp?v=6282c18a33 960w" sizes="auto, 76px" src="/assets/fireflies.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>只换个顺序，怎么多出两个噪声点？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/cat-offset/" data-feed-item="tech">
+          <img srcset="/assets/card-ruler-dc90553780-560.webp?v=bd5159511d 560w, /assets/card-ruler-dc90553780-960.webp?v=ab497dec62 960w" sizes="auto, 76px" src="/assets/ruler.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>搜的是「蓝猫」，为什么圈出了「有只」？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/last-set/" data-feed-item="life">
+          <img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, 76px" src="/assets/bench.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>我都要走了，健身房才上新</strong>
+            <small>生活日志 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/batch-cliff/" data-feed-item="tech" hidden>
+          <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, 76px" src="/assets/traces.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/three-days/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>小面挺好吃，顺便帮我看看网页</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/blue-picks/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, 76px" src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>给博客挑一种蓝</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <p id="rss-journal" hidden>这里收的是日记。随笔、相册和年报在<a href="/life/">生活日志</a>里。</p>
+    </div>
+  </dialog>
+  
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info"  data-stops="">
+    <div class="shelf-heading">
+      <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
+        <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
+      <button type="button" class="icon-btn" id="shelf-close" aria-label="关闭书签" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="shelf-inner">
+      <button type="button" id="shelf-add" hidden>
+        <span><small>这页还没夹书签</small><strong></strong></span>
+        <b><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>夹书签</b>
+      </button>
+      <div id="shelf-empty" hidden>
+        <div class="shelf-night" aria-hidden="true"><img src="/assets/cat.svg" width="42" height="39" alt=""></div>
+        <strong>下一次，从这里接着读。</strong>
+        <p>读文章或翻日志时，点「夹书签」就能把它留在这儿。</p>
+        <a href="/tech/#entries">逛逛技术博客</a><a href="/life/#entries">翻翻生活日志</a>
+      </div>
+      <ol id="shelf-list"></ol>
+    </div>
+    <div id="shelf-note" hidden><span role="status"></span><button type="button" hidden>撤销</button></div>
+  </dialog>
+  <div id="shelf-tip" role="status"></div>
+  
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜文章、歌名或日期…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <div class="search-notice">
+      <p id="search-count" role="status"></p>
+      <button type="button" id="search-again" hidden>重试</button>
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+    </div>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>
