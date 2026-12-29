@@ -1,0 +1,71 @@
+/* A typesetter's ruler. One guitar fills two UTF-16 slots. */
+.article-lab.offset { --mark:#ffce86; container-type:inline-size }
+.offset.found { --mark:#77edda }
+.offset-settings,.offset-switches { display:flex; align-items:center; gap:14px; margin-top:14px }
+.offset-settings>div { flex:1; display:flex; align-items:center; gap:8px; color:var(--label) }
+.offset-settings .lab-pills button { min-width:31px; min-height:39px; padding:0 4px }
+.offset-paper { margin-top:15px; padding:18px; border-radius:15px; background:#06162fbd; border:1px solid #b1d2ff29 }
+.offset-legend,.offset-sum,.offset-output>div { display:flex; align-items:center; flex-wrap:wrap; gap:6px }
+.offset-legend { justify-content:space-between; font-weight:600 }
+.offset-legend span { font-weight:400; font-size:13px; color:var(--label) }
+.offset-strips { margin:15px auto; max-width:544px }
+.unit-strip { display:grid; grid-template-columns:repeat(11,minmax(0,1fr)); gap:4px }
+.unit-strip+.unit-strip { margin-top:12px }
+.unit-strip .glyph { display:flex; flex-direction:column; align-items:stretch; grid-column:span var(--units);
+  min-width:0; text-align:center }
+.unit-strip b { display:grid; place-items:center; height:44px; background:#233d60; border-radius:8px; font-size:20px; font-weight:500 }
+.unit-strip .gap b { background:none; box-shadow:inset 0 0 0 1px #5685b5; color:#a2d6ff }
+.unit-strip .guitar b { background:linear-gradient(90deg,#1b4267 49%,#395679 49% 51%,#1b4267 51%); font-size:23px }
+.unit-strip small { color:#aec6e5; font:13px/1.6 ui-monospace,monospace }
+.unit-strip .painted b,.offset-output #offset-match { color:#102139; background:var(--mark); font-weight:700 }
+.unit-strip .painted small { color:var(--mark); font-weight:700 }
+.offset-sum { color:var(--label); justify-content:center; gap:10px; border-top:1px dashed #6894c472; padding-top:13px }
+.offset-sum b { color:white; font:600 16px/1.4 ui-monospace,monospace }
+.offset-sum i { font-style:normal }
+.offset-sum #offset-lo { color:var(--mark); font-size:18px }
+.offset-switches { gap:9px }
+.offset-switches button { flex:1; min-height:44px; gap:8px; padding:6px 4px; color:#dfecff; border-radius:10px; background:#09192fa6; border:1px solid var(--line) }
+.offset-switches i { flex-shrink:0; position:relative; width:29px; height:17px; background:#60758e; border-radius:20px }
+.offset-switches i::after { content:""; position:absolute; top:3px; left:3px; width:11px; height:11px; background:white; border-radius:50% }
+.offset-switches [aria-pressed=true] i { background:var(--accent-lab) }
+.offset-switches [aria-pressed=true] i::after { left:15px; background:#144456 }
+@media(prefers-reduced-motion:no-preference) {
+  .offset-switches i::after { transition:left .14s ease-out }
+  .unit-strip .painted b { animation:circle-word .25s ease-out }
+  @keyframes circle-word { 0% { transform:translateY(3px) } }
+}
+.offset-output { margin-top:17px }
+.offset-output>div { gap:10px }
+.offset-output #offset-slice { padding:0; background:none; color:#ecf6ff; font:600 16px/1.45 ui-monospace,monospace }
+.offset-output #offset-match { border-radius:6px; padding:3px 10px; font-size:18px }
+.offset-output #offset-distance { color:var(--mark); font-size:14px }
+.offset .offset-output p { margin:9px 0 0; color:var(--label); font-size:14px; line-height:1.7 }
+@container(max-width:510px) {
+  .offset-settings { flex-wrap:wrap; gap:6px 14px }
+  .offset-settings>div { flex-basis:182px }
+  .offset-paper { padding:13px 11px }
+  .unit-strip { gap:2px }
+  .unit-strip b { border-radius:5px; font-size:17px; height:36px }
+  .unit-strip small { font-size:12px }
+  .offset-strips { margin:11px auto }
+  .offset-sum { gap:5px; font-size:12px }
+  .offset-sum b { font-size:14px }
+  .offset-output>div { gap:7px }
+  .offset-output #offset-slice { font-size:14px }
+  .offset-output #offset-match { padding:2px 7px; font-size:16px }
+  .offset-output #offset-distance,.offset .offset-output p,.offset-legend span { font-size:13px }
+}
+@container(max-width:286px) {
+  .offset-paper { padding:11px 6px }
+  .unit-strip small { font-size:10px }
+  .unit-strip b { font-size:15px }
+  .offset-switches { flex-wrap:wrap; gap:6px }
+  .offset-switches button { flex-basis:165px }
+  .offset-sum { gap:4px }
+}
+@media print {
+  .offset-settings,.offset-switches { display:none }
+  .article-lab.offset { break-inside:avoid; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .offset .glyph b,.offset #offset-match { border:1px solid #a1afbe }
+  .offset .painted b,.offset #offset-match { border:2px solid currentColor }
+}

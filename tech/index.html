@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -96,7 +96,7 @@
   })();
   </script><link rel="stylesheet" href="/assets/archive.css?v=fc63cab473"><script src="/assets/archive.js?v=b3a94720b1" defer></script><script src="/assets/shelf.js?v=71e0bda284" defer></script>
 </head>
-<body class="inner illustrated" data-revision="29606fcd84" data-search-revision="46d1f2917e">
+<body class="inner illustrated" data-revision="22eb584f12" data-search-revision="ced50c1975">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -132,12 +132,12 @@
     </div>
     <section class="wrap archive" aria-label="技术博客文章列表">
       <div class="archive-head" id="entries">
-        <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>15</small></h2>
+        <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>16</small></h2>
         <div class="note-index" role="navigation" aria-label="技术博客专题"><a href="#lab"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>算子实验</a><a href="#two-machines"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>调试小记</a></div>
       </div>
       
       <div class="tech-controls" hidden>
-        <nav aria-label="按方向筛选技术文章"><a href="/tech/#entries" data-topic="all" aria-current="true">全部</a><a href="/tech/?topic=inference#entries" data-topic="inference">推理<span>4</span></a><a href="/tech/?topic=operators#entries" data-topic="operators">算子<span>6</span></a><a href="/tech/?topic=pixels#entries" data-topic="pixels">图像<span>3</span></a><a href="/tech/?topic=data#entries" data-topic="data">数据<span>2</span></a></nav>
+        <nav aria-label="按方向筛选技术文章"><a href="/tech/#entries" data-topic="all" aria-current="true">全部</a><a href="/tech/?topic=inference#entries" data-topic="inference">推理<span>4</span></a><a href="/tech/?topic=operators#entries" data-topic="operators">算子<span>6</span></a><a href="/tech/?topic=pixels#entries" data-topic="pixels">图像<span>3</span></a><a href="/tech/?topic=data#entries" data-topic="data">数据<span>3</span></a></nav>
         <a class="tech-toggle" href="/tech/?view=list#entries" aria-controls="tech-cards" aria-label="切换到列表视图">
           <svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg><span>列表</span>
         </a>
@@ -148,6 +148,16 @@
       <div id="demos" class="quick-start" role="navigation" aria-label="直达技术演示">
         <div class="quick-title"><span>动手试试</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
         <div class="demo-links">
+        <a href="/posts/cat-offset/#offset-demo" data-try="offset-demo" aria-label="文本定位，把下标从分段文本换回原文，圈出蓝猫">
+          <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="5" width="64" height="32" rx="4" fill="#0c2444" stroke="#517998"/>
+      <path d="M11 13h49M11 29h49" opacity=".6" stroke-dasharray="4 3"/>
+      <path d="M11 21h49" stroke="#7bade0" stroke-width="6" stroke-dasharray="5 2"/>
+      <rect x="24" y="9" width="14" height="16" rx="2" fill="#ffbd6044" stroke="#ffc778"/>
+      <rect x="38" y="17" width="14" height="16" rx="2" fill="#48edd944" stroke="#9cfff3"/></svg>
+          <span>文本定位</span>
+        </a>
         <a href="/posts/window-center/#windows-demo" data-try="windows-demo" aria-label="图像切块，点亮对岸的窗，看哪些切块会被留下">
           <svg viewBox="0 0 72 42" aria-hidden="true" fill="none" stroke="currentColor"
                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -334,6 +344,18 @@
         </a></div>
       </div>
       <div class="cards" id="tech-cards">
+    <article class="card" data-type="tech" data-tags="[&quot;数据处理&quot;, &quot;DataMate&quot;, &quot;Python&quot;, &quot;JavaScript&quot;, &quot;Unicode&quot;]" data-subject="data">
+      <a href="/posts/cat-offset/">
+        <div class="cover"><img srcset="/assets/card-ruler-dc90553780-560.webp?v=bd5159511d 560w, /assets/card-ruler-dc90553780-960.webp?v=ab497dec62 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/ruler.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
+        <span class="badge"><svg class="icon i-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M12 18.5a6.5 6.5 0 0 0 6.5-6.5"/></svg>数据处理</span></div>
+        <div class="card-copy" data-phrases>
+          <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-29">2026.12.29</time><i></i>6 分钟阅读</div>
+          <h3>搜的是「蓝猫」，为什么圈出了「有只」？</h3>
+          <p>猫就在吉他旁边。把它在第二行的位置换成整篇的位置，先丢了一个换行，又少算了半把吉他。</p>
+          <span class="read-link">阅读全文 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </article>
     <article class="card" data-type="tech" data-tags="[&quot;B300&quot;, &quot;SGLang&quot;, &quot;推理加速&quot;, &quot;并发&quot;, &quot;CUDA Graph&quot;, &quot;TTFT&quot;]" data-subject="inference">
       <a href="/posts/batch-cliff/">
         <div class="cover"><img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/traces.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
@@ -680,6 +702,12 @@
       </div>
       <h3>最新文章</h3>
       <div class="rss-latest">
+        <a href="/posts/cat-offset/">
+          <img srcset="/assets/card-ruler-dc90553780-560.webp?v=bd5159511d 560w, /assets/card-ruler-dc90553780-960.webp?v=ab497dec62 960w" sizes="auto, 76px" src="/assets/ruler.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>搜的是「蓝猫」，为什么圈出了「有只」？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/last-set/">
           <img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, 76px" src="/assets/bench.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>我都要走了，健身房才上新</strong>
@@ -690,12 +718,6 @@
           <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, 76px" src="/assets/traces.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
             <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/three-days/">
-          <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>小面挺好吃，顺便帮我看看网页</strong>
-            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
       </div>

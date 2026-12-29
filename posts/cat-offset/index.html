@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>搜的是「蓝猫」，为什么圈出了「有只」？ · Delicate314</title>
+  <meta name="description" content="猫就在吉他旁边。把它在第二行的位置换成整篇的位置，先丢了一个换行，又少算了半把吉他。">
+  <meta property="og:title" content="搜的是「蓝猫」，为什么圈出了「有只」？ · Delicate314">
+  <meta property="og:description" content="猫就在吉他旁边。把它在第二行的位置换成整篇的位置，先丢了一个换行，又少算了半把吉他。">
+  <meta property="og:url" content="https://delicate314.github.io/posts/cat-offset/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/ruler.webp">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"搜的是「蓝猫」，为什么圈出了「有只」？ · Delicate314","description":"猫就在吉他旁边。把它在第二行的位置换成整篇的位置，先丢了一个换行，又少算了半把吉他。","url":"https://delicate314.github.io/posts/cat-offset/","image":"https://delicate314.github.io/assets/ruler.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"搜的是「蓝猫」，为什么圈出了「有只」？","datePublished":"2026-12-29","keywords":["数据处理","DataMate","Python","JavaScript","Unicode"],"mainEntityOfPage":"https://delicate314.github.io/posts/cat-offset/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/cat-offset/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    // The page can arrive at a CDN edge before its two smaller card images.
+    // Drop the candidates only once. The unchanged src still names the full cover.
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
+        && el.getAttribute("src")?.startsWith("/assets/")) {
+      el.removeAttribute("srcset");
+      el.removeAttribute("sizes");
+      return;
+    }
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    if (css) {
+      const link=el.cloneNode(false);
+      link.href=url.href;
+      el.after(link);
+      return;
+    }
+    const replacement=document.createElement("script");
+    replacement.async=false;
+    replacement.src=url.href;
+    if (url.pathname==="/assets/site.js") {
+      window.siteRecovery=new Promise(resolve=>{
+        const timer=setTimeout(resolve,4000);
+        replacement.onload=replacement.onerror=()=>{ clearTimeout(timer); resolve(); };
+      });
+    }
+    const insert=()=>el.after(replacement);
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  
+  <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
+  <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
+  <script src="/assets/site.js?v=dd6beece6f" defer></script>
+  <script src="/assets/reading.js?v=d85527378d" defer></script><script src="/assets/shelf.js?v=71e0bda284" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=b908b06344"><script defer src="/assets/labs.js?v=f59a602270"></script><link rel="stylesheet" href="/assets/offsets.css?v=2505974d0b"><script defer src="/assets/offsets.js?v=9da4b0148c"></script><link rel="stylesheet" href="/assets/snippets.css?v=791b9cd185">  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+</head>
+<body class="inner" data-revision="22eb584f12" data-search-revision="ced50c1975">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button type="button" class="icon-btn" id="shelf-open" aria-haspopup="dialog" aria-controls="shelf" aria-label="我的书签" title="我的书签" hidden><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading" data-phrases>
+        <div class="post-tools"><a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+          <button type="button" id="postcard-open" class="subtle" aria-haspopup="dialog" aria-controls="postcard" hidden>
+            <svg class="icon i-picture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="9.2" r="1.7"/><path d="M3 17l5-4 3.2 2.6 5.4-5.3 4.4 4.1"/></svg><span aria-live="polite">分享卡片</span>
+          </button>
+        </div>
+        <h1>搜的是「蓝猫」，为什么圈出了「有只」？</h1>
+        <div class="meta"><time datetime="2026-12-29">2026.12.29</time><i></i>6 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <a class="cover-window" href="/life/blue-cat/#cat-cat-offset" aria-label="在《封面里的蓝猫》中放大这张插画"><img class="wide" srcset="/assets/card-ruler-dc90553780-560.webp?v=bd5159511d 560w, /assets/card-ruler-dc90553780-960.webp?v=ab497dec62 960w, /assets/card-ruler-dc90553780-1200.webp?v=40cd8d53b3 1200w, /assets/ruler.webp?v=dc90553780 1774w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/ruler.webp" alt="蓝猫趴在吉他和两把尺子旁，爪尖按着笔记本上的一张黄色纸条。" fetchpriority="high"><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E5%8F%A5%E5%8F%B7%E4%B9%8B%E5%90%8E%E8%BF%98%E5%89%A9%E4%B8%80%E4%B8%AA%E6%8D%A2%E8%A1%8C">句号之后，还剩一个换行</a><a class="level-2" href="#%E5%90%89%E4%BB%96%E5%8D%A0%E4%BA%86%E5%87%A0%E6%A0%BC">吉他占了几格</a><a class="level-2" href="#%E9%82%A3%E5%B0%B1%E9%83%BD%E5%8A%A0%E4%B8%80">那就都加一？</a><a class="level-2" href="#%E6%88%91%E5%9C%A8%E8%BF%99%E4%B8%AA%E5%8D%9A%E5%AE%A2%E9%87%8C%E4%B9%9F%E6%8D%A2%E4%BA%86%E4%B8%80%E6%AC%A1%E5%B0%BA%E5%AD%90">我在这个博客里也换了一次尺子</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>给封面配两行字。</p>
+<blockquote>
+<p>雨停了。<br>
+🎸旁边有只蓝猫。</p>
+</blockquote>
+<p>想在网页上给「蓝猫」涂一层黄色。我给浏览器送去了两个数，9 和 11。</p>
+<p>涂出来的是「有只」。</p>
+<p>往右挪一格呢？「只蓝」。</p>
+<p>有点意思，差了两格，得分两次找。</p>
+<h2 id="句号之后还剩一个换行">句号之后，还剩一个换行</h2>
+<p>我给 DataMate 写过一个<a href="https://github.com/ModelEngine-Group/DataMate/pull/484" rel="noopener noreferrer">文本处理组件</a>。里面有一步，先把长文切成几段，分段做实体识别，再把每个词在段内的位置换回全文的位置。</p>
+<p>第二段从哪儿开始？把第一段的长度加上去就行。前提是，两段之间什么都没落下。</p>
+<p>合入时有个<a href="https://github.com/ModelEngine-Group/DataMate/blob/307ca0827e18e9e107e26e293eb27f5abbe4c733/runtime/ops/mapper/medcleanstd_full_operator/tests/test_process_helpers.py#L59-L63" rel="noopener noreferrer">分句测试</a>，我挺喜欢里面那个换行。字母 C 后面先是句号，然后换行，再到 D。拼回去，句号还在，D 却紧挨着句号了。</p>
+<p>顺着<a href="https://github.com/ModelEngine-Group/DataMate/blob/307ca0827e18e9e107e26e293eb27f5abbe4c733/runtime/ops/mapper/medcleanstd_full_operator/process.py#L98-L128" rel="noopener noreferrer">当时的分句逻辑</a>走一遍。句号先收住一句，紧跟着的换行也能独自分出来。这个片段里只有空白，就跳过了。后面再<a href="https://github.com/ModelEngine-Group/DataMate/blob/307ca0827e18e9e107e26e293eb27f5abbe4c733/runtime/ops/mapper/medcleanstd_full_operator/process.py#L253-L267" rel="noopener noreferrer">累加各段的长度</a>，加到的是留下来的那些字。</p>
+<p>拿开头两行试试。这里每句单独一段，换行只用一个 <code>\n</code>，位置从 0 开始数。</p>
+<ul>
+<li>「雨停了。」长 4。拼好的第二段从 4 开始。</li>
+<li>回到原文，位置 4 上还有那个换行，第二段得从 5 开始。</li>
+<li>在第二段里，从吉他数到「只」，Python 数出 5 个码点。蓝猫的起点是 5 + 5，也就是 10。</li>
+</ul>
+<p>刚才的 9 是这么来的。在去掉换行的文本里，9 恰好就是「蓝」的位置。</p>
+<h2 id="吉他占了几格">吉他占了几格</h2>
+<p>现在我把 10 交给浏览器。它依然把「只」涂黄了。</p>
+<p>这一步是我给例子加的网页显示环节。把一个 Python 字符串原样交到 JavaScript 手里，两边的尺子有点不一样。</p>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">Python</span><span class="code-total">5 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 1 段 · Python"><code class="language-python"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch">text = <span class="c-str">&quot;雨停了。\n🎸旁边有只蓝猫。&quot;</span>
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:0ch">start = text.<span class="c-fn">index</span>(<span class="c-str">&quot;蓝猫&quot;</span>)
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:0ch">end = start + <span class="c-fn">len</span>(<span class="c-str">&quot;蓝猫&quot;</span>)
+</span><span class="code-row" id="code-1-L4" data-n="4" style="--pad:0ch"><span class="c-key">assert</span> (start, end) == (<span class="c-num">10</span>, <span class="c-num">12</span>)
+</span><span class="code-row" id="code-1-L5" data-n="5" style="--pad:0ch"><span class="c-key">assert</span> text[start:end] == <span class="c-str">&quot;蓝猫&quot;</span>
+</span></code></pre></div>
+<p>Python 在这里按 Unicode 码点数，🎸 是一个码点。JavaScript 的 <code>slice</code> 用 UTF-16 码元定位，🎸 在这把尺子上占两格。吉他在猫前面，起点和终点都得再向右挪一格。终点那一格不取。</p>
+<div class="code-wrap snippet" data-example="2"><div class="code-head"><span class="code-language">JavaScript</span><span class="code-total">4 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 2 段 · JavaScript"><code class="language-js"><span class="code-row" id="code-2-L1" data-n="1" style="--pad:0ch"><span class="c-key">const</span> text = <span class="c-str">&quot;雨停了。\n🎸旁边有只蓝猫。&quot;</span>;
+</span><span class="code-row" id="code-2-L2" data-n="2" style="--pad:0ch">console.<span class="c-fn">log</span>(text.<span class="c-fn">slice</span>(<span class="c-num">9</span>, <span class="c-num">11</span>));   <span class="c-com">// 有只</span>
+</span><span class="code-row" id="code-2-L3" data-n="3" style="--pad:0ch">console.<span class="c-fn">log</span>(text.<span class="c-fn">slice</span>(<span class="c-num">10</span>, <span class="c-num">12</span>));  <span class="c-com">// 只蓝</span>
+</span><span class="code-row" id="code-2-L4" data-n="4" style="--pad:0ch">console.<span class="c-fn">log</span>(text.<span class="c-fn">slice</span>(<span class="c-num">11</span>, <span class="c-num">13</span>));  <span class="c-com">// 蓝猫</span>
+</span></code></pre></div>
+<p>试着把吉他拿掉，或者把换行拿掉。只留一样，两个开关里就有一个可以不用管了。</p>
+
+    <figure id="offset-demo" class="article-lab offset" aria-labelledby="offset-title">
+      <figcaption>
+        <strong id="offset-title"><svg class="icon i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 15 12-12c2-2 7 3 5 5L9 20l-7 2 2-7Zm0 0 5 5m5-15 5 5M3 19l2 2"/></svg> 把蓝猫圈出来</strong>
+        <button class="lab-reset" type="button" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg> 还原</button>
+      </figcaption>
+      <div class="offset-settings" hidden>
+        <div><span>换行</span><div class="lab-pills" role="group" aria-label="换行数量" hidden><button type="button" data-breaks="0" aria-pressed="false">0</button><button type="button" data-breaks="1" aria-pressed="true">1</button><button type="button" data-breaks="2" aria-pressed="false">2</button></div></div>
+        <div><span>吉他</span><div class="lab-pills" role="group" aria-label="吉他表情数量" hidden><button type="button" data-guitars="0" aria-pressed="false">0</button><button type="button" data-guitars="1" aria-pressed="true">1</button><button type="button" data-guitars="2" aria-pressed="false">2</button></div></div>
+      </div>
+      <div class="offset-paper">
+        <div class="offset-legend">原文 <span>下方是浏览器下标 · ↵ 表示换行</span></div>
+        <div class="offset-strips" role="img" aria-label="雨停了。换行一次，吉他表情一个，旁边有只蓝猫。">
+          <div class="unit-strip" id="offset-first"><span class="glyph" style="--units:1"><b>雨</b><small>0</small></span><span class="glyph" style="--units:1"><b>停</b><small>1</small></span><span class="glyph" style="--units:1"><b>了</b><small>2</small></span><span class="glyph" style="--units:1"><b>。</b><small>3</small></span><span class="glyph gap" style="--units:1"><b>↵</b><small>4</small></span></div>
+          <div class="unit-strip" id="offset-next">
+            <span class="glyph guitar" style="--units:2"><b>🎸</b><small>5–6</small></span><span class="glyph" style="--units:1"><b>旁</b><small>7</small></span><span class="glyph" style="--units:1"><b>边</b><small>8</small></span><span class="glyph painted" style="--units:1"><b>有</b><small>9</small></span><span class="glyph painted" style="--units:1"><b>只</b><small>10</small></span><span class="glyph" style="--units:1"><b>蓝</b><small>11</small></span><span class="glyph" style="--units:1"><b>猫</b><small>12</small></span><span class="glyph" style="--units:1"><b>。</b><small>13</small></span>
+          </div>
+        </div>
+        <div class="offset-sum">
+          <span>第一段 <b>4</b></span><i>+</i><span>换行 <b id="offset-gaps">0</b></span>
+          <i>+</i><span>第二段开头 <b id="offset-prefix">5</b></span><i>=</i><b id="offset-lo">9</b>
+        </div>
+      </div>
+      <div class="offset-switches" role="group" aria-label="调整位置的计算方式" hidden>
+        <button type="button" data-adjust="2" aria-pressed="false"><i aria-hidden="true"></i>算上换行</button>
+        <button type="button" data-adjust="3" aria-pressed="false"><i aria-hidden="true"></i>按 UTF-16 数</button>
+      </div>
+      <div class="offset-output" role="status" aria-live="polite" aria-atomic="true">
+        <div><code id="offset-slice">slice(9, 11)</code><span aria-hidden="true">→</span>
+        <b id="offset-match">有只</b><small id="offset-distance">往左偏了 2 格</small></div>
+        <p id="offset-explain">少算了一个换行。吉他在浏览器里也多占一格。</p>
+      </div>
+      <noscript><p>计入换行和吉他多占的那一格，改用 slice(11, 13)，就能选中「蓝猫」。</p></noscript>
+    </figure>
+
+<h2 id="那就都加一">那就都加一？</h2>
+<p>再给我一把吉他试试。</p>
+<p>而且，要找的词本身要是带了表情，就连「起点和终点一起往右挪」都靠不住。比如只圈 🎸，前面一个表情也没有，起点不用动，终点却要多走一格。</p>
+<p>所以我会先确定要高亮的是哪一份文本。要在原文上涂颜色，切段时就留下它在原文里的起止位置。如果一段里还删过字，段首只能管到第一个缺口，往后得记住每个保留片段各自从哪儿来。</p>
+<p>位置对了，再给两个端点换单位。下面这段可以单独跑，最后一个例子只圈吉他。</p>
+<div class="code-wrap snippet" data-example="3"><div class="code-head"><span class="code-language">Python</span><span class="code-total">13 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre aria-label="第 3 段 · Python"><code class="language-python"><span class="code-row" id="code-3-L1" data-n="1" style="--pad:0ch"><span class="c-key">def</span> <span class="c-fn">browser_bounds</span>(text, word):
+</span><span class="code-row" id="code-3-L2" data-n="2" style="--pad:4ch">    lo = text.<span class="c-fn">index</span>(word)
+</span><span class="code-row" id="code-3-L3" data-n="3" style="--pad:4ch">    hi = lo + <span class="c-fn">len</span>(word)
+</span><span class="code-row" id="code-3-L4" data-n="4" style="--pad:0ch">
+</span><span class="code-row" id="code-3-L5" data-n="5" style="--pad:4ch">    <span class="c-key">def</span> <span class="c-fn">units</span>(i):
+</span><span class="code-row" id="code-3-L6" data-n="6" style="--pad:8ch">        <span class="c-key">return</span> <span class="c-fn">len</span>(text[:i].<span class="c-fn">encode</span>(<span class="c-str">&quot;utf-16-le&quot;</span>)) // <span class="c-num">2</span>
+</span><span class="code-row" id="code-3-L7" data-n="7" style="--pad:0ch">
+</span><span class="code-row" id="code-3-L8" data-n="8" style="--pad:4ch">    <span class="c-key">return</span> <span class="c-fn">units</span>(lo), <span class="c-fn">units</span>(hi)
+</span><span class="code-row" id="code-3-L9" data-n="9" style="--pad:0ch">
+</span><span class="code-row" id="code-3-L10" data-n="10" style="--pad:0ch">
+</span><span class="code-row" id="code-3-L11" data-n="11" style="--pad:0ch">line = <span class="c-str">&quot;雨停了。\n🎸旁边有只蓝猫。&quot;</span>
+</span><span class="code-row" id="code-3-L12" data-n="12" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">browser_bounds</span>(line, <span class="c-str">&quot;蓝猫&quot;</span>) == (<span class="c-num">11</span>, <span class="c-num">13</span>)
+</span><span class="code-row" id="code-3-L13" data-n="13" style="--pad:0ch"><span class="c-key">assert</span> <span class="c-fn">browser_bounds</span>(line, <span class="c-str">&quot;🎸&quot;</span>) == (<span class="c-num">5</span>, <span class="c-num">7</span>)
+</span></code></pre></div>
+<p>这里用 <code>index</code> 只是为了给例子提供起点。真遇到三只一模一样的「蓝猫」，每次都从头找，可就全跑第一只那儿去了。</p>
+<h2 id="我在这个博客里也换了一次尺子">我在这个博客里也换了一次尺子</h2>
+<p>本站的文章搜索，索引由 Python 生成。搜到一句正文，点结果可以直接落到那一节。为了让网页知道这一节从哪儿开始，构建时我把标题和正文片段的长度都换成了 UTF-16 码元数。</p>
+<p>现在这篇文章自己就带了几把吉他。点右上角的搜索，搜「那就都加一」，看它把你送到哪儿。</p>
+<p><a href="https://github.com/ModelEngine-Group/DataMate/blob/307ca0827e18e9e107e26e293eb27f5abbe4c733/runtime/ops/mapper/medcleanstd_full_operator/tests/test_process_pipeline.py#L67-L79" rel="noopener noreferrer">分段偏移测试</a> · <a href="https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str" rel="noopener noreferrer">Python 字符串</a> · <a href="https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype.slice" rel="noopener noreferrer">JavaScript 的 slice</a></p></div>
+      </div>
+      
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86#entries"># 数据处理</a><a href="/tech/?tag=DataMate#entries"># DataMate</a><a href="/tech/?tag=Python#entries"># Python</a><a href="/tech/?tag=JavaScript#entries"># JavaScript</a><a href="/tech/?tag=Unicode#entries"># Unicode</a></div><a class="read-note" href="/about/#datamate"><svg class="icon i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3v12m0 0v1m3 2c5 0 9-2 9-8"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/></svg> 看我给 DataMate 写的两个组件 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      
+      
+    <section class="comments" id="comments" data-post="cat-offset" data-url="https://124.221.220.86/api/comments/cat-offset" aria-labelledby="thread-title">
+      <div class="thread-head">
+        <h2 id="thread-title"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+        
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <p id="thread-help">留言区还没加载好。请稍后刷新，或检查浏览器是否允许 JavaScript。</p>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="你在哪个字符上碰到过类似的麻烦？"></textarea></label>
+        <p>我审核通过后，昵称和留言会一起公开。别留下联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+      
+    </section>
+      <a class="also" href="/posts/batch-cliff/"><small>继续阅读</small><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+    </article>
+    <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="45.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/CST+AQUTazQQC64TCK6AXVh5kXQC6kA866AQT1B7QQD+qqqr+AAHKCdAABrTpW6+AEvcmHIQDCw6TbuAQDtqNqQCLEhTfEALmWYZTwDXnYSHOAGozk5ogBbcrHbWAYseW54wAWrlen+AJlsbdqQBi/aXPUAEpmYUSQBXWZJMuAevsbwwAAGKpWUmABPnialwC6ObwCSAPq5K6WQC+7TTPsAAFx7TEQD+xno6uAQSlX7EAC65YpPyAXTGftmwC6034NyAQV5nrWgD+Oxz5WAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            data-topic="tech" data-minutes="6" data-script-src="/assets/postcard.js?v=ce3aba14a4"
+            data-style-href="/assets/postcard.css?v=fbb99e3212">
+      <header class="postcard-top">
+        <h2 id="postcard-title">分享卡片</h2>
+        <div class="postcard-themes" role="group" aria-label="卡片配色">
+          <button type="button" data-stock="ink" aria-pressed="true">深蓝</button>
+          <button type="button" data-stock="paper" aria-pressed="false">米白</button>
+        </div>
+        <button type="button" id="postcard-close" aria-label="关闭卡片" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </header>
+      <div class="postcard-proof" aria-busy="true">
+        <img id="postcard-shot" hidden alt="">
+        <div id="postcard-wait"><svg class="icon i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8h8a2.5 2.5 0 1 0-2.4-3.3M2 12h16a3.1 3.1 0 1 0-3-4M5 16h9a2.5 2.5 0 1 1-2.4 3.3"/></svg> 正在制作卡片…</div>
+      </div>
+      <div class="postcard-actions">
+        <span id="postcard-status" role="status"></span>
+        <button id="postcard-retry" type="button" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>重试</button>
+        <a id="postcard-save" download="Delicate314-cat-offset.png" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>保存图片</a>
+      </div>
+    </dialog></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把订阅地址添加到阅读器，<br>新文章就会自动出现。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3>最新文章</h3>
+      <div class="rss-latest">
+        <a href="/posts/cat-offset/">
+          <img srcset="/assets/card-ruler-dc90553780-560.webp?v=bd5159511d 560w, /assets/card-ruler-dc90553780-960.webp?v=ab497dec62 960w" sizes="auto, 76px" src="/assets/ruler.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>搜的是「蓝猫」，为什么圈出了「有只」？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/last-set/">
+          <img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, 76px" src="/assets/bench.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>我都要走了，健身房才上新</strong>
+            <small>生活日志 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/batch-cliff/">
+          <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, 76px" src="/assets/traces.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</strong>
+            <small>技术博客 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+  
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/posts/cat-offset/" data-name="搜的是「蓝猫」，为什么圈出了「有只」？" data-kind="技术博客" data-stops="">
+    <div class="shelf-heading">
+      <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
+        <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
+      <button type="button" class="icon-btn" id="shelf-close" aria-label="关闭书签" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="shelf-inner">
+      <button type="button" id="shelf-add" hidden>
+        <span><small>这页还没夹书签</small><strong>搜的是「蓝猫」，为什么圈出了「有只」？</strong></span>
+        <b><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>夹书签</b>
+      </button>
+      <div id="shelf-empty" hidden>
+        <div class="shelf-night" aria-hidden="true"><img src="/assets/cat.svg" width="42" height="39" alt=""></div>
+        <strong>下一次，从这里接着读。</strong>
+        <p>读文章或翻日志时，点「夹书签」就能把它留在这儿。</p>
+        <a href="/tech/#entries">逛逛技术博客</a><a href="/life/#entries">翻翻生活日志</a>
+      </div>
+      <ol id="shelf-list"></ol>
+    </div>
+    <div id="shelf-note" hidden><span role="status"></span><button type="button" hidden>撤销</button></div>
+  </dialog>
+  <div id="shelf-tip" role="status"></div>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜文章、歌名或日期…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <div class="search-notice">
+      <p id="search-count" role="status"></p>
+      <button type="button" id="search-again" hidden>重试</button>
+    </div>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>
