@@ -64,10 +64,10 @@
   <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
   <link rel="stylesheet" href="/assets/folio.css?v=b65cbd8ce6">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
-  <link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=5944d9ced0"></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
+  <link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=5944d9ced0"></script><link rel="stylesheet" href="/assets/date-index.css?v=823f2b3d59"><script defer src="/assets/date-index.js?v=2d13ae9b3f"></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
   <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner life-entry" data-revision="db17689698" data-search-revision="c68be5993f">
+<body class="inner life-entry" data-revision="218712d19e" data-search-revision="c68be5993f">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -211,6 +211,9 @@
             <select id="jump-year" aria-label="跳到某一年"></select>
           </label>
           <nav class="moment-years" aria-label="按年跳转"><a href="#year-2026">2026</a><a href="#year-2025">2025</a><a href="#year-2024">2024</a><a href="#year-2023">2023</a><a href="#year-2022">2022</a><a href="#year-2021">2021</a><a href="#year-2020">2020</a><a href="#year-2019">2019</a><a href="#year-2018">2018</a><a href="#year-2017">2017</a><a href="#year-2016">2016</a><a href="#year-2015">2015</a><a href="#year-2014">2014</a><a href="#year-2013">2013</a><a href="#year-2012">2012</a><a href="#year-2011">2011</a><a href="#year-2010">2010</a></nav>
+          <button type="button" id="di-open" aria-haspopup="dialog" aria-controls="day-index" hidden>
+            <svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><span>翻日历</span>
+          </button>
         </div>
         <div id="moment-stream">
         <section class="moment-year" aria-labelledby="year-2026">
@@ -2116,6 +2119,29 @@
           <a href="/life/moments/?story=guitar#stories" data-pick-story="guitar">下一组 · 练琴<svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </nav>
       <a class="moment-start read-note" href="#moments"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg> 回到年份索引</a>
+      
+    <dialog id="day-index" aria-labelledby="di-heading">
+      <div class="di-cover">
+        <div class="di-top">
+          <h2 id="di-heading"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg>翻日历</h2>
+          <span id="di-scope"></span>
+          <button id="di-close" type="button" aria-label="关闭日历" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+        <div class="di-change">
+          <button id="di-prev" type="button" aria-label="更早一年"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <label><span id="di-year-text"></span> <svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <select id="di-year" aria-label="查看年份"></select>
+          </label>
+          <button id="di-next" type="button" aria-label="更晚一年"><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div id="di-months" role="group" aria-label="选月份"><button type="button" data-month="01" aria-pressed="false" disabled>1月<span aria-hidden="true"></span></button><button type="button" data-month="02" aria-pressed="false" disabled>2月<span aria-hidden="true"></span></button><button type="button" data-month="03" aria-pressed="false" disabled>3月<span aria-hidden="true"></span></button><button type="button" data-month="04" aria-pressed="false" disabled>4月<span aria-hidden="true"></span></button><button type="button" data-month="05" aria-pressed="false" disabled>5月<span aria-hidden="true"></span></button><button type="button" data-month="06" aria-pressed="false" disabled>6月<span aria-hidden="true"></span></button><button type="button" data-month="07" aria-pressed="false" disabled>7月<span aria-hidden="true"></span></button><button type="button" data-month="08" aria-pressed="false" disabled>8月<span aria-hidden="true"></span></button><button type="button" data-month="09" aria-pressed="false" disabled>9月<span aria-hidden="true"></span></button><button type="button" data-month="10" aria-pressed="false" disabled>10月<span aria-hidden="true"></span></button><button type="button" data-month="11" aria-pressed="false" disabled>11月<span aria-hidden="true"></span></button><button type="button" data-month="12" aria-pressed="false" disabled>12月<span aria-hidden="true"></span></button></div>
+      </div>
+      <div class="di-caption">
+        <span id="di-count" role="status" aria-atomic="true"></span>
+        <button type="button" id="di-all" aria-pressed="true">全年</button>
+      </div>
+      <nav id="di-links" aria-label="按日期读摘记"></nav>
+    </dialog>
     </section>
     
     <section class="comments wrap diary-mail" id="comments" data-post="life--moments" data-url="https://124.221.220.86/api/comments/life--moments" aria-labelledby="thread-title">
