@@ -234,13 +234,14 @@
   function selectedRun(){
     const trial=typeof currentArticleExperiment==="function"&&currentArticleExperiment();
     if(!trial||canonical.origin!=="https://delicate314.github.io")return null;
-    const sweep=trial.sweep && /^(?:pro-(?:decode|prefill)|decode-window|prefill-window)$/.test(trial.key);
+    const sweep=trial.sweep && /^(?:pro-(?:decode|prefill|flight)|decode-window|prefill-window)$/.test(trial.key);
     if(!sweep&&!/^[a-z]{2,24}$/.test(trial.key))return null;
     const href=trial.snapshot(), values=href&&trial.parse(href);
     if(!Array.isArray(values))return null;
     if(sweep){
       if(!values.every(Number.isSafeInteger)||values[0]<1||values[0]>32768)return null;
       if(values.length!==1&&!(trial.key==="decode-window"&&values.length===2&&[1,2].includes(values[1]))&&
+         !(trial.key==="pro-flight"&&values.length===2&&values[1]>=0&&values[1]<=800&&values[1]%10===0)&&
          !(trial.key==="pro-decode"&&values.length===3&&
          values[1]>=0&&values[1]<=2000000&&values[2]>=0&&values[2]<=30000&&(values[1]||values[2])))return null;
     }else if(values.length<2||values.length>5||!values.every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=9999))return null;
@@ -249,6 +250,7 @@
     if(href!==path||trial.root.id!==id)return null;
     const label=space(trial.describe(values));
     const short=key==="decode-window"?values[0]+" 个请求 · "+(["解码日志","逐条计时","整批平摊"][values[1]||0]):
+      key==="pro-flight"?values[0]+" 并发"+(values.length===2?" · 间隔 "+values[1]+" ms":""):
       sweep?values[0]+(key.includes("prefill")?" Token":values.length===3?" 并发和筛选条件":" 并发"):"";
     return label&&label.length<=300?{href:canonical.origin+path,label,short}:null;
   }

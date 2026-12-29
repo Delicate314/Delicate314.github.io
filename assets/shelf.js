@@ -28,6 +28,7 @@
   const charts=new Map([
     ["decode-window",["/posts/batch-cliff/",[1,8,16,32,64,128,192,256]]],
     ["prefill-window",["/posts/batch-cliff/",[2048,4096,8192,16384,32768]]],
+    ["pro-flight",["/posts/paper-planes/",[1,8,16,32,48,64,96]]],
     ["pro-decode",["/posts/paper-planes/",[1,8,32,64,96,128,256,304,384,448]]],
     ["pro-prefill",["/posts/paper-planes/",[128,2048,8192]]]
   ]);
@@ -58,6 +59,8 @@
     Array.isArray(m.values) && (charts.has(m.key)?
       m.path===charts.get(m.key)[0] && charts.get(m.key)[1].includes(m.values[0]) &&
       (m.values.length===1 || (m.key==="decode-window" && m.values.length===2 && [1,2].includes(m.values[1])) ||
+       (m.key==="pro-flight" && m.values.length===2 && Number.isSafeInteger(m.values[1]) &&
+        m.values[1]>=0 && m.values[1]<=800 && m.values[1]%10===0) ||
        (m.key==="pro-decode" && m.values.length===3 && m.values.every(Number.isSafeInteger) &&
         m.values[1]>=0 && m.values[1]<=2000000 && m.values[2]>=0 && m.values[2]<=30000 && (m.values[1]||m.values[2]))):
       /^[a-z]{2,24}$/.test(m.key) && m.values.length>=2 && m.values.length<=5 &&

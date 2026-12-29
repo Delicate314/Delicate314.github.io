@@ -207,20 +207,22 @@
   function readingHit(record,query) {
     const key=record.path.split("#")[1], steps=key==="pulse-demo";
     const spec=steps?record.steps:record.readings;
-    if(!spec||!steps&&!/^(?:decode-window|prefill-window|pro-decode|pro-prefill)$/.test(key))return;
+    if(!spec||!steps&&!/^(?:decode-window|prefill-window|pro-decode|pro-prefill|pro-flight)$/.test(key))return;
     const {rows}=spec;
     if(!Array.isArray(rows)||!Array.isArray(spec.fields)||!spec.fields.every(f=>
       Array.isArray(f)&&f.length===(steps?3:2)&&f.every(s=>typeof s==="string")))return;
     const fields=steps?spec.fields.map(([id,name,unit])=>[name,unit,id]):spec.fields;
-    const decode=steps||key.includes("decode"), unit=decode?"请求":"Token";
+    const decode=steps||key==="pro-flight"||key.includes("decode"), unit=decode?"请求":"Token";
     const titlePart=steps?"B300 解码节拍":record.title.split(" · ")[0];
     const subjectWords=clean(titlePart);
     const scope=clean((record.tags||[]).join(" "));
     const keys={sps:"sps decode_avg_sps 步速 每秒步数",samples:"srv_samples 行数 采样行数",
       avg:"decode_step_ms 平均每步",max:"decode_max_step_ms 行最大",accept:"measured_accept_len",wall:"wall_s 整批用时"};
     const speedKeys=key==="decode-window"?["decode_tokens_per_s_per_gpu","per_user_tokens_per_s 解码日志 日志单条",
-      "wall_gpu_tps","","","wall_per_user_tps 逐条计时","wall_gpu_tps_per_request_approx 整批分摊"]:[];
-    const labels=fields.map(([label,,id],i)=>clean(label+" "+(steps?keys[id]||"":label.includes("首段")?"ttft":speedKeys[i]||"")));
+      "wall_gpu_tps","","","wall_per_user_tps 逐条计时","wall_gpu_tps_per_request_approx 整批分摊"]:
+      key==="pro-flight"?["per_req_decode_tps 单条速度","sys_tps 总吞吐","wall_s 收齐用时","ttft_avg_ms 平均首段","ttft_p95_ms"]:[];
+    const labels=fields.map(([label,,id],i)=>clean(label+" "+(steps?keys[id]||"":speedKeys[i]||"")+
+      (label.includes("首段")?" ttft":"")));
     const tests=[];
     for(const f of query.filters) {
       if(subjectWords.includes(f))continue;
@@ -250,6 +252,13 @@
     // E.g. "32" can also be the sum of four samples at 8 requests.
     if(matches.some(r=>r.byPick)&&matches.some(r=>!r.byPick)) {
       matches=matches.filter(r=>tests.length?!r.byPick:r.byPick);
+    }
+    // The NVFP4 comparison shows these rows side by side. A bare number
+    // can be both a rate and a latency, so retain both units in the result.
+    if(key==="pro-flight"&&matches.length===2&&matches[0].pick==="32"&&matches[1].pick==="64"&&
+       matches[0].value===matches[1].value&&matches[0].column!==matches[1].column){
+      const line=matches.map(m=>m.pick+" 并发 "+fields[m.column][0]+" "+m.value+" "+fields[m.column][1]).join(" · ");
+      return {key,pick:"64",clock:"",title:titlePart+" · 两个 "+matches[0].value,line,values:[matches[0].value]};
     }
     if(!matches.length || new Set(matches.map(r=>r.pick)).size!==1 ||
        !query.profiles.every(p=>matches.some(r=>clean(r.name)===p)))return;

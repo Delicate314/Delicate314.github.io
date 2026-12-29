@@ -295,6 +295,50 @@
     return {draw,set,valid,capture,points};
   }
 
+  // The first lane is the only measured 96-request run. Read every other
+  // lane from the same rounded seconds as the table, with integer ms for ties.
+  function flightPlan(root,choices,dots,show,current){
+    if(root.id!=="pro-flight")return;
+    const $=s=>root.querySelector(s);
+    const pack=$(".flight-budget"),pad=$(".flight-slider"),gap=$("#flight-gap");
+    const presets=[...pad.querySelectorAll("button")];
+    const lanes=[...pack.querySelectorAll("li[data-ms]")],quadrant=$(".flight-quadrant");
+    const draw=()=>{
+      const focus=dots.find(p=>p.dataset.at===current());
+      quadrant.style.left=focus.style.left;
+      quadrant.style.bottom=focus.style.bottom;
+      quadrant.hidden=false;
+      const ms=Number(gap.value),seconds=value=>(value/1000).toFixed(2);
+      const totals=lanes.map(lane=>{
+        const time=Number(lane.dataset.ms)+Number(lane.dataset.gaps)*ms;
+        for(const bar of lane.querySelectorAll("i"))bar.style.width=(ms/105).toFixed(5)+"%";
+        lane.querySelector(".flight-time").textContent=seconds(time)+" 秒";
+        return time;
+      });
+      for(const b of presets)b.setAttribute("aria-pressed",String(b.dataset.gap===gap.value));
+      $("#flight-ms").textContent=ms+" 毫秒";
+      gap.setAttribute("aria-valuetext",ms+" 毫秒");
+      gap.style.setProperty("--gap",ms/8+"%");
+      const delta=totals[0]-totals[2];
+      $(".flight-verdict b").textContent=delta===0?"按表中读数，分三批正好打平":
+        "分三批，算下来"+(delta>0?"早 ":"晚 ")+seconds(Math.abs(delta))+" 秒";
+      $(".flight-verdict span").textContent="3 × 2.15 秒 + 2 × "+ms+" 毫秒 = "+seconds(totals[2])+" 秒";
+    };
+    const valid=([n,g])=>choices.some(b=>b.dataset.pick===String(n))&&
+      (g===undefined||(g>=0&&g<=800&&g%10===0));
+    const set=([n,g])=>{
+      pack.open=g!==undefined;
+      gap.value=String(g??0);
+      show(String(n));
+    };
+    const capture=()=>pack.open?[Number(current()),Number(gap.value)]:[Number(current())];
+    for(const b of presets)b.addEventListener("click",()=>{gap.value=b.dataset.gap;draw()});
+    gap.addEventListener("input",draw);
+    pad.hidden=false;
+    draw();
+    return {draw,valid,set,capture};
+  }
+
   for (const root of document.querySelectorAll(".point-sweep")) {
     const controls=root.querySelector(".sweep-pick");
     if(!controls?.hidden)continue;  // Already wired on a repeated script load.
@@ -310,8 +354,10 @@
       for(const steps of calculations)steps.hidden=steps.dataset.work!==value;
       limits?.draw();
       speeds?.draw();
+      flight?.draw();
     };
     const current=()=>choices.find(b=>b.getAttribute("aria-pressed")==="true")?.dataset.pick;
+    const flight=flightPlan(root,choices,dots,show,current);
     const speeds=speedClocks(root,choices,dots,show,current);
     const limits=requestLimits(root,panels,dots,show,current);
     choices.forEach((b,i)=>{
@@ -338,13 +384,16 @@
     controls.hidden=false;
     if(typeof addExperimentLink==="function"){
       if(limits)addExperimentLink(root,[1,3],limits.valid,limits.set,limits.capture);
-      else if(speeds)addExperimentLink(root,[1,2],speeds.valid,speeds.set,speeds.capture);
+      else if(speeds||flight){
+        const mode=speeds||flight;
+        addExperimentLink(root,[1,2],mode.valid,mode.set,mode.capture);
+      }
       else addExperimentLink(root,1,
         ([n])=>choices.some(b=>b.dataset.pick===String(n)),
         ([n])=>show(String(n)),()=>[Number(current())]);
     }
     const pro=root.id.startsWith("pro-");
-    const decode=root.id==="decode-window"||root.id==="pro-decode";
+    const decode=root.id==="decode-window"||root.id==="pro-decode"||root.id==="pro-flight";
     const raw=root.querySelector(".sweep-source");
     const frame=raw.querySelector(".table-wrap");
     if(frame){
@@ -358,6 +407,7 @@
       "decode-window":"profile,requests,active_tps,log_gpu_tps,samples,wall_gpu_tps,output_tokens_each",
       "prefill-window":"profile,input_tokens_each,requests,single_ms,amortized_ms,uncached_input_tps",
       "pro-decode":"profile,concurrency,per_req_decode_tps_avg,agg_output_tps,wall_time_s,ttft_ms_avg,ttft_ms_p95,tpot_ms_avg",
+      "pro-flight":"framework,concurrency,per_req_decode_tps,sys_tps,wall_s,ttft_avg_ms,ttft_p95_ms,errors",
       "pro-prefill":"profile,target_tokens,actual_prompt_tokens,ttft_ms,prefill_tps"
     }[root.id];
     if(!columns)continue;
@@ -370,7 +420,8 @@
         heading+=",wall_per_user_tps,wall_gpu_tps_per_request_approx";
         for(const [i,p] of speeds.points.entries())rows[i]+=","+p.rates.slice(2,4).join(",");
       }
-      a.download=extended?"b300-three-speeds-dca7b68.csv":(pro?"pro6000-":"b300-")+(decode?"decode":"prefill")+"-dca7b68.csv";
+      a.download=extended?"b300-three-speeds-dca7b68.csv":flight?"pro6000-sglang-nvfp4-dca7b68.csv":
+        (pro?"pro6000-":"b300-")+(decode?"decode":"prefill")+"-dca7b68.csv";
       a.href=URL.createObjectURL(new Blob([[heading,...rows,""].join("\r\n")],{type:"text/csv;charset=utf-8"}));
       a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),30000);

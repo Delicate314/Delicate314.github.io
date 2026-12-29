@@ -70,11 +70,11 @@
   <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
   <link rel="stylesheet" href="/assets/reading.css?v=753b859212">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
-  <script src="/assets/site.js?v=c55ce3861d" defer></script>
-  <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=7410b238f5" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/lab-mtp.css?v=865aa5a5bd"><link rel="stylesheet" href="/assets/sweeps.css?v=07f78f043c"><script defer src="/assets/labs.js?v=c6bbefeb95"></script><script defer src="/assets/lab-mtp.js?v=e8d0f8608a"></script><script defer src="/assets/sweeps.js?v=fb3a6eaa45"></script><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
+  <script src="/assets/site.js?v=3f2b68a29c" defer></script>
+  <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/lab-mtp.css?v=865aa5a5bd"><link rel="stylesheet" href="/assets/sweeps.css?v=568e6926a8"><script defer src="/assets/labs.js?v=c6bbefeb95"></script><script defer src="/assets/lab-mtp.js?v=e8d0f8608a"></script><script defer src="/assets/sweeps.js?v=9a2e11a13d"></script><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner" data-revision="83ffc2c62f" data-search-revision="d81bf97cee">
+<body class="inner" data-revision="7a84e7f5d1" data-search-revision="d81bf97cee">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -720,6 +720,131 @@
     </figure>
 <p>原来<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/bench_vllm.py#L463-L485" rel="noopener noreferrer">生成提示词</a>时，2048 只是个目标。单发一条，计时到收到第一段内容，用实际输入长度除以这段时间。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/exp08a_lossless_triton_k3.json#L167-L185" rel="noopener noreferrer">exp08a</a> 这次等了 77.16 毫秒，换算下来约每秒 2.60 万个输入 Token。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/exp00_baseline.json#L167-L185" rel="noopener noreferrer">exp00</a> 等了 87.52 毫秒。两个数都带着客户端的等待时间。</p>
 <p>这两张图取了<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/plot_pareto.py#L243-L270" rel="noopener noreferrer">仓库里</a>的 vLLM 记录。解码的 21 组里有 6 组和前面的纸飞机重合，预填充另有 6 组。这次是把旧记录重新画了一遍。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/nvfp4_concurrency_sweep_c1_c96.json" rel="noopener noreferrer">另一条 SGLang 曲线</a>用 NVFP4，输出上限是 256，和这里每条输出 512 个 Token 的条件不同。</p>
+    <figure class="point-sweep" id="pro-flight" aria-labelledby="flight-title">
+      <figcaption><strong id="flight-title">蓝线外的三个点</strong><span>RTX PRO 6000 · NVFP4</span></figcaption>
+      <p class="flight-lead">表里有两个 <b>116.4</b>。在 32 并发那行，它是等第一段回复的 P95，单位是毫秒。翻到 64 并发，它成了每条每秒生成的 Token 数。可我在<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/scripts/plot_pareto.py#L307-L337" target="_blank" rel="noopener noreferrer">原图的蓝线</a>上找不到 64。</p>
+      <div class="sweep-pick" role="group" aria-label="选一档并发看对照" hidden>
+        <span>并发</span><div><button type="button" data-pick="1" aria-pressed="false">1</button><button type="button" data-pick="8" aria-pressed="false">8</button><button type="button" data-pick="16" aria-pressed="false">16</button><button type="button" data-pick="32" aria-pressed="false">32</button><button type="button" data-pick="48" aria-pressed="false">48</button><button type="button" data-pick="64" aria-pressed="true">64</button><button type="button" data-pick="96" aria-pressed="false">96</button></div>
+      </div>
+      <div class="sweep-canvas" aria-hidden="true">
+        <div class="sweep-unit"><span>整批吞吐 · Token/s</span>
+          <span><i class="in-line"></i>蓝线上</span><span><i class="off-line"></i>补回的点</span>
+        </div>
+        <div class="sweep-grid" style="--steps:3">
+          <div class="sweep-y"><span>4,000</span><span>3,000</span><span>2,000</span><span>1,000</span><span>0</span></div>
+          <div class="sweep-x"><span>80</span><span>160</span><span>320</span><span>640</span></div>
+          <div class="flight-quadrant" hidden></div>
+          <svg class="flight-line" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="96.9364,86.0925 62.1148,52.4125 48.2085,28.9950 26.6017,4.6325" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+          <i class="sweep-point sglang in-line" data-at="1" style="left:96.9364%;bottom:13.9075%" title="1 并发 · 单条 600.5 · 整批 556.3 Token/s"></i><i class="sweep-point sglang in-line" data-at="8" style="left:62.1148%;bottom:47.5875%" title="8 并发 · 单条 291.1 · 整批 1903.5 Token/s"></i><i class="sweep-point sglang in-line" data-at="16" style="left:48.2085%;bottom:71.0050%" title="16 并发 · 单条 218.0 · 整批 2840.2 Token/s"></i><i class="sweep-point sglang in-line" data-at="32" style="left:26.6017%;bottom:95.3675%" title="32 并发 · 单条 139.1 · 整批 3814.7 Token/s"></i><i class="sweep-point sglang off-line" data-at="48" style="left:16.4378%;bottom:64.5400%" title="48 并发 · 单条 112.6 · 整批 2581.6 Token/s"></i><i class="sweep-point sglang off-line chosen" data-at="64" style="left:18.0340%;bottom:85.8100%" title="64 并发 · 单条 116.4 · 整批 3432.4 Token/s"></i><i class="sweep-point sglang off-line" data-at="96" style="left:12.5708%;bottom:84.2975%" title="96 并发 · 单条 103.9 · 整批 3371.9 Token/s"></i>
+        </div>
+        <div class="sweep-axis">单条解码 · Token/s</div>
+      </div>
+      <div class="sweep-note">点旁边是并发数。横轴每格翻一倍。往右，单条更快。往上，整批吞吐更高。</div>
+      <div class="sweep-reading" aria-live="polite" aria-atomic="true">
+          <div data-at="1" hidden>
+            <div class="flight-better">1 并发这点在前沿上。其余六档里，找不到两项都更高的。</div>
+            <table aria-label="1 和 32 并发的读数">
+              <thead><tr><th scope="col">并发</th><th scope="col">选中 1</th><th scope="col">对照 32</th></tr></thead>
+              <tbody><tr><th scope="row">单条解码 <small>Token/s</small></th><td>600.5</td><td>139.1</td></tr><tr><th scope="row">整批吞吐 <small>Token/s</small></th><td>556.3</td><td>3814.7</td></tr><tr><th scope="row">收齐用时 <small>秒</small></th><td>0.46</td><td>2.15</td></tr><tr><th scope="row">平均首段 <small>毫秒</small></th><td>33.6</td><td>113.8</td></tr><tr><th scope="row">首段 P95 <small>毫秒</small></th><td>33.6</td><td>116.4</td></tr></tbody>
+            </table>
+            <a class="flight-file" href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/nvfp4_concurrency_sweep_c1_c96.json#L13" target="_blank" rel="noopener noreferrer">1 并发的原始记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
+          <div data-at="8" hidden>
+            <div class="flight-better">8 并发这点在前沿上。其余六档里，找不到两项都更高的。</div>
+            <table aria-label="8 和 32 并发的读数">
+              <thead><tr><th scope="col">并发</th><th scope="col">选中 8</th><th scope="col">对照 32</th></tr></thead>
+              <tbody><tr><th scope="row">单条解码 <small>Token/s</small></th><td>291.1</td><td>139.1</td></tr><tr><th scope="row">整批吞吐 <small>Token/s</small></th><td>1903.5</td><td>3814.7</td></tr><tr><th scope="row">收齐用时 <small>秒</small></th><td>1.08</td><td>2.15</td></tr><tr><th scope="row">平均首段 <small>毫秒</small></th><td>42.5</td><td>113.8</td></tr><tr><th scope="row">首段 P95 <small>毫秒</small></th><td>42.6</td><td>116.4</td></tr></tbody>
+            </table>
+            <a class="flight-file" href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/nvfp4_concurrency_sweep_c1_c96.json#L14" target="_blank" rel="noopener noreferrer">8 并发的原始记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
+          <div data-at="16" hidden>
+            <div class="flight-better">16 并发这点在前沿上。其余六档里，找不到两项都更高的。</div>
+            <table aria-label="16 和 32 并发的读数">
+              <thead><tr><th scope="col">并发</th><th scope="col">选中 16</th><th scope="col">对照 32</th></tr></thead>
+              <tbody><tr><th scope="row">单条解码 <small>Token/s</small></th><td>218.0</td><td>139.1</td></tr><tr><th scope="row">整批吞吐 <small>Token/s</small></th><td>2840.2</td><td>3814.7</td></tr><tr><th scope="row">收齐用时 <small>秒</small></th><td>1.44</td><td>2.15</td></tr><tr><th scope="row">平均首段 <small>毫秒</small></th><td>69.7</td><td>113.8</td></tr><tr><th scope="row">首段 P95 <small>毫秒</small></th><td>70.7</td><td>116.4</td></tr></tbody>
+            </table>
+            <a class="flight-file" href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/nvfp4_concurrency_sweep_c1_c96.json#L15" target="_blank" rel="noopener noreferrer">16 并发的原始记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
+          <div data-at="32" hidden>
+            <div class="flight-better">32 并发这点在前沿上。其余六档里，找不到两项都更高的。</div>
+            <table aria-label="32 和 64 并发的读数">
+              <thead><tr><th scope="col">并发</th><th scope="col">选中 32</th><th scope="col">对照 64</th></tr></thead>
+              <tbody><tr><th scope="row">单条解码 <small>Token/s</small></th><td>139.1</td><td>116.4</td></tr><tr><th scope="row">整批吞吐 <small>Token/s</small></th><td>3814.7</td><td>3432.4</td></tr><tr><th scope="row">收齐用时 <small>秒</small></th><td>2.15</td><td>4.77</td></tr><tr><th scope="row">平均首段 <small>毫秒</small></th><td>113.8</td><td>1089.6</td></tr><tr><th scope="row">首段 P95 <small>毫秒</small></th><td>116.4</td><td>2928.9</td></tr></tbody>
+            </table>
+            <a class="flight-file" href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/nvfp4_concurrency_sweep_c1_c96.json#L16" target="_blank" rel="noopener noreferrer">32 并发的原始记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
+          <div data-at="48" hidden>
+            <div class="flight-better">在 48 的右上方，16、32、64 并发的单条解码和整批吞吐都更高。</div>
+            <table aria-label="48 和 16 并发的读数">
+              <thead><tr><th scope="col">并发</th><th scope="col">选中 48</th><th scope="col">对照 16</th></tr></thead>
+              <tbody><tr><th scope="row">单条解码 <small>Token/s</small></th><td>112.6</td><td>218.0</td></tr><tr><th scope="row">整批吞吐 <small>Token/s</small></th><td>2581.6</td><td>2840.2</td></tr><tr><th scope="row">收齐用时 <small>秒</small></th><td>4.76</td><td>1.44</td></tr><tr><th scope="row">平均首段 <small>毫秒</small></th><td>1389.0</td><td>69.7</td></tr><tr><th scope="row">首段 P95 <small>毫秒</small></th><td>3427.5</td><td>70.7</td></tr></tbody>
+            </table>
+            <a class="flight-file" href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/nvfp4_concurrency_sweep_c1_c96.json#L17" target="_blank" rel="noopener noreferrer">48 并发的原始记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
+          <div data-at="64">
+            <div class="flight-better">在 64 的右上方，32 并发的单条解码和整批吞吐都更高。</div>
+            <table aria-label="64 和 32 并发的读数">
+              <thead><tr><th scope="col">并发</th><th scope="col">选中 64</th><th scope="col">对照 32</th></tr></thead>
+              <tbody><tr><th scope="row">单条解码 <small>Token/s</small></th><td>116.4</td><td>139.1</td></tr><tr><th scope="row">整批吞吐 <small>Token/s</small></th><td>3432.4</td><td>3814.7</td></tr><tr><th scope="row">收齐用时 <small>秒</small></th><td>4.77</td><td>2.15</td></tr><tr><th scope="row">平均首段 <small>毫秒</small></th><td>1089.6</td><td>113.8</td></tr><tr><th scope="row">首段 P95 <small>毫秒</small></th><td>2928.9</td><td>116.4</td></tr></tbody>
+            </table>
+            <a class="flight-file" href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/nvfp4_concurrency_sweep_c1_c96.json#L18" target="_blank" rel="noopener noreferrer">64 并发的原始记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
+          <div data-at="96" hidden>
+            <div class="flight-better">在 96 的右上方，32、64 并发的单条解码和整批吞吐都更高。</div>
+            <table aria-label="96 和 32 并发的读数">
+              <thead><tr><th scope="col">并发</th><th scope="col">选中 96</th><th scope="col">对照 32</th></tr></thead>
+              <tbody><tr><th scope="row">单条解码 <small>Token/s</small></th><td>103.9</td><td>139.1</td></tr><tr><th scope="row">整批吞吐 <small>Token/s</small></th><td>3371.9</td><td>3814.7</td></tr><tr><th scope="row">收齐用时 <small>秒</small></th><td>7.29</td><td>2.15</td></tr><tr><th scope="row">平均首段 <small>毫秒</small></th><td>2192.4</td><td>113.8</td></tr><tr><th scope="row">首段 P95 <small>毫秒</small></th><td>5526.2</td><td>116.4</td></tr></tbody>
+            </table>
+            <a class="flight-file" href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/nvfp4_concurrency_sweep_c1_c96.json#L19" target="_blank" rel="noopener noreferrer">96 并发的原始记录 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div></div>
+      <p class="flight-copy">原图把蓝线画到 32 就停了。把 48、64、96 补上，32 恰好在它们三个的右上方。光看这两项，前四个点就是这七组数据的<b>帕累托前沿</b>。脚本画蓝线时，直接筛了并发不超过 32 的记录。</p>
+      <p class="flight-copy"><a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/docs/NVFP4_VS_FP8_REPORT.md#L53-L70" target="_blank" rel="noopener noreferrer">这套配置</a>的解码 CUDA Graph 最大批量是 32，同时运行的请求上限是 42。从 32 跳到 48，一步跨过了两道线。中间一档都没测，单看这张表，分不出两边各占多少。</p>
+      
+      <details class="flight-budget">
+        <summary><svg class="icon i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>把 96 个请求分三批，会更快吗？<svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>一次发 96 个，收齐用了 <b>7.29 秒</b>。发 32 个用了 2.15 秒。假设每批都一样快，前一批全部回来了再发下一批，三批加起来是 <b>6.45 秒</b>。省下的 0.84 秒，够在两次换批时各等多久？</p>
+        <div class="flight-slider" hidden>
+          <label for="flight-gap">每次换批额外等 <b id="flight-ms">0 毫秒</b></label>
+          <input id="flight-gap" type="range" min="0" max="800" step="10" value="0">
+          <div role="group" aria-label="设定换批间隔">
+            <button type="button" data-gap="0" aria-pressed="true">不等</button>
+            <button type="button" data-gap="370" aria-pressed="false">370 ms</button>
+            <button type="button" data-gap="420" aria-pressed="false">420 ms</button>
+            <button type="button" data-gap="500" aria-pressed="false">500 ms</button>
+          </div>
+        </div>
+        <ol class="flight-bars">
+            <li data-ms="7290" data-gaps="0">
+              <span><small>实测</small>96</span><span class="flight-time">7.29 秒</span>
+              <div aria-hidden="true"><b style="width:69.42857%"></b></div>
+            </li>
+            <li data-ms="6920" data-gaps="1">
+              <span><small>试算</small>64 + 32</span><span class="flight-time">6.92 秒</span>
+              <div aria-hidden="true"><b style="width:45.42857%"></b><i></i><b style="width:20.47619%"></b></div>
+            </li>
+            <li data-ms="6450" data-gaps="2">
+              <span><small>试算</small>32 + 32 + 32</span><span class="flight-time">6.45 秒</span>
+              <div aria-hidden="true"><b style="width:20.47619%"></b><i></i><b style="width:20.47619%"></b><i></i><b style="width:20.47619%"></b></div>
+            </li>
+            <li data-ms="9520" data-gaps="1">
+              <span><small>试算</small>48 + 48</span><span class="flight-time">9.52 秒</span>
+              <div aria-hidden="true"><b style="width:45.33333%"></b><i></i><b style="width:45.33333%"></b></div>
+            </li></ol>
+        <div class="flight-verdict" role="status" aria-atomic="true">
+          <b>分三批，算下来早 0.84 秒</b><span>3 × 2.15 秒 + 2 × 0 毫秒 = 6.45 秒</span>
+        </div>
+        <p>按表里保留的两位小数，换批间隔到 420 毫秒就打平。只有第一行跑过整批 96 个请求。下面三行借用了不同批量的用时，没测过这样串起来跑。最后一批要等前两批结束才能发，算出整批早交，也不能推断每个人都更早看见第一个字。</p>
+      </details>
+      <details class="sweep-source">
+        <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>7 组实测记录<svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div>单卡 RTX PRO 6000，SGLang + DFlash2，Qwen4-35B-A3B NVFP4。温度为 0，每条最多输出 256 个 Token。速度和吞吐用 Token/s，首段用毫秒。<a href="https://github.com/Delicate314/qwen4-35b-a3b-pro6000-perf/blob/dca7b68ec8773fedbdba5b6b1b19b3e47263ae53/results/nvfp4_concurrency_sweep_c1_c96.json#L1-L19" target="_blank" rel="noopener noreferrer">原表 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+        <table aria-label="RTX PRO 6000 上的 SGLang 实测">
+          <thead><tr><th scope="col">框架</th><th scope="col">并发</th><th scope="col">单条解码</th><th scope="col">整批吞吐</th><th scope="col">整批秒数</th><th scope="col">平均首段</th><th scope="col">首段 P95</th><th scope="col">错误数</th></tr></thead>
+          <tbody><tr><th scope="row">SGLang</th><td>1</td><td>600.5</td><td>556.3</td><td>0.46</td><td>33.6</td><td>33.6</td><td>0</td></tr><tr><th scope="row">SGLang</th><td>8</td><td>291.1</td><td>1903.5</td><td>1.08</td><td>42.5</td><td>42.6</td><td>0</td></tr><tr><th scope="row">SGLang</th><td>16</td><td>218.0</td><td>2840.2</td><td>1.44</td><td>69.7</td><td>70.7</td><td>0</td></tr><tr><th scope="row">SGLang</th><td>32</td><td>139.1</td><td>3814.7</td><td>2.15</td><td>113.8</td><td>116.4</td><td>0</td></tr><tr><th scope="row">SGLang</th><td>48</td><td>112.6</td><td>2581.6</td><td>4.76</td><td>1389.0</td><td>3427.5</td><td>0</td></tr><tr><th scope="row">SGLang</th><td>64</td><td>116.4</td><td>3432.4</td><td>4.77</td><td>1089.6</td><td>2928.9</td><td>0</td></tr><tr><th scope="row">SGLang</th><td>96</td><td>103.9</td><td>3371.9</td><td>7.29</td><td>2192.4</td><td>5526.2</td><td>0</td></tr></tbody>
+        </table>
+        <button type="button" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>下载这张表 CSV</button>
+      </details>
+    </figure>
 <p>后来我在 <a href="https://delicate314.github.io/posts/batch-cliff/#decode-window" rel="noopener noreferrer">B300 上又算过一次</a>。那回我把两根轴上的数字一除，得到了 75.74。明明发了 256 个请求，怎么还带小数？</p></div>
       </div>
       
@@ -764,7 +889,7 @@
       
     </article>
     <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="45.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+LTnD+AQWxsNQQC6QGTa6AXW7ubXQC67dii6AQQoSwQQD+qqqr+AAF/w7AABeiJjO0ATCnb4WgB+lmfHaAbq3wW/ADihYGCQATox3vlACvqvj2+AatfTGXQBOah7HKATH9NijgCGXULyqAfhaxrcwAOFPE+iAVrGnrtADLP11QyALsFErrQADeFHBWAerbUseADD+eZyqASFBFFngCKtZvfoAAGvhJHAD+Ag9q6AQXhJNGwC6wtY/iAXVxiSZgC6AJ8xuAQWyNwNwD+KEmMCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-            data-topic="tech" data-minutes="16" data-script-src="/assets/postcard.js?v=b3e2ece981"
+            data-topic="tech" data-minutes="16" data-script-src="/assets/postcard.js?v=842cd7ee0a"
             data-style-href="/assets/postcard.css?v=31fce25c76">
       <header class="postcard-top">
         <h2 id="postcard-title">分享卡片</h2>
@@ -923,7 +1048,8 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
   const key=root.id.replace(/-demo$/, "");
   const filterable=key==="pro-decode"&&Array.isArray(fields)&&fields.includes(3);
   const timed=key==="decode-window"&&Array.isArray(fields)&&fields.includes(2);
-  const sweep=(fields===1||filterable||timed) && /^(?:pro-(?:decode|prefill)|decode-window|prefill-window)$/.test(key) && root.matches("figure.point-sweep");
+  const flight=key==="pro-flight"&&Array.isArray(fields)&&fields.includes(2);
+  const sweep=(fields===1||filterable||timed||flight) && /^(?:pro-(?:decode|prefill|flight)|decode-window|prefill-window)$/.test(key) && root.matches("figure.point-sweep");
   function describe([a,b,c,d,e]) {
     switch(key) {
       case "estimate": {
@@ -953,6 +1079,7 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
       case "offset": return "换行 "+a+" 个 · 吉他 "+b+" 把 · "+(c?"计入":"跳过")+"换行 · "+(d?"UTF-16":"码点");
       case "pro-decode": return "RTX PRO 6000 · "+a+" 并发"+
         (b||c?(b?" · 首段 P95 ≤ "+b/100+" ms":"")+(c?" · 单条 ≥ "+c/100+" Token/s":""):" · 单条解码和整批吞吐");
+      case "pro-flight": return "RTX PRO 6000 · SGLang · "+a+" 并发"+(b===undefined?"":" · 96 个请求分批试算 · 间隔 "+b+" ms");
       case "pro-prefill": return "RTX PRO 6000 · 目标 "+a+" 个 Token · 实际长度和首段时间";
       case "decode-window": return "B300 · 发起 "+a+" 个请求 · "+
         (b===1?"逐条计时":b===2?"整批平摊":"解码日志和整批吞吐");
@@ -1006,6 +1133,7 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
   const isValid=values=>lengths.includes(values.length) && values.every(Number.isSafeInteger) && valid(values);
   const decode=value=>{
     if(sweep && !/^[1-9]\d{0,4}$/.test(value) &&
+       !(flight&&/^[1-9]\d?\.(?:0|[1-9]\d{0,2})$/.test(value))&&
        !(timed&&/^[1-9]\d{0,2}\.[12]$/.test(value))&&
        !(filterable&&/^[1-9]\d{0,2}\.(?:0|[1-9]\d{0,6})\.(?:0|[1-9]\d{0,4})$/.test(value)))return null;
     if(!sweep && !/^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value))return null;
