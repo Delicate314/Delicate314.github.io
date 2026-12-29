@@ -376,3 +376,23 @@
   .article-end .book-index { font-size:12px; flex-wrap:wrap }
   .article-end .book-index span { gap:2px }
 }
+
+.article-end .timing-file {
+  display:flex; align-items:center; gap:12px; border-top:1px solid var(--border); width:100%;
+  padding:16px 0 4px; color:var(--copy); font-size:15px; line-height:1.65; font-weight:600;
+}
+.article-end .timing-file .icon { flex:none; width:21px; height:21px; color:var(--accent) }
+.article-end .timing-file small { display:block; color:var(--dim); font-size:13px; font-weight:400 }
+.article-end .timing-file b { margin-left:auto; font-size:14px; color:var(--accent); white-space:nowrap }
+.article-end .timing-file:hover b { text-decoration:underline; text-underline-offset:3px }
+@media(max-width:440px) {
+  .article-end .timing-file { font-size:14px; gap:6px }
+  .article-end .timing-file .icon { display:none }
+  .article-end .timing-file b { font-size:13px }
+  .article-end .timing-file small { font-size:12px }
+}
+@media(max-width:340px) {
+  .article-end .timing-file { display:grid; grid-template-columns:1fr }
+  .article-end .timing-file b { margin-left:0 }
+}
+@media print { .article-end .timing-file { display:none } }

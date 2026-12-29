@@ -102,9 +102,9 @@
     setTimeout(show,3500);
     document.documentElement.dataset.pickingView="";
   })();
-  </script><link rel="stylesheet" href="/assets/archive.css?v=f4c1a4939c"><script src="/assets/archive.js?v=b3a94720b1" defer></script><script src="/assets/shelf.js?v=04dfbac5ff" defer></script>
+  </script><link rel="stylesheet" href="/assets/archive.css?v=8308d60803"><script src="/assets/archive.js?v=b3a94720b1" defer></script><script src="/assets/shelf.js?v=04dfbac5ff" defer></script>
 <link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9"></head>
-<body class="inner illustrated" data-revision="2cb833edfa" data-search-revision="c06a69bbdf">
+<body class="inner illustrated" data-revision="be550dce7c" data-search-revision="c06a69bbdf">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -141,7 +141,7 @@
     <section class="wrap archive" aria-label="技术博客文章列表">
       <div class="archive-head" id="entries">
         <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>20</small></h2>
-        <div class="note-index" role="navigation" aria-label="技术博客专题"><a href="#notebook"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>合订本</a><a href="#lab"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>算子实验</a><a href="#two-machines"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>调试小记</a></div>
+        <div class="note-index" role="navigation" aria-label="技术博客专题"><a href="#notebook"><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>合订本</a><a href="#timing-workbook"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>复算表</a><a href="#lab"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>算子实验</a><a href="#two-machines"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>调试小记</a></div>
       </div>
       
       <div class="tech-controls" hidden>
@@ -692,6 +692,30 @@
       
     </section>
     
+    <section class="wrap timing-workbook" id="timing-workbook" aria-labelledby="timing-title">
+      <div class="timing-copy">
+        <div><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 51 组实测 · 4 张工作表</div>
+        <h2 id="timing-title">Qwen4 推理计时复算表</h2>
+        <p>我把 PRO 6000 和 B300 的记录放进了同一份表。先看 256 并发这三行。把第一张表里 H7 的下限从 35 调到 34.87，哪组能过？</p>
+        <a href="/assets/qwen4-timing-dca7b68.xlsx" download="Qwen4-推理计时复算表.xlsx">
+          <svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>下载复算表 <small>XLSX · 28 KB</small>
+        </a>
+      </div>
+      <div class="timing-example">
+        <table>
+          <caption>RTX PRO 6000 <span>256 并发</span></caption>
+          <thead><tr><th scope="col">配置</th><th scope="col">首段 P95 <small>ms</small></th><th scope="col">单条 <small>Token/s</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">筛选条件</th><td>≤ 1700</td><td>≥ <mark>35</mark></td></tr>
+            <tr><th scope="row">exp00</th><td>16994.41</td><td>38.18</td></tr>
+            <tr><th scope="row">exp10b</th><td>1719.54</td><td>35.70</td></tr>
+            <tr><th scope="row">exp10d</th><td>1692.18</td><td>34.87</td></tr>
+          </tbody>
+        </table>
+        <div><a href="/posts/paper-planes/?pro-decode=256.170000.3500#pro-decode">在网页上试试 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a href="/posts/paper-planes/?pro-decode=256.170000.3487#pro-decode">看改完的结果 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </section>
     <section class="wrap issue" id="notebook" aria-labelledby="notebook-title">
       <div class="issue-desk">
         <div class="issue-art">

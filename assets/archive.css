@@ -364,3 +364,79 @@
   .issue-cover,.issue-cover:hover { transition:none; transform:none }
 }
 @media print { #notebook { display:none!important } }
+
+/* The table is a real excerpt, with two links to the same filter online. */
+.timing-workbook {
+  --ink:#edf5ff; --copy:#c1d3eb; --faint:#afc6df; --line:#adcfff31; --tab:#0c213edb;
+  --choice:#97ede1; --on-choice:#07283d;
+  max-width:1000px; scroll-margin-top:24px; margin-top:clamp(34px,5vw,78px);
+  background:radial-gradient(ellipse at 89% 105%,#13788226,transparent 68%),linear-gradient(115deg,#142f55,#0d2543);
+  color:var(--ink); border:1px solid var(--line); border-radius:24px; display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(340px,46%); align-items:center;
+  gap:clamp(24px,3.8vw,58px); padding:clamp(24px,3.2vw,42px);
+}
+:root[data-theme=light] .timing-workbook {
+  --ink:#10315a; --copy:#314f70; --faint:#425e80; --line:#3978a632; --tab:#ffffffda;
+  --choice:#0b6c70; --on-choice:#fff;
+  background:linear-gradient(110deg,#eaf4ff,#e5f6fa);
+}
+.timing-copy>div,.timing-copy>a,.timing-example>div,.timing-example a { display:flex; align-items:center; gap:8px }
+.timing-copy>div { color:var(--choice); font:600 13px/1.5 var(--mono); letter-spacing:.05em }
+.timing-copy .icon { width:18px; height:18px }
+.timing-copy h2 { display:block; color:inherit; font-size:clamp(22px,2.5vw,30px); margin:12px 0; line-height:1.4; text-wrap:balance }
+.timing-copy p { color:var(--copy); font-size:16px; line-height:1.85; text-wrap:balance }
+.timing-copy>a {
+  background:var(--choice); color:var(--on-choice); border-radius:12px; width:fit-content; padding:12px 18px;
+  min-height:48px; font-size:16px; font-weight:650; margin-top:22px;
+}
+.timing-copy>a small { font:500 12px/1.45 var(--mono); margin-left:6px }
+.timing-example {
+  background:var(--tab); border:1px solid var(--line); border-radius:16px;
+  padding:0 clamp(13px,1.5vw,22px) 4px; overflow-wrap:anywhere;
+}
+.timing-example table { width:100%; border-collapse:collapse; font:500 15px/1.4 var(--mono); font-variant-numeric:tabular-nums }
+.timing-example caption { text-align:left; padding:17px 0 11px; color:var(--ink); font-weight:600 }
+.timing-example caption span { color:var(--choice); float:right; font-size:13px }
+.timing-example th,.timing-example td { padding:8px 0; border-bottom:1px solid var(--line); text-align:right }
+.timing-example th { font-size:14px; font-weight:500 }
+.timing-example thead th { color:var(--faint); font-size:13px; line-height:1.45 }
+.timing-example thead small { font:500 12px/1.4 var(--mono) }
+.timing-example tr th:first-child { text-align:left }
+.timing-example tbody tr:first-child { color:var(--choice) }
+.timing-example mark { border-radius:4px; color:#23374a; background:#fff0b7; padding:2px 6px }
+.timing-example>div { justify-content:space-between; flex-wrap:wrap; margin-top:3px }
+.timing-example a { font-size:14px; gap:5px; color:var(--accent); min-height:44px }
+.timing-example .icon { width:15px; height:15px }
+.timing-workbook a:hover { text-decoration:underline; text-underline-offset:3px }
+.timing-workbook a:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+@media(max-width:820px) {
+  .timing-workbook { grid-template-columns:1fr 1fr; gap:18px; padding:22px }
+  .timing-copy p { font-size:15px }
+  .timing-example table { font-size:14px }
+  .timing-example th,.timing-example a { font-size:13px }
+  .timing-example thead small { display:block }
+}
+@media(max-width:720px) {
+  .timing-workbook { grid-template-columns:minmax(0,1fr); padding:20px; border-radius:19px }
+  .timing-copy>a { justify-content:center; width:100%; margin-top:15px }
+  .timing-copy h2 { margin:10px 0 6px }
+  .timing-example { padding:0 12px 3px }
+  .timing-example>div { gap:0 5px }
+  .archive[data-view] .note-index:has([href="#timing-workbook"]) { gap:0 11px }
+}
+@media(max-width:510px) {
+  .archive[data-view] .note-index:has([href="#timing-workbook"]) { width:100%; justify-content:space-between; gap:0 5px }
+  .archive[data-view] .note-index:has([href="#timing-workbook"]) .icon { display:none }
+}
+@media(max-width:380px) {
+  .timing-workbook { padding:16px }
+  .timing-example { padding-inline:9px }
+  .timing-example a { font-size:12px; gap:2px }
+  .timing-example table { font-size:13px }
+}
+@media(max-width:345px) {
+  .timing-workbook { padding:12px }
+  .timing-example a .icon { display:none }
+  .timing-copy h2 { font-size:20px }
+}
+@media print { .timing-workbook { display:none } }
