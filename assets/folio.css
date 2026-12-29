@@ -2187,17 +2187,32 @@ a.catalog:hover span { text-decoration:underline; text-underline-offset:4px }
 #search-scope button:focus-visible,.search-elsewhere:focus-visible { outline-offset:-2px }
 #search-results .search-elsewhere { padding:10px 12px; font-size:14px; color:var(--accent); text-align:left }
 #search-results .search-elsewhere:hover { text-decoration:underline; text-underline-offset:3px }
-#search-count { margin-top:10px; flex:none }
+.search-notice { display:flex; align-items:center; flex:none; padding:5px 18px 0 22px; min-height:35px; gap:6px }
+#search-count { margin:0; flex:1; line-height:1.5 }
+#search-again,.search-more {
+  padding:7px 16px; font-size:14px; border-radius:9px; color:var(--accent); background:var(--tint);
+}
+#search-again { flex:none; min-height:44px }
+.search-more { display:block; min-height:44px; margin:8px auto }
+#search-again:hover,.search-more:hover { color:var(--fg); background:var(--panel-high) }
+#search-results a:has(em) span { grid-row:span 3 }
+#search-results :is(em,small) { grid-column:2 }
+#search-results em { font-size:13px; color:var(--blue); font-style:normal; font-weight:520; line-height:1.55 }
+#search-results em::before { content:"↳"; margin-right:6px }
+#search-results a:has(em) small { -webkit-line-clamp:1 }
+#search-results small:empty { display:none }
+#search-results:empty { padding:0 }
 @media (max-width:515px) {
   #search-scope { padding:9px 9px 0; gap:2px }
   #search-scope button { flex-direction:column; gap:1px; font-size:13px; line-height:1.45; padding-block:4px; min-height:44px }
   #search-scope small { font-size:11px }
-  #search-count { margin:8px 17px 3px; font-size:12px }
+  .search-notice { padding:5px 12px 0 17px; min-height:31px }
+  #search-count { font-size:12px }
 }
 @media (max-height:430px) {
   #search-scope { padding:4px 8px 0 }
   #search-scope button { min-height:32px; flex-direction:row; gap:4px; padding-block:1px }
-  #search-count { margin-block:4px 2px }
+  .search-notice { padding-block:2px; min-height:26px }
   #search-results a { padding-block:8px }
 }
 @media (max-height:430px) and (max-width:415px) {

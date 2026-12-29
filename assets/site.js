@@ -119,7 +119,10 @@ function addExperimentLink(root, fields, valid, restore, current) {
     if (text !== undefined) el.textContent = text;
     return el;
   };
-  let records = [], ready = false, loading = false;
+  const retrySearch = $("#search-again") || node("button","重试");
+  if (!retrySearch.isConnected) count.after(retrySearch);
+  const sources = ["search","guide"].map(file=>({file, items:null, pending:false}));
+  let records = [], loading = false, incomplete = false;
   const groups = [
     ["all","全部",["小面","GDN","随笔","吉他","星空","开源"]],
     ["tech","技术",["推理","GDN","TopK","梯度","CSS"]],
@@ -238,9 +241,80 @@ function addExperimentLink(root, fields, valid, restore, current) {
     const years = days.map(d=>d.slice(0,4)).join("、");
     line.prepend(node("mark", years + "年" + Number(month) + "月" + Number(day) + "日"), " · ");
   }
-  function renderResults() {
+  // A title match opens at the top. Body-only matches can point at a heading,
+  // without keeping a query string in the reader's address bar.
+  function sectionFor(record, words) {
+    if (!record.sections?.length || !words.length || record.path.includes("#")) return;
+    const terms=words.filter(w=>!record.name.includes(w) && !clean(record.label).includes(w));
+    if (!terms.length) return;
+    const {sections,text}=record;
+    const value=(body,title="")=>{
+      const content=clean(body),heading=clean(title);
+      return terms.reduce((points,w)=>points+(heading.includes(w)?3:content.includes(w)?2:0),0);
+    };
+    let high=value(text.slice(0,sections[0][0])),best;
+    for(let i=0;i<sections.length;i++) {
+      const [at,len,key]=sections[i];
+      const title=text.slice(at,at+len),body=text.slice(at+len,sections[i+1]?.[0]).trim();
+      const score=value(body,title);
+      if(score<=high) continue;
+      high=score;
+      best={title,key,body};
+    }
+    return best;
+  }
+  function searchRow({record,days,mention},words) {
+    const row=node("a"),badge=node("span"),title=node("strong"),line=node("small");
+    const terms=mention ? [mention.token,...words] : words;
+    const section=sectionFor(record,terms);
+    row.href=record.path;
+    row.dataset.path=record.path;
+    highlight(badge,record.label,words);
+    highlight(title,record.title,terms);
+    row.append(badge,title);
+    if(section) {
+      row.hash=encodeURIComponent(section.key);
+      const context=node("em");
+      highlight(context,section.title,terms);
+      row.append(context);
+      const bodyTerms=terms.filter(w=>clean(section.body).includes(w));
+      highlight(line,snippet({...record,summary:"",text:section.body,tags:[]},bodyTerms),terms);
+    } else highlight(line,snippet(record,terms),terms);
+    if(days?.length) markDate(line,days);
+    row.append(line);
+    return row;
+  }
+  const batch=18, more=node("button");
+  more.type="button";
+  more.className="search-more";
+  let rows=[], currentWords=[], drawn=0;
+  function drawRows(limit=drawn+batch) {
+    const end=Math.min(limit,rows.length);
+    if(drawn>=end)return;
+    const part=document.createDocumentFragment();
+    while(drawn<end) part.append(searchRow(rows[drawn++],currentWords));
+    const first=part.firstElementChild, focus=document.activeElement===more;
+    if(more.parentNode===list) more.before(part);
+    else list.append(part);
+    if(focus)first.focus({preventScroll:true});
+    if(drawn<rows.length) {
+      more.textContent="再看 "+Math.min(batch,rows.length-drawn)+" 条";
+      if(!more.isConnected) list.append(more);
+    } else more.remove();
+  }
+  more.addEventListener("click",()=>drawRows());
+  list.addEventListener("scroll",()=>{
+    if(list.scrollTop>0 && list.scrollHeight-list.clientHeight-list.scrollTop<320 &&
+       document.activeElement!==more) drawRows();
+  },{passive:true});
+  function renderResults(keepPlace=false) {
     clearQuery.hidden=!input.value;
-    if(loading) return;
+    // The second response can arrive while someone is reading the first results.
+    const focused=list.contains(document.activeElement) ? document.activeElement : null;
+    const top=list.getBoundingClientRect().top;
+    const anchor=keepPlace===true && (focused?.closest("a") ||
+      (list.scrollTop>0 && $$("a",list).find(a=>a.getBoundingClientRect().bottom>top)));
+    const delta=anchor ? anchor.getBoundingClientRect().top-top : 0;
     const {date,words}=readQuery(input.value);
     const searching=!!date||!!words.length;
     const matches=[];
@@ -253,7 +327,10 @@ function addExperimentLink(root, fields, valid, restore, current) {
       totals.all++;totals[record.group]++;
       if(scope!=="all" && record.group!==scope) continue;
       let rank=days?.length ? (record.path.startsWith("/life/moments/#day-") ? 6 : 1) : 0;
-      for(const w of words) rank+=record.name.startsWith(w)?10:record.name.includes(w)?7:record.heading.includes(w)?4:1;
+      for(const w of words) {
+        rank+=record.name.startsWith(w)?10:record.name.includes(w)?7:
+          record.outline.includes(w)?5:record.heading.includes(w)?4:1;
+      }
       matches.push({record,rank,days,mention});
     }
     matches.sort((a,b)=>b.rank-a.rank);
@@ -266,9 +343,17 @@ function addExperimentLink(root, fields, valid, restore, current) {
       btn.setAttribute("aria-label",$("span",btn).textContent+"，"+totals[name]+" 条");
     }
     const status=searching?"找到 "+matches.length+" 条结果":"站内索引 · "+matches.length+" 条";
-    count.textContent=!records.length?"暂时无法读取索引":(scope==="all"?"":label+" · ")+status+(ready?"":" · 部分索引未加载");
+    const active=(scope==="all"?"":label+" · ")+status;
+    count.textContent=!records.length ? (loading?"正在搜索…":"搜索暂时不可用")
+      : active+(loading?" · 还在查找…":incomplete?" · 部分内容未加载":"");
+    retrySearch.hidden=loading||!incomplete;
+    list.setAttribute("aria-busy",String(!records.length&&loading));
     list.replaceChildren();
+    rows=matches;
+    drawn=0;
+    currentWords=words;
     list.scrollTop=0;
+    if(!matches.length && loading) return;
     if(!matches.length) {
       if(totals.all) {
         const other=node("button","查看其他栏目中的 "+totals.all+" 条结果");
@@ -276,7 +361,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
         other.type="button";
         other.addEventListener("click",()=>{scope="all";input.focus();renderResults();});
         list.append(other);
-      } else list.append(node("p",records.length?"换一个关键词，或试试空格分词。":"请检查网络后重新打开搜索。"));
+      } else list.append(node("p",incomplete?"联网后可以重试，关键词会留在这里。":"换一个关键词，或试试空格分词。"));
     }
     if((!searching||!matches.length)&&records.length) {
       const suggestions=node("div");
@@ -290,19 +375,16 @@ function addExperimentLink(root, fields, valid, restore, current) {
       }
       if(suggestions.childElementCount) list.append(suggestions);
     }
-    const part=document.createDocumentFragment();
-    for(const {record,days,mention} of matches) {
-      const row=node("a"),badge=node("span"),title=node("strong"),line=node("small");
-      row.href=record.path;
-      highlight(badge,record.label,words);
-      const terms=mention ? [mention.token,...words] : words;
-      highlight(title,record.title,terms);
-      highlight(line,snippet(record,terms),terms);
-      if(days?.length) markDate(line,days);
-      row.append(badge,title,line);
-      part.append(row);
+    const position=anchor ? matches.findIndex(m=>m.record.path===anchor.dataset.path) : -1;
+    drawRows(Math.max(batch,position+batch));
+    if(position>=0) {
+      const replacement=$$("a",list)[position];
+      if(focused)replacement.focus({preventScroll:true});
+      list.scrollTop+=replacement.getBoundingClientRect().top-list.getBoundingClientRect().top-delta;
+    } else if(keepPlace===true && focused) {
+      const replacement=$$("button",list).find(btn=>btn.textContent===focused.textContent);
+      (replacement||input).focus({preventScroll:true});
     }
-    list.append(part);
   }
   async function getIndex(file) {
     const {revision,searchRevision}=document.body.dataset;
@@ -316,65 +398,132 @@ function addExperimentLink(root, fields, valid, restore, current) {
       if (!res.ok) throw Error();
       entries = await res.json();
     } finally { clearTimeout(timer); }
-    return entries.filter(r => typeof r.title === "string" && /^\/(?![\/\\])/.test(r.path)
-      && new URL(r.path,location.href).origin === location.origin).map(r => {
+    const parsed=entries.filter(r => r && typeof r.title==="string" && typeof r.path==="string" &&
+      typeof r.text==="string" && (!r.tags||Array.isArray(r.tags)) && /^\/(?![\/\\])/.test(r.path) &&
+      new URL(r.path,location.href).origin===location.origin).map(r => {
       const label = r.label || (r.category === "tech" ? "技术博客" : "生活日志");
       const name = clean(r.title);
       const heading = clean([label,r.title,(r.tags || []).join(" ")].join(" "));
       const key = heading + " " + clean([r.text,r.summary].join(" "));
       const days=[...new Set([r.date,...(r.tags||[])].filter(d=>typeof d==="string" && /^\d{4}-\d\d-\d\d$/.test(d)))];
       const mentions=mentionedDays(clean([r.title,r.text,r.summary].join(" ")));
-      return {...r,name,label,heading,key,days,mentions,group:groupFor(r)};
+      const sections=Array.isArray(r.sections) && r.sections.every(s=>Array.isArray(s)&&
+        Number.isInteger(s[0])&&s[0]>=0&&Number.isInteger(s[1])&&s[1]>0&&s[0]+s[1]<=r.text.length&&
+        typeof s[2]==="string"&&/^[\p{L}\p{N}_-]+$/u.test(s[2])) ? r.sections : [];
+      const outline=clean(sections.map(([start,size])=>r.text.slice(start,start+size)).join(" "));
+      return {...r,sections,outline,name,label,heading,key,days,mentions,group:groupFor(r)};
     });
+    if(entries.length&&!parsed.length) throw Error();
+    return parsed;
   }
-  async function openSearch() {
+  // Don't replace a link between pointerdown and click when the second index lands.
+  let pressing=null, delayed=false, releaseTimer;
+  function releasePick() {
+    clearTimeout(releaseTimer);
+    pressing=null;
+    if(delayed) {
+      delayed=false;
+      syncResults(true);
+    }
+  }
+  list.addEventListener("pointerdown",e=>{
+    if(loading && e.isPrimary && e.target.closest("a,button")) {
+      clearTimeout(releaseTimer);
+      pressing=e.pointerId;
+    }
+  });
+  window.addEventListener("pointerup",e=>{
+    if(e.pointerId===pressing) releaseTimer=setTimeout(releasePick,350);
+  },true);
+  window.addEventListener("pointercancel",e=>{if(e.pointerId===pressing)releasePick();},true);
+  window.addEventListener("blur",releasePick);
+  dialog.addEventListener("close",releasePick);
+  // Fetch both in parallel and expose each source immediately. Retain usable
+  // records when one file fails, including on a later retry in the same tab.
+  function syncResults(keepPlace) {
+    if(pressing!==null && keepPlace) {delayed=true;return;}
+    loading=sources.some(s=>s.pending);
+    incomplete=sources.some(s=>!s.items&&!s.pending);
+    records=sources.flatMap(s=>s.items||[]);
+    if(dialog.open)renderResults(keepPlace);
+  }
+  function loadIndexes(keepPlace=false) {
+    const pending=sources.filter(s=>!s.items&&!s.pending);
+    for(const source of pending) source.pending=true;
+    syncResults(keepPlace);
+    for(const source of pending) {
+      getIndex(source.file).then(items=>{source.items=items;},()=>{source.items=null;}).finally(()=>{
+        source.pending=false;
+        syncResults(true);
+      });
+    }
+  }
+  // The software keyboard may resize only the visual viewport. Keep results
+  // above it and let the user zoom the page without chasing the viewport.
+  function fitSearch() {
+    const view=window.visualViewport;
+    if(!view || !dialog.open)return;
+    if(view.scale<=1.01 && view.height<innerHeight*.88) {
+      dialog.style.maxHeight=Math.max(100,view.height-16)+"px";
+      dialog.style.marginTop=(view.offsetTop+8)+"px";
+    } else {
+      dialog.style.removeProperty("max-height");
+      dialog.style.removeProperty("margin-top");
+    }
+  }
+  let composing=false;
+  function openSearch() {
     toggleNav(false);
     if (!dialog.open) dialog.showModal();
+    composing=false;
+    fitSearch();
     scope="all";
     clearQuery.hidden=true;
     input.value = "";
     input.focus();
-    if (loading) return;
-    if (!ready) {
-      loading = true;
-      scopes.hidden=true;
-      list.replaceChildren();
-      count.textContent = "正在读取索引…";
-      const sources = await Promise.allSettled(["search","guide"].map(getIndex));
-      records = sources.flatMap(result => result.value || []);
-      ready = sources.every(result => result.status === "fulfilled");
-      loading = false;
-    }
-    renderResults();
+    loadIndexes();
   }
   $("#find").onclick = openSearch;
+  window.visualViewport?.addEventListener("resize",fitSearch);
+  window.visualViewport?.addEventListener("scroll",fitSearch);
+  retrySearch.addEventListener("click",()=>{
+    input.focus({preventScroll:true});
+    loadIndexes(true);
+  });
   $("#close-search").onclick = () => dialog.close();
   clearQuery.addEventListener("click",()=>{
     input.value="";
     input.focus();
     renderResults();
   });
-  input.oninput = renderResults;
+  input.addEventListener("compositionstart",()=>{composing=true;});
+  input.addEventListener("compositionend",()=>{composing=false;renderResults();});
+  input.oninput = e => { if(!composing&&!e.isComposing)renderResults(); };
   list.addEventListener("click",e => {
     if (e.target.closest("a") && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) dialog.close();
+    releasePick();
   });
   $("form",dialog).onsubmit = e => {
     e.preventDefault();
+    if(composing)return;
     $("a",list)?.click();
   };
   dialog.addEventListener("keydown", e => {
-    if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (composing || e.isComposing || e.keyCode===229 || e.metaKey || e.ctrlKey || e.altKey) return;
     if(e.key==="Escape") {
       e.preventDefault();
       dialog.close();
       return;
     }
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-    const rows = [input,...$$("a",list)];
-    const i = rows.indexOf(document.activeElement);
-    if (i < 0 || rows.length < 2) return;
+    const active=document.activeElement;
+    if(e.key==="ArrowUp" && active===input)drawRows(rows.length);
+    if(e.key==="ArrowDown" && active?.nextElementSibling===more)drawRows();
+    const links = [input,...$$("a",list)];
+    const i = links.indexOf(active);
+    if (i < 0 || links.length < 2) return;
     e.preventDefault();
-    const next = rows[(i+(e.key === "ArrowDown" ? 1 : -1)+rows.length) % rows.length];
+    const next = links[(i+(e.key === "ArrowDown" ? 1 : -1)+links.length) % links.length];
     next.focus({preventScroll:true});
     if (next === input) list.scrollTop = 0;
     else next.scrollIntoView({block:"nearest",behavior:"instant"});
