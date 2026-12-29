@@ -840,7 +840,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
   // A history entry can come back with one column where there used to be three.
   // Keep the place on this entry only. Leave new links and other tabs alone.
   function returnToCard() {
-    const selector = ".log-card > a[href], .cards > .card > a[href]";
+    const selector = ".log-card > a[href], .cards > .card > a[href], .card .short-demos a[href]";
     const save = value => {
       try {
         const state = {...history.state};
@@ -855,7 +855,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
       if (!link || link.target || link.hasAttribute("download") || link.origin !== location.origin) return;
       const rect = link.getBoundingClientRect();
       if (!rect.height || rect.bottom <= 0 || rect.top >= innerHeight) return;
-      save({path:link.pathname, hash:location.hash, top:Math.round(rect.top), width:innerWidth,
+      save({path:link.pathname, jump:link.hash, hash:location.hash, top:Math.round(rect.top), width:innerWidth,
             height:innerHeight, keyboard:event.detail === 0});
     });
     addEventListener("pageshow", event => {
@@ -872,7 +872,8 @@ function addExperimentLink(root, fields, valid, restore, current) {
       requestAnimationFrame(() => requestAnimationFrame(() => {
         for (const name of inputs) removeEventListener(name,stop);
         if (moved || location.hash !== mark.hash || $("dialog[open]")) return;
-        const card = $$(selector).find(a => a.pathname === mark.path && a.getClientRects().length);
+        const candidates = $$(selector).filter(a => a.pathname===mark.path && a.getClientRects().length);
+        const card = candidates.find(a=>a.hash===mark.jump)||candidates[0];
         if (!card) return;
         const box = card.getBoundingClientRect();
         if (mark.keyboard && document.activeElement === document.body) card.focus({preventScroll:true});
@@ -888,7 +889,7 @@ function addExperimentLink(root, fields, valid, restore, current) {
   root.dataset.ui = "ready";
 
   const chosen = $(".chosen-tag"), tag = new URL(location.href).searchParams.get("tag");
-  if (chosen && tag) {
+  if (chosen && tag && !chosen.closest("[data-view]")) {
     let hits = 0;
     for (const card of $$(".archive .card")) {
       card.hidden = !JSON.parse(card.dataset.tags).includes(tag);

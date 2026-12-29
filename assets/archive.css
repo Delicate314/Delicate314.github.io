@@ -1,0 +1,101 @@
+/* The technical index keeps one card per article, whichever view is open. */
+.archive { --tech-view:ready }
+@media screen { [data-picking-view] .archive .cover img[loading=lazy] { display:none } }
+.archive .tech-controls,.tech-controls nav,.tech-controls a { display:flex; align-items:center }
+.archive[data-view] .archive-head { margin-bottom:8px }
+.tech-controls { column-gap:12px; row-gap:6px; justify-content:space-between; flex-wrap:wrap;
+  margin:0 0 22px; border-bottom:1px solid var(--border); font-size:15px }
+.tech-controls nav { gap:clamp(6px,2.6vw,28px); flex-wrap:wrap }
+.tech-controls a { gap:6px; min-height:46px; padding:0 2px; color:var(--dim); font-weight:530; position:relative }
+.tech-controls a[aria-current] { color:var(--aqua); font-weight:640 }
+.tech-controls a[aria-current]::after { content:""; position:absolute; bottom:-1px; height:2px; border-radius:8px; left:1px; right:1px; background:currentColor }
+.tech-controls a:hover { color:var(--accent) }
+.tech-controls nav span { font:450 12px var(--mono); font-variant-numeric:tabular-nums }
+.tech-controls .tech-toggle { font-size:14px; color:var(--accent); gap:6px; min-width:54px; justify-content:center }
+.tech-toggle .icon { width:17px; height:17px }
+.archive[data-view=cards] .tech-toggle .i-grid,.archive[data-view=list] .tech-toggle .i-lines,
+.archive:not([data-view=list]) :is(.short-demos,.short-category,.short-extra) { display:none }
+.tech-feedback { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(100%); white-space:nowrap }
+.archive[data-topic=tag] .chosen-tag:not([hidden]) + .quick-start { display:flex }
+.archive:not([data-topic=all]) .demo-links a::before { display:none }
+.archive:not([data-topic=all]) .demo-links a { flex:0 1 15%; min-width:88px; max-width:128px }
+.archive[data-view=list] .cards { gap:0; border-top:1px solid var(--border); margin-top:-3px }
+.archive[data-view=list] .tech-controls:has(+.chosen-tag[hidden]) { border-bottom:0; margin-bottom:1px }
+.archive[data-view=list] .card {
+  background:transparent; border:none; border-bottom:1px solid var(--border); border-radius:0;
+  display:flex; align-items:center; justify-content:space-between; gap:12px; animation:none
+}
+.archive[data-view=list] .card:hover { box-shadow:none; transform:none }
+.archive[data-view=list] .card :is(.cover,.read-link,p) { display:none }
+.archive[data-view=list] .card .read-article { display:flex; align-items:center; flex:auto; min-width:0; height:auto; align-self:stretch }
+.archive[data-view=list] .card .read-article:focus-visible { outline-offset:-1px }
+.archive[data-view=list] .card .card-copy { padding:17px 0; min-width:0 }
+.archive[data-view=list] .card h3 { font-size:clamp(17px,1.6vw,20px); margin:5px 0 0; line-height:1.54; text-wrap:balance; font-weight:600; overflow-wrap:anywhere }
+.archive[data-view=list] .card .meta { flex-wrap:wrap; gap:5px 7px; font-size:13px }
+.archive[data-view=list] .meta svg { display:none }
+.archive .short-category { display:inline-flex; align-items:center; gap:12px; color:var(--aqua); font-weight:600; margin-right:6px }
+.short-category::after { content:""; width:1px; height:12px; background:var(--border) }
+.archive[data-view=list] .read-article:is(:hover,:focus-visible) h3 { color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px }
+.short-demos { display:flex; flex-wrap:wrap; gap:5px; flex:none; max-width:38%; justify-content:flex-end }
+.archive[data-view=list] .short-demos a { display:flex; align-items:center; justify-content:center; color:#e8f4ff; gap:9px; height:auto;
+  min-height:52px; background:linear-gradient(115deg,#133059,#0d213e); border:1px solid #82b7ff36; padding:5px 14px; width:156px; border-radius:12px;
+  font-weight:500; font-size:13px }
+.short-demos svg { width:54px; height:32px; color:#a4d7ff }
+.archive[data-view=list] .short-demos a:hover { border-color:#71deda; color:#9cf0ef }
+.short-extra { display:flex; align-items:center; gap:12px; justify-content:center; margin:20px auto 0; width:fit-content;
+  max-width:100%; color:var(--accent); min-height:48px; font-weight:530; font-size:14px }
+.short-extra svg { width:43px; height:30px; border-radius:10px; padding:3px; background:#102947; color:#91efdd }
+.short-extra:hover span { text-decoration:underline; text-underline-offset:4px }
+@media(max-width:970px) {
+  .archive[data-topic=tag] .chosen-tag:not([hidden]) + .quick-start { display:block }
+}
+@media(max-width:760px) {
+  .archive[data-view] .archive-head { gap:4px 10px; margin-bottom:0 }
+  .archive[data-view] .note-index { width:auto; margin-left:auto; gap:12px }
+  .archive[data-view] .note-index a { font-size:13px }
+  .tech-controls { margin-bottom:15px; gap:3px 9px }
+  .tech-controls nav { gap:clamp(3px,2.6vw,18px) }
+  .tech-controls nav a { min-width:42px; justify-content:center; padding-inline:2px; font-size:14px }
+  .tech-controls .tech-toggle { gap:4px; font-size:13px }
+  .archive[data-view=list] .card { gap:10px }
+  .archive[data-view=list] .card .card-copy { padding:15px 0 }
+  .archive[data-view=list] .card .meta { font-size:12px; gap:4px }
+  .archive[data-view=list] .card h3 { font-size:16px; line-height:1.48; margin-top:6px }
+  .short-category { gap:7px }
+  .short-demos { flex-direction:column }
+  .archive[data-view=list] .short-demos a { width:83px; min-height:62px; padding:6px 3px; gap:3px; flex-direction:column; font-size:12px; line-height:1.3 }
+  .short-demos svg { width:48px; height:28px }
+}
+@media(max-width:700px) {
+  .archive:not([data-topic=all]) .demo-links a { flex:0 0 25%; min-width:0 }
+  .archive:not([data-topic=all]) .quick-start:is([data-count="2"],[data-count="3"],[data-count="5"],[data-count="6"]) a { flex-basis:33.3% }
+}
+@media(max-width:480px) {
+  .tech-controls nav span { display:none }
+  .tech-controls nav { gap:clamp(4px,2vw,12px) }
+  .archive[data-view=list] .card h3 { font-size:15.5px }
+}
+@media(max-width:380px) {
+  .archive[data-view] .note-index a .icon { display:none }
+  .archive[data-view=list] .short-demos a { width:70px; font-size:11.5px }
+  .archive[data-view=list] .card .meta { font-size:11.5px }
+  .tech-controls nav { gap:2px }
+}
+@media(max-width:319px) {
+  .tech-controls nav a { min-width:34px; font-size:13px }
+  .tech-controls .tech-toggle { min-width:43px; font-size:12px }
+  .tech-controls .tech-toggle .icon { width:14px }
+  .archive[data-view] .archive-head { column-gap:5px }
+  .archive[data-view] .archive-head h2 { font-size:18px }
+  .archive[data-view] .note-index,.archive[data-view] .archive-head h2 { gap:6px }
+  .archive[data-view] .note-index a { font-size:12px }
+  .archive[data-view=list] .short-category { display:none }
+}
+@media print {
+  .tech-controls,.archive .short-demos,.archive .short-extra { display:none!important }
+  .archive[data-view=list] .card { break-inside:avoid }
+}
+@media (forced-colors:active) {
+  .tech-controls a[aria-current] { text-decoration:underline }
+  .short-demos svg,.short-demos svg *[stroke] { stroke:LinkText }
+}

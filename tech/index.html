@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|catwalk|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -84,10 +84,19 @@
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=0bef9404c3">
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
-  <script src="/assets/site.js?v=65a16cd6af" defer></script>
-  <script src="/assets/scenes.js?v=765ea6689d" defer></script><script src="/assets/notes.js?v=bafb6d4313" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
+  <script src="/assets/site.js?v=dd6beece6f" defer></script>
+  <script src="/assets/scenes.js?v=765ea6689d" defer></script><script src="/assets/notes.js?v=bafb6d4313" defer></script><script>
+  (() => {
+    const params=new URLSearchParams(location.search);
+    if(location.hash==="#demos" || !(params.has("topic")||params.has("tag")||params.get("view")==="list"))return;
+    const show=()=>{delete document.documentElement.dataset.pickingView;};
+    document.addEventListener("DOMContentLoaded",show,{once:true});
+    setTimeout(show,3500);
+    document.documentElement.dataset.pickingView="";
+  })();
+  </script><link rel="stylesheet" href="/assets/archive.css?v=fc63cab473"><script src="/assets/archive.js?v=b3a94720b1" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
 </head>
-<body class="inner illustrated" data-revision="ab58817610" data-search-revision="46d1f2917e">
+<body class="inner illustrated" data-revision="c1ba835b59" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -125,6 +134,14 @@
       <div class="archive-head" id="entries">
         <h2><svg class="icon i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>技术文章<small>15</small></h2>
         <div class="note-index" role="navigation" aria-label="技术博客专题"><a href="#lab"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>算子实验</a><a href="#two-machines"><svg class="icon i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>调试小记</a></div>
+      </div>
+      
+      <div class="tech-controls" hidden>
+        <nav aria-label="按方向筛选技术文章"><a href="/tech/#entries" data-topic="all" aria-current="true">全部</a><a href="/tech/?topic=inference#entries" data-topic="inference">推理<span>4</span></a><a href="/tech/?topic=operators#entries" data-topic="operators">算子<span>6</span></a><a href="/tech/?topic=pixels#entries" data-topic="pixels">图像<span>3</span></a><a href="/tech/?topic=data#entries" data-topic="data">数据<span>2</span></a></nav>
+        <a class="tech-toggle" href="/tech/?view=list#entries" aria-controls="tech-cards" aria-label="切换到列表视图">
+          <svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg><span>列表</span>
+        </a>
+        <span class="tech-feedback" role="status" aria-atomic="true"></span>
       </div>
       <div class="chosen-tag" hidden><span role="status"></span><a href="/tech/#entries">查看全部 <svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></a></div>
       
@@ -316,11 +333,11 @@
           <span>总时延</span>
         </a></div>
       </div>
-      <div class="cards">
-    <article class="card" data-type="tech" data-tags="[&quot;B300&quot;, &quot;SGLang&quot;, &quot;推理加速&quot;, &quot;并发&quot;, &quot;CUDA Graph&quot;, &quot;TTFT&quot;]">
+      <div class="cards" id="tech-cards">
+    <article class="card" data-type="tech" data-tags="[&quot;B300&quot;, &quot;SGLang&quot;, &quot;推理加速&quot;, &quot;并发&quot;, &quot;CUDA Graph&quot;, &quot;TTFT&quot;]" data-subject="inference">
       <a href="/posts/batch-cliff/">
         <div class="cover"><img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/traces.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>推理性能</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-29">2026.12.29</time><i></i>6 分钟阅读</div>
           <h3>32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？</h3>
@@ -329,10 +346,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;图像处理&quot;, &quot;DataMate&quot;, &quot;掩码&quot;, &quot;切块&quot;, &quot;坐标映射&quot;, &quot;Python&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;图像处理&quot;, &quot;DataMate&quot;, &quot;掩码&quot;, &quot;切块&quot;, &quot;坐标映射&quot;, &quot;Python&quot;]" data-subject="pixels">
       <a href="/posts/window-center/">
         <div class="cover"><img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/harbor-rooms.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-picture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="9.2" r="1.7"/><path d="M3 17l5-4 3.2 2.6 5.4-5.3 4.4 4.1"/></svg>图像与动效</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-27">2026.12.27</time><i></i>6 分钟阅读</div>
           <h3>同样亮了十五扇窗，怎么漏掉了一整块？</h3>
@@ -341,10 +358,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;图像处理&quot;, &quot;sRGB&quot;, &quot;线性光&quot;, &quot;降采样&quot;, &quot;Canvas&quot;, &quot;像素&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;图像处理&quot;, &quot;sRGB&quot;, &quot;线性光&quot;, &quot;降采样&quot;, &quot;Canvas&quot;, &quot;像素&quot;]" data-subject="pixels">
       <a href="/posts/light-average/">
         <div class="cover"><img srcset="/assets/card-projector-4b7b131b59-560.webp?v=5be32daf9a 560w, /assets/card-projector-4b7b131b59-960.webp?v=2749987e3f 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/projector.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-picture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="9.2" r="1.7"/><path d="M3 17l5-4 3.2 2.6 5.4-5.3 4.4 4.1"/></svg>图像与动效</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-27">2026.12.27</time><i></i>6 分钟阅读</div>
           <h3>一半黑，一半白，缩成一格怎么是 188？</h3>
@@ -353,10 +370,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;TopK&quot;, &quot;分组求和&quot;, &quot;昇腾&quot;, &quot;听歌年报&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;TopK&quot;, &quot;分组求和&quot;, &quot;昇腾&quot;, &quot;听歌年报&quot;]" data-subject="data">
       <a href="/posts/two-crates/">
         <div class="cover"><img srcset="/assets/card-crates-ca2303db58-560.webp?v=4b3f2f422b 560w, /assets/card-crates-ca2303db58-960.webp?v=0e648ae278 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/crates.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M12 18.5a6.5 6.5 0 0 0 6.5-6.5"/></svg>数据处理</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读</div>
           <h3>两张单曲榜，能拼出年度歌手吗？</h3>
@@ -365,10 +382,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;GDN&quot;, &quot;数值精度&quot;, &quot;PyTorch&quot;, &quot;昇腾&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;GDN&quot;, &quot;数值精度&quot;, &quot;PyTorch&quot;, &quot;昇腾&quot;]" data-subject="operators">
       <a href="/posts/error-pairs/">
         <div class="cover"><img srcset="/assets/card-buoys-bbbbe653f4-560.webp?v=ea09d16417 560w, /assets/card-buoys-bbbbe653f4-960.webp?v=7e96fa195c 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/buoys.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg>算子开发</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读</div>
           <h3>0.0117 大于 0.01，测试却通过了</h3>
@@ -377,10 +394,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;Python&quot;, &quot;区间合并&quot;, &quot;前缀&quot;, &quot;后缀&quot;, &quot;并行归约&quot;, &quot;听歌年历&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;Python&quot;, &quot;区间合并&quot;, &quot;前缀&quot;, &quot;后缀&quot;, &quot;并行归约&quot;, &quot;听歌年历&quot;]" data-subject="data">
       <a href="/posts/joined-days/">
         <div class="cover"><img srcset="/assets/card-lamps-48397bf9a3-560.webp?v=b51bf93016 560w, /assets/card-lamps-48397bf9a3-960.webp?v=f963db6ee7 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lamps.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5M12 18.5a6.5 6.5 0 0 0 6.5-6.5"/></svg>数据处理</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>7 分钟阅读</div>
           <h3>连听了 41 天，按月一算怎么只剩 27 天？</h3>
@@ -389,10 +406,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;GEMM&quot;, &quot;昇腾&quot;, &quot;矩阵乘法&quot;, &quot;Ascend C&quot;, &quot;KLineage&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;GEMM&quot;, &quot;昇腾&quot;, &quot;矩阵乘法&quot;, &quot;Ascend C&quot;, &quot;KLineage&quot;]" data-subject="operators">
       <a href="/posts/tile-turn/">
         <div class="cover"><img srcset="/assets/card-panes-ca3935ce48-560.webp?v=d3d5359117 560w, /assets/card-panes-ca3935ce48-960.webp?v=c7ae35ea82 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/panes.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg>算子开发</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>5 分钟阅读</div>
           <h3>把分块竖起来，矩阵乘法怎么慢了三成？</h3>
@@ -401,10 +418,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;CSS&quot;, &quot;动效&quot;, &quot;前端&quot;, &quot;xjtu_writer&quot;, &quot;星空&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;CSS&quot;, &quot;动效&quot;, &quot;前端&quot;, &quot;xjtu_writer&quot;, &quot;星空&quot;]" data-subject="pixels">
       <a href="/posts/star-loop/">
         <div class="cover"><img srcset="/assets/card-lantern-79a322ad6d-560.webp?v=a06f2ca3f9 560w, /assets/card-lantern-79a322ad6d-960.webp?v=a1cb3e8e8a 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lantern.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-picture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="9.2" r="1.7"/><path d="M3 17l5-4 3.2 2.6 5.4-5.3 4.4 4.1"/></svg>图像与动效</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>4 分钟阅读</div>
           <h3>星空走了一千像素，怎么还差八十？</h3>
@@ -413,10 +430,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;推理加速&quot;, &quot;vLLM&quot;, &quot;MTP&quot;, &quot;性能分析&quot;, &quot;GPU&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;推理加速&quot;, &quot;vLLM&quot;, &quot;MTP&quot;, &quot;性能分析&quot;, &quot;GPU&quot;]" data-subject="inference">
       <a href="/posts/paper-planes/">
         <div class="cover"><img srcset="/assets/card-glider-4857f8f5a0-560.webp?v=24fda8a0fb 560w, /assets/card-glider-4857f8f5a0-960.webp?v=7919605439 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/glider.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>推理性能</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读</div>
           <h3>一次多猜几个 Token，会更快吗？</h3>
@@ -425,10 +442,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;BLAS&quot;, &quot;矩阵乘法&quot;, &quot;昇腾&quot;, &quot;GEMM&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;BLAS&quot;, &quot;矩阵乘法&quot;, &quot;昇腾&quot;, &quot;GEMM&quot;]" data-subject="operators">
       <a href="/posts/column-stride/">
         <div class="cover"><img srcset="/assets/card-lightbox-5ef9105f5e-560.webp?v=e1ede76c03 560w, /assets/card-lightbox-5ef9105f5e-960.webp?v=079e8d0bbe 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lightbox.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg>算子开发</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读</div>
           <h3>lda 填了合法的值，矩阵怎么还会乘错？</h3>
@@ -437,10 +454,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;昇腾&quot;, &quot;CATLASS&quot;, &quot;矩阵乘法&quot;, &quot;算子测试&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;昇腾&quot;, &quot;CATLASS&quot;, &quot;矩阵乘法&quot;, &quot;算子测试&quot;]" data-subject="operators">
       <a href="/posts/untouched-rows/">
         <div class="cover"><img srcset="/assets/card-mailroom-4e1bafd199-560.webp?v=8c70d9b917 560w, /assets/card-mailroom-4e1bafd199-960.webp?v=ba03dced92 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/mailroom.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg>算子开发</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>6 分钟阅读</div>
           <h3>只算三行，为什么还要验另外两行？</h3>
@@ -449,10 +466,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;Triton&quot;, &quot;昇腾&quot;, &quot;TopK&quot;, &quot;LightningIndexer&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;Triton&quot;, &quot;昇腾&quot;, &quot;TopK&quot;, &quot;LightningIndexer&quot;]" data-subject="operators">
       <a href="/posts/rank-window/">
         <div class="cover"><img srcset="/assets/card-ticket-84a81c1143-560.webp?v=e24f8956ed 560w, /assets/card-ticket-84a81c1143-960.webp?v=aabc124600 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/ticket.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg>算子开发</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>8 分钟阅读</div>
           <h3>排在第六，怎么进了 Top 4？</h3>
@@ -461,10 +478,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;昇腾&quot;, &quot;CANN&quot;, &quot;反向传播&quot;, &quot;稀疏算子&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;昇腾&quot;, &quot;CANN&quot;, &quot;反向传播&quot;, &quot;稀疏算子&quot;]" data-subject="operators">
       <a href="/posts/zero-product/">
         <div class="cover"><img srcset="/assets/card-tubes-7cecd9def3-560.webp?v=0d04e6331e 560w, /assets/card-tubes-7cecd9def3-960.webp?v=1ed5bedd00 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/tubes.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM14 6h4v4h-4zM20 3h1v1h-1z"/></svg>算子开发</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-26">2026.12.26</time><i></i>9 分钟阅读</div>
           <h3>乘积是 0，梯度怎么会是 6？</h3>
@@ -473,10 +490,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;昇腾&quot;, &quot;线性注意力&quot;, &quot;GDN&quot;, &quot;Megakernel&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;昇腾&quot;, &quot;线性注意力&quot;, &quot;GDN&quot;, &quot;Megakernel&quot;]" data-subject="inference">
       <a href="/posts/gdn-sync/">
         <div class="cover"><img srcset="/assets/card-chip-63be736f91-560.webp?v=930e107b10 560w, /assets/card-chip-63be736f91-960.webp?v=395d949e08 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/chip.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>推理性能</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-21">2026.12.21</time><i></i>3 分钟阅读</div>
           <h3>GDN 算子里，谁在等谁？</h3>
@@ -485,10 +502,10 @@
         </div>
       </a>
     </article>
-    <article class="card" data-type="tech" data-tags="[&quot;AI 系统&quot;, &quot;性能分析&quot;, &quot;vLLM&quot;]">
+    <article class="card" data-type="tech" data-tags="[&quot;AI 系统&quot;, &quot;性能分析&quot;, &quot;vLLM&quot;]" data-subject="inference">
       <a href="/posts/inference-timing/">
         <div class="cover"><img srcset="/assets/card-train-eeff33006b-560.webp?v=36fbd62c25 560w, /assets/card-train-eeff33006b-960.webp?v=d41c806f8d 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/train.webp" width="1200" height="600" alt="" loading="lazy" decoding="async">
-        <span class="badge"><svg class="icon i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"/></svg>技术博客</span></div>
+        <span class="badge"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>推理性能</span></div>
         <div class="card-copy" data-phrases>
           <div class="meta"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-12-21">2026.12.21</time><i></i>3 分钟阅读</div>
           <h3>推理快了多少？先看怎么计时</h3>
