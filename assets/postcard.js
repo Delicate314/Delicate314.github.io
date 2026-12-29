@@ -239,13 +239,15 @@
     const href=trial.snapshot(), values=href&&trial.parse(href);
     if(!Array.isArray(values))return null;
     if(sweep){
-      if(values.length!==1||!Number.isSafeInteger(values[0])||values[0]<1||values[0]>32768)return null;
+      if(!values.every(Number.isSafeInteger)||values[0]<1||values[0]>32768)return null;
+      if(values.length!==1&&!(trial.key==="pro-decode"&&values.length===3&&
+         values[1]>=0&&values[1]<=2000000&&values[2]>=0&&values[2]<=30000&&(values[1]||values[2])))return null;
     }else if(values.length<2||values.length>5||!values.every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=9999))return null;
     const key=trial.key, id=sweep||key==="pace"?key:key+"-demo";
     const path=canonical.pathname+"?"+key+"="+values.join(".")+"#"+id;
     if(href!==path||trial.root.id!==id)return null;
     const label=space(trial.describe(values));
-    const short=sweep?values[0]+(key.includes("prefill")?" Token":" 并发"):"";
+    const short=sweep?values[0]+(key.includes("prefill")?" Token":values.length===3?" 并发和筛选条件":" 并发"):"";
     return label&&label.length<=300?{href:canonical.origin+path,label,short}:null;
   }
 

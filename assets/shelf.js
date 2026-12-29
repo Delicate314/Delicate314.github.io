@@ -56,7 +56,9 @@
     typeof m.name==="string" && m.name.length>0 && m.name.length<=250 &&
     typeof m.label==="string" && m.label.length<=300 &&
     Array.isArray(m.values) && (charts.has(m.key)?
-      m.path===charts.get(m.key)[0] && m.values.length===1 && charts.get(m.key)[1].includes(m.values[0]):
+      m.path===charts.get(m.key)[0] && charts.get(m.key)[1].includes(m.values[0]) &&
+      (m.values.length===1 || (m.key==="pro-decode" && m.values.length===3 && m.values.every(Number.isSafeInteger) &&
+        m.values[1]>=0 && m.values[1]<=2000000 && m.values[2]>=0 && m.values[2]<=30000 && (m.values[1]||m.values[2]))):
       /^[a-z]{2,24}$/.test(m.key) && m.values.length>=2 && m.values.length<=5 &&
         m.values.every(x=>Number.isInteger(x)&&Math.abs(x)<=9999));
   const runLink=m=>m.path+"?"+m.key+"="+m.values.join(".")+"#"+m.key+(SINGLE_IDS.has(m.key)?"":"-demo");
