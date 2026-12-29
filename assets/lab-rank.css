@@ -1,0 +1,61 @@
+.rack-heading { margin-top:22px; color:var(--label); gap:10px; justify-content:space-between; font-size:13px }
+.rack-heading #rack-range { color:var(--accent-lab) }
+.ticket-rack { --start:12.5%; --extent:50%; position:relative; isolation:isolate; margin:9px 0 15px; padding:5px 0 13px }
+.rail-numbers { text-align:center; color:var(--label); font:13px/1.7 var(--mono); margin-bottom:7px }
+.rail-numbers span { flex:1 }
+.rail-numbers :is(:nth-child(3),:nth-child(4)) { color:white; font-weight:750 }
+.rail-cards { --paper:#dbedfa; --x:6px; --notch:5px; position:relative }
+.ticket {
+  flex:0 0 12.5%; min-width:0; position:relative; display:grid; place-items:center; gap:14px;
+  color:#0e2948; padding:7px 0 11px; transform:translateX(calc(var(--jump,0) * 100%)); isolation:isolate;
+  transition:transform .32s cubic-bezier(.2,.74,.25,1);
+}
+.ticket::before {
+  position:absolute; content:""; inset:0 var(--x); border-radius:6px; z-index:-1;
+  background:linear-gradient(154deg,#fff7,transparent 60%),var(--paper);
+  mask:radial-gradient(circle var(--notch) at left 42%, #0000 91%,#000 100%) left/51% 100% no-repeat,
+       radial-gradient(circle var(--notch) at right 42%,#0000 91%,#000 100%) right/51% 100% no-repeat;
+}
+.ticket::after {
+  content:""; position:absolute; inset:42% calc(var(--x) + var(--notch)) auto;
+  border-top:1px dashed #33516e5c;
+}
+.ticket[data-inside=false] { --paper:#95accb }
+.ticket[data-letter=F] { z-index:2; --paper:#ffc47b; color:#633519 }
+.ticket i { font:650 17px/1.25 var(--mono) }
+.ticket b { font:650 25px/1.3 var(--mono); letter-spacing:-.04em }
+.rail-window {
+  pointer-events:none; position:absolute; z-index:-1; left:var(--start); width:var(--extent); inset-block:0;
+  border-radius:11px; background:#19c5b51a; box-shadow:inset 0 0 0 1.5px #70e5dabe; transition:width .24s,left .24s;
+}
+.rack-tools { display:grid; align-items:center; grid-template-columns:auto 1fr 43%; gap:18px }
+.rack-tools label { gap:9px; cursor:pointer; white-space:nowrap }
+#f-now { color:var(--cream); font:650 19px/1.3 var(--mono) }
+.ticket-result { text-align:center; margin-top:18px; padding-top:15px; border-top:1px solid var(--line) }
+.ticket-result div { flex:1; font-size:13px; color:var(--label) }
+.ticket-result div + div { border-left:1px solid var(--line) }
+.ticket-result b { display:block; font:600 20px/1.5 var(--mono); margin-top:3px; color:#fafcff; white-space:nowrap }
+#rank-final { color:var(--accent-lab) }
+@media (max-width:680px) {
+  .rack-heading { margin-top:16px }
+  .ticket-rack { margin:7px 0 8px; padding-bottom:10px }
+  .rail-cards { --x:3px; --notch:3.5px }
+  .ticket { gap:12px; padding:5px 0 8px }
+  .ticket i { font-size:14px }
+  .ticket b { font-size:clamp(15px,4.8vw,22px) }
+  .ticket::before { border-radius:4px }
+  .rail-numbers { font-size:12px; margin-bottom:4px }
+  .rack-tools { grid-template-columns:auto 1fr; gap:5px 16px }
+  .rack-tools .lab-pills { grid-column:1/-1 }
+  .ticket-result { margin-top:15px; padding-top:12px }
+  .ticket-result b { font-size:clamp(14px,4.25vw,19px); letter-spacing:-.035em }
+}
+@media (max-width:360px) {
+  .rail-cards { --x:2px; --notch:3px }
+  .ticket-result b { font-size:14px }
+  .rack-heading { font-size:12px }
+}
+@media print {
+  .ticket::before { border:1px solid #999; background:#fff; mask:none }
+  .ticket[data-letter=F]::before,.rail-window { border:2px solid #222 }
+}

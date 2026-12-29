@@ -1,3 +1,95 @@
+/* The shortcut strip uses the same anchors as the search index. */
+.quick-start {
+  display:flex; align-items:center; gap:clamp(12px,2.2vw,36px); margin:0 0 27px;
+  padding:11px 12px 11px clamp(18px,2.7vw,34px); border:1px solid #5982b840; border-radius:16px;
+  color:#e5f1ff; background-color:#0a1f39;
+  background-image:radial-gradient(ellipse 45% 125% at 3% 0,#27528a6b,transparent),
+    linear-gradient(90deg,#9acbff09 1px,transparent 1px),linear-gradient(#9acbff09 1px,transparent 1px);
+  background-size:auto,18px 18px,18px 18px;
+  scroll-margin-top:30px;
+}
+.quick-title { display:flex; align-items:center; gap:12px; font-size:15px; letter-spacing:.09em; color:#d9efff }
+.quick-title .icon { width:16px; color:#8dbde5 }
+.demo-links {
+  display:flex; flex:1; min-width:0; flex-wrap:wrap; justify-content:center; row-gap:4px;
+}
+.demo-links a {
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  padding:8px 4px; min-height:74px; border-radius:10px; color:#d9e7f5;
+  font-size:14px; font-weight:530; line-height:1.4; text-align:center;
+}
+.demo-links a + a::before {
+  content:""; position:absolute; left:0; top:24%; width:1px; height:52%; background-color:#b4ccff25;
+}
+.demo-links a:hover,.demo-links a:focus-visible { background:#3e98ff20; color:#fff }
+.demo-links a:focus-visible { outline:2px solid #87e8ff; outline-offset:-1px }
+.demo-links svg { flex:none; color:#8fddff; width:58px; height:34px }
+.demo-links [data-try="stars-demo"] svg { color:#b4c0ff }
+.demo-links [data-try="mtp-demo"] svg { color:#a6d4ff }
+.demo-links [data-try="estimate"] svg { color:#9be8dd }
+.demo-links [data-try="sync-demo"] svg { color:#73e5cc }
+.demo-links [data-try="product-demo"] svg { color:#ffb66b }
+.demo-links [data-try="rank-demo"] svg { color:#cfbbff }
+.demo-links [data-try="gather-demo"] svg { color:#cfdefa }
+.demo-links [data-try="stride-demo"] svg { color:#98d6ff }
+.demo-links .filament { filter:drop-shadow(0 0 2px #ff93248c) }
+.chosen-tag:not([hidden]) + .quick-start { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) .demo-links {
+    & a,& svg * { transition:background-color .2s,color .2s,opacity .3s,transform .36s ease-out }
+    & a:is(:hover,:focus-visible) {
+      & .offset { transform:translateX(20px) }
+      & .rise-star { transform:translateY(-8px) }
+      & .flight { transform:translateX(6px) }
+      & .needle { transform-origin:36px 32px; transform:rotate(-57deg) }
+      & .early { transform:translateX(-20px) }
+      & .hold { opacity:0 }
+      & .arrival { animation:arriving .55s steps(6) }
+      & .thread { animation:threading .6s ease }
+      & .pick { transform:translateY(-6px) }
+      & .filament { filter:drop-shadow(0 0 3px #ff931b); stroke:#fff4c9 }
+    }
+  }
+}
+@keyframes arriving { from { clip-path:inset(0 74% 0 0) } to { clip-path:inset(0) } }
+@keyframes threading { from { stroke-dasharray:52; stroke-dashoffset:52 } to { stroke-dasharray:52; stroke-dashoffset:0 } }
+.demo-links a { min-width:0; flex:0 0 12.5% }
+.demo-links a:nth-child(8n+1)::before { display:none }
+.demo-links svg { max-width:90% }
+.demo-links [data-try="tile-demo"] svg { color:#83d4ff }
+.demo-links [data-try="streak-demo"] svg { color:#ffdb96 }
+.demo-links [data-try="tide-demo"] svg { color:#89dbf1 }
+.demo-links [data-try="crate-demo"] svg { color:#ffc87c }
+@media screen and (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) .demo-links a:is(:hover,:focus-visible) {
+    & .tide-jump { transform:translateX(17px) }
+    & .tide-jump+.tide-jump { transform:translateX(-17px) }
+    & .crate-spin { transform:translateY(-4px) }
+    & .trace-cue { transform:translate(15px,-1px) }
+  }
+}
+@media(max-width:970px) {
+  .quick-start { display:block; padding:10px 10px 9px }
+  .quick-title { justify-content:center; font-size:13px; letter-spacing:.09em; margin-bottom:4px; color:#b5d5f8 }
+  .quick-title::after,.quick-title::before { content:""; width:22px; height:1px; background:#87bbf680 }
+  .quick-title .icon { display:none }
+  .demo-links a { font-size:13px; padding:6px 2px; gap:4px; min-height:66px }
+}
+@media(max-width:700px) {
+  .quick-start { margin:3px auto 19px; padding:9px 8px 8px }
+  .demo-links svg { width:50px; height:30px }
+  .demo-links a { flex-basis:25%; min-height:62px; padding:6px 0; gap:3px }
+  .demo-links a:nth-child(4n+1)::before { display:none }
+}
+@media(max-width:350px) {
+  .quick-start { padding-inline:4px }
+  .demo-links a { font-size:12px }
+}
+@media(forced-colors:active) {
+  .demo-links svg,.demo-links svg *[stroke] { stroke:LinkText }
+  .demo-links svg *[fill]:not([fill=none]) { fill:LinkText }
+}
+@media print { .quick-start { display:none } }
 /* The technical index keeps one card per article, whichever view is open. */
 .archive { --tech-view:ready }
 @media screen { [data-picking-view] .archive .cover img[loading=lazy] { display:none } }

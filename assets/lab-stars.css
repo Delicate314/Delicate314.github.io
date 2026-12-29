@@ -1,0 +1,59 @@
+/* A comparison of the last and first frame at the same scale. */
+.star-lab {
+  background:radial-gradient(ellipse at 50% 23%,#16589965,transparent 64%),
+             linear-gradient(175deg,#0c2a53,#071933 73%);
+}
+.star-lab .lab-reset { white-space:nowrap }
+.star-lab .lab-voice { min-height:86px }
+.sky-tools #star-play { min-width:7.6em }
+.star-lab .lab-pills button { white-space:nowrap; min-width:0; padding:0 2px }
+.star-strip-labels { margin:20px 0 10px; display:flex; gap:2.17%; font-size:14px }
+.star-strip-labels > span { display:flex; flex:1; gap:6px; flex-wrap:wrap; align-items:center; justify-content:space-between }
+#star-print-mode { display:none }
+.star-strip-labels b { font-weight:550; color:#daedff }
+.star-strip-labels i { font:13px/1.3 var(--mono); color:#b2d4ff }
+.star-strip-labels span:first-child i { color:#ffe59c }
+.star-strip { display:block; width:100%; height:auto; filter:drop-shadow(0 4px 13px #010c2629) }
+.star-strip-control { margin:16px 0 6px; display:grid; align-items:center; grid-template-columns:auto 1fr auto; gap:13px; color:var(--label) }
+.star-strip-control output { font:14px/1.65 var(--mono); min-width:7.8em; text-align:right; color:#e5f2ff }
+.sky-tools { display:flex; justify-content:center; align-items:center; gap:8px }
+.sky-tools button { color:#deebff; font-weight:470; min-height:38px; padding:5px 14px; border-radius:11px; background:#18325c; border:1px solid #6cb0ff2b }
+.sky-tools button:hover { background:#234c7d }
+.sky-tools .icon { display:block; color:#a5dbff; width:16px; height:16px }
+.star-lab:not([data-playing=true]) .i-pause,.star-lab[data-playing=true] .i-play { display:none }
+.star-scale { display:block; margin:10px 0 0; color:var(--label); font-size:13px; line-height:1.65; text-wrap:pretty }
+@media(max-width:570px) {
+  .star-strip-labels { margin:15px 0 9px; font-size:13px; gap:4% }
+  .star-strip-labels i { font-size:12px }
+  .star-strip-control { font-size:13px; margin:8px 0 6px; gap:9px }
+  .star-strip-control output { font-size:12px; min-width:8em }
+  .sky-tools { gap:6px }
+  .sky-tools #star-play { min-width:6em }
+  .sky-tools button { font-size:13px; padding:5px 4px; flex:auto }
+  .star-scale { font-size:12px }
+  .star-lab .lab-voice p { font-size:13px }
+  .star-lab .lab-voice { min-height:105px }
+  .star-lab .lab-voice b { text-wrap:pretty }
+  .star-strip-labels span:first-child { padding-right:4px }
+}
+@media(max-width:370px) {
+  .star-strip-labels { font-size:12px; margin:13px 0 7px }
+  .star-strip-labels i { font-size:11px }
+  .star-strip-control { font-size:12px; gap:8px }
+  .sky-tools button { padding:4px 2px; min-width:0; font-size:12px; gap:2px }
+  .sky-tools .icon { width:13px; height:13px }
+  .star-lab .lab-pills button { font-size:12px }
+  .star-lab .lab-voice { padding:10px; min-height:117px }
+}
+@media print {
+  .article-lab.star-lab { padding:8pt; margin:7pt 0; break-inside:avoid }
+  .star-lab .star-strip-control,.star-lab .sky-tools { display:none }
+  .star-strip { width:95%; margin:0 auto; filter:none; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .star-strip-labels { margin:6pt 2.5% 4pt; font-size:10pt }
+  #star-print-mode { display:inline; font:inherit }
+  .star-strip-labels > span:first-child { justify-content:flex-start }
+  .star-strip-labels i { margin-left:auto }
+  .star-scale,.star-lab .lab-voice,.prose .star-lab .lab-voice p { font-size:9pt }
+  .star-lab .lab-voice { margin:5pt 0 0; padding:1pt 2pt; min-height:0 }
+  .star-lab .star-strip [color] { color:#deeeff !important }
+}

@@ -1,0 +1,253 @@
+/* The about page looks across the lake from the lighthouse shore. */
+@media screen {
+  .profile {
+    position: relative; isolation: isolate;
+    --haze: #086ce227; --starlight: #73baff; --shore-height: max(270px,33.333vw);
+    --mast-height: clamp(465px,35.13vw,820px);
+    background: var(--bg);
+  }
+  [data-theme=light] .profile { --haze: #70baf334; --starlight: #417fbc }
+  .profile .bar { position: absolute; inset: 0 0 auto; color: white; border: none; --accent: #80cbff }
+  .profile .resume { width: auto; max-width: none }
+  .profile .resume > section { width: min(var(--size),930px); margin-inline: auto }
+  .profile-mast {
+    position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center;
+    min-height: var(--mast-height); padding: calc(var(--bar) + 36px) 0 70px;
+    color: white; background: #021338; --accent: #85cfff;
+    --copy: #e0eafb; --dim: #b4c9e7;
+  }
+  .beacon-sky { position: absolute; inset: 0; pointer-events: none; z-index: -1 }
+  .beacon-sky .painting {
+    width: max(100%,1324px); height: 100%; aspect-ratio: 2115 / 743;
+    inset: auto auto 0 50%; transform: translateX(-50%); background: none; mask-image: none;
+  }
+  .beacon-sky img { width: 100%; height: 100% }
+  .beacon-sky #sky { mask-image: linear-gradient(transparent 50px,#000 95px) }
+  .beacon-sky::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(#020b238c,transparent 23%),
+                radial-gradient(ellipse 47% 42% at 29% 61%,#020d2ac4,#020e2a82 45%,transparent 79%),
+                linear-gradient(0deg,#061124,transparent 10%);
+  }
+  .profile .page-lead { padding: 0; border: none; width: min(var(--size),1040px); margin-inline: auto; text-shadow: 0 2px 12px #0006 }
+  .profile .page-lead h1 { font-size: clamp(42px,3.8vw,64px); margin: 14px 0 }
+  .profile .page-lead h1 small { font-size: .46em; margin-left: 10px }
+  .profile .skills { margin-top: 23px; color: #daecff }
+  .profile .skills span {
+    border: 1px solid #b8ddff30; background: #3368ab38; border-radius: 7px;
+    backdrop-filter: blur(6px); padding: 4px 10px;
+  }
+  .profile-controls {
+    position: absolute; inset: auto 0 22px; margin-inline: auto; width: var(--size);
+    display: flex; gap: 10px; justify-content: flex-end; align-items: center;
+  }
+  .profile #motion {
+    position: static; border: 1px solid #b5dcff4f; color: #eff7ff;
+    background: #031530a8; backdrop-filter: blur(8px);
+  }
+  .profile-controls #motion:hover { background: #153b68; border-color: #91c9ff }
+  .lake-sky {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1;
+    mask-image: linear-gradient(transparent var(--mast-height),#000 calc(var(--mast-height) + 130px));
+    background: radial-gradient(ellipse 38% 560px at 0 14%,var(--haze),transparent),
+                radial-gradient(ellipse 32% 830px at 103% 31%,var(--haze),transparent),
+                radial-gradient(ellipse 37% 810px at -3% 57%,var(--haze),transparent),
+                radial-gradient(ellipse 35% 660px at 101% 78%,var(--haze),transparent);
+  }
+  .lake-sky::before,.beacon-sky::before {
+    content: ""; position: absolute; inset: 0; color: var(--starlight); opacity: .53;
+    background-image: radial-gradient(1px at 24px 29px,currentColor 50%,transparent),
+                      radial-gradient(1.6px at 83px 146px,currentColor 50%,transparent),
+                      radial-gradient(1px at 159px 72px,currentColor 50%,transparent),
+                      radial-gradient(1.2px at 39px 214px,currentColor 50%,transparent);
+    background-size: 107px 139px,231px 249px,283px 202px,181px 311px;
+  }
+  .lake-sky::before { mask-image: linear-gradient(90deg,black,transparent 22%,transparent 78%,black) }
+  .constellation { position: absolute; width: clamp(56px,calc(46vw - 455px),205px); color: var(--starlight); opacity: .54 }
+  .constellation polyline { stroke: currentColor; stroke-width: .85; opacity: .49; fill: none }
+  .constellation use { animation: glow 4s ease-in-out infinite alternate }
+  .constellation use:nth-child(2n) { animation-delay: -3s }
+  .constellation use:nth-child(3n) { animation-delay: -6s }
+  .constellation:nth-of-type(2) { left: 2%; top: calc(var(--mast-height) + 125px) }
+  .constellation:nth-of-type(3) { right: 1.4%; top: 32% }
+  .constellation:nth-of-type(4) { left: 1.5%; top: 55% }
+  .constellation:nth-of-type(5) { right: 1.7%; top: 75% }
+  .lake-sky .shore {
+    position: absolute; bottom: 0; width: 100%; height: var(--shore-height); object-fit: cover;
+    mask-image: linear-gradient(transparent,#000 70%); z-index: -1;
+  }
+  [data-theme=light] .lake-sky::after {
+    content: ""; position: absolute; inset: auto 0 0; height: var(--shore-height); z-index: -2;
+    background: linear-gradient(transparent 52%,#b8dfff 61%,#4d98ee 72%,#0f49a0 84%);
+  }
+  [data-theme=light] .lake-sky .shore { mask-image: linear-gradient(transparent 57%,#0002 63%,#000b 74%,#000 82%) }
+  .profile footer { margin-top: max(112px,9.5vw); border: none; color: #dce9ff; text-shadow: 0 1px 5px #010c22 }
+  [data-theme=light] .profile footer { margin-top: max(112px,11.5vw) }
+  .profile footer a:hover { color: #93ddff }
+  .profile .backtop { border-color: #bddeff61; background: #0316328a }
+}
+@media screen and (min-width: 374px) {
+  .profile .page-lead p span { display: block; text-wrap: balance }
+}
+@media screen and (min-width: 2335px) {
+  .beacon-sky .painting { width: 2335px; mask-image: linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent) }
+}
+@media screen and (max-width: 1100px) {
+  .profile .page-lead p { font-size: 16px; max-width: 60% }
+  .profile .skills { max-width: 60%; gap: 7px }
+  .profile .skills span { font-size: 12px; padding-inline: 8px }
+  .constellation { opacity: .35; width: 5.5vw; margin-inline: -1% }
+}
+@media screen and (max-width: 960px) {
+  .beacon-sky .painting { width: 1260px; height: auto; left: 67%; transform: translateX(-67%); mask-image: linear-gradient(transparent,#000 10%) }
+  .profile .skills { max-width: 360px }
+  .constellation { display: none }
+}
+@media screen and (max-width: 760px) {
+  .profile-mast { min-height: 0; padding: calc(var(--bar) + 27px) 0 clamp(236px,73vw,348px) }
+  .profile .page-lead h1 { font-size: clamp(32px,9vw,43px); margin: 12px 0 }
+  .profile .page-lead h1 small { font-size: .49em; margin-left: 4px }
+  .profile .page-lead p { font-size: 15px; line-height: 1.8; max-width: 100%; text-wrap: pretty }
+  .profile .skills { gap: 7px; margin-top: 16px; max-width: 100% }
+  .profile .skills span { font-size: 12px; padding: 3px 8px }
+  .beacon-sky { background: radial-gradient(ellipse at 83% 63%,#063369,transparent 60%),linear-gradient(#020e2a,#041942) }
+  .beacon-sky .painting {
+    width: clamp(709px,222vw,1050px); height: auto;
+    left: 84%; transform: translateX(-84%); mask-image: linear-gradient(transparent,#000 20%);
+  }
+  .beacon-sky #sky { mask-image: none }
+  .profile .beacon-sky::after { background: linear-gradient(0deg,#061124,transparent 5%) }
+  .profile-controls { inset: calc(var(--bar) + 21px) 0 auto; gap: 7px }
+  .lake-sky .shore { object-position: 15% bottom }
+  .profile footer { margin-top: 98px; padding: 24px 0 11px }
+  .lake-sky::before { mask-image: linear-gradient(90deg,black,transparent 7%,transparent 93%,black) }
+}
+@media screen and (max-width: 552px) {
+  .profile .skills { max-width: min(360px,100%) }
+}
+/* Navigation to verifiable work, in the same order as the profile. */
+.profile-way {
+  width: min(var(--size),930px); margin: 23px auto 0; padding-bottom: 17px;
+  border-bottom: 1px solid var(--border); flex-wrap: wrap; justify-content: space-between;
+}
+.profile-way > div { flex-wrap: wrap; gap: 2px clamp(12px,1.65vw,26px) }
+.profile-way a { padding: 7px 0; font-size: 14px }
+.profile-way > div:first-child a { color: var(--copy) }
+.profile-way a:hover { color: var(--aqua) }
+.resume .entry > div { min-width: 0 }
+.resume .entry:target {
+  background: linear-gradient(90deg,transparent,var(--tint) 36%,transparent);
+  border-color: var(--flare);
+}
+.project-row p { margin-top: 9px }
+.cann-label { margin: 36px 0 12px; color: var(--aqua); font-size: 17px; scroll-margin-top: 25px }
+#awards a { display: inline-flex; align-items: center; gap: 4px }
+.profile .page-lead p .focus-term { display: inline; white-space: nowrap }
+.op-benchmark {
+  margin-top: 14px; border-left: 2px solid var(--flare); border-radius: 0 10px 10px 0;
+  background: linear-gradient(95deg,var(--tint),transparent);
+  font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.op-benchmark summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px;
+  padding: 12px 14px; color: var(--copy); line-height: 1.75; -webkit-tap-highlight-color: var(--tint);
+}
+.op-stat { display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.op-stat strong { color: var(--aqua); font: 650 21px/1.3 var(--mono); letter-spacing: -.04em }
+.op-toggle { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--accent); font-size: 13px }
+.op-toggle .icon { width: 16px; height: 16px }
+.op-result { flex-basis: 100%; overflow-wrap: anywhere; text-wrap: pretty }
+.op-benchmark summary:hover .op-toggle { text-decoration: underline; text-underline-offset: 4px }
+.contribution .op-benchmark p { margin: 0 14px; font-size: 14px; text-wrap: pretty }
+.op-benchmark summary + p { border-top: 1px solid var(--border); color: var(--fg); padding: 10px 0 4px }
+.op-benchmark p:last-child { padding-bottom: 12px }
+@media (max-width: 410px) {
+  .op-benchmark summary { padding: 11px 10px; column-gap: 6px }
+  .op-stat { gap: 6px; font-size: 13px }
+  .op-stat strong { font-size: 18px }
+  .contribution .op-benchmark p { margin-inline: 10px }
+}
+@media print { .op-benchmark { display: none !important } }
+/* Keep each public result with its entrant and point to the exact event tab. */
+@media screen {
+  .resume .honor-row {
+    display: grid; grid-template-columns: minmax(0,1fr) auto;
+    align-items: baseline; gap: 0 16px; scroll-margin-top: 24px;
+  }
+  .honor-part { display: inline-block; max-width: 100% }
+  .honor-kind { margin-right: 7px; font-size: .94em; color: var(--dim) }
+  .honor-row:target { background: linear-gradient(90deg,transparent,var(--tint),transparent) }
+  .resume .honor-row small {
+    grid-column: 1/-1; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0 14px; line-height: 1.7; margin: 1px 0 -7px;
+  }
+  .honor-entrant { display: inline-flex; align-items: center; white-space: nowrap; color: var(--copy) }
+  .honor-entrant::before { content: ""; border-left: 1px solid var(--border); height: 1em; margin-right: 14px }
+  .honor-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-left: auto }
+  .honor-links a { min-height: 38px; white-space: nowrap }
+}
+@media screen and (max-width: 760px) {
+  .resume .honor-row { column-gap: 10px }
+  .resume .honor-row small { margin: 3px 0 -9px; column-gap: 10px }
+  .honor-track { flex-basis: 100%; overflow-wrap: anywhere }
+  .honor-entrant::before { display: none }
+  .honor-links { gap: 0 14px }
+  .honor-links a { min-height: 44px }
+}
+@media screen and (max-width: 365px) {
+  .resume .honor-row small { column-gap: 6px }
+  .honor-kind { margin-right: 5px }
+  .honor-links { gap: 0 9px }
+}
+@media screen and (max-width: 340px) {
+  #award-long-context .honor-track .honor-part { display: block }
+  #award-long-context .honor-dot { display: none }
+  #award-annual .honor-track { flex-basis: auto }
+  #award-annual .honor-entrant::before { display: inline-block; margin-right: 6px }
+  #award-annual .honor-links { flex-basis: 100%; justify-content: flex-end }
+}
+@media print {
+  .honor-links, .honor-entrant { display: none }
+  .resume .honor-row small { order: 1; margin-left: 0 }
+  .honor-row strong { order: 2; margin-left: auto }
+}
+/* Season results stay on the website and out of the résumé print layout. */
+.season-results { margin:34px 0 0; scroll-margin-top:26px }
+.season-results h3 { margin:0; font-size:19px; font-weight:610; line-height:1.55; color:var(--fg) }
+.season-results>p { color:var(--dim); font-size:14px; line-height:1.7; margin:5px 0 14px }
+.season-row {
+  display:grid; grid-template-columns:minmax(178px,24%) minmax(0,1fr) auto; gap:10px 23px;
+  align-items:center; padding:17px 0; border-top:1px solid var(--border); scroll-margin-top:22px
+}
+.season-row:target { background:linear-gradient(90deg,transparent,var(--tint),transparent) }
+.season-meta h4 { color:var(--fg); font-size:16px; font-weight:580; letter-spacing:0; margin:0; line-height:1.6 }
+.season-meta small { display:block; color:var(--dim); margin-top:2px; line-height:1.5; font-size:13px }
+.season-row a { align-self:center; font-size:14px; white-space:nowrap; padding-block:9px }
+.season-honors { color:var(--copy); font-size:15px; line-height:1.75 }
+.season-honors>div { display:grid; grid-template-columns:3.5em minmax(0,1fr); align-items:baseline; gap:10px }
+.season-honors>div+div { margin-top:4px }
+.season-honors b { color:var(--aqua); font-size:14px; font-weight:550; white-space:nowrap }
+.season-honors span { overflow-wrap:anywhere }
+@media (max-width:760px) {
+  .season-row { grid-template-columns:1fr auto; gap:10px; padding:17px 0 18px }
+  .season-honors { grid-row:2; grid-column:1/-1 }
+  .season-honors>div { gap:7px }
+  .season-honors { min-width:0 }
+  .season-row a { min-height:44px; font-size:13px }
+  .season-results h3 { font-size:17px }
+}
+@media print {
+  .season-results { display:none!important }
+}
+
+@media (max-width: 760px) {
+  .profile-way { margin-top: 10px; padding-bottom: 9px; gap: 4px }
+  .profile-way > div { gap: 1px 16px }
+  .profile-way a { font-size: 13px }
+  .project-row .related { gap: 2px 16px }
+  .project-row .related a { padding: 6px 0 }
+  .project-row .project { flex-wrap: wrap; gap: 3px 12px }
+}
+
+
+@media print { .profile .paper-link { display:none!important } }

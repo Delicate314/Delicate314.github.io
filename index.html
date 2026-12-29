@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|date-index|labs|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|snippets|offsets|cluster|catwalk|archive|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -82,12 +82,14 @@
     root.dataset.covers = "nearby";
   })();
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=8ddba699be">
-  <link rel="stylesheet" href="/assets/folio.css?v=150019bd85">
+  <link rel="stylesheet" href="/assets/site.css?v=eb5377dd3e">
+  <link rel="stylesheet" href="/assets/chapters.css?v=348aeafcb0">
+  <link rel="stylesheet" href="/assets/folio.css?v=4d007b1dfe">
+  <link rel="stylesheet" href="/assets/sketches.css?v=210fa47487">
   <script src="/assets/site.js?v=3ecabe4218" defer></script>
   <script src="/assets/scenes.js?v=765ea6689d" defer></script><script src="/assets/shelf.js?v=0c6cca7f66" defer></script>
 </head>
-<body class="home" data-release="d48abf2d15343bc2867d" data-revision="a807ee7149" data-search-revision="3f365f9257">
+<body class="home" data-release="75e3b0b1b59ad975d7f9" data-revision="f24e24d720" data-search-revision="3f365f9257">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
