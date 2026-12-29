@@ -9,6 +9,10 @@
   const tabs=all("[data-metric]"), loads=all("[data-requests]");
   const channels=all(".trace-channel"), selects=all("select");
   const grid=get(".trace-grid"), paths=all(".trace-path");
+  const details=get(".trace-data"), pair=get(".trace-pair"), original=get(".trace-original");
+  const modes=all("[data-detail]"), header=get(".trace-units"), table=get(".trace-data table");
+  const lines=Array.from(table.tBodies[0].rows);
+  let mode="pair";
   const counts=loads.map(b=>Number(b.dataset.requests));
   const metrics=[
     ["总吞吐","Token/s",1],["整批用时","秒",3],["平均首字","毫秒",2],["首字 P95","毫秒",2]
@@ -55,6 +59,40 @@
     if(m===2)return prefix+"A"+higher+" 平均要比 A"+lower+" 多等 "+delta+" "+unit+"才看到首字。";
     return prefix+"首字等待的 P95，A"+higher+" 比 A"+lower+" 多 "+delta+" "+unit+"。";
   }
+  function renderDetails() {
+    if(!details.open)return;
+    const compare=mode==="pair", same=mode==="same";
+    modes.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.detail===mode)));
+    pair.hidden=!compare;
+    original.hidden=compare;
+    if(compare) {
+      get("#pair-count").textContent=c+" 个请求";
+      const rows=all(".trace-pair [role=row]");
+      rows.forEach((line,i)=>line.classList.toggle("current",i===m+1));
+      runs.forEach((id,j)=>{
+        const row=sample(id,c);
+        rows[0].children[j+1].textContent="A"+id;
+        metrics.forEach(([,unit,digits],i)=>{
+          rows[i+1].children[j+1].textContent=row?fmt(row[i+1],digits):"未测";
+        });
+      });
+      return;
+    }
+    let visible=0;
+    for(const row of lines) {
+      const id=Number(row.cells[0].textContent.trim().slice(1));
+      const load=Number(row.cells[1].textContent);
+      row.hidden=same && c!==load;
+      if(row.hidden)continue;
+      visible++;
+      row.classList.toggle("on-a",id===runs[0]&&c===load);
+      row.classList.toggle("on-b",id===runs[1]&&c===load);
+    }
+    const scope=same?c+" 个请求 · "+visible+" 组记录":"全部 "+visible+" 组记录";
+    const note="点配置名可以回到曲线。选新配置时，替换橙色一组。";
+    header.textContent=scope+"。"+note;
+    table.setAttribute("aria-label","B300 单卡实验 · "+scope);
+  }
   function update() {
     const sets=runs.map(id=>data[id]);
     const samples=sets.map(parts=>parts[3]);
@@ -92,6 +130,7 @@
     get("#trace-readout").textContent=sentence;
     get("#trace-values").textContent=c+" 个请求，"+label+"，"+runs.map((n,i)=>
       "A"+n+" "+(values[i]==null?"未测":fmt(values[i],digits)+" "+unit)).join("，")+"。";
+    renderDetails();
   }
   function choose(n) {
     if(c===n||n>maxLoad)return;
@@ -140,6 +179,50 @@
   update();
   get(".trace-tabs").hidden=get(".trace-steps").hidden=false;
   root.classList.add("trace-ready");
+  const showChart=()=>{
+    tabs[m].focus({preventScroll:true});
+    root.scrollIntoView({block:"start",behavior:"instant"});
+  };
+  const back=get(".trace-return");
+  back.addEventListener("click",showChart);
+  back.hidden=get(".trace-views").hidden=false;
+  // Each shortcut reads a verified row, never an interpolated point.
+  for (const row of lines) {
+    const cell=row.cells[0], run=Number(cell.textContent.slice(1)), n=Number(row.cells[1].textContent);
+    const btn=document.createElement("button");
+    btn.className="trace-point";
+    btn.type="button";
+    btn.textContent=cell.textContent;
+    btn.setAttribute("aria-label","在曲线中看 A"+run+"，"+n+" 个请求");
+    btn.addEventListener("click",()=>{
+      if(!runs.includes(run))runs[0]=run;
+      c=n;
+      update();
+      showChart();
+    });
+    cell.replaceChildren(btn);
+  }
+  const units=["配置","并发","吞吐 · Token/s","用时 · 秒","平均首字 · 毫秒","首字 P95 · 毫秒"];
+  units.forEach((name,i)=>{table.tHead.rows[0].cells[i].textContent=name;});
+  // Retain the native table relationships when narrow screens display each
+  // record as a grid and a browser no longer infers roles from the markup.
+  table.setAttribute("role","table");
+  for(const group of [table.tHead,...table.tBodies]) {
+    group.setAttribute("role","rowgroup");
+    for(const row of group.rows) {
+      row.setAttribute("role","row");
+      for(const cell of row.cells)cell.setAttribute("role",group===table.tHead?"columnheader":cell.cellIndex?"cell":"rowheader");
+    }
+  }
+  for (const b of modes)b.addEventListener("click",()=>{
+    if(mode===b.dataset.detail)return;
+    mode=b.dataset.detail;
+    renderDetails();
+    const frame=get(".trace-original .table-wrap");
+    if(frame)frame.scrollTop=0;
+  });
+  details.addEventListener("toggle",renderDetails);
+  renderDetails();
   const tableFrame=get(".trace-data .table-wrap");
   if(tableFrame) {
     tableFrame.tabIndex=0;

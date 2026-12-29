@@ -65,9 +65,9 @@
   <link rel="stylesheet" href="/assets/folio.css?v=d230372a0c">
   <script src="/assets/site.js?v=dd6beece6f" defer></script>
   <script src="/assets/reading.js?v=ebc8966cb5" defer></script><script src="/assets/shelf.js?v=195e23fac2" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=192409b69a"><script defer src="/assets/labs.js?v=3e43b5c843"></script><link rel="stylesheet" href="/assets/traces.css?v=dd38ec0c60"><script defer src="/assets/traces.js?v=acbae33db6"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
+<link rel="stylesheet" href="/assets/labs.css?v=192409b69a"><script defer src="/assets/labs.js?v=3e43b5c843"></script><link rel="stylesheet" href="/assets/traces.css?v=2fd8a42a68"><script defer src="/assets/traces.js?v=d98f5ef570"></script>  <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner" data-revision="c1ba835b59" data-search-revision="46d1f2917e">
+<body class="inner" data-revision="51451eb928" data-search-revision="46d1f2917e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -203,13 +203,30 @@
       <p class="trace-key">每个点是一批请求。连线用来对照，空白处没有实测值。图上限指解码图的最大批大小，运行指服务端同时运行的请求数上限。</p>
       
       <details class="trace-data">
-        <summary>查看 41 组实测数据</summary>
-        <p>吞吐单位为 Token/s，整批用时为秒。平均值和 P95 都指首个 Token 的等待时间，单位为毫秒。<span class="trace-hint">左右滑动可查看全部指标。</span></p>
-        <button type="button" class="trace-download" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>下载 CSV</button>
+        <summary>对照明细 · 41 组实测数据</summary>
+        <div class="trace-views" role="group" aria-label="明细范围" hidden>
+          <button type="button" data-detail="pair" aria-pressed="true">图上两组</button>
+          <button type="button" data-detail="same" aria-pressed="false">同一并发</button>
+          <button type="button" data-detail="all" aria-pressed="false">全部记录</button>
+        </div>
+        <div class="trace-pair" role="table" aria-label="同一批大小下的两组配置" hidden>
+          <div role="row">
+            <span role="columnheader" id="pair-count">并发</span>
+            <span role="columnheader" class="trace-a"></span><span role="columnheader" class="trace-b"></span>
+          </div>
+          <div role="row"><span role="rowheader">总吞吐<small>Token/s</small></span><span role="cell"></span><span role="cell"></span></div><div role="row"><span role="rowheader">整批用时<small>秒</small></span><span role="cell"></span><span role="cell"></span></div><div role="row"><span role="rowheader">平均首字<small>毫秒</small></span><span role="cell"></span><span role="cell"></span></div><div role="row"><span role="rowheader">首字 P95<small>毫秒</small></span><span role="cell"></span><span role="cell"></span></div>
+        </div>
+        <div class="trace-original">
+        <p class="trace-units">吞吐单位为 Token/s，整批用时为秒。平均值和 P95 都指首个 Token 的等待时间，单位为毫秒。</p>
         <table aria-label="B300 单卡实验的全部已选数据">
           <thead><tr><th>配置</th><th>并发</th><th>吞吐</th><th>用时</th><th>平均</th><th>P95</th></tr></thead>
           <tbody><tr><th scope="row">A3</th><td>1</td><td>464.5</td><td>0.551</td><td>61.52</td><td>61.52</td></tr><tr><th scope="row">A3</th><td>8</td><td>1701.6</td><td>1.204</td><td>184.28</td><td>195.57</td></tr><tr><th scope="row">A3</th><td>16</td><td>2570.0</td><td>1.594</td><td>194.72</td><td>200.58</td></tr><tr><th scope="row">A3</th><td>32</td><td>4452.7</td><td>1.840</td><td>162.06</td><td>164.05</td></tr><tr><th scope="row">A3</th><td>64</td><td>1257.5</td><td>13.029</td><td>3188.30</td><td>10183.56</td></tr><tr><th scope="row">A4</th><td>1</td><td>621.9</td><td>0.412</td><td>55.63</td><td>55.63</td></tr><tr><th scope="row">A4</th><td>8</td><td>2205.3</td><td>0.929</td><td>107.10</td><td>108.19</td></tr><tr><th scope="row">A4</th><td>16</td><td>3614.8</td><td>1.133</td><td>120.46</td><td>121.54</td></tr><tr><th scope="row">A4</th><td>32</td><td>5785.4</td><td>1.416</td><td>136.94</td><td>138.75</td></tr><tr><th scope="row">A4</th><td>64</td><td>1484.9</td><td>11.034</td><td>1880.08</td><td>8901.07</td></tr><tr><th scope="row">A5</th><td>1</td><td>438.3</td><td>0.584</td><td>59.18</td><td>59.18</td></tr><tr><th scope="row">A5</th><td>8</td><td>2053.8</td><td>0.997</td><td>117.32</td><td>118.47</td></tr><tr><th scope="row">A5</th><td>16</td><td>3271.0</td><td>1.252</td><td>129.36</td><td>130.51</td></tr><tr><th scope="row">A5</th><td>32</td><td>4993.3</td><td>1.641</td><td>149.44</td><td>151.25</td></tr><tr><th scope="row">A5</th><td>64</td><td>1549.2</td><td>10.576</td><td>1737.71</td><td>5511.12</td></tr><tr><th scope="row">A6</th><td>1</td><td>531.8</td><td>0.481</td><td>56.80</td><td>56.80</td></tr><tr><th scope="row">A6</th><td>8</td><td>2327.4</td><td>0.880</td><td>108.31</td><td>109.40</td></tr><tr><th scope="row">A6</th><td>16</td><td>3748.9</td><td>1.093</td><td>123.34</td><td>124.30</td></tr><tr><th scope="row">A6</th><td>32</td><td>5673.2</td><td>1.444</td><td>141.80</td><td>143.53</td></tr><tr><th scope="row">A6</th><td>64</td><td>1217.2</td><td>13.460</td><td>2235.18</td><td>9498.53</td></tr><tr><th scope="row">A7</th><td>1</td><td>504.5</td><td>0.507</td><td>56.31</td><td>56.31</td></tr><tr><th scope="row">A7</th><td>8</td><td>2386.5</td><td>0.858</td><td>106.61</td><td>107.69</td></tr><tr><th scope="row">A7</th><td>16</td><td>3657.5</td><td>1.120</td><td>119.42</td><td>120.63</td></tr><tr><th scope="row">A7</th><td>32</td><td>5720.5</td><td>1.432</td><td>141.39</td><td>143.15</td></tr><tr><th scope="row">A7</th><td>64</td><td>5861.0</td><td>2.795</td><td>448.13</td><td>1644.30</td></tr><tr><th scope="row">A7</th><td>96</td><td>6605.8</td><td>3.720</td><td>975.92</td><td>2273.01</td></tr><tr><th scope="row">A7</th><td>128</td><td>6608.7</td><td>4.958</td><td>1556.39</td><td>3639.93</td></tr><tr><th scope="row">A8</th><td>1</td><td>598.4</td><td>0.428</td><td>58.68</td><td>58.68</td></tr><tr><th scope="row">A8</th><td>8</td><td>2461.2</td><td>0.832</td><td>110.38</td><td>111.59</td></tr><tr><th scope="row">A8</th><td>16</td><td>3699.8</td><td>1.107</td><td>117.03</td><td>118.12</td></tr><tr><th scope="row">A8</th><td>32</td><td>5738.2</td><td>1.428</td><td>137.36</td><td>139.16</td></tr><tr><th scope="row">A8</th><td>64</td><td>7867.1</td><td>2.083</td><td>203.69</td><td>208.94</td></tr><tr><th scope="row">A8</th><td>96</td><td>9102.6</td><td>2.700</td><td>249.01</td><td>309.31</td></tr><tr><th scope="row">A8</th><td>128</td><td>10129.7</td><td>3.235</td><td>257.67</td><td>276.10</td></tr><tr><th scope="row">A9</th><td>1</td><td>614.6</td><td>0.417</td><td>57.25</td><td>57.25</td></tr><tr><th scope="row">A9</th><td>8</td><td>2455.5</td><td>0.834</td><td>107.53</td><td>108.64</td></tr><tr><th scope="row">A9</th><td>16</td><td>3992.5</td><td>1.026</td><td>125.41</td><td>126.48</td></tr><tr><th scope="row">A9</th><td>32</td><td>5760.9</td><td>1.422</td><td>148.32</td><td>150.22</td></tr><tr><th scope="row">A9</th><td>64</td><td>8007.6</td><td>2.046</td><td>198.17</td><td>203.53</td></tr><tr><th scope="row">A9</th><td>96</td><td>9254.1</td><td>2.656</td><td>233.85</td><td>244.29</td></tr><tr><th scope="row">A9</th><td>128</td><td>10430.1</td><td>3.142</td><td>245.99</td><td>264.03</td></tr></tbody>
         </table>
+        </div>
+        <div class="trace-exports">
+          <button type="button" class="trace-return" hidden><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>回到曲线</button>
+          <button type="button" class="trace-download" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>下载全部 CSV</button>
+        </div>
       </details>
       <div data-trial-host></div>
     </figure>
