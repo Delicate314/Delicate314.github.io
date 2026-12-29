@@ -7,7 +7,8 @@ function addExperimentLink(root, fields, valid, restore, current) {
   const panel=template.content.firstElementChild.cloneNode(true);
   const action=panel.querySelector("button"), label=action.querySelector("span");
   const note=panel.querySelector(".trial-notice");
-  const isValid=values=>values.length===fields && values.every(Number.isSafeInteger) && valid(values);
+  const lengths=Array.isArray(fields)?fields:[fields];
+  const isValid=values=>lengths.includes(values.length) && values.every(Number.isSafeInteger) && valid(values);
   const decode=value=>{
     if(!/^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value))return null;
     const values=value.split(".").map(Number);

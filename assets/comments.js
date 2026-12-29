@@ -28,6 +28,7 @@
   function describe(key, [a,b,c,d,e]) {
     switch(key) {
       case "boats": {
+        if(c!==undefined)return "B300 · 预填充 8K 1 次，分块 257 "+c+" 次";
         const sets=document.querySelectorAll('.boat-course[data-device="'+a+'"] .boat-key span');
         const rows=Array.from(sets).filter((_,i)=>b&(1<<i));
         const names=rows.length<=2?rows.map(el=>el.textContent).join("、"):rows.length+" 组输入";

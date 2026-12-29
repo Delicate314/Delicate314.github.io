@@ -74,11 +74,11 @@
   <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
   <link rel="stylesheet" href="/assets/reading.css?v=55fefc87de">
   <link rel="stylesheet" href="/assets/folio.css?v=0562969a67">
-  <script src="/assets/site.js?v=9a4a20542e" defer></script>
+  <script src="/assets/site.js?v=27857817f2" defer></script>
   <script src="/assets/reading.js?v=4cf7a16cd7" defer></script><script src="/assets/shelf.js?v=cf3e40560d" defer></script>
-<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/boats.css?v=70be26af88"><script defer src="/assets/boats.js?v=2631347771"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=5ccd370502"></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/boats.css?v=8aa9d96ecb"><script defer src="/assets/boats.js?v=33399a64e6"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=60bd511efd"></script>
 </head>
-<body class="inner" data-revision="386f142505" data-search-revision="c49306462e">
+<body class="inner" data-revision="f29d7cf250" data-search-revision="c49306462e">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -192,6 +192,7 @@
           </div>
           <div class="boat-caption">几何平均，Astra 更低。耗时相加，Neon 更低。</div>
         </div>
+        <button type="button" class="boat-rerun" hidden>分块跑几次，Astra 才能反超？<svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         <div class="boat-instructions">每行用时较短的一方得 1 分。下划线标出较小值，单位为微秒。预填充和解码按键值长度标注，1K 为 1024。分块数字为新增查询长度。</div>
         <div class="boat-cases"><div class="boat-sub"><span>可见</span><span>Astra</span><span>Neon</span></div>
           <label class="boat-item" data-case-id="prefill_2k" data-dims="2,32,8,2048,2048,128,30" data-a="80880" data-b="78784">
@@ -270,6 +271,7 @@
           </div>
           <div class="boat-caption">两种算法都是 Neon 用时更低。</div>
         </div>
+        
         <div class="boat-instructions">每行用时较短的一方得 1 分。下划线标出较小值，单位为微秒。尺寸按行数 × 每行元素数标注。</div>
         <div class="boat-cases"><div class="boat-sub"><span>可见</span><span>Astra</span><span>Neon</span></div>
           <label class="boat-item" data-case-id="decode_m1_8k" data-dims="1,8192" data-a="85180" data-b="51860">
@@ -316,6 +318,34 @@
           <button type="button" class="boat-results"><svg class="icon i-scope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg><span>查看 10 组结果</span></button>
           <button type="button" class="boat-save" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>导出所选 CSV</button>
         </div>
+      </div>
+      
+      <div class="boat-repeat" hidden role="group" aria-labelledby="boat-repeat-title">
+        <div class="boat-toolbar">
+          <b id="boat-repeat-title">B300 · 串行耗时估算</b>
+          <button type="button" class="boat-back">回到成绩单 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div class="boat-grid">
+          <div class="boat-question">预填充 8K 跑 1 次，<label for="boat-times">分块 257 跑 <b id="boat-repeat-n"></b> 次</label></div>
+          <div class="boat-equation"><span>Astra</span><span></span><b></b></div>
+          <div class="boat-equation"><span>Neon</span><span></span><b></b></div>
+          <div class="boat-difference" aria-hidden="true">
+            <div class="boat-leads"><span>Neon 省时</span><span>Astra 省时</span></div>
+            <div class="boat-bars"></div>
+            <div class="boat-ticks"><span>0 次</span><span>5</span><span>10</span><span>15</span><span>20 次</span></div>
+          </div>
+          <div id="boat-result" class="boat-versus"></div>
+        </div>
+        <div class="boat-controls">
+          <button type="button" data-step="-1" aria-label="少跑一次分块">−</button>
+          <input type="range" id="boat-times" aria-label="分块 257 的调用次数" aria-describedby="boat-result"
+                 min="0" max="20" value="9" step="1" autocomplete="off">
+          <button type="button" data-step="1" aria-label="多跑一次分块">+</button>
+        </div>
+        <div class="boat-quick" role="group" aria-label="试一个次数">
+          <button type="button" data-trips="1" aria-pressed="false">1 次</button><button type="button" data-trips="9" aria-pressed="false">9 次</button><button type="button" data-trips="10" aria-pressed="false">10 次</button><button type="button" data-trips="20" aria-pressed="false">20 次</button>
+        </div>
+        <div class="boat-assume"><span></span>这里把两组实测中位数按次数相加，不计合批和重叠。</div>
       </div>
       <a class="boat-book" href="/assets/boats-127b0b0.xlsx" download="算子耗时复算表-B300与910B3.xlsx">
         <span class="boat-book-title"><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>下载复算表<span>XLSX · 16 KB</span></span>
