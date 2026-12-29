@@ -36,11 +36,13 @@
     const choices=[...controls.querySelectorAll("button[data-pick]")];
     const dots=[...root.querySelectorAll(".sweep-point")];
     const panels=root.querySelectorAll(".sweep-reading > [data-at]");
+    const calculations=root.querySelectorAll(".sweep-work [data-work]");
     const show=value=>{
       if(!choices.some(b=>b.dataset.pick===value))return;
       for(const b of choices)b.setAttribute("aria-pressed",String(b.dataset.pick===value));
       for(const n of dots)n.classList.toggle("chosen",n.dataset.at===value);
       for(const row of panels)row.hidden=row.dataset.at!==value;
+      for(const steps of calculations)steps.hidden=steps.dataset.work!==value;
     };
     choices.forEach((b,i)=>{
       b.addEventListener("click",()=>show(b.dataset.pick));

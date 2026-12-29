@@ -239,3 +239,70 @@
   .point-sweep .trial-share { display:none!important }
   .reading .prose h3 + p:has(+ #pro-prefill) { break-after:avoid }
 }
+
+/* Each note and source link belongs to one actually measured configuration. */
+.sweep-work { border-top:1px solid var(--rule) }
+.sweep-work summary {
+  display:flex; align-items:center; gap:8px; color:var(--wire);
+  min-height:48px; font-size:14px; font-weight:550; cursor:pointer;
+}
+.point-sweep details summary .icon:last-child { margin-left:auto; margin-right:4px }
+.sweep-work[open] summary .icon:last-child { transform:rotate(180deg) }
+.sweep-work summary:focus-visible,.sweep-work a:focus-visible { outline:2px solid #9dedff; outline-offset:-2px }
+.prose .sweep-work>p {
+  margin:0 4px 13px; line-height:1.76; font-size:14px; color:#cfdef1; text-wrap:pretty;
+}
+.sweep-work [data-work] { margin:0 0 16px }
+.work-step {
+  --ink:var(--wire);
+  margin-top:9px; border-radius:12px; padding:1px 16px 14px;
+  border:1px solid var(--rule); background:#07192a9e;
+  font-size:14px; line-height:1.65; letter-spacing:0;
+}
+.work-step:is([data-profile=A9],[data-profile=exp10b],[data-profile=exp08a]) { --ink:var(--other) }
+.work-step[data-profile=exp10d] { --ink:var(--third) }
+.work-step>div {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 8px;
+  min-height:44px; border-bottom:1px solid #8eafdb30; margin:0 0 10px;
+}
+.work-step>div b { font:650 15px/1.5 var(--mono); color:var(--ink) }
+.prose .work-step a {
+  display:inline-flex; align-items:center; gap:5px; min-height:44px;
+  color:#9fdcff; font-size:13px; text-decoration:none; text-underline-offset:4px;
+}
+.work-step a .icon { flex:none; width:15px; height:15px }
+.prose .work-step a:is(:hover,:focus-visible) { color:#e7f6ff; text-decoration:underline }
+.work-step dl {
+  display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:baseline;
+  margin:0; gap:7px 20px; font-variant-numeric:tabular-nums;
+}
+.work-step dt { color:var(--soft) }
+.work-step dd { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1px 9px; margin:0; color:#eef7ff }
+.work-step dd b { color:var(--ink); font-weight:620; margin-left:auto }
+.work-step dd span,.work-step dd b { overflow-wrap:anywhere }
+@media(max-width:720px) {
+  .prose .sweep-work>p { margin-inline:1px; font-size:13px }
+  .work-step { font-size:13px; padding-inline:11px }
+  .work-step dl { gap:8px 10px }
+  .work-step dd b { font-size:14px }
+}
+@media(max-width:500px) {
+  .work-step dd { display:block }
+  .work-step dd b { display:block; margin:1px 0 0 }
+  .work-step dd span { display:block; text-wrap:balance }
+}
+@media(max-width:359px) {
+  .work-step { padding-inline:9px }
+  .prose .work-step a { font-size:12px }
+  .work-step>div b { font-size:13px }
+}
+@media(max-width:319px) {
+  .work-step dl { grid-template-columns:minmax(0,1fr); gap:0 }
+  .work-step dt:not(:first-child) { margin-top:8px }
+  .work-step>div b { margin-top:7px }
+}
+@media(forced-colors:active) {
+  .work-step { border-color:ButtonText }
+  .prose .work-step a { color:LinkText; text-decoration:underline }
+}
+@media print { .sweep-work { display:none!important } }
