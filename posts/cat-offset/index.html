@@ -74,7 +74,7 @@
   <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=04dfbac5ff" defer></script>
 <link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/offsets.css?v=2505974d0b"><script defer src="/assets/offsets.js?v=04a908b796"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner" data-revision="642d0604cf" data-search-revision="c06a69bbdf">
+<body class="inner" data-revision="2cb833edfa" data-search-revision="c06a69bbdf">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -405,6 +405,7 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
         const links=document.querySelectorAll(".bench-picks a");
         return (links[a]?.textContent.trim()||"算子 "+(a+1))+" · 用时占比 "+b+"%";
       }
+      case "ppl": return "前两步各 "+a+"% · 第三步 "+b+"% · PPL "+(100/a).toFixed(3)+" → "+(100/Math.cbrt(a*a*b)).toFixed(3);
       case "pulse": return (b===501?"每一步":"第 "+a+" 步")+" "+(b/100).toFixed(2)+" ms · 共 50.10 ms";
       case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];
       case "boats": {

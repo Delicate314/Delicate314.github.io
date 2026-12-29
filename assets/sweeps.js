@@ -9,6 +9,44 @@
     frame.setAttribute("role","region");
     frame.setAttribute("aria-label",entry.dataset.label+"数据表，可横向滚动");
   }
+  // A toy likelihood calculation, deliberately separate from the replay log.
+  const toy=document.getElementById("ppl-demo");
+  if (toy) {
+    const el=id=>toy.querySelector("#ppl-"+id);
+    const x=el("first"),y=el("last"),presets=toy.querySelectorAll("[data-ppl]");
+    const read=()=>[Number(x.value),Number(y.value)];
+    const valid=pair=>pair.every(t=>Number.isInteger(t)&&t>=1&&t<=100);
+    const decimal=p=>(p/100).toFixed(2);
+    const draw=()=>{
+      const [a,b]=read(),pa=a+"%",pb=b+"%";
+      const pair=decimal(a)+" × "+decimal(a);
+      el("original").textContent=el("prev").textContent=pa;
+      el("next").textContent=pb;
+      x.setAttribute("aria-valuetext",pa);y.setAttribute("aria-valuetext",pb);
+      for(const range of [x,y])range.style.setProperty("--played",(Number(range.value)-1)*100/99+"%");
+      el("two").textContent="1 ÷ √("+pair+")";
+      el("three").textContent="1 ÷ ∛("+pair+" × "+decimal(b)+")";
+      el("start").textContent=(100/a).toFixed(6);
+      el("end").textContent=(100/Math.cbrt(a*a*b)).toFixed(6);
+      const same=a===b,down=b>a;
+      toy.dataset.direction=same?"flat":down?"down":"up";
+      el("result").textContent=same?"没变":down?"降了":"升了";
+      el("reason").textContent=same?"三步都是 "+pa+"。写两个还是三个，PPL 都一样。":
+        "第三步给了 "+pb+"，"+(down?"高于":"低于")+"前两步的 "+pa+"。"+(down?"多写一个，PPL 反而更低。":"这一步把 PPL 拉高了。");
+      for(const btn of presets){
+        const v=btn.dataset.ppl;
+        btn.setAttribute("aria-pressed",String(same?v==="same":b===Number(v)));
+      }
+    };
+    const set=([a,b])=>{x.value=a;y.value=b;draw()};
+    for(const input of [x,y])input.addEventListener("input",draw);
+    for(const btn of presets)btn.addEventListener("click",()=>{
+      const [a]=read();set([a,btn.dataset.ppl==="same"?a:Number(btn.dataset.ppl)]);
+    });
+    draw();toy.querySelector(".ppl-knobs").hidden=false;
+    if(typeof addExperimentLink==="function")addExperimentLink(toy,2,valid,set,read);
+  }
+
   const repro=document.getElementById("pool-test");
   if (repro) {
     const reveal=()=>{ if (location.hash==="#pool-test") repro.open=true };
@@ -16,7 +54,7 @@
     window.addEventListener("hashchange",reveal);
   }
   // Include the code and all observations on paper, restoring the reader's choices.
-  const panels=[...document.querySelectorAll(".sweep-source,#pool-test")];
+  const panels=[...document.querySelectorAll(".sweep-source,#pool-test,.rp-more")];
   if (panels.length) {
     const temporarilyOpen=new Set();
     window.addEventListener("beforeprint",()=>{
