@@ -156,14 +156,18 @@
   .product-study :is(button,input,.factor-picks,.factor-settings),.product-study .bulb::before { display:none !important }
   .product-study .bulb { min-height:58px; color-scheme:light; border-radius:7px }
   .product-study .bulb b { font-size:28pt; color:#111 !important; position:relative; -webkit-text-fill-color:#111 }
-  .product-study .tubes { margin:14px 0 0 }
+  .product-study .tubes { margin:4px 0 0 }
   .product-study .grad-value { min-height:28px }
-  .product-study .product-results { padding:8px 0 }
+  .product-study .product-results { padding:4px 0; margin:4px auto }
   .product-study .exclude { margin:10px 0 4px }
   .prose:has(.product-study) .code-wrap { break-inside:avoid }
   .prose:has(.product-study) pre { font-size:10pt; white-space:pre-wrap; overflow-wrap:anywhere; overflow:visible }
   .prose:has(.product-study) h2 { break-after:avoid }
-  .prose #product-settings { display:block; margin:8px 0 0; text-align:center }
+  .prose #product-settings { display:block; margin:4px 0 0; text-align:center }
+  .reading .product-study { padding:9pt; margin-block:8pt }
+  .reading .product-study .bulb { min-height:36pt }
+  .reading .product-study .bulb b { font-size:21pt }
+  .reading .product-study figcaption strong { font-size:11.5pt }
 }
 
 /* The screen has its own stationary art. Only the light above the water moves. */
@@ -193,9 +197,6 @@
 }
 @media print {
   .stubs,.cinema-still { display:none }
-  .reading:has(.cinema-still) .prose { font-size:11.5pt; line-height:1.78 }
-  .reading:has(.cinema-still) .prose p { margin:.72em 0 }
-  .reading:has(.cinema-still) .prose h2 { margin:1em 0 .5em; font-size:1.25em }
 }
 
 /* A date index shared by the two notebooks, with native anchor fallbacks. */

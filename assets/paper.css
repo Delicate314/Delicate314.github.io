@@ -1,0 +1,269 @@
+/* Shared by the chapter indexes, the article reader and long journal entries.
+   This file is linked as print media so it never blocks the illustrated screen layout. */
+
+/* Keep the selected list and its links. Cover images are unnecessary on paper. */
+@media print {
+  @page catalogue {
+    size:A4; margin:16mm;
+    @top-left { content:"Rudy Chaplin"; color:#35516d; font:9pt Arial,sans-serif }
+    @top-right { content:"delicate314.github.io"; color:#35516d; font:9pt Arial,sans-serif }
+    @bottom-right { content:counter(page) "    /    " counter(pages); font:8.5pt Arial,sans-serif; color:#35516d }
+  }
+  :is(body.home,body.illustrated:not(.profile)) { page:catalogue; background:#fff; --panel:#fff; --tint:#f6faff }
+  :is(.home,.illustrated:not(.profile)) #main { color:#142e47; border-top:1.2pt solid #18557c; padding-top:9pt }
+  .home #main .hero,.home #main .hero-content,.home .hero .intro {
+    display:block; padding:0; margin:0; height:auto; min-height:0; max-height:none;
+    width:100%; max-width:none; color:inherit; background:none; transform:none; text-shadow:none
+  }
+  .home #main .hero :is(.sky,.cover-tools,.hero-actions,.eyebrow,h1 b),
+  .home #main .hero::before,.home #main .hero::after,.home #main .intro::before,.home #main .intro::after,
+  #main :is(.journal-tabs,.log-fallback),#main .hero p br { display:none!important }
+  #main .hero .intro h1,#main :is(.chapter-tech,.chapter-life) h1 {
+    font-size:19pt; color:#132f51; line-height:1.2; letter-spacing:0; margin:0 0 4pt; text-shadow:none
+  }
+  #main .hero h1 span { color:inherit; -webkit-text-fill-color:inherit; background:none }
+  #main .hero .intro p,#main :is(.chapter-tech,.chapter-life) .page-lead p {
+    margin:0; color:#364e63; font-size:10pt; text-shadow:none; line-height:1.5; max-width:none
+  }
+  #main .hero a { color:#165481 }
+  #main .hero .intro p a { border:0; text-decoration:none }
+  #main :is(.chapter-life,.chapter-tech) .page-lead p span { display:inline }
+  #main :is(#posts,.archive,.journal-list) { width:100%; max-width:none; margin:4mm 0 0; padding:0 }
+  #main :is(.section-head,.archive-head,.log-heading) { margin:0 0 2mm; gap:5mm; min-height:0; padding:0; break-after:avoid }
+  #main :is(.section-head,.archive-head,.log-heading) h2 { line-height:1.25; font-size:12pt; color:#16527c; margin:0; gap:6pt }
+  #main :is(.section-head,.archive-head,.log-heading) h2 small { color:#43546d; font-size:9pt }
+  #main :is(.section-head,.archive-head,.log-heading) h2 svg,
+  #main .log-heading::after,#main .journal-head,#main .short-category,
+  #main :is(.life-tag,.chosen-tag) a { display:none }
+  #main :is(.log-group,.log-grid,.cards,.feature-posters,.story-list,.feature-shelf):not([hidden]) { display:block; margin:0; padding:0 }
+  #main #life-features:not([hidden]) + #life-stories { margin-top:5mm }
+  #main .log-card:not([hidden]),#main .cards .card:not([hidden]) {
+    position:relative; display:block; width:auto; height:auto; min-height:0; border:0; border-bottom:.5pt solid #c3d1dd;
+    margin:0; padding:0; box-shadow:none; border-radius:0; background:none; color:#152c46; break-inside:avoid; transform:none
+  }
+  #main .cards .card > a,#main .log-card .log-face {
+    display:grid; grid-template-columns:25mm minmax(0,1fr) 25mm; grid-template-rows:auto;
+    align-items:baseline; column-gap:2.5mm; row-gap:0; min-height:0; height:auto; position:static;
+    padding:1.6mm 0; margin:0; aspect-ratio:auto; border:0; background:none; transform:none;
+    color:#18344e; text-shadow:none; filter:none; overflow:visible
+  }
+  #main .log-card .log-face { padding:1.32mm 0 }
+  #main .cards .card :is(.cover,.card-copy),#main .log-card :is(.feature-copy,.log-body,.log-when) { display:contents }
+  #main .cards .card :is(img,svg,.read-link,.lead-link,p,i),#main .cards .cover::before,
+  #main .log-card :is(.log-cover,svg,.log-action,.log-body p),#main .log-card .log-face::after,
+  #main .log-card h3 a::after,#main .log-card .log-face::before { display:none!important }
+  #main .log-card h3,#main .cards .card h3 {
+    grid-area:1/2; font:600 10.5pt/1.32 -apple-system,"PingFang SC",sans-serif;
+    margin:0; padding:0; height:auto; letter-spacing:0; color:#152c46; text-shadow:none; text-wrap:pretty
+  }
+  #main .cards .card .meta { grid-area:1/1; font-size:0; display:block; margin:0; padding:0 }
+  #main .cards .meta time,#main .log-when small { font:9pt/1.4 var(--mono); color:#38566e; margin:0; letter-spacing:0 }
+  #main .log-when small { grid-area:1/1 }
+  #main .cards .card .badge,#main .log-when span,#main .log-card .feature-date,#main .feature-copy p {
+    display:block; position:static; grid-area:1/3; text-align:right; white-space:normal; min-height:0; width:auto;
+    font:9pt/1.35 -apple-system,"PingFang SC",sans-serif; color:#215479; margin:0; padding:0; background:none;
+    letter-spacing:0; border:0; text-shadow:none; backdrop-filter:none
+  }
+  #main .log-card[data-format] .log-face { grid-template-columns:51mm minmax(0,1fr) 26mm }
+  #main .log-card[data-format] h3 { grid-area:1/1 }
+  #main .log-card .feature-copy p { grid-area:1/2; text-align:left; color:#3d5468 }
+  #main .path-panel li a { padding:1.6mm 0 }
+  #main .path-panel strong { margin-top:1pt; font-size:11pt; line-height:1.33 }
+  #main .path-panel .path-leaf { align-self:start }
+  #main .path-panel .path-intro { padding:3mm }
+  #main .path-panel h3 { font-size:13pt }
+  #main .path-panel p { font-size:10pt; line-height:1.6 }
+  #main #lab { break-before:page }
+  #main #lab .bench-picks { display:none }
+  #main:has(.archive .card[hidden]):not(:has(.notebook:target,.notebook :target)) :is(#lab,#two-machines) { display:none }
+  #main .chosen-tag:not([hidden]),#main .life-tag:not([hidden]) { margin:0 0 2mm; font-size:10pt; color:#214569 }
+  #main :is(#lab,#two-machines) { display:block; width:100%; max-width:none; margin:0; padding:0; border:0 }
+  #main :is(#lab,#two-machines) .note-heading { margin:2mm 0 0 }
+  #main :is(#lab,#two-machines) h2 { margin:2mm 0 0; font-size:14pt; line-height:1.32 }
+  #main :is(#lab,#two-machines) :is(.note-deck,.prose,.prose p,.bench-notes p) { margin:3pt 0; font-size:10pt; line-height:1.55 }
+  #main #lab .experiment { gap:2mm 7mm; margin:3mm 0 0; padding:3mm 0 0; border-top:.5pt solid #bdccdc }
+  #main #lab .experiment h3 { font-size:11.5pt; line-height:1.32 }
+  #main #lab .source-links { gap:4mm; margin-top:1mm }
+  #main #lab .source-links a { font-size:9pt; min-height:0 }
+  #main #lab .measure { border:0; margin:0; padding:0; background:none }
+  #main #lab .duration { margin:3pt 0; font-size:9pt }
+  #main #lab .track { height:4pt; print-color-adjust:exact }
+  #main #lab .measure strong { font-size:13pt }
+  #main #lab .measure b { font-size:10pt }
+  #main #lab .measure :is(figcaption,small,p) { font-size:9pt }
+  #main #lab details:not([open]) { display:none }
+  #main #two-machines { margin:5mm 0 0; padding:4mm 0 0; border-top:1pt solid #326380; break-inside:avoid }
+  #main #two-machines .transfer { margin-block:4mm; break-inside:avoid }
+}
+
+/* Ctrl+P and browser PDF export only. The two-page download has its own source. */
+@media print {
+  @page profile-sheets {
+    size:A4; margin:14mm 15mm 16mm;
+    @bottom-left { content:"Rudy Chaplin    /    delicate314.github.io/about/"; font:8.5pt Arial,sans-serif; color:#35516d }
+    @bottom-right { content:counter(page) "    /    " counter(pages); font:8.5pt Arial,sans-serif; color:#35516d }
+  }
+  body.profile { page:profile-sheets }
+  .profile #author { margin:0 auto; padding:4pt 0 0; max-width:none; width:100%; color:#152c46 }
+  #author .page-lead { padding-bottom:6pt }
+  #author .page-lead h1 { font-size:20pt }
+  #author .page-lead p { font-size:10.5pt; line-height:1.62; max-width:none }
+  #author .skills { margin:6pt 0 0 }
+  #author .skills span { font-size:9pt; background:none; border-color:#b3c6da }
+  #author h2 { font-size:13pt; color:#124875; margin-bottom:3pt }
+  #author > section { margin:10pt 0 0 }
+  #author .entry { grid-template-columns:95pt minmax(0,1fr); gap:9pt; padding:6.5pt 0 }
+  #author .entry h3 { font-size:10.8pt; line-height:1.42; margin-bottom:1pt }
+  #author .entry :is(time,.project,.role) { font-size:9.5pt; line-height:1.39 }
+  #author .entry p { line-height:1.55; font-size:10.35pt }
+  #author #contributions { break-before:page; border-top:1.5pt solid #164d78; padding-top:6pt; margin:0 }
+  #author #contributions .entry { padding:4pt 0 }
+  #author #contributions .entry > div { line-height:1.22 }
+  #author #contributions .entry :is(h3,p) { font-size:9.55pt; line-height:1.38 }
+  #author #contributions .entry .checks { font-size:8.8pt }
+  #author #contributions .project span { font-size:8.5pt; white-space:normal }
+  #author #awards li { font-size:9.55pt; line-height:1.44; padding:2.5pt 0 }
+  #author #awards li small { font-size:8.65pt; letter-spacing:0 }
+}
+
+/* Timeline and essay booklet directory. */
+@media print {
+  .moment-page { --panel:#fff; --tint:transparent; --aqua:#235377 }
+  #moments :is(.moment-body,.moment-header,.story-box) { border-radius:0; box-shadow:none; background:none }
+  #moments .moment-header { border-bottom:1px solid #b5c9d9; padding-bottom:3mm }
+  #moments .moment { gap:6mm; align-items:baseline; border-bottom:.5pt solid #cddbe6 }
+  #moments .moment-body { padding:1.5mm 0 }
+  #moments .moment-body .moment-copy { flex:1; min-width:0 }
+  #moments :is(.moment-copy p,.story-intro p) { max-width:none; font-size:10.5pt; line-height:1.58 }
+  #moments .moment-body h3 { font-size:12pt; color:#15334e }
+  #moments .date-pin { flex:none; font:9pt/1.46 var(--mono) }
+  #moments .moment-by { color:#20547c }
+  #moments .moment-print { width:30mm; border-radius:2.5mm }
+  #moments .moment-print span { display:none }
+  #moments .moment-more { margin-top:1mm; font-size:9.5pt; color:#194e7c }
+  #moments .moment-year h2 { color:#143e68 }
+  #moments .moment-year ol { break-before:avoid }
+  #moments .date-pin,#moments .date-pin time { color:#385470 }
+  .life-volume #booklet { display:block; background:none; border:0; margin:0; padding:0; color:#13344d }
+  .life-volume #booklet .binding,.life-volume .book-access { display:none }
+  .life-volume #booklet .book-kicker,.life-volume #booklet p { color:#304c67; max-width:none }
+  .life-volume #booklet h1 { color:#173351; font-size:19pt }
+}
+
+/* All five years and all twelve monthly comparisons. */
+@media print {
+  @page yearly-games {
+    size:A4; margin:12mm 14mm 15mm;
+    @bottom-left { content:"Rudy Chaplin    /    Steam Replay    /    2022 - 2026"; color:#385570; font:8.5pt Arial,sans-serif }
+    @bottom-right { content:counter(page) "    /    " counter(pages); font:8.5pt Arial,sans-serif; color:#385570 }
+  }
+  body:has(#steam) { page:yearly-games }
+  #steam { max-width:none; margin:0 }
+  #steam .replay-lead h1 { font-size:17pt; margin:3pt 0 }
+  #steam .replay-lead p { font-size:10pt; line-height:1.5 }
+  #steam .replay-reader { margin-top:9pt }
+  #steam .replay-page { margin-top:0 }
+  #steam .replay-page + .replay-page { break-before:page }
+  #steam .replay-letter { padding:9pt 0; gap:7pt }
+  #steam .replay-letter h2 { font-size:14pt }
+  #steam .replay-story { font-size:10.5pt; line-height:1.55 }
+  #steam .replay-games a { font-size:10pt }
+  #steam .replay-games a[aria-current] { box-shadow:none; background:none; color:inherit }
+  #steam .replay-plots { gap:10pt 18pt }
+  #steam .replay-plot ol { height:61pt; margin-block:15pt 20pt }
+  #steam .replay-plot figcaption strong { font-size:10.5pt }
+  #steam #saves { break-before:page; margin:0 }
+  #steam #save-06,#steam #save-11 { break-before:page }
+  #steam #saves .save-month { margin:0 0 5pt; padding:9pt 0; gap:6mm }
+  #steam .replay-page + .replay-page .replay-plots { grid-template-columns:1fr; gap:12pt }
+  #steam .replay-page + .replay-page .replay-plot ol { height:88pt; margin-block:17pt 19pt }
+  #steam .replay-page + .replay-page .replay-plot li { font-size:9pt }
+  #steam .replay-page + .replay-page .replay-plot i { width:49% }
+  #steam .replay-columns span:first-child { font-size:0 }
+  #steam .replay-columns span:first-child::before { content:"游戏"; font-size:9pt }
+  #steam .replay-data::after {
+    content:"横轴为月份。数字是这款游戏占当月游戏时间的百分比。点代表未列出，<1 代表不足 1%。";
+    display:block; margin-top:6pt; color:#315071; font-size:9pt; line-height:1.5
+  }
+  #steam #saves .save-record a { padding:0; font-size:9.5pt; line-height:1.42 }
+  #steam .replay-after,#steam .replay-source { max-width:none; margin:10pt 0; font-size:10pt; line-height:1.55; break-inside:avoid }
+  #steam .replay-source summary,#steam .replay-ledger summary { display:block; font-size:11pt; padding:6pt 0; color:#1a426a }
+  #steam details::details-content { display:block; content-visibility:visible }
+  #steam .replay-after h2 { font-size:14pt; margin:3pt 0 }
+  #steam .replay-ledger { padding:3pt 9pt; border-radius:5pt; margin-block:7pt }
+  #steam .replay-ledger table { line-height:1.45; font-size:10pt }
+  #steam .replay-ledger :is(th,td) { padding:1pt }
+  #steam .replay-ledger p { font-size:9pt; line-height:1.5; margin:5pt 0 }
+  #steam :is(.replay-after,.replay-source) p+p { margin-top:3pt }
+}
+
+/* Printed articles use the same prose and the currently selected example. */
+@media print {
+  @page article-notes {
+    size:A4; margin:13mm 14mm 16mm;
+    @bottom-left { content:"Rudy Chaplin    /    Delicate314"; font:8.5pt Arial,sans-serif; color:#35516d }
+    @bottom-right { content:counter(page) "    /    " counter(pages); font:8.5pt Arial,sans-serif; color:#35516d }
+  }
+  body.inner:has(article.reading) { page:article-notes; margin:0; padding:0; color:#17283f }
+  .reading.wrap { margin:0; padding:0; width:100%; max-width:none; display:block }
+  .reading .post-heading { break-inside:avoid; break-after:avoid; margin:0 0 3mm }
+  .reading .paper-source[hidden] {
+    display:flex!important; align-items:baseline; justify-content:space-between; gap:5mm;
+    padding:0 0 2mm; margin:0 0 4mm; line-height:1.3; font-size:9pt;
+    color:#18557c; border-bottom:1.1pt solid #195284;
+  }
+  .paper-source strong { white-space:nowrap }
+  .paper-source a { font:8pt/1.5 var(--mono); text-align:right; overflow-wrap:anywhere }
+  .reading .post-heading h1 { margin:0 0 2mm; font-size:18pt; color:#102a44; letter-spacing:0; line-height:1.32 }
+  .reading .post-heading .meta { font-size:9pt; line-height:1.4; color:#44576b }
+  .reading .text-frame { display:block }
+  .reading .prose { color:#202f3f; font-size:10.5pt; line-height:1.52; letter-spacing:0; orphans:2; widows:2 }
+  .reading .prose :is(h2,h3) { color:#173e67; font-size:13pt; margin:3.5mm 0 1.4mm; line-height:1.35; letter-spacing:0; break-after:avoid; break-inside:avoid }
+  .reading .prose h3 { font-size:11.5pt }
+  .reading .prose > :is(p,ol,ul) { margin:.52em 0 }
+  .reading .prose :is(ol,ul) li { margin:.28em 0 }
+  .reading .prose > p:last-child { break-before:avoid; margin-bottom:0 }
+  .reading .prose :is(strong,b) { color:#152d46 }
+  .reading .prose > blockquote { padding:2mm 3.5mm; margin:3mm 0; border-radius:2mm; background:none; break-inside:avoid }
+  .reading .prose > :is(table,.table-wrap) { margin:3mm 0; break-inside:avoid; overflow:visible; font-size:10pt; line-height:1.42 }
+  .reading .prose > .table-wrap table { margin:0; font-size:inherit }
+  .reading .prose > :is(table,.table-wrap) :is(th,td) { padding:1.16mm 2.3mm; border-color:#becdde }
+  .reading .prose > :is(table,.table-wrap) th { background:#edf4f9; color:#183e65 }
+  .reading .prose :is(tr,figcaption) { break-inside:avoid }
+  .reading .prose > p:has(+ :is(table,.table-wrap,.code-wrap,pre)) { break-after:avoid }
+  .reading .prose > :is(figure,.snippet,pre,.code-wrap) { break-inside:avoid; margin-block:3mm }
+  .reading .prose a { color:#134d80; text-decoration-thickness:.6pt; text-underline-offset:2pt }
+  .reading .prose code { background:transparent; color:#152c45; font-size:.91em }
+  .reading .prose .snippet pre { font-size:9pt; line-height:1.39; padding:4pt 0 }
+  .reading .prose .code-wrap { overflow:visible }
+  .reading .prose .code-wrap:not(.snippet) pre { font-size:9pt; line-height:1.42; padding:2.5mm }
+  .reading .prose .snippet .code-row { min-height:1.39em }
+  .reading .prose .snippet pre code { font-size:inherit }
+  .reading .prose > p { break-inside:avoid }
+  .reading .prose:has(.timeline) > ol { break-inside:avoid }
+  .reading .prose:has(.streak-lab,.mtp,.stride-lab,.cluster) { line-height:1.47; font-size:10.25pt }
+  .reading .prose:has(.streak-lab,.mtp,.stride-lab,.cluster) > p { margin:.42em 0 }
+  .reading .prose:has(.cluster) .snippet pre { font-size:8.5pt; line-height:1.28 }
+  .reading .prose:has(.cluster) .snippet .code-row { min-height:1.28em }
+  .reading .prose:has(.traces) { font-size:11pt; line-height:1.67 }
+  .reading .prose:has(.traces) > h2 + p { break-after:avoid }
+  .reading .prose:has(#pace,#sync-demo,#swatch-demo) { font-size:11.5pt; line-height:1.78 }
+  .reading .prose:has(#pace,#sync-demo,#swatch-demo) > p { margin:.78em 0 }
+  .reading .prose:has(#pace,#sync-demo,#swatch-demo) > h2 { margin-top:5mm; font-size:14pt }
+  .reading .prose:has(#sync-demo) > p:has(+ ol) { break-after:avoid }
+  .reading:has(.lake-post) .prose { font-size:11.3pt; line-height:1.73 }
+  .reading:has(.lake-post) .prose > p { margin:.69em 0 }
+  .reading:has(.noodle-post) .prose { font-size:10.9pt; line-height:1.6 }
+  .reading:has(.noodle-post) .prose > p { margin:.6em 0 }
+  .reading .cinema-still { display:block; margin:4mm auto; width:100%; height:auto; aspect-ratio:auto; break-inside:avoid }
+  .reading .cinema-still .emulsion { margin:0 auto; width:92mm; border-radius:2.5mm }
+  .reading .cinema-still .emulsion img { width:100%; height:auto; max-height:none }
+  .reading .cinema-still .photo-roll .imprint { display:flex; gap:2mm; margin:1.5mm 0 0; font-size:8.8pt; color:#44576b; justify-content:center }
+  .reading .cinema-still .imprint span { display:inline }
+  .reading:has(.cinema-still) .prose { font-size:11pt; line-height:1.6 }
+  .reading:has(.cinema-still) .prose p { margin:.57em 0 }
+  .reading .lake-post { margin:4mm auto; break-inside:avoid }
+  .reading .lake-post img { display:block; width:100%; height:auto; max-height:92mm; aspect-ratio:auto; border-radius:2.5mm; object-fit:cover }
+  .reading .lake-post.noodle-post img { max-height:72mm }
+  .reading .lake-post figcaption { font-size:8.8pt; margin:1.6mm auto 0; line-height:1.38; color:#44576b }
+}

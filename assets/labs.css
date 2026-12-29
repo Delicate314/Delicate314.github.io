@@ -47,15 +47,6 @@ html[data-motion=off] .article-lab * { transition:none !important }
   .article-lab { break-inside:avoid; color-scheme:light; border:1px solid #bcbcbc; padding:10pt }
   .article-lab,.article-lab * { color:#181818 !important; text-shadow:none !important; box-shadow:none !important; background:none !important }
   .article-lab :is(.lab-pills,.rack-tools,button) { display:none !important }
-  .prose:has(.article-lab) { font-size:11pt; line-height:1.66; orphans:2; widows:2 }
-  .prose:has(.article-lab) > :is(p,ul) { margin:.65em 0 }
-  .prose:has(.article-lab) :is(.code-wrap,.table-wrap,table) { break-inside:avoid; overflow:visible; margin:11pt 0 }
-  .prose:has(.article-lab) .table-wrap > table { margin:0 }
-  .prose:has(.article-lab) :is(td,th) { padding:4pt 8pt }
-  .prose:has(.article-lab) .code-wrap { margin:7pt 0 }
-  .prose:has(.article-lab) pre { font-size:10pt; padding:.55em 1em; white-space:pre-wrap; line-height:1.37; overflow-wrap:anywhere; overflow:visible }
-  .prose:has(.article-lab) > h2:last-of-type ~ p:not(:last-child) { break-after:avoid }
-  .prose:has(.article-lab) h2 { break-after:avoid; margin:1.2em 0 .48em }
-  .prose:has(.article-lab) > p:has(+ :is(.code-wrap,.table-wrap,.article-lab)) { break-after:avoid }
+  .article-lab figcaption strong { font-size:11.5pt }
   .prose .article-lab { margin:9pt 0; line-height:1.57 }
 }

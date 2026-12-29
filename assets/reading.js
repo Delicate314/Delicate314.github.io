@@ -6,6 +6,27 @@
   const $$ = (s, scope = document) => Array.from(scope.querySelectorAll(s));
   document.documentElement.dataset.reader = "ready";
 
+  // Only include a validated experiment state in the paper copy. The page URL
+  // can also contain search terms and unrelated parameters from a referrer.
+  const paperLink=$(".post-heading .paper-source a");
+  if (paperLink) {
+    const original=new URL(paperLink.href);
+    const show=url=>{
+      paperLink.href=url.href;
+      paperLink.textContent=url.host+url.pathname+url.search+url.hash;
+    };
+    window.addEventListener("beforeprint",()=>{
+      show(original);
+      const trial=$(".prose .trial-share")?.trial;
+      if (!trial) return;
+      const path=trial.snapshot();
+      if (!path || !trial.parse(path)) return;
+      const url=new URL(path,original);
+      if (url.origin===original.origin && url.pathname===original.pathname) show(url);
+    });
+    window.addEventListener("afterprint",()=>show(original));
+  }
+
   // Fetch the card renderer only after a reader asks for a card.
   function postcards() {
     const modal=$("#postcard"), button=$("#postcard-open");

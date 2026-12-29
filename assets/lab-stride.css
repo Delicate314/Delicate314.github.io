@@ -60,7 +60,16 @@
   .desk-key { gap:7px }
 }
 @media print {
-  .stride-lab .stride-state { display:block !important; text-align:center }
+  .stride-lab .light-desk { min-height:0; margin-top:3pt; gap:10pt }
+  .stride-lab .stride-check { margin-top:3pt; padding-top:3pt }
+  .stride-lab .map-tip { margin-bottom:2pt }
+  .stride-lab .film-grid { grid-template-rows:repeat(4,20pt); gap:2pt }
+  .stride-lab .logical-map button,.stride-lab .film-grid span { min-height:20pt; font-size:11pt }
+  .stride-lab .stride-check div { display:flex; justify-content:center; align-items:baseline; gap:5pt }
+  .stride-lab .stride-check b { margin:0; font-size:12pt }
+  .stride-lab .lab-voice { margin-top:3pt; padding:0; text-align:center }
+  .stride-lab .lab-voice p,.stride-lab .lab-voice b { display:inline; font-size:9pt; line-height:1.45 }
+  .stride-lab .stride-state { display:block !important; text-align:center; margin:2pt 0 }
   .stride-modes,.stride-pitch,.desk-key,.desk-guide { display:none !important }
   .stride-lab .logical-map button { display:flex !important }
   .stride-lab .logical-map button,.stride-lab .film-grid span { border-color:#aaa }
