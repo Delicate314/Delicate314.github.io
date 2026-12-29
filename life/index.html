@@ -52,7 +52,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -98,11 +98,11 @@
   })();
   </script>
   <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
-  <link rel="stylesheet" href="/assets/folio.css?v=ed2fc9fde4">
+  <link rel="stylesheet" href="/assets/folio.css?v=5dc5aeede2">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
-  <script src="/assets/scenes.js?v=69b683cf56" defer></script><link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=5944d9ced0"></script>
+  <script src="/assets/scenes.js?v=69b683cf56" defer></script><link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=5944d9ced0"></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
 </head>
-<body class="inner illustrated life-shelf" data-revision="dde2972362" data-search-revision="aa40877ea4">
+<body class="inner illustrated life-shelf" data-revision="0fe972bff3" data-search-revision="aa40877ea4">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -110,6 +110,7 @@
         <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
         <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/">技术博客</a><a href="/life/" aria-current="page">生活日志</a><a href="/about/">关于我</a></nav>
         <div class="actions">
+          <button type="button" class="icon-btn" id="shelf-open" aria-haspopup="dialog" aria-controls="shelf" aria-label="我的书签" title="我的书签" hidden><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg></button>
           <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
           <span class="separator"></span>
           <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
@@ -479,6 +480,29 @@
       </div>
     </div>
   </dialog>
+  
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info"  data-stops="">
+    <div class="shelf-heading">
+      <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
+        <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
+      <button type="button" class="icon-btn" id="shelf-close" aria-label="关闭书签" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="shelf-inner">
+      <button type="button" id="shelf-add" hidden>
+        <span><small>这页还没夹书签</small><strong></strong></span>
+        <b><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>夹书签</b>
+      </button>
+      <div id="shelf-empty" hidden>
+        <div class="shelf-night" aria-hidden="true"><img src="/assets/cat.svg" width="42" height="39" alt=""></div>
+        <strong>下一次，从这里接着读。</strong>
+        <p>读文章或翻日志时，点「夹书签」就能把它留在这儿。</p>
+        <a href="/tech/#entries">逛逛技术博客</a><a href="/life/#entries">翻翻生活日志</a>
+      </div>
+      <ol id="shelf-list"></ol>
+    </div>
+    <div id="shelf-note" hidden><span role="status"></span><button type="button" hidden>撤销</button></div>
+  </dialog>
+  <div id="shelf-tip" role="status"></div>
   
   
   <dialog id="searchbox" aria-label="站内搜索">

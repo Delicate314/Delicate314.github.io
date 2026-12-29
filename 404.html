@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -62,11 +62,11 @@
   </script>
   
   <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
-  <link rel="stylesheet" href="/assets/folio.css?v=ed2fc9fde4">
+  <link rel="stylesheet" href="/assets/folio.css?v=5dc5aeede2">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
   
 </head>
-<body class="inner" data-revision="dde2972362" data-search-revision="aa40877ea4">
+<body class="inner" data-revision="0fe972bff3" data-search-revision="aa40877ea4">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -74,6 +74,7 @@
         <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
         <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
         <div class="actions">
+          
           <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
           <span class="separator"></span>
           <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
@@ -130,6 +131,7 @@
       </div>
     </div>
   </dialog>
+  
   
   
   <dialog id="searchbox" aria-label="站内搜索">

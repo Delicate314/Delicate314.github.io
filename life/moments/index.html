@@ -37,7 +37,7 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|folio|shelf|scenes|life|labs|notes|reading|album|yearbook|comments|optics|windows|folds|replay)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
     if (css) {
@@ -62,12 +62,12 @@
   </script>
   
   <link rel="stylesheet" href="/assets/site.css?v=d8b0ced7b8">
-  <link rel="stylesheet" href="/assets/folio.css?v=ed2fc9fde4">
+  <link rel="stylesheet" href="/assets/folio.css?v=5dc5aeede2">
   <script src="/assets/site.js?v=65a16cd6af" defer></script>
-  <link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=5944d9ced0"></script>
+  <link rel="stylesheet" href="/assets/life.css?v=85cac84434"><script defer src="/assets/life.js?v=5944d9ced0"></script><script src="/assets/shelf.js?v=0a5adea151" defer></script>
   <script defer src="/assets/comments.js?v=dd0ec05770"></script>
 </head>
-<body class="inner life-entry" data-revision="dde2972362" data-search-revision="aa40877ea4">
+<body class="inner life-entry" data-revision="0fe972bff3" data-search-revision="aa40877ea4">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -75,6 +75,7 @@
         <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
         <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/">技术博客</a><a href="/life/" aria-current="page">生活日志</a><a href="/about/">关于我</a></nav>
         <div class="actions">
+          <button type="button" class="icon-btn" id="shelf-open" aria-haspopup="dialog" aria-controls="shelf" aria-label="我的书签" title="我的书签" hidden><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg></button>
           <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
           <span class="separator"></span>
           <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
@@ -2189,6 +2190,29 @@
       </div>
     </div>
   </dialog>
+  
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/life/moments/" data-name="朋友圈与说说" data-kind="时间线" data-stops="{&quot;day-20261130&quot;:&quot;半把木吉他&quot;,&quot;day-20261101&quot;:&quot;从枝头到湖面&quot;,&quot;day-20261003&quot;:&quot;回家过国庆&quot;,&quot;day-20260830&quot;:&quot;头一回凑齐三个菜&quot;,&quot;day-20260802&quot;:&quot;看台的第二天&quot;,&quot;day-20260801&quot;:&quot;看台上的蓝&quot;,&quot;day-20260722&quot;:&quot;夏天的半把琴&quot;,&quot;day-20260711&quot;:&quot;雨来得突然&quot;,&quot;day-20260704&quot;:&quot;二十一棵，剩两棵&quot;,&quot;day-20260525&quot;:&quot;五张夜景&quot;,&quot;day-20260523&quot;:&quot;在楼前坐坐&quot;,&quot;day-20260411&quot;:&quot;山路的九格&quot;,&quot;day-20260408&quot;:&quot;一百三十岁&quot;,&quot;day-20260207&quot;:&quot;镜子前面&quot;,&quot;day-20251220&quot;:&quot;留给冬至&quot;,&quot;day-20251025&quot;:&quot;一条太直的路&quot;,&quot;day-20251008&quot;:&quot;天晴了一小会儿&quot;,&quot;day-20250803&quot;:&quot;蓝色短袖&quot;,&quot;day-20250622&quot;:&quot;临走才上新&quot;,&quot;day-20250619&quot;:&quot;站在校门口&quot;,&quot;day-20250418&quot;:&quot;从猫到山顶&quot;,&quot;day-20250413&quot;:&quot;原来是 403&quot;,&quot;day-20250405&quot;:&quot;从树枝换到琴弦&quot;,&quot;day-20250404&quot;:&quot;春天从这里经过&quot;,&quot;day-20250131&quot;:&quot;正中间留给一碗面&quot;,&quot;day-20250115&quot;:&quot;自行车去哪了&quot;,&quot;day-20250114&quot;:&quot;点进来先听谁&quot;,&quot;day-20250103&quot;:&quot;新年第一张&quot;,&quot;day-20241223&quot;:&quot;光秃秃的树上&quot;,&quot;day-20241222&quot;:&quot;绿的下一页是蓝的&quot;,&quot;day-20240818&quot;:&quot;训练器材，镰刀&quot;,&quot;day-20240817&quot;:&quot;把稻田当健身房&quot;,&quot;day-20240810&quot;:&quot;八月听到的歌&quot;,&quot;day-20240803&quot;:&quot;新录音 48&quot;,&quot;day-20240725&quot;:&quot;这次有夕阳&quot;,&quot;day-20240723&quot;:&quot;从背后拍&quot;,&quot;day-20240717&quot;:&quot;开通评论区&quot;,&quot;day-20240716&quot;:&quot;两条消息中间的灯&quot;,&quot;day-20240715&quot;:&quot;一碗小面，几个 bug&quot;,&quot;day-20240709&quot;:&quot;对着屏幕拍屏幕&quot;,&quot;day-20240705&quot;:&quot;倒垃圾的路上&quot;,&quot;day-20240703&quot;:&quot;实验做完，琴拿出来&quot;,&quot;day-20240629&quot;:&quot;一年，一天也没差&quot;,&quot;day-20240608&quot;:&quot;一张留给白天，一张留给晚上&quot;,&quot;day-20240607&quot;:&quot;又要换弦了&quot;,&quot;day-20240604&quot;:&quot;走上天桥&quot;,&quot;day-20240529&quot;:&quot;等电吉他响&quot;,&quot;day-20240505&quot;:&quot;每次都得洗手&quot;,&quot;day-20240501&quot;:&quot;五天后，发出来了&quot;,&quot;day-20240426&quot;:&quot;尺子和路灯&quot;,&quot;day-20240425&quot;:&quot;越来越高，越来越难&quot;,&quot;day-20240416&quot;:&quot;地上和天上的加号&quot;,&quot;day-20240220&quot;:&quot;又看了一回那场巡演&quot;,&quot;day-20240216&quot;:&quot;真有几个月&quot;,&quot;day-20240210&quot;:&quot;开年先往回看&quot;,&quot;day-20240120&quot;:&quot;烧火这件事&quot;,&quot;day-20240115&quot;:&quot;临走前的礼物&quot;,&quot;day-20231231&quot;:&quot;电影散场以后&quot;,&quot;day-20231222&quot;:&quot;看了一遍，又点开&quot;,&quot;day-20231204&quot;:&quot;米线还没吃完&quot;,&quot;day-20231125&quot;:&quot;先挑最简单的一段&quot;,&quot;day-20231124&quot;:&quot;先看一眼课表&quot;,&quot;day-20231122&quot;:&quot;给大横按起个英文名&quot;,&quot;day-20231119&quot;:&quot;答案在另一份课件里&quot;,&quot;day-20231113&quot;:&quot;把电脑当成中转站&quot;,&quot;day-20231110&quot;:&quot;选课的时候&quot;,&quot;day-20231102&quot;:&quot;两行算式&quot;,&quot;day-20231014&quot;:&quot;换了把琴似的&quot;,&quot;day-20231004&quot;:&quot;卡找回来了&quot;,&quot;day-20230803&quot;:&quot;把秋天换成夏天&quot;,&quot;day-20230630&quot;:&quot;想选一门新课&quot;,&quot;day-20230629&quot;:&quot;拆第二遍&quot;,&quot;day-20230625&quot;:&quot;四格天&quot;,&quot;day-20230609&quot;:&quot;给下学期的提醒&quot;,&quot;day-20230518&quot;:&quot;左手食指&quot;,&quot;day-20230504&quot;:&quot;口袋空得很彻底&quot;,&quot;day-20230408&quot;:&quot;四月八号&quot;,&quot;day-20230330&quot;:&quot;晚上九点的鲸鱼&quot;,&quot;day-20221128&quot;:&quot;走过一遍，再看一遍&quot;,&quot;day-20221109&quot;:&quot;翻相册&quot;,&quot;day-20221014&quot;:&quot;上完体育课&quot;,&quot;day-20220827&quot;:&quot;歌先到了&quot;,&quot;day-20220812&quot;:&quot;这回有三个字&quot;,&quot;day-20220804&quot;:&quot;天上的船&quot;,&quot;day-20220730&quot;:&quot;两字配文&quot;,&quot;day-20220519&quot;:&quot;偏偏记不起歌名&quot;,&quot;day-20220430&quot;:&quot;对着一排脸看&quot;,&quot;day-20220416&quot;:&quot;半个月后&quot;,&quot;day-20220401&quot;:&quot;愚人节的月亮&quot;,&quot;day-20220203&quot;:&quot;九张照片一个字&quot;,&quot;day-20220122&quot;:&quot;回家&quot;,&quot;day-20211209&quot;:&quot;打到能数出来&quot;,&quot;day-20211110&quot;:&quot;梧桐树下&quot;,&quot;day-20211106&quot;:&quot;秋雨&quot;,&quot;day-20211030&quot;:&quot;剪完再玩&quot;,&quot;day-20210921&quot;:&quot;中秋这两个字&quot;,&quot;day-20210909&quot;:&quot;灯多了就不清楚&quot;,&quot;day-20210820&quot;:&quot;月色刚好&quot;,&quot;day-20210728&quot;:&quot;用鼠标画台球&quot;,&quot;day-20210616&quot;:&quot;不用换手机了&quot;,&quot;day-20210502&quot;:&quot;一下子入夏&quot;,&quot;day-20210212&quot;:&quot;看完《信条》&quot;,&quot;day-20201226&quot;:&quot;最后十秒钟&quot;,&quot;day-20201107&quot;:&quot;想听的歌少了&quot;,&quot;day-20200310&quot;:&quot;打字打到一半&quot;,&quot;day-20200124&quot;:&quot;两次除夕&quot;,&quot;day-20190816&quot;:&quot;傍晚以后&quot;,&quot;day-20190815&quot;:&quot;八月十五&quot;,&quot;day-20190814&quot;:&quot;野外探险&quot;,&quot;day-20190204&quot;:&quot;除夕的两件事&quot;,&quot;day-20180921&quot;:&quot;山风&quot;,&quot;day-20180830&quot;:&quot;书里的那片天&quot;,&quot;day-20180618&quot;:&quot;雨天看球&quot;,&quot;day-20180131&quot;:&quot;这次看见了&quot;,&quot;day-20180127&quot;:&quot;冬天洗碗&quot;,&quot;day-20171229&quot;:&quot;比日历早三天&quot;,&quot;day-20171216&quot;:&quot;又能听《1989》了&quot;,&quot;day-20171028&quot;:&quot;翻到新年祭&quot;,&quot;day-20171004&quot;:&quot;又没看见&quot;,&quot;day-20170121&quot;:&quot;换个角度看早起&quot;,&quot;day-20161224&quot;:&quot;十年前的平安夜&quot;,&quot;day-20161120&quot;:&quot;终于看了&quot;,&quot;day-20161112&quot;:&quot;下午四点，天黑了&quot;,&quot;day-20160817&quot;:&quot;两张脸等在前面&quot;,&quot;day-20160711&quot;:&quot;想看《大鱼海棠》&quot;,&quot;day-20160709&quot;:&quot;两张差不多的照片&quot;,&quot;day-20160514&quot;:&quot;连歌名也记下来了&quot;,&quot;day-20160416&quot;:&quot;从冰桶到小鸟&quot;,&quot;day-20160222&quot;:&quot;停在 95.86&quot;,&quot;day-20150716&quot;:&quot;七个半小时&quot;,&quot;day-20140630&quot;:&quot;日历上只有一天&quot;,&quot;day-20130919&quot;:&quot;差一个标点&quot;,&quot;day-20120729&quot;:&quot;暑假要说两遍&quot;,&quot;day-20111218&quot;:&quot;从九月跳到十二月&quot;,&quot;day-20100524&quot;:&quot;最早的一格&quot;}">
+    <div class="shelf-heading">
+      <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
+        <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
+      <button type="button" class="icon-btn" id="shelf-close" aria-label="关闭书签" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="shelf-inner">
+      <button type="button" id="shelf-add" hidden>
+        <span><small>这页还没夹书签</small><strong>朋友圈与说说</strong></span>
+        <b><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>夹书签</b>
+      </button>
+      <div id="shelf-empty" hidden>
+        <div class="shelf-night" aria-hidden="true"><img src="/assets/cat.svg" width="42" height="39" alt=""></div>
+        <strong>下一次，从这里接着读。</strong>
+        <p>读文章或翻日志时，点「夹书签」就能把它留在这儿。</p>
+        <a href="/tech/#entries">逛逛技术博客</a><a href="/life/#entries">翻翻生活日志</a>
+      </div>
+      <ol id="shelf-list"></ol>
+    </div>
+    <div id="shelf-note" hidden><span role="status"></span><button type="button" hidden>撤销</button></div>
+  </dialog>
+  <div id="shelf-tip" role="status"></div>
   
   
   <dialog id="searchbox" aria-label="站内搜索">
