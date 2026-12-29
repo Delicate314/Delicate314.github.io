@@ -70,11 +70,11 @@
   <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
   <link rel="stylesheet" href="/assets/reading.css?v=753b859212">
   <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
-  <script src="/assets/site.js?v=c4f3a3b786" defer></script>
-  <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=04dfbac5ff" defer></script>
+  <script src="/assets/site.js?v=c55ce3861d" defer></script>
+  <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=7410b238f5" defer></script>
 <link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/lab-tile.css?v=7bdf8b4958"><script defer src="/assets/labs.js?v=c6bbefeb95"></script><script defer src="/assets/lab-tile.js?v=66cc5fa72f"></script><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner" data-revision="92e1dcc63e" data-search-revision="d81bf97cee">
+<body class="inner" data-revision="83ffc2c62f" data-search-revision="d81bf97cee">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -258,7 +258,7 @@
       
     </article>
     <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="41.AAAAAAAAAAAAAAAAAAAAAAAAAAAA/tL9P4BBDacQQC6Wb2ugF0/sRdALqcfS6AQVQSEEA/qqqv4AAMcuAAB/WUOYgHp3bZtADsjxAsABpBPR4AYlc7zQBK877RwAn8c5pAD5yhvUAKcj4tiAdKrYm8A5w7G+wBGcfY/ADiaAtcgHoWnrpALPSBskASuE3B0AtujI+YAAantFQD+ic+rAEFPI8cALrbqP0AXUle5EAupKJtgBBZzeHAD+a5nxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
-            data-topic="tech" data-minutes="5" data-script-src="/assets/postcard.js?v=61c4d57353"
+            data-topic="tech" data-minutes="5" data-script-src="/assets/postcard.js?v=b3e2ece981"
             data-style-href="/assets/postcard.css?v=31fce25c76">
       <header class="postcard-top">
         <h2 id="postcard-title">分享卡片</h2>
@@ -416,7 +416,8 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
   if (!template) return;
   const key=root.id.replace(/-demo$/, "");
   const filterable=key==="pro-decode"&&Array.isArray(fields)&&fields.includes(3);
-  const sweep=(fields===1||filterable) && /^(?:pro-(?:decode|prefill)|decode-window|prefill-window)$/.test(key) && root.matches("figure.point-sweep");
+  const timed=key==="decode-window"&&Array.isArray(fields)&&fields.includes(2);
+  const sweep=(fields===1||filterable||timed) && /^(?:pro-(?:decode|prefill)|decode-window|prefill-window)$/.test(key) && root.matches("figure.point-sweep");
   function describe([a,b,c,d,e]) {
     switch(key) {
       case "estimate": {
@@ -447,7 +448,8 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
       case "pro-decode": return "RTX PRO 6000 · "+a+" 并发"+
         (b||c?(b?" · 首段 P95 ≤ "+b/100+" ms":"")+(c?" · 单条 ≥ "+c/100+" Token/s":""):" · 单条解码和整批吞吐");
       case "pro-prefill": return "RTX PRO 6000 · 目标 "+a+" 个 Token · 实际长度和首段时间";
-      case "decode-window": return "B300 · 发起 "+a+" 个请求 · 解码日志和整批吞吐";
+      case "decode-window": return "B300 · 发起 "+a+" 个请求 · "+
+        (b===1?"逐条计时":b===2?"整批平摊":"解码日志和整批吞吐");
       case "prefill-window": return "B300 · 输入 "+a+" 个 Token · 单发耗时和每条分摊";
       case "trace": return "A"+a+" 和 A"+b+" · "+c+" 并发 · "+["总吞吐","整批用时","平均首字","首字 P95"][d];
       case "windows": {
@@ -498,6 +500,7 @@ function addExperimentLink(root, fields, valid, restore, current, repaint) {
   const isValid=values=>lengths.includes(values.length) && values.every(Number.isSafeInteger) && valid(values);
   const decode=value=>{
     if(sweep && !/^[1-9]\d{0,4}$/.test(value) &&
+       !(timed&&/^[1-9]\d{0,2}\.[12]$/.test(value))&&
        !(filterable&&/^[1-9]\d{0,2}\.(?:0|[1-9]\d{0,6})\.(?:0|[1-9]\d{0,4})$/.test(value)))return null;
     if(!sweep && !/^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value))return null;
     const values=value.split(".").map(Number);

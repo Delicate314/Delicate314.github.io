@@ -544,3 +544,81 @@
   .ppl-equation { padding:1mm 0 }
   #ppl-demo input { display:none }
 }
+
+/* Compare three clocks on the very same B300 sweep. */
+.speed-tabs {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:14px 0 0;
+  background:#061b2d94; border:1px solid var(--rule); border-radius:13px; padding:3px; gap:3px;
+}
+.speed-tabs button {
+  border:1px solid transparent; border-radius:9px; min-height:44px; font-size:14px;
+  color:var(--soft); letter-spacing:.03em;
+}
+.speed-tabs button[aria-pressed=true] {
+  color:#e0fbff; font-weight:650; background:linear-gradient(130deg,#1a5674,#174164);
+  border-color:#7bd9ffaf; box-shadow:0 2px 9px #030f1d5c;
+}
+.speed-now {
+  display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap;
+  gap:4px 14px; padding:14px 4px; font:600 17px/1.4 var(--mono);
+}
+.speed-now span { white-space:nowrap }
+.speed-now .speed-what { margin-right:auto; color:var(--soft); font:400 14px/1.5 system-ui,sans-serif }
+.speed-o8b { color:var(--wire) }
+.speed-a9 { color:var(--other) }
+#decode-window .sweep-note { min-height:3.1em; margin-bottom:0 }
+#decode-window[data-clock="0"] tr[data-rate-row="0"] > *,
+#decode-window[data-clock="1"] tr[data-rate-row="1"] > *,
+#decode-window[data-clock="2"] tr[data-rate-row="2"] > * {
+  background:#8ad7fe14; font-weight:650; text-decoration:underline; text-underline-offset:4px;
+  text-decoration-color:#8ad7fed1; text-decoration-thickness:1px;
+}
+.speed-key { border-top:1px solid var(--rule) }
+.speed-key :is(summary,button,a) {
+  display:flex; align-items:center; gap:7px; min-height:48px; color:var(--wire); font-size:14px; font-weight:550;
+}
+.speed-key summary .icon:last-child { margin-left:auto }
+.speed-key[open] summary .icon:last-child { transform:rotate(180deg) }
+.speed-key .icon { flex:none }
+.point-sweep .speed-key :is(p,ol) { margin:0 0 1em; color:#d0e3f9; font-size:15px; line-height:1.8 }
+.point-sweep .speed-key ol { padding-left:1.5em }
+.speed-key li { margin:.6em 0 }
+.speed-key li::marker,.speed-key b { color:white }
+.speed-key code { font:13px/1.5 var(--mono); color:var(--wire); overflow-wrap:anywhere }
+.speed-key div { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 14px; margin-bottom:6px }
+.speed-key div :is(button,a) { min-height:44px }
+@media screen and (hover:hover) {
+  .speed-tabs button[aria-pressed=false]:hover { background:#244b70; color:white }
+  .speed-key :is(summary,button,a):hover { color:white }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #decode-window .sweep-grid .sweep-point {
+    transition:left .28s ease-out,bottom .28s ease-out,box-shadow .18s ease,opacity .18s ease;
+  }
+}
+@media screen and (max-width:670px) {
+  .speed-now { column-gap:8px; font-size:16px }
+  .speed-now .speed-what { flex-basis:100%; margin:0 0 3px; font-size:13px }
+  .speed-key div { justify-content:start; gap:0 20px }
+  .speed-key div button:first-child { flex-basis:100% }
+}
+@media screen and (max-width:380px) {
+  .speed-tabs button { padding:0; font-size:13px; letter-spacing:0 }
+  .speed-now { padding-inline:0; font-size:14px }
+  .speed-key summary { font-size:13px }
+  #decode-window .sweep-note { min-height:4.65em }
+}
+@media screen and (max-width:330px) {
+  .speed-now { font-size:13px }
+  .speed-key summary .icon:first-child { display:none }
+  #decode-window .sweep-grid { margin-left:40px; margin-right:9px }
+  #decode-window .sweep-x,#decode-window .sweep-y { font-size:10px }
+}
+@media(forced-colors:active) {
+  .speed-tabs button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-4px }
+}
+@media print {
+  .speed-tabs,.speed-key,.speed-now { display:none!important }
+  #decode-window .sweep-note { min-height:0 }
+  #decode-window tr[data-rate-row] > * { text-underline-offset:2pt; text-decoration-color:currentColor }
+}

@@ -1,6 +1,6 @@
 
 // Two measurement windows per article. Leave the original demos independent.
-// One copy of each measured value lives in the article's Markdown table.
+// The extra wall_per_user_tps series is only rendered for the matching frozen rows.
 (() => {
   "use strict";
   for(const entry of document.querySelectorAll(".revised-sweep")) {
@@ -225,6 +225,76 @@
     return {draw,set,valid,capture};
   }
 
+  // Keep the same requests, colors and axes across all three clocks. A hollow
+  // symbol describes the log filter only, never an endpoint time measurement.
+  function speedClocks(root, choices, dots, show, current){
+    const tabs=root.querySelector(".speed-tabs");
+    if(root.id!=="decode-window"||!tabs)return;
+    const $=s=>root.querySelector(s);
+    const buttons=[...tabs.querySelectorAll("[data-clock]")];
+    const points=dots.map(dot=>({
+      dot,n:dot.dataset.at,tag:dot.classList.contains("o8b")?"O8b":"A9",
+      hollow:dot.classList.contains("hollow"),rates:(dot.dataset.speeds||"").split(" ")
+    }));
+    if(points.some(p=>p.rates.length!==5||p.rates.some(v=>!(+v>0))))return;
+    const ticks=$(".sweep-x").children, base=Number(ticks[0].textContent);
+    const span=ticks.length-1, max=Number($(".sweep-y span").textContent.replace(/,/g,""));
+    const xText=$(".sweep-axis"), yText=$(".sweep-unit span"), note=$(".sweep-note");
+    const xLabels=[xText.textContent,"逐条速度的平均值 · Token/s","整批平摊到每条 · Token/s"];
+    const yLabels=[yText.textContent,"整批输出吞吐 · Token/s"];
+    const notes=[note.textContent,"横轴每格翻一倍。每条回复的输出量除以各自的用时，算完再取平均。纵轴看整批。", ""];
+    const read=$(".speed-now"), eight=$(".speed-eight");
+    let clock=0;
+    const draw=()=>{
+      const n=current(), on=p=>p.n===n;
+      const records=points.filter(on);
+      const rate=p=>p.rates[[0,2,3][clock]];
+      const total=p=>p.rates[clock?4:1];
+      root.dataset.clock=String(clock);
+      for(const [i,b] of buttons.entries())b.setAttribute("aria-pressed",String(i===clock));
+      for(const p of points){
+        const x=rate(p), y=total(p);
+        const dot=p.dot;
+        dot.style.left=(Math.log2(x/base)/span*100).toFixed(4)+"%";
+        dot.style.bottom=(100*y/max).toFixed(4)+"%";
+        dot.classList.toggle("hollow",!clock&&p.hollow);
+        dot.title=p.tag+" · "+p.n+" · "+x+" / "+y;
+      }
+      xText.textContent=xLabels[clock];
+      yText.textContent=yLabels[Number(clock!==0)];
+      $(".speed-what").textContent=n+" 个请求 · "+buttons[clock].textContent+" · Token/s";
+      for(const name of ["O8b","A9"]){
+        const p=records.find(p=>p.tag===name);
+        $(".speed-"+name.toLowerCase()).textContent=name+" "+(p?rate(p):"未测");
+      }
+      note.textContent=notes[clock]||"横轴每格翻一倍。"+records.slice().reverse().map(p=>
+        p.tag+"  "+total(p)+" ÷ "+n+" ≈ "+rate(p)).join("。")+"。";
+    };
+    const valid=([n,c])=>choices.some(b=>b.dataset.pick===String(n))&&(c===undefined||c===1||c===2);
+    const set=([n,c=0])=>{clock=c;show(String(n))};
+    const capture=()=>clock?[Number(current()),clock]:[Number(current())];
+    buttons.forEach((b,i)=>{
+      b.addEventListener("click",()=>{clock=i;draw()});
+      b.addEventListener("keydown",e=>{
+        if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+        const pos={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:buttons.length-1}[e.key];
+        if(!buttons[pos])return;
+        e.preventDefault();
+        buttons[pos].focus({preventScroll:true});
+        buttons[pos].click();
+      });
+    });
+    eight.addEventListener("click",()=>{
+      show("8");
+      buttons[clock].focus({preventScroll:true});
+      root.scrollIntoView({block:"start"});
+    });
+    tabs.hidden=read.hidden=eight.hidden=false;
+    $(".sweep-reading").setAttribute("aria-live","off");
+    draw();
+    return {draw,set,valid,capture,points};
+  }
+
   for (const root of document.querySelectorAll(".point-sweep")) {
     const controls=root.querySelector(".sweep-pick");
     if(!controls?.hidden)continue;  // Already wired on a repeated script load.
@@ -239,8 +309,10 @@
       for(const row of panels)row.hidden=row.dataset.at!==value;
       for(const steps of calculations)steps.hidden=steps.dataset.work!==value;
       limits?.draw();
+      speeds?.draw();
     };
     const current=()=>choices.find(b=>b.getAttribute("aria-pressed")==="true")?.dataset.pick;
+    const speeds=speedClocks(root,choices,dots,show,current);
     const limits=requestLimits(root,panels,dots,show,current);
     choices.forEach((b,i)=>{
       b.addEventListener("click",()=>show(b.dataset.pick));
@@ -266,6 +338,7 @@
     controls.hidden=false;
     if(typeof addExperimentLink==="function"){
       if(limits)addExperimentLink(root,[1,3],limits.valid,limits.set,limits.capture);
+      else if(speeds)addExperimentLink(root,[1,2],speeds.valid,speeds.set,speeds.capture);
       else addExperimentLink(root,1,
         ([n])=>choices.some(b=>b.dataset.pick===String(n)),
         ([n])=>show(String(n)),()=>[Number(current())]);
@@ -288,15 +361,26 @@
       "pro-prefill":"profile,target_tokens,actual_prompt_tokens,ttft_ms,prefill_tps"
     }[root.id];
     if(!columns)continue;
-    save.addEventListener("click",()=>{
+    const download=extended=>{
       const table=raw.querySelector("table");
       const rows=[...table.tBodies[0].rows].map(r=>[...r.cells].map(c=>c.textContent.trim()).join(","));
       const a=document.createElement("a");
-      a.download=(pro?"pro6000-":"b300-")+(decode?"decode":"prefill")+"-dca7b68.csv";
-      a.href=URL.createObjectURL(new Blob([[columns,...rows,""].join("\r\n")],{type:"text/csv;charset=utf-8"}));
+      let heading=columns;
+      if(extended){
+        heading+=",wall_per_user_tps,wall_gpu_tps_per_request_approx";
+        for(const [i,p] of speeds.points.entries())rows[i]+=","+p.rates.slice(2,4).join(",");
+      }
+      a.download=extended?"b300-three-speeds-dca7b68.csv":(pro?"pro6000-":"b300-")+(decode?"decode":"prefill")+"-dca7b68.csv";
+      a.href=URL.createObjectURL(new Blob([[heading,...rows,""].join("\r\n")],{type:"text/csv;charset=utf-8"}));
       a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-    });
+    };
+    if(speeds){
+      const extra=root.querySelector(".speed-csv");
+      extra.addEventListener("click",()=>download(true));
+      extra.hidden=false;
+    }
+    save.addEventListener("click",()=>download(false));
     save.hidden=false;
   }
 })();

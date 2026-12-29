@@ -218,13 +218,15 @@
     const scope=clean((record.tags||[]).join(" "));
     const keys={sps:"sps decode_avg_sps 步速 每秒步数",samples:"srv_samples 行数 采样行数",
       avg:"decode_step_ms 平均每步",max:"decode_max_step_ms 行最大",accept:"measured_accept_len",wall:"wall_s 整批用时"};
-    const labels=fields.map(([label,,id])=>clean(label+" "+(steps?keys[id]||"":label.includes("首段")?"ttft":"")));
+    const speedKeys=key==="decode-window"?["decode_tokens_per_s_per_gpu","per_user_tokens_per_s 解码日志 日志单条",
+      "wall_gpu_tps","","","wall_per_user_tps 逐条计时","wall_gpu_tps_per_request_approx 整批分摊"]:[];
+    const labels=fields.map(([label,,id],i)=>clean(label+" "+(steps?keys[id]||"":label.includes("首段")?"ttft":speedKeys[i]||"")));
     const tests=[];
     for(const f of query.filters) {
       if(subjectWords.includes(f))continue;
-      const indices=labels.map((label,i)=>label.includes(f)?i:-1).filter(i=>i>=0);
+      const indices=labels.map((label,i)=>(f.includes("_")?label.split(" ").includes(f):label.includes(f))?i:-1).filter(i=>i>=0);
       if(indices.length)tests.push(indices);
-      else if(!scope.includes(f))return;
+      else if(!scope.includes(f)||f==="e2e_latency"||f.includes("_")&&!scope.split(" ").includes(f))return;
     }
     const valid=labels.map((_,i)=>i).filter(i=>tests.every(indices=>indices.includes(i)));
     if(!valid.length)return;
@@ -265,7 +267,8 @@
     const title=titlePart+" · "+subject;
     const line=matches.length===1 ? name+" · "+metric+" "+value+" "+suffix
       : metric+" · "+matches.map(r=>r.name).join("、");
-    return {key,pick,title,line,values:matches.length===1?[value]:[]};
+    const clock=key==="decode-window"&&column>=5?"."+(column-4):"";
+    return {key,pick,clock,title,line,values:matches.length===1?[value]:[]};
   }
 
   function markDate(line, days) {
@@ -307,7 +310,7 @@
         row.hash=reading.cell;
         row.dataset.cell=reading.cell;
       } else {
-        row.search="?"+reading.key+"="+reading.pick;
+        row.search="?"+reading.key+"="+reading.pick+reading.clock;
         row.dataset.reading=reading.key;
       }
       const labels=terms.filter(t=>!/^\d/.test(t));
