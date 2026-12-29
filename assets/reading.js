@@ -12,7 +12,12 @@
   if (paperLink) {
     const original=new URL(paperLink.href);
     const show=url=>{
-      paperLink.href=url.href;
+      // A PDF renderer may turn a same-document fragment into an internal
+      // page jump. Encode one separator in an otherwise identical query so
+      // the PDF keeps a web link. URLSearchParams reads the same numbers.
+      const same=url.hash && url.origin===location.origin &&
+        url.pathname===location.pathname && url.search===location.search;
+      paperLink.href=same ? url.origin+url.pathname+url.search.replace(".","%2E")+url.hash : url.href;
       paperLink.textContent=url.host+url.pathname+url.search+url.hash;
     };
     window.addEventListener("beforeprint",()=>{
