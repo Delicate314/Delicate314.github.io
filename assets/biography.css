@@ -170,6 +170,17 @@
 @media print { .op-benchmark { display: none !important } }
 /* Keep each public result with its entrant and point to the exact event tab. */
 @media screen {
+  .community-honor {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+    padding: 17px 21px; margin: 24px 0 10px; scroll-margin-top: 100px;
+    border: 1px solid var(--border); border-radius: 14px;
+    background: linear-gradient(105deg,var(--tint),transparent 92%);
+  }
+  .community-honor:target { border-color: var(--flare) }
+  .north-star { color: var(--aqua); width: 52px; height: auto }
+  .community-honor h3 { font-size: 18px; line-height: 1.5; text-wrap: balance }
+  .community-honor p { color: var(--copy); margin: 3px 0 0; font-size: 14px }
+  .community-honor a { min-height: 44px; font-size: 14px; white-space: nowrap; justify-self: start }
   .resume .honor-row {
     display: grid; grid-template-columns: minmax(0,1fr) auto;
     align-items: baseline; gap: 0 16px; scroll-margin-top: 24px;
@@ -187,6 +198,10 @@
   .honor-links a { min-height: 38px; white-space: nowrap }
 }
 @media screen and (max-width: 760px) {
+  .community-honor { padding: 15px 14px 4px; gap: 0 10px; grid-template-columns: auto 1fr }
+  .community-honor h3 { font-size: clamp(15px,4vw,17px) }
+  .north-star { width: 36px; align-self: start; margin-top: 6px }
+  .community-honor a { grid-column: 2 }
   .resume .honor-row { column-gap: 10px }
   .resume .honor-row small { margin: 3px 0 -9px; column-gap: 10px }
   .honor-track { flex-basis: 100%; overflow-wrap: anywhere }
@@ -207,6 +222,9 @@
   #award-annual .honor-links { flex-basis: 100%; justify-content: flex-end }
 }
 @media print {
+  .community-honor { break-inside: avoid; margin-bottom: 3pt }
+  .community-honor .north-star { display: none }
+  .community-honor :is(h3,p) { display: inline; margin-right: 6pt }
   .honor-links, .honor-entrant { display: none }
   .resume .honor-row small { order: 1; margin-left: 0 }
   .honor-row strong { order: 2; margin-left: auto }
