@@ -103,6 +103,16 @@
 
 /* Cover art stays local. The mosaic only represents counts, never track order. */
 .route-heading .i-heart { width:17px; height:17px }
+@media screen {
+  :root[data-arranging] :is(.journal-tabs,.moment-toolbar,.pick-artist)[hidden] {
+    display:flex!important; visibility:hidden
+  }
+  :root[data-arranging] .pick-artist[hidden] { display:block!important }
+  :root[data-arranging] .pick-artist[hidden]+.sidenotes { visibility:hidden }
+}
+@media screen and (max-width:660px) {
+  :root[data-arranging] .journal-tabs[hidden] { display:grid!important }
+}
 .likes>h2 { margin-top:12px }
 .likes .note-deck { max-width:55em }
 .likescape { margin:26px 0 22px; scroll-margin-top:28px }

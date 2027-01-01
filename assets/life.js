@@ -11,8 +11,12 @@
     const menu=$(".journal-tabs",group), links=all("[data-show]",menu);
     const entries=all("[data-kind]",group), tagView=$(".life-tag",group);
     const heading=$("#entries",group);
+    // Both spellings occur in older posts, so either link should find the timeline.
+    const key=value=>value.trim().replace(/\s+/g," ").toLowerCase().replace(/^qq ?说说$/,"说说");
+    const topics=new Map(entries.map(item=>[item,JSON.parse(item.dataset.tags).map(key)]));
     const select=(align=false)=>{
-      const tag=new URLSearchParams(location.search).get("tag");
+      const tag=(new URLSearchParams(location.search).get("tag") || "").trim();
+      const filter=key(tag);
       const selected=links.find(a=>a.hash===location.hash) || links[0];
       const part=selected.dataset.show;
       for(const a of links) {
@@ -24,7 +28,7 @@
       }
       let count=0;
       for(const item of entries) {
-        item.hidden=tag ? !JSON.parse(item.dataset.tags).includes(tag) :
+        item.hidden=tag ? !topics.get(item).includes(filter) :
           part!=="entries" && item.dataset.kind!==part;
         if(!item.hidden)count++;
       }
@@ -56,6 +60,7 @@
     menu.hidden=false;
     const known=()=>links.some(a=>a.hash===location.hash);
     select(known());
+    menu.dispatchEvent(new Event("journalready"));
     addEventListener("hashchange",()=>select(known()));
     addEventListener("popstate",()=>select(false));
     addEventListener("pageshow",e=>{if(e.persisted)select(false);});

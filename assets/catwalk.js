@@ -14,7 +14,7 @@
   const buttons=[prev,next,focus], label=$("span",focus);
   const pad=n=>String(n).padStart(2,"0");
   const fromURL=()=>pages.findIndex(el=>"#"+el.id===location.hash);
-  const source=i=>$(".cat-photo>img",pages[i]);
+  const source=i=>$(".cat-photo>img,.cat-photo>picture>img",pages[i]);
   const plate=i=>$(".cat-photo",pages[i]);
   let current=-1, zoomed=false, x=.5, y=.5, gesture=null, dragged=false;
   const glass=document.createElement("span");

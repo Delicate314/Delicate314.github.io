@@ -8,11 +8,17 @@
   gap:clamp(20px,2.7vw,36px); scroll-margin-top:84px }
 .cat-book:not(.active) .cat-print { margin-bottom:42px }
 .cat-book:not(.active) .cat-print:target { outline:2px solid var(--accent); outline-offset:9px; border-radius:12px }
-[data-opening-album] .cat-book:not(.active) .cat-print:not(:target) { display:none }
+[data-opening-album] .cat-book:not(.active) .cat-print:not(:first-of-type):not([data-first-print]),
+[data-opening-album=linked] .cat-book:not(.active) .cat-print:not([data-first-print]) { display:none }
+@media screen {
+  [data-opening-album] .cat-book:not(.active) .cat-print { margin-bottom:0; outline:0 }
+  [data-opening-album] .cat-book:not(.active) .cat-toolbar[hidden] { display:flex!important; visibility:hidden }
+  [data-opening-album] .cat-book:not(.active) .cat-strip[hidden] { display:flex!important; visibility:hidden }
+}
 .cat-mat { width:100%; aspect-ratio:2; display:grid; align-items:center; background:#0b1a32; border-radius:17px;
   box-shadow:0 16px 40px -20px var(--shadow); overflow:hidden }
 .cat-photo { position:relative; isolation:isolate; align-self:center; min-width:0 }
-.cat-photo>img { width:100%; display:block; color:#e4eeff; font-size:14px }
+.cat-photo>img,.cat-photo>picture>img { width:100%; display:block; color:#e4eeff; font-size:14px }
 .cat-photo[role=button] { cursor:zoom-in; user-select:none; -webkit-user-select:none; touch-action:pan-y pinch-zoom; -webkit-touch-callout:none }
 .cat-photo[role=button]:focus-visible { outline:3px solid var(--shine); outline-offset:-5px; border-radius:inherit }
 .cat-photo.has-glass { cursor:crosshair }

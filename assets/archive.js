@@ -4,7 +4,7 @@
   "use strict";
   const root=document.querySelector(".archive");
   const controls=root?.querySelector(".tech-controls");
-  if(!controls || root.dataset.view)return;
+  if(!controls || !controls.hidden)return;
 
   // Use the real links in both views, including when the page is opened at
   // #demos. A scroll container keeps every anchor reachable by touch or Tab.

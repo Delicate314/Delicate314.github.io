@@ -35,6 +35,27 @@
   <script>
   addEventListener("error", event => {
     const el=event.target;
+    // Fall back to the WebP before the scene switcher requests a manual retry.
+    if (el instanceof HTMLImageElement && el.parentElement?.matches("picture.pocket")) {
+      const source=Array.from(el.parentElement.querySelectorAll("source[srcset]"))
+        .find(item=>new URL(item.srcset,location.href).href===el.currentSrc);
+      // The failure may precede the deferred controls during the first visit.
+      if (!source && el.classList.contains("wallpaper")) {
+        if (navigator.onLine===false) el.dataset.interrupted="";
+        if (!el.hasAttribute("data-missing-art")) {
+          el.dataset.missingArt="";
+          el.addEventListener("load",()=>{delete el.dataset.missingArt;},{once:true});
+        }
+      }
+      if (source) {
+        event.stopImmediatePropagation();
+        // A radio hand-off may fail every format. Keep the small source
+        // available if this particular cover returns from an offline state.
+        if (el.classList.contains("wallpaper") && !source.dataset.srcset) source.dataset.srcset=source.srcset;
+        source.removeAttribute("srcset");
+        return;
+      }
+    }
     // The page can arrive at a CDN edge before its two smaller card images.
     // Drop the candidates only once. The unchanged src still names the full cover.
     if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
@@ -47,32 +68,43 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|handoff|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
+    // Preserve the one retry if the connection vanishes mid-load. On
+    // illustrated pages it may include the controls needed for a manual retry.
+    function whenConnected(insert) {
+      if (navigator.onLine===false && document.querySelector("style[data-opening]"))
+        addEventListener("online",insert,{once:true});
+      else insert();
+    }
     if (css) {
-      const link=el.cloneNode(false);
-      link.href=url.href;
-      el.after(link);
+      whenConnected(()=>{
+        const link=el.cloneNode(false);
+        link.href=url.href;
+        el.after(link);
+      });
       return;
     }
     const replacement=document.createElement("script");
     // A slow navigation retry must not stall every independent demo behind it.
     // Keep relative ordering for other retried dependencies.
     replacement.async=url.pathname==="/assets/site.js";
+    if (el.dataset.motionSrc) replacement.dataset.motionSrc=el.dataset.motionSrc;
     replacement.src=url.href;
-    const insert=()=>el.after(replacement);
+    const insert=()=>whenConnected(()=>el.after(replacement));
     if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
     else insert();
   },true);
   </script>
   
-  <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
-  <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
+  
+  <link rel="stylesheet" href="/assets/site.css?v=17cd1e2a1b">
+  <link rel="stylesheet" href="/assets/folio.css?v=ce07219910">
   <script src="/assets/site.js?v=9392cdf71f" defer></script>
   <link rel="stylesheet" href="/assets/lost.css?v=1215a458dd"><script defer src="/assets/lost.js?v=b0bd043ea1"></script>
 </head>
-<body class="inner" data-revision="572034c8b3" data-search-revision="21bd716e59">
+<body class="inner" data-revision="57fa4e8ae2" data-search-revision="04b0ad8aa5">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -91,15 +123,15 @@
   <main id="main">
     <section id="lost" class="wrap" aria-labelledby="lost-title">
       <figure class="lost-picture">
-        <img src="/assets/mapcat.webp?v=634ffd4f2b" width="1140" height="760" fetchpriority="high"
-             alt="海边的长椅上，一只蓝猫坐在地图上看灯塔。路线刚好画到它的爪子底下。">
+        <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-634ffd4f2b.avif?v=724d3176ed"><img src="/assets/mapcat.webp?v=634ffd4f2b" width="1140" height="760" fetchpriority="high"
+             alt="海边的长椅上，一只蓝猫坐在地图上看灯塔。路线刚好画到它的爪子底下。"></picture>
         <figcaption><a href="/life/blue-cat/">它还去过哪儿？ <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></figcaption>
       </figure>
       <div class="lost-copy">
         <p class="lost-label"><b>404</b> 页面未找到</p>
         <h1 id="lost-title">猫把地图坐住了。</h1>
         <p>我让它挪一下。它挪了一下尾巴。</p>
-        <a id="lost-match" data-routes="{&quot;/&quot;:&quot;首页&quot;,&quot;/tech/&quot;:&quot;技术博客&quot;,&quot;/life/&quot;:&quot;生活日志&quot;,&quot;/life/night-train/&quot;:&quot;耳机里还有一列火车&quot;,&quot;/life/subway/&quot;:&quot;三十秒，半个小时&quot;,&quot;/life/not-moon/&quot;:&quot;四月一日，拍到一轮飞机&quot;,&quot;/life/first-chord/&quot;:&quot;后来，弹《普通朋友》的人换成了我&quot;,&quot;/life/ten-seconds/&quot;:&quot;片头曲放了两个小时&quot;,&quot;/life/preface/&quot;:&quot;第十六周，想起了第一页&quot;,&quot;/life/moments/&quot;:&quot;朋友圈与说说&quot;,&quot;/life/steam/&quot;:&quot;今年，帕鲁挤掉了 CS&quot;,&quot;/life/same-day/&quot;:&quot;把年份盖住&quot;,&quot;/life/warm-water/&quot;:&quot;我居然夸过洗碗&quot;,&quot;/life/november/&quot;:&quot;两个十一月&quot;,&quot;/life/music/&quot;:&quot;两小时，三分二十三秒&quot;,&quot;/life/films/&quot;:&quot;后来，我把像素放大了&quot;,&quot;/life/blue-cat/&quot;:&quot;封面里的蓝猫&quot;,&quot;/life/likes/&quot;:&quot;把红心拼成一片晚霞&quot;,&quot;/life/starry/&quot;:&quot;一千像素的夜空&quot;,&quot;/life/booklet/&quot;:&quot;从考场到夜车&quot;,&quot;/life/album/&quot;:&quot;照片背面&quot;,&quot;/life/2026/&quot;:&quot;刚好，314 天 · 2026 听歌报告&quot;,&quot;/about/&quot;:&quot;关于我&quot;,&quot;/posts/&quot;:&quot;全站目录&quot;,&quot;/posts/two-needles/&quot;:&quot;没动过的 17.54%&quot;,&quot;/posts/late-papers/&quot;:&quot;GPQA 那 32 道没答完的题&quot;,&quot;/posts/slow-beat/&quot;:&quot;哪一步跑了 5.01 毫秒？&quot;,&quot;/posts/two-pencils/&quot;:&quot;多答对两道题，怎么有 23 道换了选项？&quot;,&quot;/posts/five-each/&quot;:&quot;GPT 和 Gemini 各赢五组，谁的 B300 算子更快？&quot;,&quot;/posts/noise-label/&quot;:&quot;只换个顺序，怎么多出两个噪声点？&quot;,&quot;/posts/cat-offset/&quot;:&quot;搜的是「蓝猫」，为什么圈出了「有只」？&quot;,&quot;/posts/last-set/&quot;:&quot;我都要走了，健身房才上新&quot;,&quot;/posts/batch-cliff/&quot;:&quot;32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？&quot;,&quot;/posts/three-days/&quot;:&quot;小面挺好吃，顺便帮我看看网页&quot;,&quot;/posts/window-center/&quot;:&quot;同样亮了十五扇窗，怎么漏掉了一整块？&quot;,&quot;/posts/blue-picks/&quot;:&quot;给博客挑一种蓝&quot;,&quot;/posts/light-average/&quot;:&quot;一半黑，一半白，缩成一格怎么是 188？&quot;,&quot;/posts/sky-plus/&quot;:&quot;抬头，又是一个加号&quot;,&quot;/posts/two-crates/&quot;:&quot;两张单曲榜，能拼出年度歌手吗？&quot;,&quot;/posts/error-pairs/&quot;:&quot;0.0117 大于 0.01，测试却通过了&quot;,&quot;/posts/joined-days/&quot;:&quot;连听了 41 天，按月一算怎么只剩 27 天？&quot;,&quot;/posts/tile-turn/&quot;:&quot;把分块竖起来，矩阵乘法怎么慢了三成？&quot;,&quot;/posts/star-loop/&quot;:&quot;星空走了一千像素，怎么还差八十？&quot;,&quot;/posts/paper-planes/&quot;:&quot;一次多猜几个 Token，会更快吗？&quot;,&quot;/posts/heard-myself/&quot;:&quot;电影院这么响，我怎么还能听见自己？&quot;,&quot;/posts/column-stride/&quot;:&quot;lda 填了合法的值，矩阵怎么还会乘错？&quot;,&quot;/posts/untouched-rows/&quot;:&quot;只算三行，为什么还要验另外两行？&quot;,&quot;/posts/rank-window/&quot;:&quot;排在第六，怎么进了 Top 4？&quot;,&quot;/posts/zero-product/&quot;:&quot;乘积是 0，梯度怎么会是 6？&quot;,&quot;/posts/gdn-sync/&quot;:&quot;GDN 算子里，谁在等谁？&quot;,&quot;/posts/first-page/&quot;:&quot;把第一篇日志留给这片夜空&quot;,&quot;/posts/inference-timing/&quot;:&quot;推理快了多少？先看怎么计时&quot;}" hidden>
+        <a id="lost-match" data-routes="{&quot;/&quot;:&quot;首页&quot;,&quot;/tech/&quot;:&quot;技术博客&quot;,&quot;/life/&quot;:&quot;生活日志&quot;,&quot;/life/night-train/&quot;:&quot;耳机里还有一列火车&quot;,&quot;/life/subway/&quot;:&quot;三十秒，半个小时&quot;,&quot;/life/not-moon/&quot;:&quot;四月一日，拍到一轮飞机&quot;,&quot;/life/first-chord/&quot;:&quot;后来，弹《普通朋友》的人换成了我&quot;,&quot;/life/ten-seconds/&quot;:&quot;片头曲放了两个小时&quot;,&quot;/life/preface/&quot;:&quot;第十六周，想起了第一页&quot;,&quot;/life/moments/&quot;:&quot;朋友圈与说说&quot;,&quot;/life/steam/&quot;:&quot;今年，帕鲁挤掉了 CS&quot;,&quot;/life/same-day/&quot;:&quot;把年份盖住&quot;,&quot;/life/warm-water/&quot;:&quot;我居然夸过洗碗&quot;,&quot;/life/november/&quot;:&quot;两个十一月&quot;,&quot;/life/music/&quot;:&quot;两小时，三分二十三秒&quot;,&quot;/life/films/&quot;:&quot;后来，我把像素放大了&quot;,&quot;/life/blue-cat/&quot;:&quot;封面里的蓝猫&quot;,&quot;/life/likes/&quot;:&quot;把红心拼成一片晚霞&quot;,&quot;/life/starry/&quot;:&quot;一千像素的夜空&quot;,&quot;/life/booklet/&quot;:&quot;从考场到夜车&quot;,&quot;/life/album/&quot;:&quot;照片背面&quot;,&quot;/life/2026/&quot;:&quot;刚好，314 天 · 2026 听歌报告&quot;,&quot;/about/&quot;:&quot;关于我&quot;,&quot;/posts/&quot;:&quot;全站目录&quot;,&quot;/posts/still-blurry/&quot;:&quot;高清图都到了，首页怎么还糊着？&quot;,&quot;/posts/two-needles/&quot;:&quot;没动过的 17.54%&quot;,&quot;/posts/late-papers/&quot;:&quot;GPQA 那 32 道没答完的题&quot;,&quot;/posts/slow-beat/&quot;:&quot;哪一步跑了 5.01 毫秒？&quot;,&quot;/posts/two-pencils/&quot;:&quot;多答对两道题，怎么有 23 道换了选项？&quot;,&quot;/posts/five-each/&quot;:&quot;GPT 和 Gemini 各赢五组，谁的 B300 算子更快？&quot;,&quot;/posts/noise-label/&quot;:&quot;只换个顺序，怎么多出两个噪声点？&quot;,&quot;/posts/cat-offset/&quot;:&quot;搜的是「蓝猫」，为什么圈出了「有只」？&quot;,&quot;/posts/last-set/&quot;:&quot;我都要走了，健身房才上新&quot;,&quot;/posts/batch-cliff/&quot;:&quot;32 个请求跑了 1.4 秒，64 个怎么跑了 11 秒？&quot;,&quot;/posts/three-days/&quot;:&quot;小面挺好吃，顺便帮我看看网页&quot;,&quot;/posts/window-center/&quot;:&quot;同样亮了十五扇窗，怎么漏掉了一整块？&quot;,&quot;/posts/blue-picks/&quot;:&quot;给博客挑一种蓝&quot;,&quot;/posts/light-average/&quot;:&quot;一半黑，一半白，缩成一格怎么是 188？&quot;,&quot;/posts/sky-plus/&quot;:&quot;抬头，又是一个加号&quot;,&quot;/posts/two-crates/&quot;:&quot;两张单曲榜，能拼出年度歌手吗？&quot;,&quot;/posts/error-pairs/&quot;:&quot;0.0117 大于 0.01，测试却通过了&quot;,&quot;/posts/joined-days/&quot;:&quot;连听了 41 天，按月一算怎么只剩 27 天？&quot;,&quot;/posts/tile-turn/&quot;:&quot;把分块竖起来，矩阵乘法怎么慢了三成？&quot;,&quot;/posts/star-loop/&quot;:&quot;星空走了一千像素，怎么还差八十？&quot;,&quot;/posts/paper-planes/&quot;:&quot;一次多猜几个 Token，会更快吗？&quot;,&quot;/posts/heard-myself/&quot;:&quot;电影院这么响，我怎么还能听见自己？&quot;,&quot;/posts/column-stride/&quot;:&quot;lda 填了合法的值，矩阵怎么还会乘错？&quot;,&quot;/posts/untouched-rows/&quot;:&quot;只算三行，为什么还要验另外两行？&quot;,&quot;/posts/rank-window/&quot;:&quot;排在第六，怎么进了 Top 4？&quot;,&quot;/posts/zero-product/&quot;:&quot;乘积是 0，梯度怎么会是 6？&quot;,&quot;/posts/gdn-sync/&quot;:&quot;GDN 算子里，谁在等谁？&quot;,&quot;/posts/first-page/&quot;:&quot;把第一篇日志留给这片夜空&quot;,&quot;/posts/inference-timing/&quot;:&quot;推理快了多少？先看怎么计时&quot;}" hidden>
           <span><small>你找的是这页吗？</small><strong></strong></span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
         <div class="lost-actions">
@@ -110,7 +142,7 @@
       </div>
     </section></main>
   <footer class="wrap">
-    <div class="copyright">© 2026 Delicate314</div>
+    <div class="copyright">© 2026–2027 Delicate314</div>
     <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
     <a href="/feed.xml" id="rss-open" hidden aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
     
@@ -131,7 +163,7 @@
       <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </div>
     <div class="rss-body">
-      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，28 篇">全部<span>28</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，22 篇">技术<span>22</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，29 篇">全部<span>29</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，23 篇">技术<span>23</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
       <div class="rss-source">
         <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
         <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
@@ -143,6 +175,12 @@
       </div>
       <h3 id="rss-heading" aria-live="polite">最新文章</h3>
       <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/still-blurry/" data-feed-item="tech">
+          <img srcset="/assets/card-fogged-glass-8ff57d03d9-560.webp?v=14d00d8436 560w, /assets/card-fogged-glass-8ff57d03d9-960.webp?v=c6bd33b42b 960w" sizes="auto, 76px" src="/assets/fogged-glass.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>高清图都到了，首页怎么还糊着？</strong>
+            <small>技术博客 · <time datetime="2027-01-01">2027.01.01</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/two-needles/" data-feed-item="tech">
           <img srcset="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e 560w, /assets/card-cab-gauges-107a3821d4-960.webp?v=104e11e8b6 960w" sizes="auto, 76px" src="/assets/cab-gauges.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>没动过的 17.54%</strong>
@@ -152,12 +190,6 @@
         <a href="/posts/late-papers/" data-feed-item="tech">
           <img srcset="/assets/card-exam-tray-a805983e55-560.webp?v=bf8e6ed192 560w, /assets/card-exam-tray-a805983e55-960.webp?v=84c3cbef05 960w" sizes="auto, 76px" src="/assets/exam-tray.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>GPQA 那 32 道没答完的题</strong>
-            <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/slow-beat/" data-feed-item="tech">
-          <img srcset="/assets/card-metronome-58403eb96a-560.webp?v=dc0b373a16 560w, /assets/card-metronome-58403eb96a-960.webp?v=5d03f2fba0 960w" sizes="auto, 76px" src="/assets/metronome.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>哪一步跑了 5.01 毫秒？</strong>
             <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>

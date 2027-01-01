@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061124">
+  <title>高清图都到了，首页怎么还糊着？ · Delicate314</title>
+  <meta name="description" content="缩略图宽 288，大图宽 1672。浏览器已经把 1672 报给我了，留在屏幕上的却还是 288。拿页签上那只小猫试试，两行代码之间能发生什么？">
+  <meta property="og:title" content="高清图都到了，首页怎么还糊着？ · Delicate314">
+  <meta property="og:description" content="缩略图宽 288，大图宽 1672。浏览器已经把 1672 报给我了，留在屏幕上的却还是 288。拿页签上那只小猫试试，两行代码之间能发生什么？">
+  <meta property="og:url" content="https://delicate314.github.io/posts/still-blurry/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://delicate314.github.io/assets/card-fogged-glass-8ff57d03d9-1200.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="车窗上擦出一块清亮的玻璃。蓝猫背对着我，坐在海边看灯塔。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Delicate314">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://delicate314.github.io/assets/card-fogged-glass-8ff57d03d9-1200.webp">
+  <meta name="twitter:image:alt" content="车窗上擦出一块清亮的玻璃。蓝猫背对着我，坐在海边看灯塔。">
+  <meta name="author" content="张辰菁">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh-CN","name":"高清图都到了，首页怎么还糊着？ · Delicate314","description":"缩略图宽 288，大图宽 1672。浏览器已经把 1672 报给我了，留在屏幕上的却还是 288。拿页签上那只小猫试试，两行代码之间能发生什么？","url":"https://delicate314.github.io/posts/still-blurry/","image":"https://delicate314.github.io/assets/fogged-glass.webp","@type":"BlogPosting","author":{"@type":"Person","@id":"https://delicate314.github.io/about/#author","name":"张辰菁","alternateName":"Rudy Chaplin","url":"https://delicate314.github.io/about/","sameAs":["https://github.com/Delicate314","https://gitcode.com/Delicate02"]},"headline":"高清图都到了，首页怎么还糊着？","datePublished":"2027-01-01","keywords":["前端","图片加载","JavaScript","浏览器","LCP","性能优化"],"mainEntityOfPage":"https://delicate314.github.io/posts/still-blurry/"}</script>
+  <link rel="canonical" href="https://delicate314.github.io/posts/still-blurry/">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 RSS" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 · 技术博客" href="/tech.xml">
+  <link rel="alternate" type="application/rss+xml" title="Delicate314 · 生活日记" href="/life.xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/cat-48.png">
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/cat-180.png">
+  
+  <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
+  <script>
+  addEventListener("error", event => {
+    const el=event.target;
+    // Fall back to the WebP before the scene switcher requests a manual retry.
+    if (el instanceof HTMLImageElement && el.parentElement?.matches("picture.pocket")) {
+      const source=Array.from(el.parentElement.querySelectorAll("source[srcset]"))
+        .find(item=>new URL(item.srcset,location.href).href===el.currentSrc);
+      // The failure may precede the deferred controls during the first visit.
+      if (!source && el.classList.contains("wallpaper")) {
+        if (navigator.onLine===false) el.dataset.interrupted="";
+        if (!el.hasAttribute("data-missing-art")) {
+          el.dataset.missingArt="";
+          el.addEventListener("load",()=>{delete el.dataset.missingArt;},{once:true});
+        }
+      }
+      if (source) {
+        event.stopImmediatePropagation();
+        // A radio hand-off may fail every format. Keep the small source
+        // available if this particular cover returns from an offline state.
+        if (el.classList.contains("wallpaper") && !source.dataset.srcset) source.dataset.srcset=source.srcset;
+        source.removeAttribute("srcset");
+        return;
+      }
+    }
+    // The page can arrive at a CDN edge before its two smaller card images.
+    // Drop the candidates only once. The unchanged src still names the full cover.
+    if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
+        && el.getAttribute("src")?.startsWith("/assets/")) {
+      el.removeAttribute("srcset");
+      el.removeAttribute("sizes");
+      return;
+    }
+    if (!(el instanceof Element) || el.parentNode!==document.head) return;
+    const css=el.matches('link[rel="stylesheet"][href]');
+    if (!css && !el.matches("script[defer][src]")) return;
+    const url=new URL(css?el.href:el.src);
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|handoff|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
+        || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
+    url.searchParams.set("retry","1");
+    // Preserve the one retry if the connection vanishes mid-load. On
+    // illustrated pages it may include the controls needed for a manual retry.
+    function whenConnected(insert) {
+      if (navigator.onLine===false && document.querySelector("style[data-opening]"))
+        addEventListener("online",insert,{once:true});
+      else insert();
+    }
+    if (css) {
+      whenConnected(()=>{
+        const link=el.cloneNode(false);
+        link.href=url.href;
+        el.after(link);
+      });
+      return;
+    }
+    const replacement=document.createElement("script");
+    // A slow navigation retry must not stall every independent demo behind it.
+    // Keep relative ordering for other retried dependencies.
+    replacement.async=url.pathname==="/assets/site.js";
+    if (el.dataset.motionSrc) replacement.dataset.motionSrc=el.dataset.motionSrc;
+    replacement.src=url.href;
+    const insert=()=>whenConnected(()=>el.after(replacement));
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
+    else insert();
+  },true);
+  </script>
+  
+  
+  <link rel="stylesheet" href="/assets/site.css?v=17cd1e2a1b">
+  <link rel="stylesheet" href="/assets/reading.css?v=753b859212">
+  <link rel="stylesheet" href="/assets/folio.css?v=ce07219910">
+  <script src="/assets/site.js?v=9392cdf71f" defer></script>
+  <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
+<link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/handoff.css?v=b73c23d29d"><script defer src="/assets/handoff.js?v=505b0913e9"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
+</head>
+<body class="inner" data-revision="57fa4e8ae2" data-search-revision="04b0ad8aa5">
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+      <div class="wrap row">
+        <a class="brand" href="/" aria-label="Delicate314 首页"><img src="/assets/cat.svg" width="38" height="35" alt="">Delicate314</a>
+        <nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/tech/" aria-current="page">技术博客</a><a href="/life/">生活日志</a><a href="/about/">关于我</a></nav>
+        <div class="actions">
+          <button type="button" class="icon-btn" id="shelf-open" aria-haspopup="dialog" aria-controls="shelf" aria-label="我的书签" title="我的书签" hidden><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg></button>
+          <button class="icon-btn" id="find" title="站内搜索 (/)" aria-label="站内搜索" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg></button>
+          <span class="separator"></span>
+          <button class="icon-btn" id="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.8 13.3A9 9 0 0 1 10.7 3.2a9 9 0 1 0 10.1 10.1Z"/></svg></button>
+          <button class="icon-btn" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+    </header>
+  <main id="main">
+    <div id="progress" aria-hidden="true"></div>
+    <article class="reading wrap">
+      <div class="post-heading" data-phrases>
+        <div class="post-tools"><a class="subtle" href="/tech/"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 技术博客</a>
+          <button type="button" id="postcard-open" class="subtle" aria-haspopup="dialog" aria-controls="postcard" hidden>
+            <svg class="icon i-picture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="9.2" r="1.7"/><path d="M3 17l5-4 3.2 2.6 5.4-5.3 4.4 4.1"/></svg><span aria-live="polite">分享卡片</span>
+          </button>
+        </div><div class="paper-source" hidden><strong>张辰菁 · 技术博客</strong><a href="https://delicate314.github.io/posts/still-blurry/">delicate314.github.io/posts/still-blurry/</a></div>
+        <h1>高清图都到了，首页怎么还糊着？</h1>
+        <div class="meta"><time datetime="2027-01-01">2027.01.01</time><i></i>8 分钟阅读
+          <a href="#comments" class="subtle jump-comments"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论</a>
+          <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
+      </div>
+      
+      <a class="cover-window" href="/life/blue-cat/#cat-still-blurry" aria-label="找蓝猫，在《封面里的蓝猫》中放大这张插画"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-8ff57d03d9.avif?v=6f923c48ec"><img class="wide" srcset="/assets/card-fogged-glass-8ff57d03d9-560.webp?v=14d00d8436 560w, /assets/card-fogged-glass-8ff57d03d9-960.webp?v=c6bd33b42b 960w, /assets/card-fogged-glass-8ff57d03d9-1200.webp?v=73ea37a8fb 1200w, /assets/fogged-glass.webp?v=8ff57d03d9 1672w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/fogged-glass.webp" alt="车窗上擦出一块清亮的玻璃。蓝猫背对着我，坐在海边看灯塔。" fetchpriority="high"></picture><span><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg> 找蓝猫</span></a>
+      <div class="text-frame">
+        
+      <aside class="contents" aria-label="文章目录">
+        <details open>
+          <summary><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg> 文章目录 <span aria-hidden="true"></span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toc-body"><a class="level-2" href="#%E5%85%88%E7%AE%97%E4%B8%80%E7%AC%94%E6%B5%81%E9%87%8F%E8%B4%A6">先算一笔流量账</a><a class="level-2" href="#%E7%AC%AC-29-%E6%AF%AB%E7%A7%92">第 29 毫秒</a><a class="level-2" href="#%E5%80%9F%E5%B0%8F%E7%8C%AB%E8%AF%95%E4%B8%80%E4%B8%8B">借小猫试一下</a><a class="level-2" href="#%E6%8A%8A%E7%AC%AC%E4%B8%80%E8%A1%8C%E5%86%8D%E5%86%99%E4%B8%80%E6%AC%A1">把第一行再写一次</a><a class="level-2" href="#%E6%9C%80%E5%90%8E%E6%89%8D%E7%9C%8B%E7%A7%92%E8%A1%A8">最后才看秒表</a></div>
+        </details>
+      </aside>
+        <div class="prose" id="article-content"><p>我在给博客首页的插画瘦身。窗口调成手机大小，刷新，再刷新。有一回，海面糊成了一片，连猫耳朵的轮廓都发虚。</p>
+<p>封面底下还很贴心地提醒我，高清图加载失败，再点缩略图重试。</p>
+<p>自家博客报的错，我差点就信了。</p>
+<h2 id="先算一笔流量账">先算一笔流量账</h2>
+<p>这次动手，是因为用手机看<a href="/" rel="noopener noreferrer">首页</a>和几个栏目的大图，有时要等很久。点开请求列表，第一张图占了 387 KiB。这倒不意外。再往下看，怎么连考场里的答卷都来了？</p>
+<p>当时排在前面的两篇文章，一张封面是<a href="/posts/two-needles/" rel="noopener noreferrer">驾驶室里的仪表盘</a>，一张是<a href="/posts/late-papers/" rel="noopener noreferrer">教室里的答卷</a>。两张卡片在屏幕下面，手指还没往上划，它们已经下载了大约 308 KiB。再加上被首页插画遮住的海港背景，又是 109 KiB。</p>
+<p>我把海港留到往下翻的时候再取。文章封面也等到快看见了再加载。首页那张插画保留 1672 × 941 的尺寸，给支持 AVIF 的手机另存了一份，约 138 KiB。还有一张宽 288 的小图，直接放进页面，先把海和天铺上去。</p>
+<p>平时再等一会儿，海上那些小灯就能一盏盏看清。那一次，宽 288 的图一直没被换掉。</p>
+<h2 id="第-29-毫秒">第 29 毫秒</h2>
+<p>有一轮本地测试跑了 58 次，第 13 次留下了一条挺别扭的记录。</p>
+<div class="code-wrap snippet" data-example="1"><div class="code-head"><span class="code-language">text</span><span class="code-total">3 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 1 段 · text"><code class="language-text"><span class="code-row" id="code-1-L1" data-n="1" style="--pad:0ch">29 ms    complete       true
+</span><span class="code-row" id="code-1-L2" data-n="2" style="--pad:9ch">         naturalWidth   1672
+</span><span class="code-row" id="code-1-L3" data-n="3" style="--pad:9ch">         按钮状态       failed
+</span></code></pre></div>
+<p>1672。大图的宽度。</p>
+<p>顺着按钮上的 <code>failed</code> 往回找。先撇开切换封面和手动重试，第一次打开首页时，判断大致可以缩成下面几行。图片已经有地址，<code>show</code> 和 <code>fail</code> 不管谁先走，都会把这次挂上的监听清掉。</p>
+<div class="code-wrap snippet" data-example="2"><div class="code-head"><span class="code-language">JavaScript</span><span class="code-total">7 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 2 段 · JavaScript"><code class="language-js"><span class="code-row" id="code-2-L1" data-n="1" style="--pad:0ch"><span class="c-key">function</span> <span class="c-fn">oldStart</span>(img, ready, show, fail) {
+</span><span class="code-row" id="code-2-L2" data-n="2" style="--pad:2ch">  <span class="c-key">if</span> (<span class="c-fn">ready</span>(img)) <span class="c-key">return</span> <span class="c-fn">show</span>()
+</span><span class="code-row" id="code-2-L3" data-n="3" style="--pad:2ch">  img.<span class="c-fn">addEventListener</span>(<span class="c-str">&quot;load&quot;</span>, show)
+</span><span class="code-row" id="code-2-L4" data-n="4" style="--pad:2ch">  img.<span class="c-fn">addEventListener</span>(<span class="c-str">&quot;error&quot;</span>, fail)
+</span><span class="code-row" id="code-2-L5" data-n="5" style="--pad:2ch">  img.loading = <span class="c-str">&quot;eager&quot;</span>
+</span><span class="code-row" id="code-2-L6" data-n="6" style="--pad:2ch">  <span class="c-key">if</span> (img.complete) <span class="c-fn">fail</span>()
+</span><span class="code-row" id="code-2-L7" data-n="7" style="--pad:0ch">}
+</span></code></pre></div>
+<p>最后一行，我原来想的是，能显示的图在第一行就返回了。走到这里加载已经结束，那大概就只剩失败了。</p>
+<p>漏掉了一种情况。<strong>这几行还没走完，图就好了。</strong></p>
+<h2 id="借小猫试一下">借小猫试一下</h2>
+<p>我让两个图片元素用同一个地址。其中一个藏起来，设成懒加载。等另一张图准备好，我把藏起来的那个从 <code>lazy</code> 换成 <code>eager</code>，在改之前、改之后和收到 <code>load</code> 时各读一次。</p>
+<p>下面是我用大图复现时的三个读数。点「测小猫」，就能换成你这台设备的结果。用的是博客图标里那只 180 像素宽的小猫。</p>
+
+    <figure class="article-lab handoff" id="handoff-demo" aria-labelledby="handoff-title">
+      <figcaption><strong id="handoff-title"><svg class="icon i-picture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="9.2" r="1.7"/><path d="M3 17l5-4 3.2 2.6 5.4-5.3 4.4 4.1"/></svg>第二格会变吗？</strong>
+        <span class="take-source">大图复现记录</span>
+      </figcaption>
+      <div class="take-key">上排读 <code>complete</code>，下排读 <code>naturalWidth</code>。</div>
+      <div class="take-film">
+        <div class="take" data-ready="false">
+          <span class="take-title"><i aria-hidden="true">01</i>改之前</span>
+          <b>false</b>
+          <span class="take-width"><span>1672</span> px</span>
+        </div>
+        <div class="take" data-ready="true">
+          <span class="take-title"><i aria-hidden="true">02</i>改之后</span>
+          <b>true</b>
+          <span class="take-width"><span>1672</span> px</span>
+        </div>
+        <div class="take" data-ready="true">
+          <span class="take-title"><i aria-hidden="true">03</i>收到 load</span>
+          <b>true</b>
+          <span class="take-width"><span>1672</span> px</span>
+        </div></div>
+      <div class="take-result" role="status" aria-live="polite" aria-atomic="true">
+        <strong>第二格就变了</strong>
+        <span>刚把 lazy 改成 eager，图片就已经就绪。load 回调还在后面。</span>
+      </div>
+      <div class="take-controls" hidden>
+        <button type="button" id="handoff-run" data-cat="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" aria-controls="handoff-demo">
+          <img src="/assets/cat.svg" width="24" height="22" alt="">测小猫</button>
+        <button type="button" id="handoff-short" aria-controls="handoff-demo">只留 8 字节</button>
+        <button type="button" id="handoff-reset" disabled>看记录</button>
+      </div>
+      <div class="take-pair" hidden>
+        <table>
+          <caption>两张图各自收到的事件</caption>
+          <thead><tr><th scope="col">图片</th><th scope="col">事件</th>
+            <th scope="col">complete</th><th scope="col">宽度</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">小猫</th><td></td><td></td><td></td></tr>
+            <tr><th scope="row">8 字节</th><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="take-privacy">上面保留了大图的三次读数。浏览器支持时，还可以在这里测小猫。</div>
+    </figure>
+
+<p>我这里第二格就变成了 <code>true</code>。第三格的回调还没执行，旧代码已经把它撤掉了。那以后就算再等一个钟头，屏幕上也只会有小图。</p>
+<p>如果你第一格就读到了 <code>true</code>，宽高也都有值，开头那次检查就能接住它。如果第二格还是 <code>false</code>，程序会老老实实等事件。这两种情况都能通过。偏偏夹在中间的那一种，我漏了。</p>
+<p>再点一下「只留 8 字节」。这次只给浏览器 PNG 开头的 8 个字节，连图片有多宽都没写。两张图都试过，底下会多出一张对照表。我这边两行都写着 <code>true</code>，可怎么有一行收到的是 <code>error</code>？</p>
+<h2 id="把第一行再写一次">把第一行再写一次</h2>
+<p>查了一遍 <a href="https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-complete-dev" rel="noopener noreferrer">HTML 对 complete 的定义</a>，加载成功和图片损坏都可能读到 <code>true</code>。连没有指定图片地址的情况也算。<a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/complete" rel="noopener noreferrer">MDN 的说明</a>还专门提了一句，脚本执行期间，这个值也可能改变。</p>
+<p>首页这几张插画都有明确的宽高。既然第一行检查过一次，那改完加载方式，再照原样问一次。</p>
+<div class="code-wrap snippet" data-example="3"><div class="code-head"><span class="code-language">JavaScript</span><span class="code-total">21 行</span><button class="code-break" type="button" aria-pressed="true" hidden>自动换行</button><button class="code-copy" type="button" aria-live="polite" hidden>复制代码</button></div><pre role="group" aria-label="第 3 段 · JavaScript"><code class="language-js"><span class="code-row" id="code-3-L1" data-n="1" style="--pad:0ch"><span class="c-key">function</span> <span class="c-fn">ready</span>(img) {
+</span><span class="code-row" id="code-3-L2" data-n="2" style="--pad:2ch">  <span class="c-key">return</span> img.complete &amp;&amp;
+</span><span class="code-row" id="code-3-L3" data-n="3" style="--pad:4ch">    img.naturalWidth &gt; <span class="c-num">0</span> &amp;&amp; img.naturalHeight &gt; <span class="c-num">0</span>
+</span><span class="code-row" id="code-3-L4" data-n="4" style="--pad:0ch">}
+</span><span class="code-row" id="code-3-L5" data-n="5" style="--pad:0ch">
+</span><span class="code-row" id="code-3-L6" data-n="6" style="--pad:0ch"><span class="c-com">// 传入已经设好地址的图片。加载期间不换地址。</span>
+</span><span class="code-row" id="code-3-L7" data-n="7" style="--pad:0ch"><span class="c-key">function</span> <span class="c-fn">start</span>(img, show, fail) {
+</span><span class="code-row" id="code-3-L8" data-n="8" style="--pad:2ch">  <span class="c-key">if</span> (<span class="c-fn">ready</span>(img)) <span class="c-key">return</span> <span class="c-fn">show</span>()
+</span><span class="code-row" id="code-3-L9" data-n="9" style="--pad:0ch">
+</span><span class="code-row" id="code-3-L10" data-n="10" style="--pad:2ch">  <span class="c-key">function</span> <span class="c-fn">finish</span>() {
+</span><span class="code-row" id="code-3-L11" data-n="11" style="--pad:4ch">    img.<span class="c-fn">removeEventListener</span>(<span class="c-str">&quot;load&quot;</span>, finish)
+</span><span class="code-row" id="code-3-L12" data-n="12" style="--pad:4ch">    img.<span class="c-fn">removeEventListener</span>(<span class="c-str">&quot;error&quot;</span>, finish)
+</span><span class="code-row" id="code-3-L13" data-n="13" style="--pad:4ch">    <span class="c-key">if</span> (<span class="c-fn">ready</span>(img)) <span class="c-fn">show</span>()
+</span><span class="code-row" id="code-3-L14" data-n="14" style="--pad:4ch">    <span class="c-key">else</span> <span class="c-fn">fail</span>()
+</span><span class="code-row" id="code-3-L15" data-n="15" style="--pad:2ch">  }
+</span><span class="code-row" id="code-3-L16" data-n="16" style="--pad:0ch">
+</span><span class="code-row" id="code-3-L17" data-n="17" style="--pad:2ch">  img.<span class="c-fn">addEventListener</span>(<span class="c-str">&quot;load&quot;</span>, finish)
+</span><span class="code-row" id="code-3-L18" data-n="18" style="--pad:2ch">  img.<span class="c-fn">addEventListener</span>(<span class="c-str">&quot;error&quot;</span>, finish)
+</span><span class="code-row" id="code-3-L19" data-n="19" style="--pad:2ch">  img.loading = <span class="c-str">&quot;eager&quot;</span>
+</span><span class="code-row" id="code-3-L20" data-n="20" style="--pad:2ch">  <span class="c-key">if</span> (img.complete) <span class="c-fn">finish</span>()
+</span><span class="code-row" id="code-3-L21" data-n="21" style="--pad:0ch">}
+</span></code></pre></div>
+<p>这回，最后一行只负责问“现在有结果了吗”。有了结果，就和稍后的事件走同一个出口。先摘掉两个监听，再决定换图还是报错，免得换两遍。</p>
+<p>只看宽度也不够。上面第一格就可能同时出现 <code>false</code> 和 1672，浏览器已经知道图片有多宽，图片还没完全就绪。这里的 <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/naturalWidth" rel="noopener noreferrer">naturalWidth</a> 是浏览器按像素密度校正后的固有宽度，跟手机屏幕上占了多宽是两回事。</p>
+<p>把这一处补上，按相同的测试方式又跑了 100 次，没再见到那行提示。为了看看提示到底还管不管用，我又故意让大图和备用图都加载失败。这回它该出来了。恢复供图，点一下重试，海面清楚了。</p>
+<h2 id="最后才看秒表">最后才看秒表</h2>
+<p>先看只改了图片大小和加载顺序的那一版。改动前后，我在同一台电脑上把首页各打开了三次。用的是 390 × 844 的手机视口，设备像素比为 3，冷缓存，两个版本都从本地服务加载。下面是浏览器记录的<a href="https://developer.mozilla.org/en-US/docs/Web/API/LargestContentfulPaint" rel="noopener noreferrer">最大内容绘制时间</a>，这几次对应的都是首页那张插画。</p>
+<table>
+<thead>
+<tr>
+<th>模拟下载带宽与延迟</th>
+<th style="text-align: right;">修改前</th>
+<th style="text-align: right;">修改后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 Mbps，140 ms</td>
+<td style="text-align: right;">3.108 秒</td>
+<td style="text-align: right;">1.084 秒</td>
+</tr>
+<tr>
+<td>1.24 Mbps，280 ms</td>
+<td style="text-align: right;">7.160 秒</td>
+<td style="text-align: right;">2.432 秒</td>
+</tr>
+</tbody>
+</table>
+<p>表里取的是每组三次的中位数。把内嵌小图算进 HTML，首屏这一轮请求的压缩内容合计从大约 981 KiB 降到 302 KiB。真正在手机上打开，还得看当时的网络和缓存。</p>
+<p>说来有意思，等七秒和等不到，手上做的动作倒是一样的。再点一下小图。</p></div>
+      </div>
+      
+      <div class="article-end">
+        <div class="tags"><a href="/tech/?tag=%E5%89%8D%E7%AB%AF#entries"># 前端</a><a href="/tech/?tag=%E5%9B%BE%E7%89%87%E5%8A%A0%E8%BD%BD#entries"># 图片加载</a><a href="/tech/?tag=JavaScript#entries"># JavaScript</a><a href="/tech/?tag=%E6%B5%8F%E8%A7%88%E5%99%A8#entries"># 浏览器</a><a href="/tech/?tag=LCP#entries"># LCP</a><a href="/tech/?tag=%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96#entries"># 性能优化</a></div>
+      </div>
+      
+      
+    <section class="comments" id="comments" data-post="still-blurry" data-url="https://124.221.220.86/api/comments/still-blurry" aria-labelledby="thread-title">
+      <div class="thread-head">
+        <h2 id="thread-title"><svg class="icon i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/></svg> 评论<span id="comment-total"></span></h2>
+        <button class="subtle" id="reload-comments" type="button" hidden>刷新评论</button>
+        
+      </div>
+      <div id="thread" aria-live="polite"></div>
+      <p id="thread-help">留言区还没加载好。请稍后刷新，或检查浏览器是否允许 JavaScript。</p>
+      <form id="reply" method="post" hidden>
+        <label class="field-extra" aria-hidden="true">网址<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>昵称<input name="name" required maxlength="24" placeholder="怎么称呼你？" autocomplete="off"></label>
+        <label>留言<span id="length">0 / 1200</span><textarea name="body" required rows="4" maxlength="1200" placeholder="想跟我说点什么？"></textarea></label>
+        <p>我审核通过后，昵称和留言会一起公开。别留下联系方式或其他隐私信息。</p>
+        <div class="submit-row">
+          <button class="btn primary" type="submit">提交留言 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div id="feedback" role="status"></div>
+        </div>
+      </form>
+      
+    </section>
+      <a class="also" href="/posts/two-needles/"><small>继续阅读</small><strong>没动过的 17.54% <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+    </article>
+    <dialog id="postcard" aria-labelledby="postcard-title" data-matrix="45.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+YM7b+AQS1oFQQC6yBU66AXQtQtXQC6qo3S6AQV5zdQQD+qqqr+AAC8D0AABK6wf1oASJrSxcgDqPQ1twAMrkiEtQDKtUaecATpy2vlABylikx4AOpp1whgAbdwOSeAeOAsPOAAmU3oxIAAOxGQjAC3YWeGaAUm3umkgDiBe96YARmDe55ABOCRfdOASpeUscAAyxfO1UAEB3TzVQDb4K6P8AAGCclGgD+LFeK4AQSdmzFAC6oDgP6AXRQrTQgC6PDWbEAQUEfmfgD+V4aQeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+            data-topic="tech" data-minutes="8" data-script-src="/assets/postcard.js?v=842cd7ee0a"
+            data-style-href="/assets/postcard.css?v=31fce25c76">
+      <header class="postcard-top">
+        <h2 id="postcard-title">分享卡片</h2>
+        <div class="postcard-themes" role="group" aria-label="卡片配色">
+          <button type="button" data-stock="ink" aria-pressed="true">深蓝</button>
+          <button type="button" data-stock="paper" aria-pressed="false">米白</button>
+        </div>
+        <button type="button" id="postcard-close" aria-label="关闭卡片" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </header>
+      <div class="postcard-proof" aria-busy="true">
+        <img id="postcard-shot" hidden alt="">
+        <div id="postcard-wait"><svg class="icon i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8h8a2.5 2.5 0 1 0-2.4-3.3M2 12h16a3.1 3.1 0 1 0-3-4M5 16h9a2.5 2.5 0 1 1-2.4 3.3"/></svg> 正在制作卡片…</div>
+      </div>
+      <div class="postcard-actions">
+        <span id="postcard-status" role="status"></span>
+        <button id="postcard-retry" type="button" hidden><svg class="icon i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>重试</button>
+        <a id="postcard-save" download="Delicate314-still-blurry.png" hidden><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>保存图片</a>
+      </div>
+    </dialog></main>
+  <footer class="wrap">
+    <div class="copyright">© 2026–2027 Delicate314</div>
+    <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <a href="/feed.xml" id="rss-open" hidden aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
+    
+    <details id="rss-fallback">
+      <summary><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</summary>
+      <div><p>复制下面的地址，粘贴到 RSS 阅读器。</p><label>全部<input value="https://delicate314.github.io/feed.xml" readonly spellcheck="false"></label><label>技术<input value="https://delicate314.github.io/tech.xml" readonly spellcheck="false"></label><label>日记<input value="https://delicate314.github.io/life.xml" readonly spellcheck="false"></label></div>
+    </details>
+    <span class="foot-quick">
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+      <a class="backtop" href="#main" aria-label="回到顶部" title="回到顶部"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </span>
+  </footer>
+  
+  <dialog id="rss-panel" aria-labelledby="rss-title" aria-describedby="rss-intro">
+    <div class="rss-banner">
+      <h2 id="rss-title"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg>RSS 订阅</h2>
+      <p id="rss-intro">把地址粘贴到 RSS 阅读器。<br>以后就能收到新文章的标题和摘要。</p>
+      <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="rss-body">
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，29 篇">全部<span>29</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，23 篇">技术<span>23</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-source">
+        <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
+        <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
+      </div>
+      <p id="rss-feedback" role="status"></p>
+      <div class="rss-readers">
+        <a id="rss-feedly" href="https://feedly.com/i/subscription/feed%2Fhttps%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Feedly 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        <a id="rss-inoreader" href="https://www.inoreader.com/?add_feed=https%3A%2F%2Fdelicate314.github.io%2Ffeed.xml" target="_blank" rel="noopener noreferrer">用 Inoreader 打开 <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <h3 id="rss-heading" aria-live="polite">最新文章</h3>
+      <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/still-blurry/" data-feed-item="tech">
+          <img srcset="/assets/card-fogged-glass-8ff57d03d9-560.webp?v=14d00d8436 560w, /assets/card-fogged-glass-8ff57d03d9-960.webp?v=c6bd33b42b 960w" sizes="auto, 76px" src="/assets/fogged-glass.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>高清图都到了，首页怎么还糊着？</strong>
+            <small>技术博客 · <time datetime="2027-01-01">2027.01.01</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/two-needles/" data-feed-item="tech">
+          <img srcset="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e 560w, /assets/card-cab-gauges-107a3821d4-960.webp?v=104e11e8b6 960w" sizes="auto, 76px" src="/assets/cab-gauges.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>没动过的 17.54%</strong>
+            <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/late-papers/" data-feed-item="tech">
+          <img srcset="/assets/card-exam-tray-a805983e55-560.webp?v=bf8e6ed192 560w, /assets/card-exam-tray-a805983e55-960.webp?v=84c3cbef05 960w" sizes="auto, 76px" src="/assets/exam-tray.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>GPQA 那 32 道没答完的题</strong>
+            <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/last-set/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, 76px" src="/assets/bench.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>我都要走了，健身房才上新</strong>
+            <small>生活日志 · <time datetime="2026-12-29">2026.12.29</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/three-days/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, 76px" src="/assets/xiaomian.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>小面挺好吃，顺便帮我看看网页</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="/posts/blue-picks/" data-feed-item="life" hidden>
+          <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, 76px" src="/assets/swatches.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>给博客挑一种蓝</strong>
+            <small>生活日志 · <time datetime="2026-12-27">2026.12.27</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <p id="rss-journal" hidden>这里收的是日记。随笔、相册和年报在<a href="/life/">生活日志</a>里。</p>
+    </div>
+  </dialog>
+  
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/posts/still-blurry/" data-name="高清图都到了，首页怎么还糊着？" data-kind="技术博客" data-stops="">
+    <div class="shelf-heading">
+      <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
+        <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>
+      <button type="button" class="icon-btn" id="shelf-close" aria-label="关闭书签" autofocus><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="shelf-inner">
+      <button type="button" id="shelf-add" hidden>
+        <span><small>这页还没夹书签</small><strong>高清图都到了，首页怎么还糊着？</strong></span>
+        <b><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>夹书签</b>
+      </button>
+      <div id="shelf-empty" hidden>
+        <div class="shelf-night" aria-hidden="true"><img src="/assets/cat.svg" width="42" height="39" alt=""></div>
+        <strong>下一次，从这里接着读。</strong>
+        <p>读文章或翻日志时，点「夹书签」就能把它留在这儿。</p>
+        <a href="/tech/#entries">逛逛技术博客</a><a href="/life/#entries">翻翻生活日志</a>
+      </div>
+      <ol id="shelf-list"></ol>
+    </div>
+    <div id="shelf-note" hidden><span role="status"></span><button type="button" hidden>撤销</button></div>
+  </dialog>
+  <div id="shelf-tip" role="status"></div>
+  
+    <template id="experiment-copy">
+      <div class="trial-share">
+        <span class="trial-notice" role="status"></span>
+        <button type="button" class="trial-copy" title="包含当前设置，打开链接即可复现"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制演示链接</span></button>
+      </div>
+    </template>
+    <script id="trial-link">// Print and share follow a deliberate jump to a different experiment too.
+// Keep the in-page selection intact. URL settings are only read on initial load.
+function activateExperiment(panel) {
+  if (panel.hasAttribute("data-current")) return;
+  document.querySelector(".trial-share[data-current]")?.removeAttribute("data-current");
+  panel.setAttribute("data-current","");
+}
+if (document.querySelector(".prose .point-sweep, .prose #clips-demo, .prose #traffic-demo")) {
+  const follow=()=>{
+    if(!location.hash)return;
+    const root=document.getElementById(location.hash.slice(1));
+    const panel=root?.querySelector(".trial-share");
+    if(panel && panel.trial?.root===root)activateExperiment(panel);
+  };
+  addEventListener("hashchange",follow);
+  // Reopening the same search hit after trying another chart produces no hashchange.
+  addEventListener("click",event=>{
+    if(!location.hash||event.defaultPrevented||event.button||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    const link=event.target.closest?.("a[href]");
+    if(link && link.href===location.href && (!link.target||link.target==="_self") && !link.hasAttribute("download"))follow();
+  });
+}
+
+function currentArticleExperiment() {
+  const active=document.querySelector(".prose .trial-share[data-current]");
+  return (active||document.querySelector(".prose .trial-share"))?.trial;
+}
+
+// Share only the numeric settings of one demonstration. Never forward the current query.
+function addExperimentLink(root, fields, valid, restore, current, repaint) {
+  const template=document.getElementById("experiment-copy");
+  if (!template) return;
+  const key=root.id.replace(/-demo$/, "");
+  const filterable=key==="pro-decode"&&Array.isArray(fields)&&fields.includes(3);
+  const timed=key==="decode-window"&&Array.isArray(fields)&&fields.includes(2);
+  const flight=key==="pro-flight"&&Array.isArray(fields)&&fields.includes(2);
+  const sweep=(fields===1||filterable||timed||flight) && /^(?:pro-(?:decode|prefill|flight)|decode-window|prefill-window)$/.test(key) && root.matches("figure.point-sweep");
+  function describe([a,b,c,d,e]) {
+    switch(key) {
+      case "estimate": {
+        const links=document.querySelectorAll(".bench-picks a");
+        return (links[a]?.textContent.trim()||"算子 "+(a+1))+" · 用时占比 "+b+"%";
+      }
+      case "schema": return (!a&&!b?"原答卷":"手动改写")+" · "+
+        (a===4?"删掉 verified":"verified = "+["true",'"true"',"false","1"][a])+(b?" · 加了 note":"");
+      case "ppl": return "前两步各 "+a+"% · 第三步 "+b+"% · PPL "+(100/a).toFixed(3)+" → "+(100/Math.cbrt(a*a*b)).toFixed(3);
+      case "traffic": return "B300 · "+["只算一遍","按块算","再加激活"][a]+(b?" · 固定 A9 试算":" · 原表");
+      case "meters": return ["O8b","O3b","O7"][a]+" · "+(b?"服务端峰值":"整批")+" · "+(c?"经验上限":"规格上限")+(d?" · 反推试算":a===2?" · 原表反推":" · 原表步时");
+      case "clips": {
+        const row=JSON.parse(root.dataset.films)[a];
+        return row[0]+" · 抽帧答对 "+b+"/"+row[4]+" · 合计 "+(row[1]+b)+"/"+(row[2]+row[4])+(b===row[3]?" · 原记录":" · 试算");
+      }
+      case "grade": return (a?"只看正常结束":"全部计入")+" · GPQA/"+b;
+      case "pulse": return (b===501?"每一步":"第 "+a+" 步")+" "+(b/100).toFixed(2)+" ms · 共 50.10 ms";
+      case "erqa": return "ERQA 第 "+a+" 题 · "+["质量评测","两轮对照，计时组","两轮对照，质量组"][b];
+      case "boats": {
+        if(d!==undefined)return "B300 · 总计 "+c+" 次，限定 "+(d?"Neon":"Astra")+" 的耗时之和更低";
+        if(c!==undefined)return "B300 · 预填充 8K × 1，分块 257 × "+c;
+        const sets=document.querySelectorAll('.boat-course[data-device="'+a+'"] .boat-key span');
+        const rows=Array.from(sets).filter((_,i)=>b&(1<<i));
+        let names=rows.length<=2?rows.map(el=>el.textContent).join("、"):rows.length+" 组输入";
+        if(rows.length>2&&rows.length<sets.length){
+          const ids=Array.from(sets,(_,i)=>b&(1<<i)?i+1:"").filter(Boolean);
+          names+=" · 第 "+ids.join("、")+" 行";
+        }
+        return (a?"910B3":"B300")+" · "+names;
+      }
+      case "cluster": {
+        const order=document.querySelector('#cluster-order option[value="'+a+'.'+b+'"]');
+        return (order?order.textContent:a+" 只")+" · "+(c?"第 "+c+" 步":"开始前");
+      }
+      case "offset": return "换行 "+a+" 个 · 吉他 "+b+" 把 · "+(c?"计入":"跳过")+"换行 · "+(d?"UTF-16":"码点");
+      case "pro-decode": return "RTX PRO 6000 · "+a+" 并发"+
+        (b||c?(b?" · 首段 P95 ≤ "+b/100+" ms":"")+(c?" · 单条 ≥ "+c/100+" Token/s":""):" · 单条解码和整批吞吐");
+      case "pro-flight": return "RTX PRO 6000 · SGLang · "+a+" 并发"+(b===undefined?"":" · 96 个请求分批试算 · 间隔 "+b+" ms");
+      case "pro-prefill": return "RTX PRO 6000 · 目标 "+a+" 个 Token · 实际长度和首段时间";
+      case "decode-window": return "B300 · 发起 "+a+" 个请求 · "+
+        (b===1?"逐条计时":b===2?"整批平摊":"解码日志和整批吞吐");
+      case "prefill-window": return "B300 · 输入 "+a+" 个 Token · 单发耗时和每条分摊";
+      case "trace": return "A"+a+" 和 A"+b+" · "+c+" 并发 · "+["总吞吐","整批用时","平均首字","首字 P95"][d];
+      case "windows": {
+        const mask=a+b*256,side=c+" × "+c+" 窗口";
+        if(!mask)return "全部熄灯 · "+side;
+        if(mask===65535)return "十六扇窗全亮 · "+side+" · 第 "+(d+1)+" 块";
+        const lit=[],dark=[];
+        for(let i=0;i<16;i++)(mask&(1<<i)?lit:dark).push(i);
+        const few=lit.length>8?dark:lit;
+        const where=few.map(i=>(Math.floor(i/4)+1)+" 排 "+(i%4+1)+" 列").join("、");
+        return side+" · 第 "+(d+1)+" 块 · "+(few===dark?"暗窗":"亮窗")+"在 "+where;
+      }
+      case "linear": if (!a) return "棋盘上有 "+b+" 格白色";
+      // fall through to a sample from a photograph
+      case "swatch": return "照片 "+a+" · 坐标 ("+b+", "+c+") · "+d+" × "+d+" 取色";
+      case "crate": return "每箱取 "+a+" 首 · C 播了 "+b+" 次，F 播了 "+c+" 次";
+      case "tide": return "甲 "+(a/10000).toFixed(4)+" · 乙 "+(b/10000).toFixed(4);
+      case "streak": return a+" 月和 "+(a+1)+" 月 · 第 "+b+" 天后分段";
+      case "tile": return a+" × "+b+" 分块 · "+["一步","一个输出块","整次乘法"][c]+" · 列下标 "+d;
+      case "stars": return ["移动整层","只移背景","对齐周期"][a]+" · "+(b/10)+" 秒";
+      case "mtp": return a+" 并发 · 首字用"+["","平均值","P95","最长时间"][b]+(c?" · 上限 "+c+" ms":" · 不限时");
+      case "stride": return "第 "+(a+1)+" 组 · "+(b?"转置":"原样")+" · lda = "+c+" · 看 ["+Math.floor(d/3)+", "+d%3+"]";
+      case "gather": return "行下标 ["+[a,b,c].join(", ")+"] · "+["原来是 0","原来是 9","先清零"][d]+" · 看第 "+[a,b,c][e]+" 行";
+      case "rank": {
+        const scene=root.querySelector('[data-scene="'+a+'"]');
+        return (scene?.textContent.trim()||"第 "+(a+1)+" 组")+" · 窗口 "+b+" 张 · F 的分数 "+c;
+      }
+      case "product": return "因子 "+[a,b,c].join("、")+" · "+(d?"计入":"不计")+"原值 · 上游梯度 "+e;
+      case "sync": return "路径 A / B 后半段 "+a+" / "+b+" · "+(c?"A 要等 B":"独立计算")+" · "+(d?"分块通知":"全局同步");
+      case "pace": return c+" 个 Token · 首字 "+a+" ms"+(c>1?" · 后续 "+b+" ms"+(d?" · 中途停顿":""):"");
+      case "starry": return (a/10)+" 秒 · "+(b?"分层":"同速");
+      default: return "打开当时的演示";
+    }
+  }
+
+  const params=new URLSearchParams(location.search).getAll(key);
+  const panel=template.content.firstElementChild.cloneNode(true);
+  const action=panel.querySelector("button"), label=action.querySelector("span");
+  const note=panel.querySelector(".trial-notice");
+  if(sweep){
+    label.textContent="复制这档";
+    action.title="复制当前选中读数的链接";
+    panel.setAttribute("role","group");
+    panel.setAttribute("aria-label",root.querySelector("figcaption strong").textContent+"，保存和分享");
+  }
+  const activate=()=>activateExperiment(panel);
+  const lengths=Array.isArray(fields)?fields:[fields];
+  const isValid=values=>lengths.includes(values.length) && values.every(Number.isSafeInteger) && valid(values);
+  const decode=value=>{
+    if(sweep && !/^[1-9]\d{0,4}$/.test(value) &&
+       !(flight&&/^[1-9]\d?\.(?:0|[1-9]\d{0,2})$/.test(value))&&
+       !(timed&&/^[1-9]\d{0,2}\.[12]$/.test(value))&&
+       !(filterable&&/^[1-9]\d{0,2}\.(?:0|[1-9]\d{0,6})\.(?:0|[1-9]\d{0,4})$/.test(value)))return null;
+    if(!sweep && !/^-?\d{1,4}(?:\.-?\d{1,4}){1,4}$/.test(value))return null;
+    const values=value.split(".").map(Number);
+    return isValid(values)?values:null;
+  };
+  const address=()=>{
+    const settings=current();
+    if(!isValid(settings))return "";
+    const link=new URL(location.pathname,location.origin);
+    link.searchParams.set(key,settings.join("."));
+    link.hash=root.id;
+    return link.href;
+  };
+  if (location.hash==="#"+root.id && params.length) {
+    const values=params.length===1 && decode(params[0]);
+    if(values){
+      restore(values);
+      note.textContent="已载入链接中的设置";
+    } else {
+      note.textContent="链接参数无效，已用示例值";
+    }
+  }
+  const host=root.querySelector(".estimate-controls,[data-trial-host]") || root;
+  host.append(panel);
+  if(location.hash==="#"+root.id)activate();
+  // The very same canonical path is used by the copy button, print, comments
+  // and explicit saved experiments. Never read unrelated query parameters.
+  {
+    const prefix=location.pathname+"?"+key+"=", end="#"+root.id;
+    const path=values=>prefix+values.join(".")+end;
+    panel.trial={
+      key, root, describe, sweep,
+      recall(text){
+        const values=this.parse(text);
+        if(!values)return false;
+        reset();
+        activate();
+        restore(values);
+        if(repaint)repaint();
+        note.textContent="已恢复这组设置";
+        return true;
+      },
+      snapshot:()=>{
+        const values=current();
+        return isValid(values)?path(values):"";
+      },
+      parse:text=>{
+        if(!text.startsWith(prefix)||!text.endsWith(end))return null;
+        const values=decode(text.slice(prefix.length,-end.length));
+        return values&&path(values)===text?values:null;
+      }
+    };
+    panel.dispatchEvent(new Event("trialready",{bubbles:true}));
+  }
+  const initial=label.textContent;
+  let timer, fallback;
+  const reset=()=>{
+    clearTimeout(timer);
+    note.textContent="";
+    label.textContent=initial;
+    if(fallback)fallback.hidden=true;
+  };
+  for (const type of ["input","change","click"]) {
+    root.addEventListener(type,event=>{
+      activate();
+      if(!panel.contains(event.target)) reset();
+    });
+  }
+  root.addEventListener("keydown",event=>{
+    if(event.defaultPrevented&&["Home","End","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key)){
+      activate();
+      reset();
+    }
+  });
+  action.addEventListener("click", async()=>{
+    reset();
+    const link=address();
+    if(!link){
+      note.textContent="请重新选择一组参数";
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      if (link!==address()) return;
+      label.textContent=sweep?"已复制":"演示链接已复制";
+      timer=setTimeout(reset,2200);
+    } catch {
+      if(link!==address())return;
+      if(!fallback){
+        fallback=document.createElement("input");
+        fallback.readOnly=true;
+        fallback.setAttribute("aria-label","当前演示链接");
+        panel.append(fallback);
+        fallback.addEventListener("keydown",e=>{
+          if(e.key==="Escape"){reset();action.focus();}
+        });
+      }
+      note.textContent="请手动复制";
+      fallback.value=link;
+      fallback.hidden=false;
+      fallback.focus();
+      fallback.select();
+    }
+  });
+  return reset;
+}
+</script>
+  
+  <dialog id="searchbox" aria-label="站内搜索">
+    <form method="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg><input type="search" placeholder="搜文章、歌名或日期…" aria-label="搜索内容" maxlength="80" autocomplete="off" spellcheck="false" aria-controls="search-results" aria-describedby="search-guidance" autofocus>
+      <button type="button" id="reset-search" aria-label="清空关键词" hidden>清空</button>
+      <button type="button" id="close-search" aria-label="关闭搜索" class="icon-btn"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <div id="search-scope" role="group" aria-label="筛选站内内容" hidden></div>
+    <div class="search-notice">
+      <p id="search-count" role="status"></p>
+      <button type="button" id="search-again" hidden>重试</button>
+      <a class="dir-link" href="/posts/" aria-label="全站目录"><svg class="icon i-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1"/></svg>目录</a>
+    </div>
+    <div id="search-results"></div>
+    <div id="search-guidance"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+  </dialog>
+</body>
+</html>

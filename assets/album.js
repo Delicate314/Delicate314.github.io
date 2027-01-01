@@ -17,13 +17,14 @@
   // use its matching preview until this leaf's own, larger print is ready.
   leaves.forEach((leaf,i)=>{
     const print=leaf.querySelector(".mount img");
+    const mount=print.closest(".mount a");
     const preview=marks[i].querySelector("img");
     const update=()=>{
       if (print.naturalWidth) {
-        print.parentElement.style.removeProperty("background-image");
+        mount.style.removeProperty("background-image");
         print.removeAttribute("data-preview");
       } else if (preview.naturalWidth && preview.currentSrc!==print.src) {
-        print.parentElement.style.backgroundImage='url("'+preview.currentSrc+'")';
+        mount.style.backgroundImage='url("'+preview.currentSrc+'")';
         print.dataset.preview=print.complete?"unavailable":"pending";
       }
     };

@@ -1,4 +1,11 @@
 /* The shortcut strip uses the same anchors as the search index. */
+@media screen {
+  :root[data-arranging] .tech-controls[hidden] { display:flex!important; visibility:hidden }
+  :root[data-arranging] [data-shelf=pending] .demo-links {
+    flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scrollbar-width:none;
+  }
+  .quick-start[data-shelf=pending] .quick-title { min-height:44px }
+}
 .quick-start {
   display:flex; align-items:center; gap:clamp(12px,2.2vw,36px); margin:0 0 27px;
   padding:11px 12px 11px clamp(18px,2.7vw,34px); border:1px solid #5982b840; border-radius:16px;

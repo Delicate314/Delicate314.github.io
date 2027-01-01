@@ -65,7 +65,7 @@
       else a.removeAttribute("aria-current");
     }
     const windowPane=showing.querySelector(".save-window");
-    if(art && windowPane && !windowPane.contains(art))windowPane.append(art);
+    if(art && windowPane && !windowPane.contains(art))windowPane.append(art.closest("picture")||art);
     if(shareTarget){
       clearPoint();
       pointTo(showing.id);
@@ -157,7 +157,7 @@
     if(art){
       // Keep one decoded sheet when flipping months. The CSS window selects
       // a quarter of the illustration, so clicking does not fetch new scenery.
-      for(const other of list(calendar,".save-window img"))if(other!==art)other.remove();
+      for(const other of list(calendar,".save-window img"))if(other!==art)(other.closest("picture")||other).remove();
       const unavailable=()=>{for(const windowPane of list(calendar,".save-window"))windowPane.hidden=true;};
       if(art.complete&&!art.naturalWidth)unavailable();
       else art.addEventListener("error",unavailable,{once:true});

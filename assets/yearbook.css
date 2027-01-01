@@ -24,7 +24,7 @@
   position:absolute; width:max(100%,1039.5px); aspect-ratio:1881/836;
   top:50%; left:78%; transform:translate(-78%,-50%); z-index:-3; pointer-events:none
 }
-.night-window > img { width:100%; height:100% }
+.night-window > img, .night-window > picture > img { width:100%; height:100% }
 .sound-cover::after {
   content:""; position:absolute; inset:0; z-index:-1;
   background:linear-gradient(0deg,#0611248a,transparent 19%,transparent 80%,#02102d73),

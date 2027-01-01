@@ -45,11 +45,49 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/cat-48.png">
   <link rel="icon" href="/assets/cat.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/cat-180.png">
-  <link rel="preload" as="image" href="/assets/rain-guitar.webp" fetchpriority="high">
+  <script>
+  (() => {
+    const choice=[null,"/assets/rain-guitar.webp","/assets/phone-537d0c9e25.avif?v=ae91e9a437","/assets/screen-537d0c9e25.webp?v=b569954767"];
+    const [,original,avif,webp]=choice;
+    const prime=document.createElement("picture");
+    const image=new Image();
+    image.fetchPriority="high";
+    const phone=avif && matchMedia("(max-width: 860px), (max-width: 1024px) and (max-height: 560px)").matches;
+    if (phone) {
+      const candidate=document.createElement("source");
+      candidate.type="image/avif";
+      candidate.srcset=avif;
+      prime.append(candidate);
+    }
+    prime.append(image);
+    image.src=phone && webp || original;
+  })();
+  </script><link rel="preload" as="script" fetchpriority="high" href="/assets/scenes.js?v=d25f078ad0">
   <script>try{for(const k of ['theme','motion']){let v=localStorage.getItem('314-'+k);if(v)document.documentElement.dataset[k]=v}}catch(e){}</script>
   <script>
   addEventListener("error", event => {
     const el=event.target;
+    // Fall back to the WebP before the scene switcher requests a manual retry.
+    if (el instanceof HTMLImageElement && el.parentElement?.matches("picture.pocket")) {
+      const source=Array.from(el.parentElement.querySelectorAll("source[srcset]"))
+        .find(item=>new URL(item.srcset,location.href).href===el.currentSrc);
+      // The failure may precede the deferred controls during the first visit.
+      if (!source && el.classList.contains("wallpaper")) {
+        if (navigator.onLine===false) el.dataset.interrupted="";
+        if (!el.hasAttribute("data-missing-art")) {
+          el.dataset.missingArt="";
+          el.addEventListener("load",()=>{delete el.dataset.missingArt;},{once:true});
+        }
+      }
+      if (source) {
+        event.stopImmediatePropagation();
+        // A radio hand-off may fail every format. Keep the small source
+        // available if this particular cover returns from an offline state.
+        if (el.classList.contains("wallpaper") && !source.dataset.srcset) source.dataset.srcset=source.srcset;
+        source.removeAttribute("srcset");
+        return;
+      }
+    }
     // The page can arrive at a CDN edge before its two smaller card images.
     // Drop the candidates only once. The unchanged src still names the full cover.
     if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
@@ -62,54 +100,185 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|handoff|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
+    // Preserve the one retry if the connection vanishes mid-load. On
+    // illustrated pages it may include the controls needed for a manual retry.
+    function whenConnected(insert) {
+      if (navigator.onLine===false && document.querySelector("style[data-opening]"))
+        addEventListener("online",insert,{once:true});
+      else insert();
+    }
     if (css) {
-      const link=el.cloneNode(false);
-      link.href=url.href;
-      el.after(link);
+      whenConnected(()=>{
+        const link=el.cloneNode(false);
+        link.href=url.href;
+        el.after(link);
+      });
       return;
     }
     const replacement=document.createElement("script");
     // A slow navigation retry must not stall every independent demo behind it.
     // Keep relative ordering for other retried dependencies.
     replacement.async=url.pathname==="/assets/site.js";
+    if (el.dataset.motionSrc) replacement.dataset.motionSrc=el.dataset.motionSrc;
     replacement.src=url.href;
-    const insert=()=>el.after(replacement);
+    const insert=()=>whenConnected(()=>el.after(replacement));
     if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
     else insert();
   },true);
   </script>
   <script>
   (() => {
+    document.addEventListener("readystatechange", () => {
+      const root=document.documentElement, find=q=>document.querySelector(q);
+      const list=find(".archive"), demos=find(".quick-start"), shelf=find("#likes.likes");
+      const finish=()=>{
+        delete root.dataset.arranging;
+        if (list?.dataset.view==="pending") delete list.dataset.view;
+        if (demos?.dataset.shelf==="pending") delete demos.dataset.shelf;
+        if (shelf?.querySelector(".pick-artist[hidden]")) shelf.classList.remove("enhanced");
+      };
+      document.addEventListener("DOMContentLoaded",finish,{once:true});
+      // The lists are already readable with their filters hidden. Reserve menu
+      // height until deferred filters have run (or failed), even on 2G.
+      if (!list && !find(".journal-tabs")) setTimeout(finish,5000);
+      root.dataset.arranging="";
+      if (list && !list.dataset.view) list.dataset.view="pending";
+      if (demos && demos.querySelectorAll(".demo-links a").length>8) demos.dataset.shelf="pending";
+      if (shelf) shelf.classList.add("enhanced");
+    },{once:true});
+  })();
+  </script>
+  <script>
+  (() => {
     if (!("IntersectionObserver" in window) || !("loading" in HTMLImageElement.prototype)) return;
     const root = document.documentElement;
-    const area = ".cards .cover, .story-list .log-cover";
-    const reveal = box => { box.dataset.near = ""; observer.unobserve(box); };
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
-    }, {rootMargin: "680px 0px"});
-    const showAll = () => { delete root.dataset.covers; observer.disconnect(); };
+    const area = ".cards .cover, .log-cover";
+    const small = matchMedia("(max-width: 860px), (max-width: 1024px) and (max-height: 560px)").matches;
+    // The full-bleed home cover completely masks the harbour until scrolling.
+    if (small && location.pathname==="/" && !location.hash && !scrollY) {
+      root.dataset.atCover="";
+      const coast=()=>{delete root.dataset.atCover;};
+      addEventListener("scroll",coast,{once:true,passive:true});
+      addEventListener("beforeprint",coast,{once:true});
+    }
+    let observer, finished = false;
+    const waiting = new Set();
+    const showAll = () => {
+      finished = true;
+      delete root.dataset.covers;
+      observer?.disconnect();
+      waiting.clear();
+    };
+    const watch = margin => {
+      if (finished) return;
+      try {
+        observer?.disconnect();
+        observer = new IntersectionObserver(entries => {
+          for (const entry of entries) if (entry.isIntersecting) {
+            entry.target.dataset.near = "";
+            waiting.delete(entry.target);
+            observer.unobserve(entry.target);
+          }
+        }, {rootMargin: margin+"px 0px"});
+        waiting.forEach(box => observer.observe(box));
+      } catch { showAll(); }
+    };
     document.addEventListener("readystatechange", () => {
       try {
-        document.querySelectorAll(area).forEach(box => observer.observe(box));
+        document.querySelectorAll(area).forEach(box => waiting.add(box));
         // The same nodes move into the page when the Life filter opens.
         const list = document.querySelector("#home-journal template");
-        if (list) list.content.querySelectorAll(area).forEach(box => observer.observe(box));
+        if (list) list.content.querySelectorAll(area).forEach(box => waiting.add(box));
+        // Keep the first transfer for visible covers. Look ahead once the
+        // reader moves, including keyboard, anchor and restored scrolls.
+        const start = () => {
+          if (finished || observer) return;
+          watch(small ? 0 : 680);
+          if (small) addEventListener("scroll", () => watch(480), {once:true,passive:true});
+        };
+        // When a subject link lands on #entries the browser can scroll
+        // there before the hidden cards are removed. Observe the final set.
+        const menu = document.querySelector(".journal-tabs");
+        if (menu?.hidden && (new URLSearchParams(location.search).has("tag") ||
+            Array.from(menu.querySelectorAll("a")).some(a=>a.id && a.hash===location.hash))) {
+          menu.addEventListener("journalready",start,{once:true});
+          document.addEventListener("DOMContentLoaded",start,{once:true});
+          setTimeout(start,5000);
+        } else start();
       } catch { showAll(); }
     }, {once:true});
     addEventListener("beforeprint", showAll, {once:true});
     root.dataset.covers = "nearby";
   })();
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
-  <link rel="stylesheet" href="/assets/chapters.css?v=efc2a7c103">
-  <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
-  <script src="/assets/site.js?v=9392cdf71f" defer></script>
-  <script src="/assets/scenes.js?v=109f4ba3b0" defer></script><link rel="stylesheet" href="/assets/life.css?v=0e2f38dfe2"><script defer src="/assets/life.js?v=02cd06c714"></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
+  <style data-opening> :root{color-scheme: dark;--bg: #061124;--panel: #0e1c33;--panel-high: #152a48;--fg: #f6f7ff;--copy: #c3cbdf;--dim: #99a4bf;--focus-ring: #92d2ff;--border: #ffffff18;--accent: #77c4ff;--tint: #77c4ff17;--blue: #8ec8ff;--shadow: #0003;--mono: "SFMono-Regular",Consolas,"Liberation Mono",monospace;--bar: 84px;--size: min(1160px,85%);}:root[data-theme="light"]{color-scheme: light;--bg: #f3f8ff;--panel: #fff;--panel-high: #e6f1ff;--fg: #151c36;--copy: #3b4564;--dim: #4c5978;--focus-ring: #075890;--border: #27315120;--accent: #075c9f;--tint: #399fff26;--blue: #245c9f;--shadow: #1c245017;}*{box-sizing: border-box}html{scroll-behavior: smooth;scroll-padding-top: 1rem;-webkit-text-size-adjust: 100%}body{margin: 0;min-width: 280px;background: var(--bg);color: var(--fg);font: 16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing: antialiased;transition: color .3s,background-color .3s;}h1,h2,h3,p,ul,figure{margin: 0}h1,h2,h3{line-height: 1.35;text-wrap: balance}a,button{color: inherit;text-decoration: none;-webkit-tap-highlight-color: transparent}button,input,textarea{color: inherit;font: inherit}button{display: inline-flex;align-items: center;justify-content: center;border: 0;background: none;padding: 0;cursor: pointer}button:disabled{cursor: wait;opacity: .65}.home .bar,.illustrated .bar,.hero,.chapter,.article-lab,.sky-study,.product-study,.replay-lead,.feature-posters{--focus-ring:#a4edff}:is(button,a,input,textarea,select,summary):focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}img{display: block;max-width: 100%;height: auto}[hidden]{display: none !important}::selection{color: #171428;background: #80cbff}.icon{flex: none;width: 1.15em;height: 1.15em;vertical-align: -.2em}.wrap{width: var(--size);margin-inline: auto}.row,.actions,.hero-actions,.meta,.section-head,h2,.brand,.btn,.eyebrow,.badge,.subtle,footer,footer a,.filters,.skills,.tags,.also strong{display: flex;align-items: center;}.skip{position: fixed;top: -100px;left: 16px;z-index: 20;background: var(--panel);padding: 12px;border-radius: 6px}.skip:focus{top: 16px}.bar{position: relative;z-index: 5;border-bottom: 1px solid var(--border)}.bar .row{height: var(--bar);justify-content: space-between;position: relative}.brand{font: 720 23px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing: -.75px;gap: 11px}.brand img{animation: none;image-rendering: pixelated}.brand:hover img{animation: hop .5s ease}@keyframes hop{40%{transform: translateY(-6px) rotate(-8deg)}75%{transform: translateY(0) rotate(5deg)}}header nav{position: absolute;left: 50%;transform: translateX(-50%);display: flex;gap: clamp(28px,3.1vw,54px);white-space: nowrap}header nav a{position: relative;font-weight: 550;padding: 12px 0;opacity: .83;transition: opacity .2s,color .2s}header nav a::after{content: "";position: absolute;bottom: 4px;left: 50%;width: 21px;height: 3px;background: var(--accent);border-radius: 4px;transform: translateX(-50%) scaleX(0);transition: transform .28s}header nav a:hover,header nav a[aria-current]{color: var(--accent);opacity: 1}header nav a[aria-current]::after,header nav a:hover::after{transform: translateX(-50%)}.actions{gap: 8px;margin-right: -9px}.icon-btn,.backtop{width: 40px;height: 40px;border-radius: 50%;transition: background .2s,color .2s,transform .3s}.icon-btn .icon{width: 21px;height: 21px;stroke-width: 1.9}.icon-btn:hover,.backtop:hover{background: var(--border);color: var(--accent)}#theme:hover{transform: rotate(22deg)}.separator{height: 16px;width: 1px;background: currentColor;opacity: .26}#menu,#menu .i-close,#menu[aria-expanded="true"] .i-menu,.i-moon,[data-theme=light] .i-sun{display: none}[data-theme=light] .i-moon,#menu[aria-expanded="true"] .i-close{display: block}.btn{width: fit-content;justify-content: center;padding: 0 23px;min-height: 47px;border-radius: 10px;font-weight: 600;gap: 10px;font-size: 15.5px;transition: box-shadow .25s,background .25s,transform .25s}.btn .icon{width: 18px;height: 18px;stroke-width: 2}.primary{color: #031c37;background: #80cbff;box-shadow: 0 4px 24px #5bb8ff17}.primary:hover{background: #a4daff;transform: translateY(-3px);box-shadow: 0 9px 26px #5bb8ff38}.ghost{border: 1px solid #dfe2ff70;background: #17244d70;backdrop-filter: blur(7px)}.ghost:hover{background: #fff2;transform: translateY(-3px)}#motion{position: absolute;bottom: 24px;right: 0;background: #090e2570;border: 1px solid #fff4;width: 35px;height: 35px;color: #fffe;backdrop-filter: blur(6px)}#motion:hover{background: #181d3e;border-color: #fff8}#motion .icon{width: 16px;height: 16px}.i-play,[data-motion=off] .i-pause{display: none}[data-motion=off] .i-play{display: block}@keyframes rise{from{opacity: 0;transform: translateY(12px)}to{opacity: 1;transform: none}}.intro > *,.page-lead,.reading{animation: rise .65s both cubic-bezier(.22,.75,.3,1)}.intro h1{animation-delay: .06s}.intro p{animation-delay: .12s}.section-head{justify-content: space-between;margin-bottom: 25px;gap: 18px}h2{gap: 11px;letter-spacing: -.035em;font-size: 27px;font-weight: 670}h2 .icon{color: var(--accent);width: 26px;height: 26px}.filters{gap: 7px;color: var(--dim);font-size: 14px;font-weight: 530}.filters button{border-radius: 8px;padding: 6px 15px;white-space: nowrap;transition: color .25s,background .25s}.filters button:hover{color: var(--fg);background: var(--panel-high)}.filters button[aria-pressed=true]{color: var(--accent);background: var(--tint)}.cards{display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: clamp(18px,1.9vw,29px)}picture.pocket{display: contents}@media screen{:root[data-covers] .cards .cover:not([data-near]) img[loading=lazy],:root[data-covers] .log-cover:not([data-near]) img[loading=lazy]{display: none}}.card{border-radius: 16px;background: var(--panel);border: 1px solid var(--border);min-width: 0;transition: transform .32s,box-shadow .32s,border-color .32s;animation: rise .55s backwards}.card:nth-child(2){animation-delay: .06s}.card:nth-child(3){animation-delay: .12s}.card a{display: block;height: 100%;border-radius: inherit}.cover{position: relative;margin: -1px -1px 0;border-radius: 16px 16px 0 0;overflow: hidden;aspect-ratio: 2/1;background: var(--panel-high)}.cover img{width: 100%;height: 100%;object-fit: cover;transition: transform .65s cubic-bezier(.2,.65,.25,1)}.card h3{margin: 11px 0 9px;font-size: clamp(18px,1.43vw,21px);letter-spacing: -.025em;font-weight: 660}.card p{color: var(--dim);line-height: 1.8;font-size: 14px}@media (hover: hover){.card:hover{transform: translateY(-5px);border-color: #b7c5ff45;box-shadow: 0 18px 32px var(--shadow)}.card:hover img{transform: scale(1.055)}.card:hover h3{color: var(--accent)}}footer{gap: 23px;border-top: 1px solid var(--border);padding: 24px 0 36px;margin-top: 84px;font-size: 14px;color: var(--dim)}footer div{margin-right: auto}footer a{gap: 6px}footer a:hover,.subtle:hover,.also:hover{color: var(--accent)}dialog{color: var(--fg);background: var(--panel);border-radius: 18px;padding: 0;width: min(620px,92vw);max-height: 75dvh;margin-top: 13dvh;border: 1px solid var(--border);box-shadow: 0 30px 120px #02071d66}dialog[open]{animation: rise .22s ease-out}dialog::backdrop{background: #05091cd4;backdrop-filter: blur(5px)}body:has(dialog[open]){overflow: hidden}dialog form{display: flex;align-items: center;gap: 12px;padding: 13px 16px 13px 22px;border-bottom: 1px solid var(--border);color: var(--dim)}dialog input[type=search]{color: var(--fg);border: none;background: transparent;flex: 1;min-width: 0;outline: 0}footer.wrap{position:relative}@keyframes shooting-star{0%{transform: translate(60%,-14px) rotate(-26deg)}26%{opacity: .85}100%{transform: translate(-65%,15px) rotate(-26deg)}}.inner{display: flex;flex-direction: column;min-height: 100vh;background: radial-gradient(ellipse 90% 440px at 50% 0,#3d94f412,transparent),var(--bg)}.inner main{flex: 1}.page-lead{padding: 68px 0 44px;position: relative}.page-lead h1,.reading h1{margin: 12px 0 15px;font-size: clamp(34px,3.4vw,52px);letter-spacing: -.04em;line-height: 1.35}.page-lead h1 small{font-weight: 450;font-size: .52em;color: var(--dim);letter-spacing: -.02em;margin-left: 6px}.page-lead p{color: var(--copy);font-size: 17px;line-height: 1.9}.skills,.tags{gap: 9px;margin-top: 20px;flex-wrap: wrap;color: var(--copy);font-size: 13px}.subtle{width: fit-content;gap: 7px;font-size: 14px;color: var(--dim);transition: color .2s}.joined-months :is(th,td):first-child{white-space:nowrap}@media (max-width:540px){.prose .joined-months :is(th,td){text-align:center!important;padding-inline:4px;line-height:1.6}}.tags{padding: 15px 0 30px;font-size: 14px;gap: 18px;color: var(--blue)}.comments .trial-replay:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:3px}.comments #reply :is(button,a):focus-visible,.comments .trial-replay:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}@media (min-width: 1780px){:root{--size: min(1390px,78%)}}@media (max-width: 1080px){:root{--size: 89%;--bar: 76px}.brand{font-size: 21px;gap: 8px}.brand img{width: 34px}header nav{gap: 26px;font-size: 15px;left: 53%}}@media (max-width: 900px){.cards{grid-template-columns: repeat(2,minmax(0,1fr))}.btn{padding-inline: 20px;font-size: 15px;min-height: 44px}.actions{gap: 1px}header nav{gap: 20px}.bar .brand{font-size: 20px}}@media (max-width: 760px){:root{--size: 89%;--bar: 68px}#menu{display: inline-flex}.separator{display: none}header nav{position: absolute;display: none;flex-direction: column;inset: calc(100% - 4px) 0 auto;transform: none;gap: 2px;background: var(--panel);border: 1px solid var(--border);border-radius: 16px;padding: 8px;color: var(--fg);box-shadow: 0 14px 44px #0004;z-index: 2}header nav.open{display: flex;animation: rise .22s both}[data-theme=light] header nav.open{--focus-ring:#075890}header nav a{padding: 11px 16px;border-radius: 10px}header nav a::after{display: none}header nav a[aria-current],header nav a:hover{background: var(--tint);color: var(--blue)}.eyebrow{font-size: 13px;gap: 8px}.eyebrow .icon{width: 19px;height: 19px}#motion{bottom: 14px;width: 32px;height: 32px}h2{font-size: 23px;gap: 8px}h2 .icon{width: 23px;height: 23px}.section-head{margin-bottom: 20px;gap: 9px}.filters{gap: 2px;font-size: 13px}.filters button{padding: 6px 11px}.page-lead{padding: 41px 0 30px}.page-lead p{font-size: 16px}footer{margin-top: 54px;gap: 14px;font-size: 13px}}@media (max-width: 600px){.cards{grid-template-columns: 1fr;gap: 24px}.btn{padding: 0 18px;font-size: 14px;min-height: 42px;gap: 7px}.card h3{font-size: 20px}.section-head h2{font-size: 21px;gap: 6px}.section-head h2 .icon{width: 20px;height: 20px}.section-head .filters{font-size: 12.5px}.section-head .filters button{padding: 6px 8px}}@media (max-width: 374px){.bar .brand{font-size: 18px}.bar .brand img{width: 29px}.section-head h2{font-size: 19px}.section-head h2 .icon{display: none}.section-head .filters button{padding-inline: 6px}.subtle{font-size: 13px}.page-lead h1{font-size: 28px}.actions .icon-btn{width: 35px}}@media screen{body:not(.profile){isolation: isolate}body:not(.profile)::before{content: "";inset: 0;position: fixed;pointer-events: none;z-index: -1;--harbour: center / 100% 100%;--shade: linear-gradient(90deg,transparent 28%,#06153757 55%,#0615303b 85%,transparent);background: linear-gradient(#06183799,transparent 26%,transparent 80%,#04142e96),var(--shade),var(--harbour-image,url(/assets/spring-harbour.webp)) var(--harbour) no-repeat;}body:has(.reading)::before{--shade: linear-gradient(90deg,transparent,#061530dd calc(50% - 388px),#061530dd calc(50% + 388px),transparent);}[data-theme=light] body:not(.profile)::before{opacity: .09}.filters{background: #071932c9;border: 1px solid var(--border);backdrop-filter: blur(12px);padding: 3px;border-radius: 12px;}[data-theme=light] .filters{background: #ffffffab}:root:not([data-theme=light]) .filters button[aria-pressed=true]{color: #9beae9;background: #4ccfc627}:root:not([data-theme=light]) body:not(.profile){--panel: #0e203ef2;--dim: #afbfdb;--copy: #d0daee}:root:not([data-theme=light]) .card{border-color: #a1d3ff2b}:root:not([data-theme=light]) body:not(.profile) footer{text-shadow: 0 1px 5px #010818;color: #dfebff}:root:not([data-theme=light]) body:not(.profile) footer a:hover{color: #affcfa}}@media screen and (max-aspect-ratio: 1/1){body:not(.profile)::before{--harbour: 72% bottom / auto 100%;--shade: linear-gradient(#06142b59,#06142b70);}body:has(.reading)::before{--shade: linear-gradient(#06142bd9,#06142be0)}}@media (max-width: 385px){.section-head .filters button{padding-inline: 5px}.section-head h2 .icon{display: none}}html:not([data-scroll-ready]),html[data-motion=off]{scroll-behavior: auto}[data-motion=off] *,[data-motion=off] *::before,[data-motion=off] *::after{transition-duration: 0s !important;animation: none !important}@media (prefers-reduced-motion: reduce){html:not([data-motion=on]){scroll-behavior: auto}html:not([data-motion=on]) *,html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after{transition-duration: 0s !important;animation: none !important}}.archive{max-width: 1000px}.archive .cards{grid-template-columns: 1fr}.archive .card a{display: grid;grid-template-columns: 40% 1fr;align-items: center}.archive .card h3{font-size: 22px}.archive .card p{color: var(--copy);font-size: 15px}.archive .cover{height: calc(100% + 2px);width: 100%;aspect-ratio: auto;border-radius: 16px 0 0 16px;margin: -1px}@media screen and (min-width:761px){.archive .cover::before{content: "";display: block;aspect-ratio: 2/1}.archive .cover img{position: absolute;inset: 0}}@media (max-width: 900px){.archive .card h3{font-size: 20px}}@media (max-width: 760px){.archive .card a{display: block}.archive .cover{aspect-ratio: 2/1;height: auto;width: auto;margin: -1px -1px 0;border-radius: 16px 16px 0 0}}@keyframes glow{from{opacity: .24}to{opacity: .8}}:root{--aqua: #8be9e0;--ink: #08192f;--paper: #0c1d36;--flare: #87befe}:root[data-theme=light]{--aqua: #00645f;--ink: #fff;--paper: #f9fcff;--flare: #2462ab}summary{cursor: pointer;list-style: none}summary::-webkit-details-marker{display: none}:is(.source-links,.profile-way,.archive-head,.tags,.chosen-tag,.lake-post,#awards) a:hover,.read-note:hover{text-underline-offset: 5px;text-decoration: underline;}footer a{min-height: 36px}@media screen and (max-width: 750px){footer{display: grid;grid-template-columns: 1fr auto;gap: 5px 10px}}@media screen and (max-width: 860px),screen and (max-width: 1024px) and (max-height: 560px){:root{--harbour-image:url(/assets/coast-35454b70dc.webp?v=dc92a8fa7e);--night-image:url(/assets/coast-e160853a52.webp?v=20690ced10);}}.home .bar .actions,.inner:not(.profile) .bar .actions{filter: drop-shadow(0 1px 4px #02122e94)}[data-theme=light] .inner:not(.profile) .bar .actions{filter: none}.sky,.sky::after,.painting,#sky,.wallpaper{position: absolute;inset: 0}.sky{z-index: -1;pointer-events: none}:root[data-starting-scene] .sky .wallpaper:first-of-type{display:none}#sky,.wallpaper{width: 100%;height: 100%}.wallpaper{--cover-focus:69% 8%;object-fit:cover;object-position:var(--cover-focus);background:var(--mist,none) var(--cover-focus) / cover no-repeat;}.wallpaper[data-missing-art]{content:var(--mist)}.sky::after{content: "";background: linear-gradient(#041535c4,#04153555 62px,transparent 136px),radial-gradient(ellipse 50% 47% at 20% 51%,#03143398,#0518365e 53%,transparent 87%),linear-gradient(90deg,#031b405e,transparent 62%),linear-gradient(0deg,#04143373,transparent 20%);}.intro{text-shadow: 0 2px 18px #05142b55}.eyebrow{color: var(--accent);gap: 10px;font: 650 15px/1.5 var(--mono);letter-spacing: .125em}.eyebrow .icon{width: 22px;height: 22px}.intro .eyebrow{font-size: clamp(14px,1.12vw,18px);letter-spacing: .14em}.intro .eyebrow .icon{width: 1.55em;height: 1.55em}.intro h1{margin: 18px 0;font-size: clamp(40px,4.36vw,84px);font-weight: 730;letter-spacing: -.042em;line-height: 1.3}.intro h1 span{color: #a4f6ed;margin-left: .065em}.intro b{display: inline-block;width: .38em;height: .092em;vertical-align: -.04em;margin-left: .11em;background: #ffaec5;animation: blink 1.28s steps(1) infinite}@keyframes blink{0%,64%{opacity: 1}65%,100%{opacity: .12}}.intro p{color: #f2f7ff;font-size: clamp(15px,1.26vw,22px);line-height: 1.98;letter-spacing: .025em;text-shadow: 0 1px 6px #06153599}@media (max-width: 1080px){.intro p{font-size: 14px}}@media (max-width: 760px),(max-aspect-ratio: 1/1){.sky .wallpaper{height: 82%;--cover-focus:82% top}.sky .wallpaper[data-key=rain-guitar]{--cover-focus:86% top}.sky .wallpaper[data-key=shutter-blue]{--cover-focus:86% top}.sky #sky{mask-image: radial-gradient(ellipse 47% 31% at 53% 29%,transparent 76%,black)}.sky::after{background: linear-gradient(#031739d1,transparent 15%,transparent 33%,#06163585 51%,#07152ce6 73%,#07152c 82%)}.intro .eyebrow{font-size: clamp(12px,3.1vw,15px)}.intro h1{font-size: clamp(29px,9.4vw,54px);margin: 12px 0}.intro p{font-size: clamp(12px,3.55vw,18px);line-height: 1.88;letter-spacing: .016em}}@media (max-width: 365px){.intro p{letter-spacing: 0}}@media (max-width: 760px) and (max-height: 635px){.intro h1{margin-block: 7px}}@media (max-height: 555px) and (min-aspect-ratio: 7/5){.intro .eyebrow{display: none}.intro h1{font-size: clamp(23px,4.15vw,42px);margin: 0 0 8px}.intro p{font-size: clamp(11px,1.65vw,15px);line-height: 1.7}.sky .wallpaper[data-key]{height: 100%;--cover-focus:69% 6%}.sky #sky{mask-image: none}.sky::after{background: linear-gradient(90deg,#041333b0,#04133373 35%,transparent 62%),linear-gradient(#031122bb,transparent 25%)}}.wallpaper[data-key=miku-bay]{--cover-focus:68% 14%}.sky:has(#sky[data-scene=sakura-breeze]) #sky,.sky:has(#sky[data-scene=miku-bay]) #sky{z-index:1}.hero .cover-tools:is([data-placement=fit],[data-placement=small]){gap:8px;padding:8px 9px;width:clamp(276px,calc(var(--cat-edge) - var(--inset)),466px);left:clamp(12px,calc(var(--cat-edge) - 276px),var(--inset));}.hero .cover-tools[data-placement=below] :is(#view-art,#motion){height:30px}@media screen{.illustrated .bar{position:absolute;inset:0 0 auto;color:white;border:0;--accent:#9deff8;--border:#ffffff2b;text-shadow:0 1px 5px #04132d;}.illustrated .bar .row,.chapter .wrap{width:min(1350px,85%)}.illustrated:not(.profile)::before{content:none}.illustrated:not(.profile){background:radial-gradient(ellipse 90% 490px at 48% 100%,#308bff14,transparent),var(--bg);}.chapter{--ink:#071734;--accent:#9eeeff;--dim:#c8e1ff;--copy:#e9f2ff;position:relative;display:grid;align-items:center;isolation:isolate;overflow:hidden;color:white;background:var(--ink);min-height:clamp(452px,43vw,740px);padding:calc(var(--bar) + 24px) 0 69px;}.chapter-life{--ink:#07152d;--accent:#94f4ed}.chapter-art{position:absolute;inset:0 0 0 auto;width:min(90%,1530px);z-index:-3;user-select:none;mask-image:linear-gradient(90deg,transparent,#000 22%);}.chapter-art .wallpaper[data-key],.chapter-art .chapter-live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;--cover-focus:74% 9%;pointer-events:none;}.chapter-art #sky{pointer-events:none}.chapter::before,.chapter::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}.chapter::before{background:linear-gradient(#0209219c,transparent 22%),linear-gradient(90deg,var(--ink) 1%,#06122b90 26%,#06163345 43%,transparent 62%),linear-gradient(0deg,#0313339c,transparent 22%);}.chapter::after{background:linear-gradient(0deg,var(--bg),transparent 9%)}[data-theme=light] .chapter::after{background:linear-gradient(0deg,#040d2b3d,transparent 9%)}.chapter .page-lead{position:relative;margin:0;padding:0;width:min(50%,550px);text-shadow:0 2px 14px #041228a6;}.chapter .eyebrow{font-size:clamp(14px,1.05vw,17px);letter-spacing:.15em;gap:11px}.chapter .eyebrow::after{content:"";width:54px;height:1px;background:linear-gradient(90deg,currentColor,transparent);opacity:.7;}.chapter .page-lead h1{font-size:clamp(48px,4.55vw,74px);margin:13px 0;line-height:1.22;letter-spacing:.012em}.chapter .page-lead p{font-size:clamp(16px,1.25vw,19px);line-height:1.85;text-wrap:balance}.chapter .chapter-tools{position:absolute;inset:auto 0 6.5%;display:flex;align-items:center;justify-content:flex-end;gap:11px;pointer-events:none;}.chapter-tools span{color:#f4f8ff;font-size:13px;font-weight:540;letter-spacing:.11em;text-shadow:0 1px 5px #021432,0 0 9px #04152e;}.chapter-tools #motion,.chapter-tools #download-resume{pointer-events:auto;position:static;width:38px;height:38px;background:#04163294;border:1px solid #d2eeff55;color:#fff;backdrop-filter:blur(9px);transition:background .2s,border-color .2s;}.chapter-tools :is(#download-resume,#motion):hover{background:#0c315ecc;border-color:#b3e4ffb8}.illustrated .archive{margin-top:clamp(32px,3.3vw,56px)}.illustrated footer{text-shadow:none}.chapter-life .chapter-tools{bottom:4.2%}}@media screen and (min-width:1700px){.chapter-art{inset-inline:50% auto;transform:translateX(-44%);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 92%,transparent)}.chapter::before{background:linear-gradient(#0209219c,transparent 22%),radial-gradient(ellipse 540px 330px at calc(50% - 458px) 50%,#04132ba6,transparent)}}@media screen and (min-width:761px) and (max-width:1110px){.chapter-art{width:98%;mask-image:linear-gradient(90deg,transparent,#000 16%)}.chapter{min-height:clamp(432px,49vw,546px)}.chapter::before{background:linear-gradient(#020921bb,transparent 25%),linear-gradient(90deg,#071431cc,#06122b92 36%,transparent 62%),linear-gradient(0deg,#03133399,transparent 20%);}}@media screen and (max-width:760px){.illustrated .bar .row,.chapter .wrap{width:89%}.illustrated header nav{text-shadow:none;--border: #7dbcfe30}.chapter{--scene-h:clamp(318px,90vw,458px);min-height:0;padding:calc(var(--scene-h) + 4px) 0 28px;background:linear-gradient(var(--ink) 60%,#081b38);}.chapter-art{inset:28px 0 auto;width:100%;height:var(--scene-h);mask-image:linear-gradient(transparent,#000 12%,#000 71%,transparent)}.chapter-art .wallpaper[data-key],.chapter-art .chapter-live{--cover-focus:84% 20%}.chapter::before{background:linear-gradient(#040d2499,transparent 23%),linear-gradient(30deg,#03173880,transparent 40%)}.chapter::after{background:linear-gradient(0deg,var(--bg),transparent 12%)}.chapter .page-lead{width:100%}.chapter .page-lead h1{margin:10px 0 8px;font-size:clamp(34px,8.7vw,43px)}.chapter .page-lead h1 small{margin-left:4px}.chapter .page-lead p{font-size:15px;text-wrap:pretty;line-height:1.85}.chapter .eyebrow{font-size:12px;gap:8px;height:25px}.chapter .eyebrow .icon{width:18px;height:18px}.chapter .eyebrow::after{width:32px}.chapter .chapter-tools{bottom:auto;top:calc(var(--scene-h) - 3px);gap:9px}.chapter-tools span{font-size:12px}.illustrated .archive,.profile .resume > section:first-of-type{margin-top:25px}}@media screen and (max-width:360px){.chapter .eyebrow::after{display:none}.chapter .page-lead h1{font-size:31px}}@media screen and (min-width:1111px) and (max-width:1699px){.chapter-life .chapter-art{width:85%}}@media screen{.chapter-tools:not(:has(.chapter-retry:not([hidden]))) #motion[hidden],.bar .actions #shelf-open[hidden]{display:inline-flex!important;visibility:hidden;pointer-events:none;}}@media screen{:root[data-at-opening] body::before{--harbour-image:none}}@keyframes cover-wait{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:no-preference){:root:not([data-motion=off]) .hero .mini:is([data-fetch=loading],[data-fetch=slow])::after{animation:cover-wait .9s linear infinite;}}.chapter-tools .chapter-retry{pointer-events:auto;min-height:40px;padding-inline:12px;color:white;border:1px solid #cdecff77;background:#071935cc;border-radius:22px;font-size:13px;}.chapter-tools .chapter-retry[disabled]{opacity:.8}.chapter-tools:has(.chapter-retry:not([hidden])) span{display:none}.hero .sky:has(.scene-preview:not([hidden]):not([src])),.chapter-art:has(.wallpaper:not(.scene-preview)[hidden]){background:radial-gradient(ellipse at 72% 66%,#5a628a,transparent 62%),linear-gradient(148deg,#073865,#152e55 68%,#07152c);}.chapter .page-lead .eyebrow{width: max-content}@media screen and (max-width: 760px){.chapter-life .page-lead p,.chapter-about .page-lead p{text-wrap: balance}}.log-when,.log-action{display:flex;align-items:center}.log-card{min-width:0;border-radius:20px;border:1px solid var(--border);background:var(--panel);transition:border-color .22s,transform .25s,box-shadow .28s;box-shadow:0 9px 26px -24px var(--shadow)}.log-card h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}.log-card h3 a:focus-visible{outline:none}.log-card h3 a:focus-visible::after{outline:3px solid var(--focus-ring);outline-offset:-4px;border-radius:13px}.log-card>.log-face{position:relative;display:flex;flex-direction:column;height:100%;border-radius:inherit}.log-card:focus-within{border-color:var(--accent)}.log-cover{aspect-ratio:1.86;overflow:hidden;position:relative;margin:-1px -1px 0;background:#132542;border-radius:20px 20px 0 0}.log-cover>img,.log-cover>picture>img,.day-triptych img,.record-covers img{object-fit:cover;display:block;width:100%;height:100%;max-width:none}.log-cover>img,.log-cover>picture>img,.log-cover>div{transition:transform .65s cubic-bezier(.2,.66,.26,1)}.log-cover::after{position:absolute;inset:0;content:"";background:linear-gradient(0deg,#06112426,transparent 50%);pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff0d}.day-triptych{display:grid;height:100%;grid-template-columns:1.1fr .82fr 1.1fr;gap:3px;background:var(--panel)}.day-triptych img{min-width:0;min-height:0}.record-covers{position:absolute;inset:0;background:linear-gradient(129deg,#335588,#182849 60%,#85536b);display:flex;align-items:center;justify-content:center}.record-covers img{width:34%;aspect-ratio:1;height:auto;border:1px solid #ffffff24;border-radius:3%;box-shadow:-4px 11px 23px #040d237d}.record-covers img:first-child{transform:translate(18%,3%) rotate(-11deg)}.record-covers img:last-child{transform:translate(-18%,3%) rotate(11deg)}.record-covers img:nth-child(2){z-index:1}[data-entry=music] .log-cover img{object-position:50% 40%}[data-entry=not-moon] .log-cover img{object-position:50% 42%}[data-entry=booklet] .log-cover{background:linear-gradient(155deg,#245281,#151934)}[data-entry=booklet] .log-cover img{object-fit:contain;transform:rotate(-8deg) scale(.84);filter:drop-shadow(0 9px 10px #0108199e)}[data-entry=first-chord] .log-cover img{object-position:50% 46%}.log-body{display:flex;flex-direction:column;flex:1;padding:clamp(17px,1.75vw,25px)}.log-when{color:var(--aqua);gap:7px;justify-content:space-between;flex-wrap:wrap;font-size:13px;font-weight:600}.log-when small{color:var(--dim);font:500 12px/1.5 var(--mono);letter-spacing:.01em}.log-body h3{margin:11px 0 9px;font-size:clamp(20px,1.5vw,23px);line-height:1.43;letter-spacing:-.025em;text-wrap:pretty;overflow-wrap:anywhere}.log-body p{font-size:15px;line-height:1.78;text-wrap:pretty;color:var(--copy);margin-bottom:1.35em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.log-action{margin-top:auto;gap:6px;font-weight:560;font-size:14px;color:var(--accent)}.log-action .icon{width:16px;height:16px;transition:transform .2s}@media(hover:hover) and (prefers-reduced-motion:no-preference){:root:not([data-motion=off]) .log-card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 16px 36px -15px var(--shadow)}:root:not([data-motion=off]) .log-card:hover:not([data-entry=booklet]) .log-cover>*{transform:scale(1.035)}:root:not([data-motion=off]) .log-card:hover .log-action .icon{transform:translateX(4px)}}@media(max-width:660px){.log-body{padding:18px 19px 20px}.log-body h3{font-size:21px;margin:8px 0 7px}.log-body p{margin-bottom:12px;font-size:14px}}.log-grid{display:block}.log-group{scroll-margin-top:12px;min-width:0}.log-group:not([hidden])+.log-group{margin-top:clamp(32px,4vw,55px)}.log-heading,.log-heading h2,.log-jump{display:flex;align-items:center}.log-heading{gap:14px;margin-bottom:19px}.log-heading::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--border),var(--tint))}.log-heading h2{gap:10px;font-size:clamp(20px,1.8vw,24px);line-height:1.4;color:var(--fg);margin:0;letter-spacing:-.03em}.log-heading h2>.icon{color:var(--aqua);width:21px;height:21px}.log-heading small{font:500 14px/1.4 var(--mono);color:var(--dim);letter-spacing:.03em}.log-jump{order:1;gap:6px;font-size:14px;font-weight:520;color:var(--accent);min-height:44px}.log-jump .icon{width:16px;height:16px}.log-jump:hover{text-decoration:underline;text-underline-offset:4px}.feature-posters,.feature-shelf,.story-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(17px,2vw,27px)}.feature-posters{gap:clamp(14px,1.6vw,22px)}.log-card[data-format=poster]{position:relative;color:#f4f9ff;background:#0a1a31;overflow:hidden;isolation:isolate;border-radius:21px}.log-card[data-format=poster]>.log-face{min-height:clamp(218px,20.5vw,278px);justify-content:flex-end;padding:clamp(18px,1.9vw,26px);gap:18px}.log-card[data-format=poster] .log-cover{position:absolute;inset:0;z-index:-1;aspect-ratio:auto;border-radius:inherit;margin:0;background:#12325a}.log-card[data-format=poster] .log-cover::after{background:linear-gradient(0deg,#041124f8 1%,#04142ccb 21%,#04152b4d 52%,#06122409 73%,#06122424);box-shadow:inset 0 0 0 1px #ddf7ff12}.feature-posters [data-entry=steam] .log-cover img{object-position:64% 49%}.feature-posters [data-entry="2026"] .log-cover img{object-position:81% 52%}.feature-date{align-self:flex-start;margin-bottom:auto;font:550 12px/1.45 var(--mono);padding:5px 11px;background:#091936b8;color:#fbfcff;border-radius:20px;letter-spacing:.025em;border:1px solid #fff3;backdrop-filter:blur(11px)}.feature-copy{min-width:0;line-height:1.4}.feature-copy :is(h3,p){margin:0;overflow-wrap:anywhere}.feature-copy h3{font-weight:640;letter-spacing:-.025em}.feature-copy p{margin-top:6px}.feature-posters .feature-copy{padding-right:30px;text-shadow:0 1px 8px #04122bd4}.feature-posters h3{font-size:clamp(21px,2vw,26px)}.feature-posters p{font-size:14px;line-height:1.55;color:#d8e8ff}.feature-posters .log-face>.icon{border:1px solid #e9f6ff5c;position:absolute;right:clamp(16px,1.8vw,24px);bottom:clamp(19px,2vw,28px);width:33px;height:33px;padding:7px;border-radius:50%;background:#c2edff11;color:#fff}.feature-shelf{column-gap:clamp(14px,1.6vw,22px);row-gap:12px;margin-top:clamp(15px,1.7vw,22px)}.feature-posters[hidden]+.feature-shelf{margin-top:0}.feature-shelf .log-card{border-radius:15px;box-shadow:none;background:var(--paper)}.feature-shelf .log-card>.log-face{display:grid;grid-template-columns:clamp(62px,6.6vw,78px) minmax(0,1fr) auto;gap:clamp(12px,1.3vw,18px);align-items:center;padding:11px 19px 11px 11px}.feature-shelf .log-cover{margin:0;width:100%;border-radius:9px;aspect-ratio:1.2}.feature-shelf h3{font-size:17px}.feature-shelf p{font-size:13px;color:var(--dim)}.feature-shelf .log-face>.icon{color:var(--accent);opacity:.85;width:17px;height:17px}.feature-shelf [data-entry=booklet] img{transform:rotate(-8deg) scale(.9)}.feature-shelf [data-entry=blue-cat] img{object-position:88% 63%}.feature-shelf:is(:not([data-size]),[data-size="7"]) [data-entry=blue-cat]{grid-column:1/-1}.feature-shelf:is(:not([data-size]),[data-size="7"]) [data-entry=blue-cat] .log-face{grid-template-columns:clamp(80px,20vw,182px) minmax(0,1fr) auto;padding:9px 16px 9px 9px;gap:clamp(12px,2vw,25px)}.feature-shelf:is(:not([data-size]),[data-size="7"]) [data-entry=blue-cat] .log-cover{aspect-ratio:2.5;min-height:53px}@media(min-width:761px){.feature-shelf:is(:not([data-size]),[data-size="7"]) [data-entry=blue-cat] .feature-copy{display:flex;align-items:center;gap:20px}.feature-shelf:is(:not([data-size]),[data-size="7"]) [data-entry=blue-cat] p{margin:0;font-size:14px}}@media(max-width:940px){.feature-shelf[data-size="3"] [data-entry=blue-cat]{grid-column:1/-1}}.feature-shelf [data-entry=blue-cat] p{text-wrap:balance}.feature-posters[data-size="2"],.feature-shelf[data-size="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-posters[data-size="1"],.feature-shelf[data-size="1"]{grid-template-columns:1fr}.feature-posters[data-size="1"] [data-format=poster]>.log-face{min-height:clamp(215px,22vw,286px)}.feature-posters[data-size="1"] [data-entry="2026"] .log-cover img{object-position:50% 29%}.story-list{align-items:stretch}@media (max-width:1080px){.story-list{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-shelf .log-card>.log-face{gap:10px;padding:10px 11px 10px 10px;grid-template-columns:54px minmax(0,1fr) auto}.feature-shelf .log-cover{aspect-ratio:1}.feature-shelf h3{font-size:16px}.feature-shelf p{font-size:12px}.feature-posters h3{font-size:20px}.feature-posters p{font-size:13px}}@media (max-width:940px){.feature-posters .feature-copy{padding-right:0}.feature-posters .log-face>.icon{top:18px;bottom:auto;width:27px;height:27px;padding:5px;right:15px;background:#13285096}.feature-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:740px){.feature-posters:not([data-size="1"]){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feature-posters:not([data-size]) [data-entry=moments],.feature-posters[data-size="3"] [data-entry=moments]{grid-column:1/-1}.log-card[data-format=poster]>.log-face{min-height:clamp(171px,35vw,215px);padding:16px;gap:16px}.feature-posters[data-size="1"] [data-format=poster]>.log-face{min-height:183px}.feature-posters .log-face>.icon{top:15px;right:15px}.feature-shelf{margin-top:12px;gap:10px 12px}.log-heading{margin-bottom:12px;gap:12px}.log-heading h2{gap:8px;font-size:20px}}@media (max-width:660px){.story-list{grid-template-columns:minmax(0,1fr);gap:19px}.feature-shelf .log-card>.log-face{grid-template-columns:50px minmax(0,1fr);gap:10px;padding:8px}.feature-shelf .log-face>.icon,.feature-posters [data-format=poster]:not([data-entry=moments]) .log-face>.icon{display:none}.feature-shelf .log-card{border-radius:13px}.feature-posters h3{font-size:clamp(16px,3.9vw,20px)}.feature-posters:not([data-size="2"]) [data-entry=moments] h3{font-size:22px}.feature-posters:not([data-size="2"]) [data-entry=moments] p{font-size:13px}.feature-posters[data-size="2"] [data-format=poster] .log-face>.icon{display:none}.feature-posters p{font-size:12px}.feature-date{padding:4px 8px;font-size:11px}.feature-shelf h3{font-size:15px}.feature-copy p{margin-top:4px;text-wrap:pretty}.log-card[data-format=poster]{border-radius:16px}.log-card[data-format=poster]>.log-face{padding:14px;min-height:clamp(162px,43vw,212px)}.feature-posters:not([data-size="2"]) .log-card[data-entry=moments]>.log-face{padding:18px;min-height:clamp(167px,46vw,225px)}.log-heading small{font-size:13px}.log-jump{gap:4px;font-size:13px}}@media (max-width:480px){.log-card[data-format=poster]>.log-face{padding:12px;min-height:166px}.feature-shelf .log-card>.log-face{grid-template-columns:42px minmax(0,1fr);gap:8px;padding:7px;min-height:68px}.feature-shelf .log-cover{aspect-ratio:.88}.feature-shelf .feature-copy p{font-size:11.5px;line-height:1.35}.feature-posters [data-entry=steam] .log-cover img{object-position:68% 50%}.feature-posters [data-entry="2026"] .log-cover img{object-position:79% 50%}.feature-posters [data-entry=steam] p,.feature-posters [data-entry="2026"] p{letter-spacing:-.02em}}@media (max-width:367px){.log-heading{gap:8px}.log-heading h2{gap:6px;font-size:18px}.log-heading h2>.icon{height:18px;width:18px}.feature-posters:not([data-size="1"]),.feature-shelf{gap:8px}.log-card[data-format=poster]>.log-face{min-height:148px;padding:10px}.feature-shelf .log-card>.log-face{grid-template-columns:34px minmax(0,1fr);padding:6px;gap:6px}.feature-shelf h3{font-size:14px}.feature-posters h3{font-size:15px}.feature-posters .feature-copy p{font-size:11px}.feature-shelf .log-cover{aspect-ratio:.83;border-radius:7px}}@media (max-width:317px){.feature-shelf .log-card>.log-face{grid-template-columns:minmax(0,1fr);padding:9px}.feature-shelf .log-cover{display:none}.log-heading small{display:none}}@media (hover:hover) and (prefers-reduced-motion:no-preference){:root:not([data-motion=off]) [data-format] .log-face>.icon{transition:transform .25s,background-color .25s}:root:not([data-motion=off]) [data-format]:hover .log-face>.icon{transform:translateX(3px)}:root:not([data-motion=off]) [data-format=poster]:hover .log-face>.icon{background:#1360839e}}.sample-record :is(th,td){border-bottom: 1px solid var(--border);text-align: right;padding: 6px 14px}.sample-record :is(th,td):first-child{text-align: left}@media (prefers-reduced-motion:no-preference){@keyframes measure{from{transform: scaleX(0)}}}@media (max-width: 760px){.sample-record :is(th,td){padding: 6px 9px}}input[type=range]{width: 100%;min-width: 0;height: 36px;margin: 0;padding: 0;cursor: pointer;accent-color: var(--aqua)}@media (prefers-reduced-motion: reduce){html{scroll-behavior: auto}}html[data-motion=off]{scroll-behavior: auto}@media (max-width:760px),(max-aspect-ratio:1/1){.hero .sky #sky:is([data-scene=rain-guitar],[data-scene=shutter-blue]){mask-image: linear-gradient(#000 44%,#000b 59%,transparent 81%);}}@media (max-width:1319px){.reading :is(input,button,a,textarea):focus-visible{scroll-margin-block: 80px}}@media (max-width:620px){.profile-way > div:first-child a:is(:hover,:focus-visible,:active){border-color:var(--accent);color:var(--accent)}}@media (max-aspect-ratio: 4/5){.hero .sky #sky:is([data-scene=rain-guitar],[data-scene=shutter-blue]){mask-image: linear-gradient(#000 43%,transparent min(67%,127vw));}}@media (forced-colors: none){input[type=range]{--handle: var(--aqua);--rest: #789ac654;--rainbow: linear-gradient(to right,var(--handle) 0 var(--filled),var(--rest) var(--filled) 100%);appearance: none;background: none;border: 0;border-radius: 12px;}[data-theme=light] input[type=range]{--rest:#4277a932}input[type=range]::-webkit-slider-runnable-track{background: var(--rainbow);border-radius: 5px;height: 5px}input[type=range]::-moz-range-track{background: var(--rainbow);border-radius: 5px;height: 5px}input[type=range]::-webkit-slider-thumb{appearance: none;margin-top: -6px;border-radius: 50%;width: 17px;height: 17px;background: var(--handle);border: 2px solid var(--paper);box-shadow: 0 0 0 1px var(--handle);}input[type=range]::-moz-range-thumb{border-radius: 50%;width: 13px;height: 13px;background: var(--handle);border: 2px solid var(--paper);box-shadow: 0 0 0 1px var(--handle);}}@media screen{html:not([data-ui]) .bar .actions,html:not([data-reader]) :is(#copy,.timeline .filters){visibility: hidden}}@media screen and (max-width:760px){html:not([data-ui]) .bar .actions{display: none}html:not([data-ui]) .bar .brand{font-size: 0;gap: 0}html:not([data-ui]) .bar img{width: 31px;height: auto}html:not([data-ui]) #nav{display: flex;flex: 1;flex-direction: row;align-items: center;justify-content: space-between;position: static;margin-left: 14px;padding: 0;gap: 4px;border: 0;box-shadow: none;background: transparent;color: inherit;font-size: clamp(12px,3.4vw,15px);}html:not([data-ui]) #nav a{padding: 10px 0;background: none;color: inherit}}.latest .filters :is(a,button){min-height: 38px}.latest .filters :is(a,button):focus-visible{outline-offset: -1px}#search-results :is(em,small){grid-column:2}.intro .eyebrow [lang=en]{text-transform:uppercase}.intro p a,.chapter .page-lead p a,.aside-photo p a,.bowl p a{text-decoration-line:underline;text-decoration-color:color-mix(in srgb,currentColor 58%,transparent);text-decoration-thickness:1px;text-underline-offset:.24em;}.intro p a,.chapter .page-lead p a{text-decoration-color:#93eee6;text-decoration-style:dotted;text-decoration-thickness:1.5px}.chapter-tech .page-lead p span,.chapter-life .page-lead p span{display:block}.intro p a:hover,.chapter .page-lead p a:hover{color:#acf8f0;text-decoration-style:solid}@media(prefers-reduced-motion:no-preference){:root:not([data-motion=off]) .dog-snap:is(:hover,:focus-visible){transform:rotate(-.6deg) translateY(-3px)}@keyframes steam-line{0%,100%{opacity:.13;transform:translateY(2px)}45%{opacity:.95}90%{opacity:0;transform:translateY(-5px)}}}.post-heading h1,.card h3,.log-body h3{overflow-wrap:anywhere;text-wrap:balance;}[data-phrases] > :is(h1,h3){word-break:keep-all}#shelf-open{position:relative}.shelf-pin:is(:hover,:focus-visible),.entry-crumb .shelf-pin:is(:hover,:focus-visible){color:var(--accent)}@keyframes tuck{from{transform:translateY(-3px) rotate(8deg)}}@media (max-width:319px){.bar .actions .icon-btn{width:32px}.bar .brand{gap:5px;font-size:17px}.bar .brand img{width:25px}}@keyframes unfold-note{from{opacity:0;transform:translateY(5px)}}@media screen{:root[data-arranging] :is(.journal-tabs,.moment-toolbar,.pick-artist)[hidden]{display:flex!important;visibility:hidden}}@media screen and (max-width:660px){:root[data-arranging] .journal-tabs[hidden]{display:grid!important}}.star-steps button:is([aria-pressed="true"],:hover){color:var(--aqua);background:var(--tint)}:is(.life-entry,.life-shelf) [hidden]{display:none!important}.journal-list{margin-top:clamp(30px,3.4vw,50px)}.journal-head,.journal-head h2,.journal-tabs,.journal-tabs a,.entry-crumb,.entry-crumb a,.entry-crumb button,.entry-more,.entry-more a,.entry-next span,.life-volume a,.moment-tabs,.moment-toolbar,.moment-toolbar>div,.moment-toolbar button,.life-tag,.life-tag a,.moment-more,.moment-years,.moment-years a,.date-pin{display:flex;align-items:center}.journal-head{justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:25px;scroll-margin-top:14px}.journal-head h2{font-size:clamp(24px,2.2vw,32px);gap:12px;letter-spacing:-.03em}.journal-head small{font:500 15px/1.5 var(--mono);letter-spacing:0;color:var(--dim)}.journal-tabs,.moment-tabs{padding:4px;border-radius:16px;background:var(--paper);border:1px solid var(--border);gap:3px}.journal-tabs a,.moment-tabs button{min-height:39px;padding:0 16px;font-size:14px;font-weight:540;border-radius:12px;color:var(--copy);justify-content:center;transition:background-color .2s,color .2s}.journal-tabs a:hover,.moment-tabs button:hover{color:var(--fg);background:var(--tint)}.journal-tabs a[aria-current],.moment-tabs button[aria-pressed=true]{background:#abeae9;color:#092441;box-shadow:inset 0 0 0 1px #dbfffc88,0 4px 8px #0001}:root[data-theme=light] :is(.journal-tabs a[aria-current],.moment-tabs button[aria-pressed=true]){background:#154d89;color:#fff}.life-tag{padding:12px 16px;border-radius:14px;background:var(--tint);margin-bottom:21px;gap:10px;justify-content:space-between;flex-wrap:wrap}.life-tag span{overflow-wrap:anywhere}.life-tag a{font-size:14px;color:var(--aqua);gap:5px;white-space:nowrap}@media(max-width:1080px){.journal-tabs a{padding-inline:13px}}@media(max-width:820px){.journal-head{gap:13px}}@media(max-width:660px){.journal-head{margin-bottom:18px;scroll-margin-top:4px;gap:11px}.journal-tabs{width:100%;flex-wrap:wrap;padding:4px;border-radius:17px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.journal-tabs a{padding:0 4px;min-height:40px;font-size:14px;border-radius:12px;scroll-margin-top:93px}}.story-tools :is(a,button):hover,.story-tail a:hover{color:var(--aqua);text-decoration:underline;text-underline-offset:4px}</style>
+<script>
+  (() => {
+    if (["/tech/","/life/"].includes(location.pathname)) document.documentElement.dataset.arranging="";
+    if (location.hash || !matchMedia("(max-width: 860px), (max-width: 1024px) and (max-height: 560px)").matches) return;
+    // A shore at the end of a partially parsed page can still look adjacent
+    // to the viewport. Give the actual cover the first turn on the connection.
+    const root=document.documentElement;
+    root.dataset.atOpening="";
+    let timeout;
+    const finish=()=>{
+      delete root.dataset.atOpening;
+      clearTimeout(timeout);
+      document.removeEventListener("load",loaded,true);
+      removeEventListener("scroll",finish);
+      removeEventListener("beforeprint",finish);
+    };
+    const loaded=e=>{if(e.target?.matches?.("img.wallpaper"))finish()};
+    addEventListener("scroll",finish,{passive:true});
+    addEventListener("beforeprint",finish);
+    document.addEventListener("load",loaded,true);
+    // A missing or paused image must not suppress the footer permanently.
+    // Scrolling and printing release it immediately, even on a slow network.
+    timeout=setTimeout(finish,12000);
+  })();
+</script><script>
+  (() => {
+    // Direct links and restored positions need the layout all the way down.
+    // Leave full, normal stylesheet links intact on these routes and when
+    // scripts are disabled, unsupported or blocked by a browser policy.
+    if (location.hash || history.state?.returnCard || /[?&](?:tag|topic|view)=/.test(location.search)
+        || !matchMedia("(max-width: 860px), (max-width: 1024px) and (max-height: 560px)").matches || !window.MutationObserver) return;
+    const sheets=()=>Array.from(document.head.querySelectorAll("link[data-rest]"));
+    let timer;
+    const observer=new MutationObserver(records=>{
+      for (const record of records) for (const el of record.addedNodes) {
+        if (el.matches?.("link[data-rest]")) el.media="print";
+      }
+      check();
+    });
+    const apply=()=>{
+      clearTimeout(timer);
+      observer.disconnect();
+      document.removeEventListener("load",check,true);
+      removeEventListener("load",apply);
+      removeEventListener("beforeprint",apply);
+      for (const link of sheets()) link.media="all";
+    };
+    const check=()=>{
+      const links=sheets();
+      if (links.length>=4 && links.every(link=>link.sheet)) apply();
+    };
+    observer.observe(document.head,{childList:true});
+    document.addEventListener("load",check,true);
+    addEventListener("load",apply);
+    addEventListener("beforeprint",apply);
+    timer=setTimeout(apply,4000);
+  })();
+</script><link data-rest fetchpriority="low" rel="stylesheet" href="/assets/site.css?v=17cd1e2a1b">
+  <link data-rest fetchpriority="low" rel="stylesheet" href="/assets/chapters.css?v=22234a4b5f">
+  <link data-rest fetchpriority="low" rel="stylesheet" href="/assets/folio.css?v=ce07219910">
+  <script fetchpriority="high" src="/assets/scenes.js?v=d25f078ad0" data-motion-src="/assets/motion.js?v=bc2712d87d" defer></script><link data-rest fetchpriority="low" rel="stylesheet" href="/assets/life.css?v=7a0d1b0a9d"><script fetchpriority="high" defer src="/assets/life.js?v=4204bfc642"></script><script src="/assets/site.js?v=9392cdf71f" defer></script>
+  <script fetchpriority="low" src="/assets/shelf.js?v=955c69d7c9" defer></script>
 <link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9"></head>
-<body class="inner illustrated life-shelf" data-revision="572034c8b3" data-search-revision="21bd716e59">
+<body class="inner illustrated life-shelf" data-revision="57fa4e8ae2" data-search-revision="04b0ad8aa5">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -127,8 +296,8 @@
     </header>
   <main id="main">
     <div class="chapter chapter-life">
-      <div class="chapter-art">
-        <img class="wallpaper" data-key="rain-guitar" src="/assets/rain-guitar.webp" width="1672" height="941" alt="初音未来闭着眼弹电吉他，窗外的夜雨映出城市的灯光。" fetchpriority="high">
+      <div class="chapter-art" style="--mist:url(data:image/webp;base64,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)">
+        <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-537d0c9e25.avif?v=ae91e9a437"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/webp" srcset="/assets/screen-537d0c9e25.webp?v=b569954767"><img class="wallpaper" data-key="rain-guitar" src="/assets/rain-guitar.webp" width="1672" height="941" alt="初音未来闭着眼弹电吉他，窗外的夜雨映出城市的灯光。" fetchpriority="high"></picture>
         <canvas id="sky" data-scene="rain-guitar" aria-hidden="true"></canvas>
       </div>
       <div class="wrap chapter-copy">
@@ -155,10 +324,10 @@
             <a class="log-jump" href="#life-stories">日记与随笔 <svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           </div>
           <div class="feature-posters">
-      <article class="log-card" data-kind="collections" data-tags="[]"
+      <article class="log-card" data-kind="collections" data-tags="[&quot;朋友圈&quot;, &quot;说说&quot;, &quot;时间线&quot;, &quot;QQ 空间&quot;]"
                data-entry="moments" data-format="poster">
         <div class="log-face">
-          <div class="log-cover"><div class="day-triptych" aria-hidden="true"><img src="/assets/frame-cloud-14bb2d12dc.webp" loading="eager" decoding="async" alt="" width="320" height="230"><img src="/assets/frame-bridge-6b52395300.webp" loading="eager" decoding="async" alt="" width="320" height="230"><img src="/assets/frame-water-1a85210119.webp" loading="eager" decoding="async" alt="" width="320" height="230"></div></div>
+          <div class="log-cover"><div class="day-triptych" aria-hidden="true"><img srcset="/assets/strip-14bb2d12dc.webp?v=c248d8efea 1x" src="/assets/frame-cloud-14bb2d12dc.webp" loading="lazy" decoding="async" alt="" width="320" height="230"><img srcset="/assets/strip-6b52395300.webp?v=bb443aec17 1x" src="/assets/frame-bridge-6b52395300.webp" loading="lazy" decoding="async" alt="" width="320" height="230"><img srcset="/assets/strip-1a85210119.webp?v=ca91a5094a 1x" src="/assets/frame-water-1a85210119.webp" loading="lazy" decoding="async" alt="" width="320" height="230"></div></div>
           <span class="feature-date" id="year-moments">2010 — 2026</span>
           <div class="feature-copy">
             <h3 id="subject-moments"><a href="/life/moments/" aria-describedby="year-moments feature-moments">朋友圈与说说</a></h3>
@@ -179,10 +348,10 @@
           <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </div>
       </article>
-      <article class="log-card" data-kind="listening" data-tags="[]"
+      <article class="log-card" data-kind="listening" data-tags="[&quot;听歌&quot;, &quot;音乐&quot;, &quot;网易云音乐&quot;, &quot;年度回顾&quot;, &quot;年度报告&quot;, &quot;Taylor Swift&quot;]"
                data-entry="2026" data-format="poster">
         <div class="log-face">
-          <div class="log-cover"><img srcset="/assets/card-tape-window-60294cced7-560.webp?v=f7f4ecb27e 560w, /assets/card-tape-window-60294cced7-960.webp?v=f70830763b 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/tape-window.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-60294cced7.avif?v=64784698ec"><img srcset="/assets/card-tape-window-60294cced7-560.webp?v=f7f4ecb27e 560w, /assets/card-tape-window-60294cced7-960.webp?v=f70830763b 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/tape-window.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></picture></div>
           <span class="feature-date" id="year-2026">2026</span>
           <div class="feature-copy">
             <h3 id="subject-2026"><a href="/life/2026/" aria-describedby="year-2026 feature-2026">网易云听歌报告</a></h3>
@@ -203,7 +372,7 @@
           <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </div>
       </article>
-      <article class="log-card" data-kind="images" data-tags="[]"
+      <article class="log-card" data-kind="images" data-tags="[&quot;摄影&quot;, &quot;相册&quot;, &quot;照片&quot;]"
                data-entry="album" data-format="shelf">
         <div class="log-face">
           <div class="log-cover"><img srcset="/assets/strip-1a85210119.webp?v=ca91a5094a 1x" src="/assets/frame-water-1a85210119.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
@@ -215,7 +384,7 @@
           <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </div>
       </article>
-      <article class="log-card" data-kind="collections" data-tags="[]"
+      <article class="log-card" data-kind="collections" data-tags="[&quot;随笔&quot;, &quot;小册&quot;, &quot;照片&quot;, &quot;考试&quot;, &quot;夜车&quot;]"
                data-entry="booklet" data-format="shelf">
         <div class="log-face">
           <div class="log-cover"><img srcset="/assets/strip-a055beb337.webp?v=095f0f12f4 1x" src="/assets/essay-book.webp?v=a055beb337" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
@@ -227,7 +396,7 @@
           <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </div>
       </article>
-      <article class="log-card" data-kind="listening" data-tags="[]"
+      <article class="log-card" data-kind="listening" data-tags="[&quot;吉他&quot;, &quot;练琴&quot;, &quot;弹唱&quot;, &quot;音乐&quot;, &quot;普通朋友&quot;, &quot;陶喆&quot;]"
                data-entry="music" data-format="shelf">
         <div class="log-face">
           <div class="log-cover"><img srcset="/assets/strip-df520d4d37.webp?v=431420d4e9 1x" src="/assets/frame-guitar-df520d4d37.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
@@ -239,7 +408,7 @@
           <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </div>
       </article>
-      <article class="log-card" data-kind="listening" data-tags="[]"
+      <article class="log-card" data-kind="listening" data-tags="[&quot;听歌&quot;, &quot;音乐&quot;, &quot;网易云音乐&quot;, &quot;Taylor Swift&quot;, &quot;陶喆&quot;, &quot;普通朋友&quot;]"
                data-entry="likes" data-format="shelf">
         <div class="log-face">
           <div class="log-cover"><div class="record-covers" aria-hidden="true"><img src="/assets/lp-cheer.webp" loading="lazy" decoding="async" width="180" height="180" alt=""><img src="/assets/lp-xmy.webp" loading="lazy" decoding="async" width="180" height="180" alt=""><img src="/assets/lp-swift.webp" loading="lazy" decoding="async" width="180" height="180" alt=""></div></div>
@@ -251,7 +420,7 @@
           <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </div>
       </article>
-      <article class="log-card" data-kind="images" data-tags="[]"
+      <article class="log-card" data-kind="images" data-tags="[&quot;像素动画&quot;, &quot;视频&quot;, &quot;校园&quot;, &quot;B 站&quot;]"
                data-entry="films" data-format="shelf">
         <div class="log-face">
           <div class="log-cover"><img srcset="/assets/strip-f0d1ca0101.webp?v=779c74eeb1 1x" src="/assets/film-letter.webp?v=f0d1ca0101" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
@@ -285,7 +454,7 @@
       <article class="log-card" data-kind="diaries" data-tags="[&quot;毕业&quot;, &quot;健身&quot;, &quot;校园&quot;, &quot;朋友圈&quot;, &quot;说说&quot;]"
                data-entry="last-set">
         <div class="log-face">
-          <div class="log-cover"><img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/bench.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-1de4474a28.avif?v=446b14a457"><img srcset="/assets/card-bench-1de4474a28-560.webp?v=def8ca5343 560w, /assets/card-bench-1de4474a28-960.webp?v=bd9342ecb5 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/bench.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></picture></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>日记</span><small>2026.12.29</small></div>
             <h3 id="heading-1"><a href="/posts/last-set/" aria-describedby="excerpt-1">我都要走了，健身房才上新</a></h3>
@@ -297,7 +466,7 @@
       <article class="log-card" data-kind="essays" data-tags="[&quot;随笔&quot;, &quot;洗碗&quot;, &quot;温水&quot;, &quot;吃饭&quot;, &quot;小番茄&quot;, &quot;厨房&quot;, &quot;说说&quot;, &quot;朋友圈&quot;]"
                data-entry="warm-water">
         <div class="log-face">
-          <div class="log-cover"><img srcset="/assets/card-porcelain-6afc5d7cd9-560.webp?v=90226cc78d 560w, /assets/card-porcelain-6afc5d7cd9-960.webp?v=1f94af7223 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/porcelain.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-6afc5d7cd9.avif?v=2a825c7576"><img srcset="/assets/card-porcelain-6afc5d7cd9-560.webp?v=90226cc78d 560w, /assets/card-porcelain-6afc5d7cd9-960.webp?v=1f94af7223 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/porcelain.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></picture></div>
           <div class="log-body">
             <div class="log-when"><span>生活随笔</span><small>2026.12</small></div>
             <h3 id="heading-2"><a href="/life/warm-water/" aria-describedby="excerpt-2">我居然夸过洗碗</a></h3>
@@ -309,7 +478,7 @@
       <article class="log-card" data-kind="diaries" data-tags="[&quot;朋友圈&quot;, &quot;说说&quot;, &quot;小面&quot;, &quot;写网页&quot;, &quot;xjtu_writer&quot;]"
                data-entry="three-days">
         <div class="log-face">
-          <div class="log-cover"><img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/xiaomian.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-dceee7e470.avif?v=d106e7fb3d"><img srcset="/assets/card-xiaomian-dceee7e470-560.webp?v=08d9ec3c9f 560w, /assets/card-xiaomian-dceee7e470-960.webp?v=a80b70e0c8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/xiaomian.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></picture></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>日记</span><small>2026.12.27</small></div>
             <h3 id="heading-3"><a href="/posts/three-days/" aria-describedby="excerpt-3">小面挺好吃，顺便帮我看看网页</a></h3>
@@ -321,7 +490,7 @@
       <article class="log-card" data-kind="diaries" data-tags="[&quot;随笔&quot;, &quot;摄影&quot;, &quot;取色&quot;, &quot;蓝色&quot;, &quot;朋友圈&quot;, &quot;QQ 说说&quot;]"
                data-entry="blue-picks">
         <div class="log-face">
-          <div class="log-cover"><img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/swatches.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-59115b196e.avif?v=4f76399a1b"><img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/swatches.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></picture></div>
           <div class="log-body">
             <div class="log-when"><span>日记</span><small>2026.12.27</small></div>
             <h3 id="heading-4"><a href="/posts/blue-picks/" aria-describedby="excerpt-4">给博客挑一种蓝</a></h3>
@@ -333,7 +502,7 @@
       <article class="log-card" data-kind="diaries" data-tags="[&quot;随笔&quot;, &quot;校园&quot;, &quot;朋友圈&quot;, &quot;QQ 说说&quot;]"
                data-entry="sky-plus">
         <div class="log-face">
-          <div class="log-cover"><img srcset="/assets/card-contrails-974e683685-560.webp?v=4389e9d6b2 560w, /assets/card-contrails-974e683685-960.webp?v=d13bc21f12 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/contrails.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-974e683685.avif?v=593ad2777e"><img srcset="/assets/card-contrails-974e683685-560.webp?v=4389e9d6b2 560w, /assets/card-contrails-974e683685-960.webp?v=d13bc21f12 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/contrails.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></picture></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>日记</span><small>2026.12.26</small></div>
             <h3 id="heading-5"><a href="/posts/sky-plus/" aria-describedby="excerpt-5">抬头，又是一个加号</a></h3>
@@ -345,7 +514,7 @@
       <article class="log-card" data-kind="diaries" data-tags="[&quot;随笔&quot;, &quot;听歌&quot;, &quot;Taylor Swift&quot;, &quot;电影&quot;]"
                data-entry="heard-myself">
         <div class="log-face">
-          <div class="log-cover"><img src="/assets/cinema.webp?v=9247d78654" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-9247d78654.avif?v=fb8528e71a"><img src="/assets/cinema.webp?v=9247d78654" decoding="async" loading="lazy" width="760" height="440" alt=""></picture></div>
           <div class="log-body" data-phrases>
             <div class="log-when"><span>日记</span><small>2026.12.26</small></div>
             <h3 id="heading-6"><a href="/posts/heard-myself/" aria-describedby="excerpt-6">电影院这么响，我怎么还能听见自己？</a></h3>
@@ -357,7 +526,7 @@
       <article class="log-card" data-kind="diaries" data-tags="[&quot;随笔&quot;, &quot;博客&quot;]"
                data-entry="first-page">
         <div class="log-face">
-          <div class="log-cover"><img srcset="/assets/card-desk-b068fda8b8-560.webp?v=d3495597cb 560w, /assets/card-desk-b068fda8b8-960.webp?v=060d75587d 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/desk.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-b068fda8b8.avif?v=97eff6a199"><img srcset="/assets/card-desk-b068fda8b8-560.webp?v=d3495597cb 560w, /assets/card-desk-b068fda8b8-960.webp?v=060d75587d 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/desk.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></picture></div>
           <div class="log-body">
             <div class="log-when"><span>日记</span><small>2026.12.21</small></div>
             <h3 id="heading-7"><a href="/posts/first-page/" aria-describedby="excerpt-7">把第一篇日志留给这片夜空</a></h3>
@@ -366,10 +535,10 @@
           </div>
         </div>
       </article>
-      <article class="log-card" data-kind="essays" data-tags="[]"
+      <article class="log-card" data-kind="essays" data-tags="[&quot;随笔&quot;, &quot;摄影&quot;, &quot;秋天&quot;, &quot;朋友圈&quot;]"
                data-entry="november">
         <div class="log-face">
-          <div class="log-cover"><img src="/assets/frame-canopy-85caff67cc.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-85caff67cc.avif?v=914f70a1ea"><img src="/assets/frame-canopy-85caff67cc.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></picture></div>
           <div class="log-body">
             <div class="log-when"><span>生活随笔</span><small>2021 / 2026</small></div>
             <h3 id="heading-8"><a href="/life/november/" aria-describedby="excerpt-8">两个十一月</a></h3>
@@ -378,10 +547,10 @@
           </div>
         </div>
       </article>
-      <article class="log-card" data-kind="images" data-tags="[]"
+      <article class="log-card" data-kind="images" data-tags="[&quot;星空&quot;, &quot;像素动画&quot;, &quot;xjtu_writer&quot;]"
                data-entry="starry">
         <div class="log-face">
-          <div class="log-cover"><img srcset="/assets/card-night-e160853a52-560.webp?v=8f570de56a 560w, /assets/card-night-e160853a52-960.webp?v=a38f607c22 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/night.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
+          <div class="log-cover"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-e160853a52.avif?v=4249a4b98f"><img srcset="/assets/card-night-e160853a52-560.webp?v=8f570de56a 560w, /assets/card-night-e160853a52-960.webp?v=a38f607c22 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/night.webp" decoding="async" loading="lazy" width="760" height="440" alt=""></picture></div>
           <div class="log-body">
             <div class="log-when"><span>互动手记</span><small>2024.07</small></div>
             <h3 id="heading-9"><a href="/life/starry/" aria-describedby="excerpt-9">一千像素的夜空</a></h3>
@@ -390,7 +559,7 @@
           </div>
         </div>
       </article>
-      <article class="log-card" data-kind="essays" data-tags="[]"
+      <article class="log-card" data-kind="essays" data-tags="[&quot;随笔&quot;, &quot;听歌&quot;, &quot;夜车&quot;, &quot;Taylor Swift&quot;]"
                data-entry="night-train">
         <div class="log-face">
           <div class="log-cover"><img src="/assets/night-train.webp?v=0f39a674b9" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
@@ -402,7 +571,7 @@
           </div>
         </div>
       </article>
-      <article class="log-card" data-kind="essays" data-tags="[]"
+      <article class="log-card" data-kind="essays" data-tags="[&quot;随笔&quot;, &quot;地铁&quot;, &quot;出站&quot;]"
                data-entry="subway">
         <div class="log-face">
           <div class="log-cover"><img src="/assets/subway.webp?v=147c60bcda" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
@@ -414,7 +583,7 @@
           </div>
         </div>
       </article>
-      <article class="log-card" data-kind="essays" data-tags="[]"
+      <article class="log-card" data-kind="essays" data-tags="[&quot;随笔&quot;, &quot;校园&quot;, &quot;前言&quot;]"
                data-entry="preface">
         <div class="log-face">
           <div class="log-cover"><img src="/assets/preface.webp?v=b3ba09fdcd" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
@@ -426,7 +595,7 @@
           </div>
         </div>
       </article>
-      <article class="log-card" data-kind="essays" data-tags="[]"
+      <article class="log-card" data-kind="essays" data-tags="[&quot;随笔&quot;, &quot;吉他&quot;, &quot;练琴&quot;, &quot;弹唱&quot;, &quot;普通朋友&quot;, &quot;陶喆&quot;]"
                data-entry="first-chord">
         <div class="log-face">
           <div class="log-cover"><img src="/assets/first-chord.webp?v=a3d9730c66" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
@@ -438,7 +607,7 @@
           </div>
         </div>
       </article>
-      <article class="log-card" data-kind="essays" data-tags="[]"
+      <article class="log-card" data-kind="essays" data-tags="[&quot;随笔&quot;, &quot;摄影&quot;, &quot;星空&quot;]"
                data-entry="not-moon">
         <div class="log-face">
           <div class="log-cover"><img src="/assets/not-moon.webp?v=d84d865462" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
@@ -450,7 +619,7 @@
           </div>
         </div>
       </article>
-      <article class="log-card" data-kind="essays" data-tags="[]"
+      <article class="log-card" data-kind="essays" data-tags="[&quot;随笔&quot;, &quot;考试&quot;, &quot;答题卡&quot;, &quot;校园&quot;]"
                data-entry="ten-seconds">
         <div class="log-face">
           <div class="log-cover"><img src="/assets/ten-seconds.webp?v=cd2591d2ac" decoding="async" loading="lazy" width="760" height="440" alt=""></div>
@@ -466,7 +635,7 @@
       <noscript><p class="log-fallback">打开任意一张卡片，阅读这篇日志。</p></noscript>
     </section></main>
   <footer class="wrap">
-    <div class="copyright">© 2026 Delicate314</div>
+    <div class="copyright">© 2026–2027 Delicate314</div>
     <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
     <a href="/feed.xml" id="rss-open" hidden aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
     
@@ -487,7 +656,7 @@
       <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </div>
     <div class="rss-body">
-      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，28 篇">全部<span>28</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，22 篇">技术<span>22</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，29 篇">全部<span>29</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，23 篇">技术<span>23</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
       <div class="rss-source">
         <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
         <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
@@ -499,6 +668,12 @@
       </div>
       <h3 id="rss-heading" aria-live="polite">最新文章</h3>
       <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/still-blurry/" data-feed-item="tech">
+          <img srcset="/assets/card-fogged-glass-8ff57d03d9-560.webp?v=14d00d8436 560w, /assets/card-fogged-glass-8ff57d03d9-960.webp?v=c6bd33b42b 960w" sizes="auto, 76px" src="/assets/fogged-glass.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>高清图都到了，首页怎么还糊着？</strong>
+            <small>技术博客 · <time datetime="2027-01-01">2027.01.01</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/two-needles/" data-feed-item="tech">
           <img srcset="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e 560w, /assets/card-cab-gauges-107a3821d4-960.webp?v=104e11e8b6 960w" sizes="auto, 76px" src="/assets/cab-gauges.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>没动过的 17.54%</strong>
@@ -508,12 +683,6 @@
         <a href="/posts/late-papers/" data-feed-item="tech">
           <img srcset="/assets/card-exam-tray-a805983e55-560.webp?v=bf8e6ed192 560w, /assets/card-exam-tray-a805983e55-960.webp?v=84c3cbef05 960w" sizes="auto, 76px" src="/assets/exam-tray.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>GPQA 那 32 道没答完的题</strong>
-            <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/slow-beat/" data-feed-item="tech">
-          <img srcset="/assets/card-metronome-58403eb96a-560.webp?v=dc0b373a16 560w, /assets/card-metronome-58403eb96a-960.webp?v=5d03f2fba0 960w" sizes="auto, 76px" src="/assets/metronome.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>哪一步跑了 5.01 毫秒？</strong>
             <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>

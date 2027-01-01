@@ -35,6 +35,27 @@
   <script>
   addEventListener("error", event => {
     const el=event.target;
+    // Fall back to the WebP before the scene switcher requests a manual retry.
+    if (el instanceof HTMLImageElement && el.parentElement?.matches("picture.pocket")) {
+      const source=Array.from(el.parentElement.querySelectorAll("source[srcset]"))
+        .find(item=>new URL(item.srcset,location.href).href===el.currentSrc);
+      // The failure may precede the deferred controls during the first visit.
+      if (!source && el.classList.contains("wallpaper")) {
+        if (navigator.onLine===false) el.dataset.interrupted="";
+        if (!el.hasAttribute("data-missing-art")) {
+          el.dataset.missingArt="";
+          el.addEventListener("load",()=>{delete el.dataset.missingArt;},{once:true});
+        }
+      }
+      if (source) {
+        event.stopImmediatePropagation();
+        // A radio hand-off may fail every format. Keep the small source
+        // available if this particular cover returns from an offline state.
+        if (el.classList.contains("wallpaper") && !source.dataset.srcset) source.dataset.srcset=source.srcset;
+        source.removeAttribute("srcset");
+        return;
+      }
+    }
     // The page can arrive at a CDN edge before its two smaller card images.
     // Drop the candidates only once. The unchanged src still names the full cover.
     if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
@@ -47,33 +68,44 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|handoff|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
+    // Preserve the one retry if the connection vanishes mid-load. On
+    // illustrated pages it may include the controls needed for a manual retry.
+    function whenConnected(insert) {
+      if (navigator.onLine===false && document.querySelector("style[data-opening]"))
+        addEventListener("online",insert,{once:true});
+      else insert();
+    }
     if (css) {
-      const link=el.cloneNode(false);
-      link.href=url.href;
-      el.after(link);
+      whenConnected(()=>{
+        const link=el.cloneNode(false);
+        link.href=url.href;
+        el.after(link);
+      });
       return;
     }
     const replacement=document.createElement("script");
     // A slow navigation retry must not stall every independent demo behind it.
     // Keep relative ordering for other retried dependencies.
     replacement.async=url.pathname==="/assets/site.js";
+    if (el.dataset.motionSrc) replacement.dataset.motionSrc=el.dataset.motionSrc;
     replacement.src=url.href;
-    const insert=()=>el.after(replacement);
+    const insert=()=>whenConnected(()=>el.after(replacement));
     if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
     else insert();
   },true);
   </script>
   
-  <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
-  <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
+  
+  <link rel="stylesheet" href="/assets/site.css?v=17cd1e2a1b">
+  <link rel="stylesheet" href="/assets/folio.css?v=ce07219910">
   <script src="/assets/site.js?v=9392cdf71f" defer></script>
-  <link rel="stylesheet" href="/assets/life.css?v=0e2f38dfe2"><script defer src="/assets/life.js?v=02cd06c714"></script><link rel="stylesheet" href="/assets/replay.css?v=4f11d87cd4"><script defer src="/assets/replay.js?v=479f21caff"></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
+  <link rel="stylesheet" href="/assets/life.css?v=7a0d1b0a9d"><script defer src="/assets/life.js?v=4204bfc642"></script><link rel="stylesheet" href="/assets/replay.css?v=4f11d87cd4"><script defer src="/assets/replay.js?v=04bd9967d2"></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
 <link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner life-entry" data-revision="572034c8b3" data-search-revision="21bd716e59">
+<body class="inner life-entry" data-revision="57fa4e8ae2" data-search-revision="04b0ad8aa5">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -279,7 +311,7 @@
         <div class="save-pages" aria-live="polite">
         <section class="save-month" id="save-01" data-season="winter" aria-labelledby="save-01-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-01-title">我那辆自行车呢？</h3>
             <p>2025 年一月，游戏时间里有四成给了 <a class="save-game" href="#replay-2025-cs" data-calendar="1" aria-label="CS，看 2025 年 1 月的柱状图">CS</a>。倒是有两个小时，我记得特别清楚，在看监控。早八下课，我压根儿就没把自行车骑回来。</p><a class="save-dia" href="/life/moments/#day-20250115"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2025-01-15">2025.01.15</time><span>那两个小时</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
@@ -290,7 +322,7 @@
         </section>
         <section class="save-month" id="save-02" data-season="winter" aria-labelledby="save-02-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-02-title">两根一样短的柱子</h3>
             <p>2022 年二月，《<a class="save-game" href="#replay-2022-terraria" data-calendar="2" aria-label="泰拉瑞亚，看 2022 年 2 月的柱状图">泰拉瑞亚</a>》和 <a class="save-game" href="#replay-2022-cs" data-calendar="2" aria-label="CS，看 2022 年 2 月的柱状图">CS</a> 都只占了 5%。三个月后再去看，光是挖矿就占了 78%。那我二月剩下的时间都玩什么了？</p>
           </div>
@@ -301,7 +333,7 @@
         </section>
         <section class="save-month" id="save-03" data-season="spring" aria-labelledby="save-03-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-03-title">打完法环，又去打只狼</h3>
             <p>2022 年三月，光《<a class="save-game" href="#replay-2022-elden" data-calendar="3" aria-label="艾尔登法环，看 2022 年 3 月的柱状图">艾尔登法环</a>》就占了 91%。一年以后换成了《<a class="save-game" href="#replay-2023-sekiro" data-calendar="3" aria-label="只狼，看 2023 年 3 月的柱状图">只狼</a>》。再去翻那个月的相册，倒是找到了一头鲸鱼。</p><a class="save-dia" href="/life/moments/#day-20230330"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2023-03-30">2023.03.30</time><span>晚上九点的鲸鱼</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
@@ -312,7 +344,7 @@
         </section>
         <section class="save-month" id="save-04" data-season="spring" aria-labelledby="save-04-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-04-title">怎么又是 47%</h3>
             <p>今年三月，<a class="save-game" href="#replay-2026-spire" data-calendar="4" aria-label="爬塔，看 2026 年 4 月的柱状图">爬塔</a>占了 47%。翻到四月，嗯？还是 47%。两根柱子挨在一起，尺子都省了。</p>
           </div>
@@ -323,7 +355,7 @@
         </section>
         <section class="save-month" id="save-05" data-season="spring" aria-labelledby="save-05-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-05-title">左手食指也挺忙</h3>
             <p>2023 年五月，<a class="save-game" href="#replay-2023-cs" data-calendar="5" aria-label="CS，看 2023 年 5 月的柱状图">CS</a> 占了 93%。这个月还学会了一点大横按。想找找当时的手型，点开那条说说，里面是一只戴耳机的柴犬。</p><a class="save-dia" href="/life/moments/#day-20230518"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2023-05-18">2023.05.18</time><span>大横按的配图</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
@@ -334,7 +366,7 @@
         </section>
         <section class="save-month" id="save-06" data-season="summer" aria-labelledby="save-06-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-06-title">又到了拆电脑的日子</h3>
             <p>2023 年六月，<a class="save-game" href="#replay-2023-cs" data-calendar="6" aria-label="CS，看 2023 年 6 月的柱状图">CS</a> 占了 74%。2024 年六月，《<a class="save-game" href="#replay-2024-elden" data-calendar="6" aria-label="艾尔登法环，看 2024 年 6 月的柱状图">艾尔登法环</a>》占了 70%。游戏换了，拆电脑的日子没换。两回都是 6 月 29 号。</p><a class="save-dia" href="/life/moments/#day-20240629"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2024-06-29">2024.06.29</time><span>这次能开机就行</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
@@ -345,7 +377,7 @@
         </section>
         <section class="save-month" id="save-07" data-season="summer" aria-labelledby="save-07-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-07-title">星露谷的地好种多了</h3>
             <p>2024 年七月，我有四成的游戏时间在<a class="save-game" href="#replay-2024-valley" data-calendar="7" aria-label="星露谷，看 2024 年 7 月的柱状图">星露谷</a>。今年七月，吃上了自己种的小番茄。二十一棵活了两棵，幸好游戏里没这个难度。</p><a class="save-dia" href="/life/moments/#day-20260704"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-07-04">2026.07.04</time><span>手心里那几颗</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
@@ -356,7 +388,7 @@
         </section>
         <section class="save-month" id="save-08" data-season="summer" aria-labelledby="save-08-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-08-title">七月在星露谷，八月下了田</h3>
             <p>2024 年，《<a class="save-game" href="#replay-2024-valley" data-calendar="8" aria-label="星露谷物语，看 2024 年 8 月的柱状图">星露谷物语</a>》从七月的 41% 掉到了八月的 7%。我还以为自己不种地了。往下翻到 8 月 18 号，哦，那天在田里割谷子。</p><a class="save-dia" href="/life/moments/#day-20240818"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2024-08-18">2024.08.18</time><span>那把镰刀</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
@@ -367,7 +399,7 @@
         </section>
         <section class="save-month" id="save-09" data-season="fall" aria-labelledby="save-09-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-09-title">连着四个 100%</h3>
             <p>2024 年九月，<a class="save-game" href="#replay-2024-cs" data-calendar="9" aria-label="CS，看 2024 年 9 月的柱状图">CS</a> 那一栏写着 100%。十月、十一月、十二月，也全是 100%。可十一月的星露谷底下，分明还有个小小的「不足 1%」。</p>
           </div>
@@ -378,7 +410,7 @@
         </section>
         <section class="save-month" id="save-10" data-season="fall" aria-labelledby="save-10-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-10-title">那条路怎么那么直</h3>
             <p>前年十月，<a class="save-game" href="#replay-2024-cs" data-calendar="10" aria-label="CS，看 2024 年 10 月的柱状图">CS</a> 占了 100%。去年十月，只占了 5%。翻了下那个月的照片，我在跑步。还挺会挑路，跑完一看，轨迹就一条直线。</p><a class="save-dia" href="/life/moments/#day-20251025"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2025-10-25">2025.10.25</time><span>跑步那天</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
@@ -389,7 +421,7 @@
         </section>
         <section class="save-month" id="save-11" data-season="fall" aria-labelledby="save-11-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-11-title">毛衣袖口下面</h3>
             <p>今年十一月，我在《<a class="save-game" href="#replay-2026-blade" data-calendar="11" aria-label="影之刃零，看 2026 年 11 月的柱状图">影之刃零</a>》里花了 77% 的游戏时间。到月末，朋友圈里那只左手在忙别的。袖口露出来一点，再往下是半把木吉他。</p><a class="save-dia" href="/life/moments/#day-20261130"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2026-11-30">2026.11.30</time><span>镜头里的半把琴</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
@@ -400,7 +432,7 @@
         </section>
         <section class="save-month" id="save-12" data-season="winter" aria-labelledby="save-12-title">
           <div class="save-left">
-            <div class="save-window" aria-hidden="true"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
+            <div class="save-window" aria-hidden="true"><picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ddef0850a6.avif?v=16e214be22"><img src="/assets/seasons.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
             <h3 id="save-12-title">年报收笔以后</h3>
             <p>2025 年十二月，这儿空了一格。Steam 只记到 14 号，我的朋友圈还在往下写。再翻六天，翻到了那段留给冬至的弹唱。</p><a class="save-dia" href="/life/moments/#day-20251220"><svg class="icon i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16"/></svg><time datetime="2025-12-20">2025.12.20</time><span>冬至前的弹唱</span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
@@ -459,7 +491,7 @@
       </a>
     </nav></main>
   <footer class="wrap">
-    <div class="copyright">© 2026 Delicate314</div>
+    <div class="copyright">© 2026–2027 Delicate314</div>
     <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
     <a href="/feed.xml" id="rss-open" hidden aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
     
@@ -480,7 +512,7 @@
       <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </div>
     <div class="rss-body">
-      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，28 篇">全部<span>28</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，22 篇">技术<span>22</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，29 篇">全部<span>29</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，23 篇">技术<span>23</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
       <div class="rss-source">
         <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
         <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
@@ -492,6 +524,12 @@
       </div>
       <h3 id="rss-heading" aria-live="polite">最新文章</h3>
       <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/still-blurry/" data-feed-item="tech">
+          <img srcset="/assets/card-fogged-glass-8ff57d03d9-560.webp?v=14d00d8436 560w, /assets/card-fogged-glass-8ff57d03d9-960.webp?v=c6bd33b42b 960w" sizes="auto, 76px" src="/assets/fogged-glass.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>高清图都到了，首页怎么还糊着？</strong>
+            <small>技术博客 · <time datetime="2027-01-01">2027.01.01</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/two-needles/" data-feed-item="tech">
           <img srcset="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e 560w, /assets/card-cab-gauges-107a3821d4-960.webp?v=104e11e8b6 960w" sizes="auto, 76px" src="/assets/cab-gauges.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>没动过的 17.54%</strong>
@@ -501,12 +539,6 @@
         <a href="/posts/late-papers/" data-feed-item="tech">
           <img srcset="/assets/card-exam-tray-a805983e55-560.webp?v=bf8e6ed192 560w, /assets/card-exam-tray-a805983e55-960.webp?v=84c3cbef05 960w" sizes="auto, 76px" src="/assets/exam-tray.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>GPQA 那 32 道没答完的题</strong>
-            <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/slow-beat/" data-feed-item="tech">
-          <img srcset="/assets/card-metronome-58403eb96a-560.webp?v=dc0b373a16 560w, /assets/card-metronome-58403eb96a-960.webp?v=5d03f2fba0 960w" sizes="auto, 76px" src="/assets/metronome.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>哪一步跑了 5.01 毫秒？</strong>
             <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>

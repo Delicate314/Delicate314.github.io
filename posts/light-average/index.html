@@ -35,6 +35,27 @@
   <script>
   addEventListener("error", event => {
     const el=event.target;
+    // Fall back to the WebP before the scene switcher requests a manual retry.
+    if (el instanceof HTMLImageElement && el.parentElement?.matches("picture.pocket")) {
+      const source=Array.from(el.parentElement.querySelectorAll("source[srcset]"))
+        .find(item=>new URL(item.srcset,location.href).href===el.currentSrc);
+      // The failure may precede the deferred controls during the first visit.
+      if (!source && el.classList.contains("wallpaper")) {
+        if (navigator.onLine===false) el.dataset.interrupted="";
+        if (!el.hasAttribute("data-missing-art")) {
+          el.dataset.missingArt="";
+          el.addEventListener("load",()=>{delete el.dataset.missingArt;},{once:true});
+        }
+      }
+      if (source) {
+        event.stopImmediatePropagation();
+        // A radio hand-off may fail every format. Keep the small source
+        // available if this particular cover returns from an offline state.
+        if (el.classList.contains("wallpaper") && !source.dataset.srcset) source.dataset.srcset=source.srcset;
+        source.removeAttribute("srcset");
+        return;
+      }
+    }
     // The page can arrive at a CDN edge before its two smaller card images.
     // Drop the candidates only once. The unchanged src still names the full cover.
     if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
@@ -47,34 +68,45 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|handoff|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
+    // Preserve the one retry if the connection vanishes mid-load. On
+    // illustrated pages it may include the controls needed for a manual retry.
+    function whenConnected(insert) {
+      if (navigator.onLine===false && document.querySelector("style[data-opening]"))
+        addEventListener("online",insert,{once:true});
+      else insert();
+    }
     if (css) {
-      const link=el.cloneNode(false);
-      link.href=url.href;
-      el.after(link);
+      whenConnected(()=>{
+        const link=el.cloneNode(false);
+        link.href=url.href;
+        el.after(link);
+      });
       return;
     }
     const replacement=document.createElement("script");
     // A slow navigation retry must not stall every independent demo behind it.
     // Keep relative ordering for other retried dependencies.
     replacement.async=url.pathname==="/assets/site.js";
+    if (el.dataset.motionSrc) replacement.dataset.motionSrc=el.dataset.motionSrc;
     replacement.src=url.href;
-    const insert=()=>el.after(replacement);
+    const insert=()=>whenConnected(()=>el.after(replacement));
     if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
     else insert();
   },true);
   </script>
   
-  <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
+  
+  <link rel="stylesheet" href="/assets/site.css?v=17cd1e2a1b">
   <link rel="stylesheet" href="/assets/reading.css?v=753b859212">
-  <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
+  <link rel="stylesheet" href="/assets/folio.css?v=ce07219910">
   <script src="/assets/site.js?v=9392cdf71f" defer></script>
   <script src="/assets/reading.js?v=00a773985f" defer></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
 <link rel="stylesheet" href="/assets/labs.css?v=32ec9ffd85"><link rel="stylesheet" href="/assets/optics.css?v=60614a8d2e"><script defer src="/assets/optics.js?v=e90773d988"></script><link rel="stylesheet" href="/assets/snippets.css?v=22e0b93c67"><link rel="stylesheet" media="print" href="/assets/paper.css?v=634ba28aa9">  <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner" data-revision="572034c8b3" data-search-revision="21bd716e59">
+<body class="inner" data-revision="57fa4e8ae2" data-search-revision="04b0ad8aa5">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -105,7 +137,7 @@
           <button class="subtle" id="copy"><svg class="icon i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 1 0 7 7L12 19"/></svg><span aria-live="polite">复制链接</span></button></div>
       </div>
       
-      <img class="wide" srcset="/assets/card-projector-4b7b131b59-560.webp?v=5be32daf9a 560w, /assets/card-projector-4b7b131b59-960.webp?v=2749987e3f 960w, /assets/card-projector-4b7b131b59-1200.webp?v=a0df2059bf 1200w, /assets/projector.webp?v=4b7b131b59 1480w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/projector.webp" alt="港口入夜，窗边的幻灯机照亮黑白方格，桌上也映出一片棋盘。" fetchpriority="high">
+      <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-4b7b131b59.avif?v=7f23ebf046"><img class="wide" srcset="/assets/card-projector-4b7b131b59-560.webp?v=5be32daf9a 560w, /assets/card-projector-4b7b131b59-960.webp?v=2749987e3f 960w, /assets/card-projector-4b7b131b59-1200.webp?v=a0df2059bf 1200w, /assets/projector.webp?v=4b7b131b59 1480w" sizes="(max-width: 865px) 89vw, 770px" src="/assets/projector.webp" alt="港口入夜，窗边的幻灯机照亮黑白方格，桌上也映出一片棋盘。" fetchpriority="high"></picture>
       <div class="text-frame">
         
       <aside class="contents" aria-label="文章目录">
@@ -131,28 +163,28 @@
                   data-start="398.147.9" data-other="28.356.33"
                   data-alt="天是蓝的，云是白的。地平线上横着一座很长的桥。" data-shortcut="试试桥孔"
                   data-title="桥上有云" data-date="2022.08.12" data-line="在两片云的空隙里，给八月留了一点蓝。">
-            <img src="/assets/frame-cloud-14bb2d12dc.webp" alt="" width="730" height="411" loading="lazy" decoding="async">
+            <img srcset="/assets/strip-14bb2d12dc.webp?v=c248d8efea 1x" src="/assets/frame-cloud-14bb2d12dc.webp" alt="" width="730" height="411" loading="lazy" decoding="async">
             云间
           </button>
           <button type="button" data-scene="2" data-key="bridge" disabled aria-pressed="false"
                   data-start="220.158.33" data-other="390.217.9"
                   data-alt="灯光斜穿过白色的栏杆，把桥面一格一格地划开。" data-shortcut="试试橘黄"
                   data-title="沿着光走" data-date="2024.06.04" data-line="栏杆的影子把这一小段路分成了许多格。">
-            <img src="/assets/frame-bridge-6b52395300.webp" alt="" width="458" height="730" loading="lazy" decoding="async">
+            <img srcset="/assets/strip-6b52395300.webp?v=bb443aec17 1x" src="/assets/frame-bridge-6b52395300.webp" alt="" width="458" height="730" loading="lazy" decoding="async">
             天桥
           </button>
           <button type="button" data-scene="3" data-key="canopy" disabled aria-pressed="false"
                   data-start="290.396.9" data-other="436.650.33"
                   data-alt="两盏弯弯的路灯，从金黄和青绿的枝叶间探出来。" data-shortcut="试试树下"
                   data-title="路灯还没亮" data-date="2026.11.01 14:40" data-line="两盏灯弯下来，树叶先亮了。">
-            <img src="/assets/frame-canopy-85caff67cc.webp" alt="" width="730" height="700" loading="lazy" decoding="async">
+            <img srcset="/assets/strip-85caff67cc.webp?v=c9a6534170 1x" src="/assets/frame-canopy-85caff67cc.webp" alt="" width="730" height="700" loading="lazy" decoding="async">
             树梢
           </button>
           <button type="button" data-scene="4" data-key="water" disabled aria-pressed="false"
                   data-start="221.583.33" data-other="442.149.33"
                   data-alt="隔岸的一树金黄落进湖里，水纹慢慢把它拆开。" data-shortcut="试试树影"
                   data-title="过了三十二分钟" data-date="2026.11.01 15:12" data-line="把目光放低一点，又能看见天空。">
-            <img src="/assets/frame-water-1a85210119.webp" alt="" width="548" height="730" loading="lazy" decoding="async">
+            <img srcset="/assets/strip-1a85210119.webp?v=ca91a5094a 1x" src="/assets/frame-water-1a85210119.webp" alt="" width="548" height="730" loading="lazy" decoding="async">
             湖面
           </button>
       </div>
@@ -334,7 +366,7 @@
       </div>
     </dialog></main>
   <footer class="wrap">
-    <div class="copyright">© 2026 Delicate314</div>
+    <div class="copyright">© 2026–2027 Delicate314</div>
     <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
     <a href="/feed.xml" id="rss-open" hidden aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
     
@@ -355,7 +387,7 @@
       <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </div>
     <div class="rss-body">
-      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，28 篇">全部<span>28</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，22 篇">技术<span>22</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，29 篇">全部<span>29</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，23 篇">技术<span>23</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
       <div class="rss-source">
         <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
         <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
@@ -367,6 +399,12 @@
       </div>
       <h3 id="rss-heading" aria-live="polite">最新文章</h3>
       <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/still-blurry/" data-feed-item="tech">
+          <img srcset="/assets/card-fogged-glass-8ff57d03d9-560.webp?v=14d00d8436 560w, /assets/card-fogged-glass-8ff57d03d9-960.webp?v=c6bd33b42b 960w" sizes="auto, 76px" src="/assets/fogged-glass.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>高清图都到了，首页怎么还糊着？</strong>
+            <small>技术博客 · <time datetime="2027-01-01">2027.01.01</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/two-needles/" data-feed-item="tech">
           <img srcset="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e 560w, /assets/card-cab-gauges-107a3821d4-960.webp?v=104e11e8b6 960w" sizes="auto, 76px" src="/assets/cab-gauges.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>没动过的 17.54%</strong>
@@ -376,12 +414,6 @@
         <a href="/posts/late-papers/" data-feed-item="tech">
           <img srcset="/assets/card-exam-tray-a805983e55-560.webp?v=bf8e6ed192 560w, /assets/card-exam-tray-a805983e55-960.webp?v=84c3cbef05 960w" sizes="auto, 76px" src="/assets/exam-tray.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>GPQA 那 32 道没答完的题</strong>
-            <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/slow-beat/" data-feed-item="tech">
-          <img srcset="/assets/card-metronome-58403eb96a-560.webp?v=dc0b373a16 560w, /assets/card-metronome-58403eb96a-960.webp?v=5d03f2fba0 960w" sizes="auto, 76px" src="/assets/metronome.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>哪一步跑了 5.01 毫秒？</strong>
             <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>

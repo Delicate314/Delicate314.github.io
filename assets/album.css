@@ -38,14 +38,21 @@
   grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);
 }
 .album-desk { padding:clamp(23px,2.6vw,40px); isolation:isolate }
-.ready .album-desk {
+:is(.ready,[data-opening-album] .album-book) .album-desk {
   display:grid; grid-template-areas:"picture flip" "picture words" "picture marks";
   grid-template-rows:auto minmax(166px,1fr) auto; align-items:center; row-gap:14px;
 }
 .ready .keepsake,.ready .album-index { display:contents }
 .keepsake { scroll-margin-top:36px }
 @media screen {
-  [data-opening-album] .album-book:not(.ready) .keepsake:not(:first-of-type):not(:target) {
+  /* Keep the same grid while the album controls load. Without a script,
+     each print and caption remains a normal link in a vertical list. */
+  [data-opening-album] .album-book:not(.ready) :is(.keepsake,.album-index) { display:contents }
+  [data-opening-album] .album-book:not(.ready) .album-turns[hidden] { display:flex!important; visibility:hidden }
+  [data-opening-album] .album-book:not(.ready) .contact-sheet { visibility:hidden }
+  [data-opening-album] .album-book:not(.ready) .album-serial,
+  [data-opening-album] .album-book:not(.ready) .keepsake:not(:first-of-type):not([data-first-print]),
+  [data-opening-album=linked] .album-book:not(.ready) .keepsake:not([data-first-print]) {
     display:none;
   }
 }
@@ -102,6 +109,7 @@
 }
 .contact-sheet a {
   position:relative; display:block; isolation:isolate; border-radius:5px; background:var(--ink-blue);
+  min-height:clamp(43px,6.35vh,70px);
   --ring:transparent; outline:2px solid var(--ring); outline-offset:2px;
 }
 .contact-sheet img {
@@ -146,10 +154,10 @@
   .album-heading p { font-size:14px }
   .album-top { margin-top:11px }
   .album-actions { gap:16px }
-  .ready .album-desk,.album-book:not(.ready) .keepsake { grid-template-columns:minmax(0,1fr) }
+  :is(.ready,[data-opening-album] .album-book) .album-desk,.album-book:not(.ready) .keepsake { grid-template-columns:minmax(0,1fr) }
   .album-desk { --cap:clamp(249px,40svh,402px); --mat:10px; padding:14px; scroll-margin-top:0 }
   .album-desk::before { border-radius:16px }
-  .ready .album-desk {
+  :is(.ready,[data-opening-album] .album-book) .album-desk {
     grid-template-areas:"flip" "picture" "words" "marks";
     grid-template-rows:auto calc(var(--cap) + var(--mat) * 2 + 40px) auto auto;
     row-gap:12px;
@@ -172,6 +180,7 @@
     scrollbar-color:var(--border) transparent;
   }
   .contact-sheet img { height:50px }
+  .contact-sheet a { min-height:50px }
   .album-signature { gap:14px; font-size:12px; padding-top:12px }
   .album-signature span { font-size:21px }
   .photo-book footer { margin-top:32px }

@@ -35,6 +35,27 @@
   <script>
   addEventListener("error", event => {
     const el=event.target;
+    // Fall back to the WebP before the scene switcher requests a manual retry.
+    if (el instanceof HTMLImageElement && el.parentElement?.matches("picture.pocket")) {
+      const source=Array.from(el.parentElement.querySelectorAll("source[srcset]"))
+        .find(item=>new URL(item.srcset,location.href).href===el.currentSrc);
+      // The failure may precede the deferred controls during the first visit.
+      if (!source && el.classList.contains("wallpaper")) {
+        if (navigator.onLine===false) el.dataset.interrupted="";
+        if (!el.hasAttribute("data-missing-art")) {
+          el.dataset.missingArt="";
+          el.addEventListener("load",()=>{delete el.dataset.missingArt;},{once:true});
+        }
+      }
+      if (source) {
+        event.stopImmediatePropagation();
+        // A radio hand-off may fail every format. Keep the small source
+        // available if this particular cover returns from an offline state.
+        if (el.classList.contains("wallpaper") && !source.dataset.srcset) source.dataset.srcset=source.srcset;
+        source.removeAttribute("srcset");
+        return;
+      }
+    }
     // The page can arrive at a CDN edge before its two smaller card images.
     // Drop the candidates only once. The unchanged src still names the full cover.
     if (el instanceof HTMLImageElement && /^\/assets\/(?:card|strip)-/.test(el.getAttribute("srcset"))
@@ -47,41 +68,84 @@
     const css=el.matches('link[rel="stylesheet"][href]');
     if (!css && !el.matches("script[defer][src]")) return;
     const url=new URL(css?el.href:el.src);
-    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
+    if (url.origin!==location.origin || !/^\/assets\/(?:site|lost|directory|folio|chapters|biography|sketches|shelf|scenes|life|date-index|labs|lab-(?:rank|gather|stride|mtp|stars|tile|streak|tide|crate)|notes|reading|album|yearbook|comments|optics|windows|handoff|traces|sweeps|snippets|offsets|cluster|boats|erqa|pulse|grade|meters|catwalk|archive|folds|replay|paper)\.(?:css|js)$/.test(url.pathname)
         || !/^\?v=[a-f0-9]{10}$/.test(url.search)) return;
     url.searchParams.set("retry","1");
+    // Preserve the one retry if the connection vanishes mid-load. On
+    // illustrated pages it may include the controls needed for a manual retry.
+    function whenConnected(insert) {
+      if (navigator.onLine===false && document.querySelector("style[data-opening]"))
+        addEventListener("online",insert,{once:true});
+      else insert();
+    }
     if (css) {
-      const link=el.cloneNode(false);
-      link.href=url.href;
-      el.after(link);
+      whenConnected(()=>{
+        const link=el.cloneNode(false);
+        link.href=url.href;
+        el.after(link);
+      });
       return;
     }
     const replacement=document.createElement("script");
     // A slow navigation retry must not stall every independent demo behind it.
     // Keep relative ordering for other retried dependencies.
     replacement.async=url.pathname==="/assets/site.js";
+    if (el.dataset.motionSrc) replacement.dataset.motionSrc=el.dataset.motionSrc;
     replacement.src=url.href;
-    const insert=()=>el.after(replacement);
+    const insert=()=>whenConnected(()=>el.after(replacement));
     if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",insert,{once:true});
     else insert();
   },true);
   </script>
+  
   <script>
   (() => {
     const root = document.documentElement;
     const show = () => { delete root.dataset.openingAlbum; };
     document.addEventListener("DOMContentLoaded", show, {once:true});
     setTimeout(show, 4000);
-    root.dataset.openingAlbum = "";
+    // A fragment is not necessarily a CSS :target when lazy images are first
+    // checked. Wait for the matching figure, then give just its print priority.
+    const target = location.hash.slice(1);
+    root.dataset.openingAlbum = /^(leaf|cat)-/.test(target) ? "linked" : "";
+    document.addEventListener("readystatechange",()=>{
+      if (!root.hasAttribute("data-opening-album")) return;
+      const slide = document.getElementById(target);
+      const selector = "figure.keepsake,figure.cat-print";
+      const chosen = slide?.matches(selector) ? slide : document.querySelector(selector);
+      if (!chosen) return show();
+      chosen.dataset.firstPrint = "";
+      const print = chosen.querySelector("img");
+      if (print) { print.fetchPriority="high"; print.loading="eager"; }
+    }, {once:true});
+    if (!("IntersectionObserver" in window) || !("loading" in HTMLImageElement.prototype)) return;
+    // Native thresholds can fetch the entire horizontal filmstrip.
+    root.dataset.filmstrip="";
+    let observer;
+    const release=()=>{delete root.dataset.filmstrip;observer?.disconnect();};
+    document.addEventListener("DOMContentLoaded",()=>{
+      try {
+        const rail=document.querySelector(".contact-sheet,.cat-strip");
+        if (!rail) return release();
+        observer=new IntersectionObserver(entries=>{
+          for (const entry of entries) if (entry.isIntersecting) {
+            entry.target.dataset.near="";
+            observer.unobserve(entry.target);
+          }
+        },{root:rail,rootMargin:"0px 152px"});
+        rail.querySelectorAll("a").forEach(link=>observer.observe(link));
+      } catch { release(); }
+    },{once:true});
+    addEventListener("beforeprint",release,{once:true});
   })();
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=b9bceab8fa">
-  <link rel="stylesheet" href="/assets/folio.css?v=51218080ff">
+  <link rel="stylesheet" href="/assets/site.css?v=17cd1e2a1b">
+  <link rel="stylesheet" href="/assets/folio.css?v=ce07219910">
   <script src="/assets/site.js?v=9392cdf71f" defer></script>
-  <link rel="stylesheet" href="/assets/life.css?v=0e2f38dfe2"><script defer src="/assets/life.js?v=02cd06c714"></script><link rel="stylesheet" href="/assets/catwalk.css?v=47f90fe5b4"><script defer src="/assets/catwalk.js?v=aecc3de3c0"></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
+  <link rel="stylesheet" href="/assets/life.css?v=7a0d1b0a9d"><script defer src="/assets/life.js?v=4204bfc642"></script><link rel="stylesheet" href="/assets/catwalk.css?v=00f5aff35f"><script defer src="/assets/catwalk.js?v=d63e6702c6"></script><script src="/assets/shelf.js?v=955c69d7c9" defer></script>
   <script defer src="/assets/comments.js?v=f3ccebd64c"></script>
 </head>
-<body class="inner life-entry" data-revision="572034c8b3" data-search-revision="21bd716e59">
+<body class="inner life-entry" data-revision="57fa4e8ae2" data-search-revision="04b0ad8aa5">
   
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
@@ -114,7 +178,7 @@
           <button type="button" id="cat-focus" aria-pressed="false"><svg class="icon i-zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></svg><svg class="icon i-zoom-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7"/></svg><span>找找猫</span></button>
           <div class="cat-turn">
             <button type="button" id="cat-prev" aria-label="上一张"><svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-            <span class="cat-counter"><b>01</b> / 21</span>
+            <span class="cat-counter"><b>01</b> / 22</span>
             <button type="button" id="cat-next" aria-label="下一张"><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
           </div>
         </div>
@@ -123,8 +187,8 @@
         <figure class="cat-print" id="cat-column-stride" data-x="94" data-y="21" aria-labelledby="cat-column-stride-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-lightbox-5ef9105f5e-560.webp?v=e1ede76c03 560w, /assets/card-lightbox-5ef9105f5e-960.webp?v=079e8d0bbe 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lightbox.webp" alt="灯箱上铺着三条底片。放大镜对着灯塔，右上角有一只灰爪子，刚好挨着晚霞那一格。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-5ef9105f5e.avif?v=a4fd8493fe"><img srcset="/assets/card-lightbox-5ef9105f5e-560.webp?v=e1ede76c03 560w, /assets/card-lightbox-5ef9105f5e-960.webp?v=079e8d0bbe 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lightbox.webp" alt="灯箱上铺着三条底片。放大镜对着灯塔，右上角有一只灰爪子，刚好挨着晚霞那一格。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -138,8 +202,8 @@
         <figure class="cat-print" id="cat-blue-picks" data-x="70" data-y="64" aria-labelledby="cat-blue-picks-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/swatches.webp" alt="金黄的树影映在蓝湖里。蓝猫正按着长椅上一排色卡里最深的那块。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-59115b196e.avif?v=4f76399a1b"><img srcset="/assets/card-swatches-59115b196e-560.webp?v=87d5a474b4 560w, /assets/card-swatches-59115b196e-960.webp?v=6771464ac8 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/swatches.webp" alt="金黄的树影映在蓝湖里。蓝猫正按着长椅上一排色卡里最深的那块。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -153,8 +217,8 @@
         <figure class="cat-print" id="cat-cat-offset" data-x="56" data-y="73" aria-labelledby="cat-cat-offset-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-ruler-dc90553780-560.webp?v=bd5159511d 560w, /assets/card-ruler-dc90553780-960.webp?v=ab497dec62 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/ruler.webp" alt="雨后的窗边，蓝猫趴在木吉他旁，一只爪子按着笔记本上的黄色纸条。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-dc90553780.avif?v=33f721708d"><img srcset="/assets/card-ruler-dc90553780-560.webp?v=bd5159511d 560w, /assets/card-ruler-dc90553780-960.webp?v=ab497dec62 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/ruler.webp" alt="雨后的窗边，蓝猫趴在木吉他旁，一只爪子按着笔记本上的黄色纸条。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -168,8 +232,8 @@
         <figure class="cat-print" id="cat-noise-label" data-x="67" data-y="36" aria-labelledby="cat-noise-label-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-fireflies-dd999529d1-560.webp?v=4ec7c2cc97 560w, /assets/card-fireflies-dd999529d1-960.webp?v=6282c18a33 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/fireflies.webp" alt="木桥上的蓝猫探头看着水面。三只萤火虫排成一行，水里也晃着三点金光。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-dd999529d1.avif?v=7301a22d4e"><img srcset="/assets/card-fireflies-dd999529d1-560.webp?v=4ec7c2cc97 560w, /assets/card-fireflies-dd999529d1-960.webp?v=6282c18a33 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/fireflies.webp" alt="木桥上的蓝猫探头看着水面。三只萤火虫排成一行，水里也晃着三点金光。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -183,8 +247,8 @@
         <figure class="cat-print" id="cat-two-needles" data-x="73" data-y="50" aria-labelledby="cat-two-needles-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e 560w, /assets/card-cab-gauges-107a3821d4-960.webp?v=104e11e8b6 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/cab-gauges.webp" alt="晨光照进列车驾驶室。两只黄铜表盘旁，蓝猫在窗边看着海湾。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-107a3821d4.avif?v=01d00f0eda"><img srcset="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e 560w, /assets/card-cab-gauges-107a3821d4-960.webp?v=104e11e8b6 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/cab-gauges.webp" alt="晨光照进列车驾驶室。两只黄铜表盘旁，蓝猫在窗边看着海湾。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -198,8 +262,8 @@
         <figure class="cat-print" id="cat-late-papers" data-x="67" data-y="70" aria-labelledby="cat-late-papers-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-exam-tray-a805983e55-560.webp?v=bf8e6ed192 560w, /assets/card-exam-tray-a805983e55-960.webp?v=84c3cbef05 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/exam-tray.webp" alt="海边的教室吹进一阵风，蓝猫伸爪按住桌上最后一张答卷。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-a805983e55.avif?v=426c840ad8"><img srcset="/assets/card-exam-tray-a805983e55-560.webp?v=bf8e6ed192 560w, /assets/card-exam-tray-a805983e55-960.webp?v=84c3cbef05 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/exam-tray.webp" alt="海边的教室吹进一阵风，蓝猫伸爪按住桌上最后一张答卷。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -213,8 +277,8 @@
         <figure class="cat-print" id="cat-slow-beat" data-x="58" data-y="45" aria-labelledby="cat-slow-beat-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-metronome-58403eb96a-560.webp?v=dc0b373a16 560w, /assets/card-metronome-58403eb96a-960.webp?v=5d03f2fba0 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/metronome.webp" alt="钢琴上的红木节拍器摆向蓝猫，窗外的灯塔亮了。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-58403eb96a.avif?v=85c5dc9fc7"><img srcset="/assets/card-metronome-58403eb96a-560.webp?v=dc0b373a16 560w, /assets/card-metronome-58403eb96a-960.webp?v=5d03f2fba0 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/metronome.webp" alt="钢琴上的红木节拍器摆向蓝猫，窗外的灯塔亮了。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -228,8 +292,8 @@
         <figure class="cat-print" id="cat-two-pencils" data-x="62" data-y="33" aria-labelledby="cat-two-pencils-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-bubbles-990e2cf7bf-560.webp?v=f54050b128 560w, /assets/card-bubbles-990e2cf7bf-960.webp?v=2da6ea7f67 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/bubbles.webp" alt="海边的教室里亮着一盏绿台灯，蓝猫正低头看两张涂着铅笔印的答题卡。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-990e2cf7bf.avif?v=602f5c4a0f"><img srcset="/assets/card-bubbles-990e2cf7bf-560.webp?v=f54050b128 560w, /assets/card-bubbles-990e2cf7bf-960.webp?v=2da6ea7f67 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/bubbles.webp" alt="海边的教室里亮着一盏绿台灯，蓝猫正低头看两张涂着铅笔印的答题卡。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -243,8 +307,8 @@
         <figure class="cat-print" id="cat-five-each" data-x="76" data-y="47" aria-labelledby="cat-five-each-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-regatta-dc51888312-560.webp?v=8d05a2fca6 560w, /assets/card-regatta-dc51888312-960.webp?v=fafc1392b2 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/regatta.webp" alt="一青一橙两艘小帆船驶向码头。蓝猫坐在木板上，脚边放着一只黄铜秒表。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-dc51888312.avif?v=25a2b9086f"><img srcset="/assets/card-regatta-dc51888312-560.webp?v=8d05a2fca6 560w, /assets/card-regatta-dc51888312-960.webp?v=fafc1392b2 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/regatta.webp" alt="一青一橙两艘小帆船驶向码头。蓝猫坐在木板上，脚边放着一只黄铜秒表。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -258,8 +322,8 @@
         <figure class="cat-print" id="cat-untouched-rows" data-x="74" data-y="70" aria-labelledby="cat-untouched-rows-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-mailroom-4e1bafd199-560.webp?v=8c70d9b917 560w, /assets/card-mailroom-4e1bafd199-960.webp?v=ba03dced92 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/mailroom.webp" alt="海边有五格信箱，第一、三、五格各有一封信，蓝猫枕着爪子睡在右边。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-4e1bafd199.avif?v=1009b7a730"><img srcset="/assets/card-mailroom-4e1bafd199-560.webp?v=8c70d9b917 560w, /assets/card-mailroom-4e1bafd199-960.webp?v=ba03dced92 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/mailroom.webp" alt="海边有五格信箱，第一、三、五格各有一封信，蓝猫枕着爪子睡在右边。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -273,8 +337,8 @@
         <figure class="cat-print" id="cat-tile-turn" data-x="58" data-y="72" aria-labelledby="cat-tile-turn-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-panes-ca3935ce48-560.webp?v=d3d5359117 560w, /assets/card-panes-ca3935ce48-960.webp?v=c7ae35ea82 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/panes.webp" alt="两扇彩窗一横一竖，蓝猫从右边探出爪子，去够桌上的蓝色方格。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ca3935ce48.avif?v=7f3d0b7b50"><img srcset="/assets/card-panes-ca3935ce48-560.webp?v=d3d5359117 560w, /assets/card-panes-ca3935ce48-960.webp?v=c7ae35ea82 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/panes.webp" alt="两扇彩窗一横一竖，蓝猫从右边探出爪子，去够桌上的蓝色方格。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -288,8 +352,8 @@
         <figure class="cat-print" id="cat-paper-planes" data-x="29" data-y="52" aria-labelledby="cat-paper-planes-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-glider-4857f8f5a0-560.webp?v=24fda8a0fb 560w, /assets/card-glider-4857f8f5a0-960.webp?v=7919605439 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/glider.webp" alt="蓝猫扒着栏杆，三架大小不一的纸飞机顺着晚风飞向海面。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-4857f8f5a0.avif?v=358e7801de"><img srcset="/assets/card-glider-4857f8f5a0-560.webp?v=24fda8a0fb 560w, /assets/card-glider-4857f8f5a0-960.webp?v=7919605439 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/glider.webp" alt="蓝猫扒着栏杆，三架大小不一的纸飞机顺着晚风飞向海面。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -303,8 +367,8 @@
         <figure class="cat-print" id="cat-rank-window" data-x="54" data-y="53" aria-labelledby="cat-rank-window-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-ticket-84a81c1143-560.webp?v=e24f8956ed 560w, /assets/card-ticket-84a81c1143-960.webp?v=aabc124600 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/ticket.webp" alt="海边的售票窗前，猫抬起前爪，碰了碰一排车票中间发光的票。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-84a81c1143.avif?v=1fb57e6aa5"><img srcset="/assets/card-ticket-84a81c1143-560.webp?v=e24f8956ed 560w, /assets/card-ticket-84a81c1143-960.webp?v=aabc124600 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/ticket.webp" alt="海边的售票窗前，猫抬起前爪，碰了碰一排车票中间发光的票。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -318,8 +382,8 @@
         <figure class="cat-print" id="cat-two-crates" data-x="77" data-y="55" aria-labelledby="cat-two-crates-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-crates-ca2303db58-560.webp?v=4b3f2f422b 560w, /assets/card-crates-ca2303db58-960.webp?v=0e648ae278 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/crates.webp" alt="两箱唱片并排放在窗前。蓝猫从右边探头，爪子搭在箱沿上。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ca2303db58.avif?v=f2a583a38c"><img srcset="/assets/card-crates-ca2303db58-560.webp?v=4b3f2f422b 560w, /assets/card-crates-ca2303db58-960.webp?v=0e648ae278 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/crates.webp" alt="两箱唱片并排放在窗前。蓝猫从右边探头，爪子搭在箱沿上。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -333,8 +397,8 @@
         <figure class="cat-print" id="cat-zero-product" data-x="78" data-y="51" aria-labelledby="cat-zero-product-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-tubes-7cecd9def3-560.webp?v=0d04e6331e 560w, /assets/card-tubes-7cecd9def3-960.webp?v=1ed5bedd00 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/tubes.webp" alt="三只辉光管亮着 2、0、3，蓝猫在右边趴着看。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-7cecd9def3.avif?v=54a7d6b005"><img srcset="/assets/card-tubes-7cecd9def3-560.webp?v=0d04e6331e 560w, /assets/card-tubes-7cecd9def3-960.webp?v=1ed5bedd00 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/tubes.webp" alt="三只辉光管亮着 2、0、3，蓝猫在右边趴着看。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -348,8 +412,8 @@
         <figure class="cat-print" id="cat-batch-cliff" data-x="68" data-y="54" aria-labelledby="cat-batch-cliff-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/traces.webp" alt="窗台上有一台示波器。黄线和蓝线在屏幕右端分开，蓝猫凑近屏幕。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-ff506da9f0.avif?v=2af6f6b247"><img srcset="/assets/card-traces-ff506da9f0-560.webp?v=9358a110b5 560w, /assets/card-traces-ff506da9f0-960.webp?v=75f35b9476 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/traces.webp" alt="窗台上有一台示波器。黄线和蓝线在屏幕右端分开，蓝猫凑近屏幕。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -363,8 +427,8 @@
         <figure class="cat-print" id="cat-error-pairs" data-x="34" data-y="70" aria-labelledby="cat-error-pairs-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-buoys-bbbbe653f4-560.webp?v=ea09d16417 560w, /assets/card-buoys-bbbbe653f4-960.webp?v=7e96fa195c 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/buoys.webp" alt="一橙一青两盏浮灯。左边的蓝猫趴在木码头上，前爪搭出了边。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-bbbbe653f4.avif?v=23de4b7aa1"><img srcset="/assets/card-buoys-bbbbe653f4-560.webp?v=ea09d16417 560w, /assets/card-buoys-bbbbe653f4-960.webp?v=7e96fa195c 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/buoys.webp" alt="一橙一青两盏浮灯。左边的蓝猫趴在木码头上，前爪搭出了边。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
@@ -375,15 +439,30 @@
               <span>0.0117 大于 0.01，测试却通过了</span></a>
           </figcaption>
         </figure>
-        <figure class="cat-print" id="cat-window-center" data-x="21" data-y="62" aria-labelledby="cat-window-center-name">
+        <figure class="cat-print" id="cat-still-blurry" data-x="65" data-y="49" aria-labelledby="cat-still-blurry-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/harbor-rooms.webp" alt="蓝猫背对着我们坐在水边。对岸小楼的第二排第三扇窗没有开灯。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-8ff57d03d9.avif?v=6f923c48ec"><img srcset="/assets/card-fogged-glass-8ff57d03d9-560.webp?v=14d00d8436 560w, /assets/card-fogged-glass-8ff57d03d9-960.webp?v=c6bd33b42b 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/fogged-glass.webp" alt="暮色里，一只蓝猫背对着车窗坐在海边，尾巴卷在脚边。窗上有一圈没擦掉的水汽。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
             <span class="cat-index" aria-hidden="true">NO. 18</span>
+            <h2 id="cat-still-blurry-name">这一小块倒挺清楚</h2>
+            <p>车窗上好大一层雾。偏偏擦开的这一小块，刚好够装下一只猫和一座灯塔。</p>
+            <a class="cat-origin" href="/posts/still-blurry/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
+              <span>高清图都到了，首页怎么还糊着？</span></a>
+          </figcaption>
+        </figure>
+        <figure class="cat-print" id="cat-window-center" data-x="21" data-y="62" aria-labelledby="cat-window-center-name">
+          <div class="cat-mat">
+            <div class="cat-photo">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-64d465267c.avif?v=e014bc408c"><img srcset="/assets/card-harbor-rooms-64d465267c-560.webp?v=497a0788bc 560w, /assets/card-harbor-rooms-64d465267c-960.webp?v=75cc702427 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/harbor-rooms.webp" alt="蓝猫背对着我们坐在水边。对岸小楼的第二排第三扇窗没有开灯。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
+            </div>
+          </div>
+          <figcaption>
+            <span class="cat-index" aria-hidden="true">NO. 19</span>
             <h2 id="cat-window-center-name">谁先找到那扇暗窗</h2>
             <p>我得从上往下数到第二排，再从左往右数到第三格。它挑了个正对着楼的位置，视野比我好。</p>
             <a class="cat-origin" href="/posts/window-center/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -393,12 +472,12 @@
         <figure class="cat-print" id="cat-joined-days" data-x="26" data-y="70" aria-labelledby="cat-joined-days-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-lamps-48397bf9a3-560.webp?v=b51bf93016 560w, /assets/card-lamps-48397bf9a3-960.webp?v=f963db6ee7 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lamps.webp" alt="蓝猫坐在绣球花旁边，面前飘着一点萤光，远处的桥灯映在水里。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-48397bf9a3.avif?v=8453a9d4ed"><img srcset="/assets/card-lamps-48397bf9a3-560.webp?v=b51bf93016 560w, /assets/card-lamps-48397bf9a3-960.webp?v=f963db6ee7 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lamps.webp" alt="蓝猫坐在绣球花旁边，面前飘着一点萤光，远处的桥灯映在水里。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 19</span>
+            <span class="cat-index" aria-hidden="true">NO. 20</span>
             <h2 id="cat-joined-days-name">桥下也有一座桥</h2>
             <p>桥上的灯从这头一直连到那头，像我从五月听到六月的那串日子。猫只顾看鼻子前面那一盏。</p>
             <a class="cat-origin" href="/posts/joined-days/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -408,12 +487,12 @@
         <figure class="cat-print" id="cat-star-loop" data-x="55" data-y="66" aria-labelledby="cat-star-loop-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-lantern-79a322ad6d-560.webp?v=a06f2ca3f9 560w, /assets/card-lantern-79a322ad6d-960.webp?v=a1cb3e8e8a 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lantern.webp" alt="夜灯在桌面上投下一片星光。蓝猫低头，伸爪去碰最靠近它的那一点。"
-                   width="1400" height="700" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-79a322ad6d.avif?v=4ce3449950"><img srcset="/assets/card-lantern-79a322ad6d-560.webp?v=a06f2ca3f9 560w, /assets/card-lantern-79a322ad6d-960.webp?v=a1cb3e8e8a 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/lantern.webp" alt="夜灯在桌面上投下一片星光。蓝猫低头，伸爪去碰最靠近它的那一点。"
+                   width="1400" height="700" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 20</span>
+            <span class="cat-index" aria-hidden="true">NO. 21</span>
             <h2 id="cat-star-loop-name">这颗星跑出来了</h2>
             <p>灯罩上好几颗星，偏偏桌上这一颗招猫喜欢。离爪子只差那么一点点。</p>
             <a class="cat-origin" href="/posts/star-loop/"><small>技术博客 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -423,12 +502,12 @@
         <figure class="cat-print" id="cat-first-page" data-x="81" data-y="72" aria-labelledby="cat-first-page-name">
           <div class="cat-mat">
             <div class="cat-photo">
-              <img srcset="/assets/card-night-e160853a52-560.webp?v=8f570de56a 560w, /assets/card-night-e160853a52-960.webp?v=a38f607c22 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/night.webp" alt="一弯月亮挂在山间。穿橙色卫衣的人面朝湖面，右手边坐着一只小猫。"
-                   width="2042" height="770" loading="lazy" decoding="async">
+              <picture class="pocket"><source media="(max-width: 860px), (max-width: 1024px) and (max-height: 560px)" type="image/avif" srcset="/assets/phone-e160853a52.avif?v=4249a4b98f"><img srcset="/assets/card-night-e160853a52-560.webp?v=8f570de56a 560w, /assets/card-night-e160853a52-960.webp?v=a38f607c22 960w" sizes="auto, (max-width: 760px) 90vw, (max-width: 1000px) 46vw, 420px" src="/assets/night.webp" alt="一弯月亮挂在山间。穿橙色卫衣的人面朝湖面，右手边坐着一只小猫。"
+                   width="2042" height="770" loading="lazy" decoding="async"></picture>
             </div>
           </div>
           <figcaption>
-            <span class="cat-index" aria-hidden="true">NO. 21</span>
+            <span class="cat-index" aria-hidden="true">NO. 22</span>
             <h2 id="cat-first-page-name">一开始，它坐在我旁边</h2>
             <p>翻回这个博客的第一篇日志。一人一猫坐在山坡上，谁也没看镜头。现在看，它那会儿可真小。</p>
             <a class="cat-origin" href="/posts/first-page/"><small>生活日记 <svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></small>
@@ -486,18 +565,21 @@
     </a><a href="#cat-error-pairs" aria-label="第 17 张，有一只脚悬着">
       <img srcset="/assets/strip-bbbbe653f4.webp?v=3d9bfdada7 1x" src="/assets/buoys.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">17</span>
-    </a><a href="#cat-window-center" aria-label="第 18 张，谁先找到那扇暗窗">
-      <img srcset="/assets/strip-64d465267c.webp?v=be2d675092 1x" src="/assets/harbor-rooms.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-still-blurry" aria-label="第 18 张，这一小块倒挺清楚">
+      <img srcset="/assets/strip-8ff57d03d9.webp?v=2707c948bc 1x" src="/assets/fogged-glass.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">18</span>
-    </a><a href="#cat-joined-days" aria-label="第 19 张，桥下也有一座桥">
-      <img srcset="/assets/strip-48397bf9a3.webp?v=c7541a3b37 1x" src="/assets/lamps.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-window-center" aria-label="第 19 张，谁先找到那扇暗窗">
+      <img srcset="/assets/strip-64d465267c.webp?v=be2d675092 1x" src="/assets/harbor-rooms.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">19</span>
-    </a><a href="#cat-star-loop" aria-label="第 20 张，这颗星跑出来了">
-      <img srcset="/assets/strip-79a322ad6d.webp?v=e4469d83d8 1x" src="/assets/lantern.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-joined-days" aria-label="第 20 张，桥下也有一座桥">
+      <img srcset="/assets/strip-48397bf9a3.webp?v=c7541a3b37 1x" src="/assets/lamps.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">20</span>
-    </a><a href="#cat-first-page" aria-label="第 21 张，一开始，它坐在我旁边">
-      <img srcset="/assets/strip-e160853a52.webp?v=6e624e40ba 1x" src="/assets/night.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+    </a><a href="#cat-star-loop" aria-label="第 21 张，这颗星跑出来了">
+      <img srcset="/assets/strip-79a322ad6d.webp?v=e4469d83d8 1x" src="/assets/lantern.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
       <span aria-hidden="true">21</span>
+    </a><a href="#cat-first-page" aria-label="第 22 张，一开始，它坐在我旁边">
+      <img srcset="/assets/strip-e160853a52.webp?v=6e624e40ba 1x" src="/assets/night.webp" width="124" height="72" loading="lazy" decoding="async" alt="">
+      <span aria-hidden="true">22</span>
     </a></nav>
       </div>
     </section>
@@ -529,7 +611,7 @@
       </a>
     </nav></main>
   <footer class="wrap">
-    <div class="copyright">© 2026 Delicate314</div>
+    <div class="copyright">© 2026–2027 Delicate314</div>
     <div class="profile-links"><a href="https://github.com/Delicate314" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://gitcode.com/Delicate02" target="_blank" rel="noopener noreferrer">GitCode <svg class="icon i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
     <a href="/feed.xml" id="rss-open" hidden aria-haspopup="dialog" aria-controls="rss-panel"><svg class="icon i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/></svg> RSS 订阅</a>
     
@@ -550,7 +632,7 @@
       <button class="icon-btn" id="rss-close" aria-label="关闭订阅窗口"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </div>
     <div class="rss-body">
-      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，28 篇">全部<span>28</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，22 篇">技术<span>22</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
+      <div class="rss-choices" role="group" aria-label="选择订阅内容"><button type="button" data-rss="all" data-feed="https://delicate314.github.io/feed.xml" aria-pressed="true" aria-controls="rss-address rss-articles" aria-label="全部，29 篇">全部<span>29</span></button><button type="button" data-rss="tech" data-feed="https://delicate314.github.io/tech.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="技术，23 篇">技术<span>23</span></button><button type="button" data-rss="life" data-feed="https://delicate314.github.io/life.xml" aria-pressed="false" aria-controls="rss-address rss-articles" aria-label="日记，6 篇">日记<span>6</span></button></div>
       <div class="rss-source">
         <input id="rss-address" aria-label="RSS 订阅地址" value="https://delicate314.github.io/feed.xml" readonly spellcheck="false">
         <button id="rss-copy"><svg class="icon i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16a2 2 0 0 1-1-1.8V5.5A2.5 2.5 0 0 1 5.5 3h8.7a2 2 0 0 1 1.8 1"/></svg><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4.5 12 5 5 10-10"/></svg><span aria-live="polite">复制地址</span></button>
@@ -562,6 +644,12 @@
       </div>
       <h3 id="rss-heading" aria-live="polite">最新文章</h3>
       <div id="rss-articles" aria-labelledby="rss-heading" class="rss-latest">
+        <a href="/posts/still-blurry/" data-feed-item="tech">
+          <img srcset="/assets/card-fogged-glass-8ff57d03d9-560.webp?v=14d00d8436 560w, /assets/card-fogged-glass-8ff57d03d9-960.webp?v=c6bd33b42b 960w" sizes="auto, 76px" src="/assets/fogged-glass.webp" width="76" height="44" loading="lazy" alt="">
+          <span><strong>高清图都到了，首页怎么还糊着？</strong>
+            <small>技术博客 · <time datetime="2027-01-01">2027.01.01</time></small>
+          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
         <a href="/posts/two-needles/" data-feed-item="tech">
           <img srcset="/assets/card-cab-gauges-107a3821d4-560.webp?v=93954f276e 560w, /assets/card-cab-gauges-107a3821d4-960.webp?v=104e11e8b6 960w" sizes="auto, 76px" src="/assets/cab-gauges.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>没动过的 17.54%</strong>
@@ -571,12 +659,6 @@
         <a href="/posts/late-papers/" data-feed-item="tech">
           <img srcset="/assets/card-exam-tray-a805983e55-560.webp?v=bf8e6ed192 560w, /assets/card-exam-tray-a805983e55-960.webp?v=84c3cbef05 960w" sizes="auto, 76px" src="/assets/exam-tray.webp" width="76" height="44" loading="lazy" alt="">
           <span><strong>GPQA 那 32 道没答完的题</strong>
-            <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
-          </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="/posts/slow-beat/" data-feed-item="tech">
-          <img srcset="/assets/card-metronome-58403eb96a-560.webp?v=dc0b373a16 560w, /assets/card-metronome-58403eb96a-960.webp?v=5d03f2fba0 960w" sizes="auto, 76px" src="/assets/metronome.webp" width="76" height="44" loading="lazy" alt="">
-          <span><strong>哪一步跑了 5.01 毫秒？</strong>
             <small>技术博客 · <time datetime="2026-12-30">2026.12.30</time></small>
           </span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
@@ -603,7 +685,7 @@
     </div>
   </dialog>
   
-  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/life/blue-cat/" data-name="封面里的蓝猫" data-kind="封面画册" data-stops="{&quot;cat-column-stride&quot;:&quot;露一只爪子，也算出镜&quot;,&quot;cat-blue-picks&quot;:&quot;就要这块蓝&quot;,&quot;cat-cat-offset&quot;:&quot;找到了，压在爪子底下&quot;,&quot;cat-noise-label&quot;:&quot;水里还有三只&quot;,&quot;cat-two-needles&quot;:&quot;今天谁开车？&quot;,&quot;cat-late-papers&quot;:&quot;这张我收了&quot;,&quot;cat-slow-beat&quot;:&quot;它先歪了头&quot;,&quot;cat-two-pencils&quot;:&quot;借一下橡皮&quot;,&quot;cat-five-each&quot;:&quot;它负责掐表&quot;,&quot;cat-untouched-rows&quot;:&quot;今天有三封信&quot;,&quot;cat-tile-turn&quot;:&quot;一扇窗能玩多久&quot;,&quot;cat-paper-planes&quot;:&quot;没接住&quot;,&quot;cat-rank-window&quot;:&quot;这张票先别收&quot;,&quot;cat-two-crates&quot;:&quot;再翻一张&quot;,&quot;cat-zero-product&quot;:&quot;中间那只灯管没坏&quot;,&quot;cat-batch-cliff&quot;:&quot;盯住那条蓝线&quot;,&quot;cat-error-pairs&quot;:&quot;有一只脚悬着&quot;,&quot;cat-window-center&quot;:&quot;谁先找到那扇暗窗&quot;,&quot;cat-joined-days&quot;:&quot;桥下也有一座桥&quot;,&quot;cat-star-loop&quot;:&quot;这颗星跑出来了&quot;,&quot;cat-first-page&quot;:&quot;一开始，它坐在我旁边&quot;}">
+  <dialog id="shelf" aria-labelledby="shelf-title" aria-describedby="shelf-info" data-shelf-path="/life/blue-cat/" data-name="封面里的蓝猫" data-kind="封面画册" data-stops="{&quot;cat-column-stride&quot;:&quot;露一只爪子，也算出镜&quot;,&quot;cat-blue-picks&quot;:&quot;就要这块蓝&quot;,&quot;cat-cat-offset&quot;:&quot;找到了，压在爪子底下&quot;,&quot;cat-noise-label&quot;:&quot;水里还有三只&quot;,&quot;cat-two-needles&quot;:&quot;今天谁开车？&quot;,&quot;cat-late-papers&quot;:&quot;这张我收了&quot;,&quot;cat-slow-beat&quot;:&quot;它先歪了头&quot;,&quot;cat-two-pencils&quot;:&quot;借一下橡皮&quot;,&quot;cat-five-each&quot;:&quot;它负责掐表&quot;,&quot;cat-untouched-rows&quot;:&quot;今天有三封信&quot;,&quot;cat-tile-turn&quot;:&quot;一扇窗能玩多久&quot;,&quot;cat-paper-planes&quot;:&quot;没接住&quot;,&quot;cat-rank-window&quot;:&quot;这张票先别收&quot;,&quot;cat-two-crates&quot;:&quot;再翻一张&quot;,&quot;cat-zero-product&quot;:&quot;中间那只灯管没坏&quot;,&quot;cat-batch-cliff&quot;:&quot;盯住那条蓝线&quot;,&quot;cat-error-pairs&quot;:&quot;有一只脚悬着&quot;,&quot;cat-still-blurry&quot;:&quot;这一小块倒挺清楚&quot;,&quot;cat-window-center&quot;:&quot;谁先找到那扇暗窗&quot;,&quot;cat-joined-days&quot;:&quot;桥下也有一座桥&quot;,&quot;cat-star-loop&quot;:&quot;这颗星跑出来了&quot;,&quot;cat-first-page&quot;:&quot;一开始，它坐在我旁边&quot;}">
     <div class="shelf-heading">
       <div><h2 id="shelf-title"><svg class="icon i-ribbon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.3L5 21Z"/></svg>我的书签</h2>
         <p id="shelf-info">只保存在这个浏览器里，记住你读到的小节。</p></div>

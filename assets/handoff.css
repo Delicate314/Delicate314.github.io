@@ -1,0 +1,94 @@
+/* A strip of three frames. The numbers remain readable without the script. */
+.article-lab.handoff {
+  --warm:#ffca94;
+  background:radial-gradient(ellipse at 8% 0,#174074 0,transparent 62%),
+             linear-gradient(148deg,#102a50,#0c1d34 78%);
+}
+.handoff .take-source {color:#bae5fc;font-size:13px;letter-spacing:.04em}
+.take-key {margin:9px 0 16px;color:#c6d9f3;line-height:1.8}
+.take-key code {font-size:.94em;white-space:nowrap}
+.take-film {
+  --holes:repeating-linear-gradient(90deg,#83acd065 0 8px,transparent 8px 17px);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  background:#050f21;border-radius:10px;position:relative;padding:17px 6px;
+  box-shadow:inset 0 0 0 1px #020c1e,0 1px #95cff22c;
+}
+.take-film::before,.take-film::after {
+  content:"";position:absolute;inset:6px 10px auto;height:5px;
+  background:var(--holes);mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent)
+}
+.take-film::after {top:auto;bottom:6px}
+.handoff .take {
+  display:grid;justify-items:center;align-content:center;gap:3px;
+  padding:16px 3px;background:linear-gradient(158deg,#203954,#122748);
+  border:1px solid #87b2e337;border-radius:4px;line-height:1.4
+}
+.take[data-ready=true] {
+  background:radial-gradient(ellipse at 50% 110%,#26778080,transparent 78%),linear-gradient(165deg,#173d52,#0a243a);
+  border-color:#89dfd441;
+}
+.take-title {display:flex;align-items:center;justify-content:center;gap:7px;color:#ecf4ff}
+.take-title i {font:12px var(--mono);color:#a6bdd7}
+.handoff .take b {font:600 clamp(22px,4.4vw,32px)/1.45 var(--mono);letter-spacing:-.055em;color:var(--warm)}
+.handoff .take[data-ready=true] b {color:#91f3e1}
+.take-width {font:13px var(--mono);letter-spacing:.03em;color:#c5daf1}
+.handoff .take-result {display:grid;gap:5px;margin:17px 0 0;line-height:1.72;color:#d0e3fb}
+.handoff .take-result strong {color:var(--accent-lab);font-size:16px}
+.handoff .take-controls {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.handoff .take-controls button {
+  min-height:44px;gap:8px;border-radius:10px;border:1px solid #7896b873;
+  padding:6px 17px;background:#071832;color:#deefff;font-weight:550;
+  transition:color .2s,background-color .2s
+}
+.handoff .take-controls #handoff-run {background:#8fe9df;color:#052038;border-color:transparent}
+.handoff #handoff-run img {width:24px;height:22px;margin:0;border-radius:0;display:block;filter:drop-shadow(0 1px 1px #11385d59)}
+.handoff .take-controls button:disabled {opacity:.55;cursor:default}
+.handoff [aria-disabled=true] {cursor:wait}
+.take-privacy {margin:10px 0 0;font-size:12px;color:#adc3df;line-height:1.68}
+.handoff .take-pair table {
+  font: 13px/1.5 var(--mono); color:#daebff; margin:16px 0 0;
+  border-collapse:collapse; width:100%;
+}
+.take-pair caption {
+  text-align:left; font: 14px/1.6 var(--sans, sans-serif);
+  color:#91f3e1; margin-bottom:5px
+}
+.handoff .take-pair :is(th,td) {
+  padding:6px 2px; text-align:left; white-space:nowrap;
+  background:transparent; color:inherit; font-weight:400; border:0;
+  border-bottom:1px solid #88a7c42b
+}
+.handoff .take-pair thead {color:#b6c8e3}
+.handoff .take-pair tr>:last-child {text-align:right}
+.handoff .take-pair :is(th,td):nth-child(3) {text-align:center}
+@media(max-width:380px) {
+  .handoff .take-pair table {font-size:12px}
+}
+@media (hover:hover) {
+  .handoff .take-controls #handoff-run:hover {background:#b7fff3}
+  .handoff #handoff-reset:not(:disabled):hover {color:#9affed;background:#112e52}
+}
+@media (max-width:580px) {
+  .take-title {font-size:12px;gap:4px}
+  .take-title i {display:none}
+  .take-film {gap:4px;padding-inline:4px}
+  .handoff .take {padding:10px 0}
+  .take-width {font-size:12px}
+  .handoff .take-source {font-size:12px}
+  .take-key {font-size:13px;margin:8px 0 13px}
+  .handoff .take-controls {gap:6px}
+  .handoff .take-controls #handoff-short {flex:1.25}
+  .handoff .take-controls button {flex:1;font-size:13px;gap:4px;padding:7px 5px}
+  .handoff #handoff-run img {width:20px;height:19px}
+}
+@media (max-width:365px) {
+  .handoff .take-controls button {font-size:12px;gap:3px;white-space:nowrap;padding:6px 2px}
+  .handoff .take-controls {gap:4px}
+}
+@media print {
+  .article-lab.handoff {break-inside:avoid}
+  .handoff .take-controls,.handoff .take-privacy,.take-film::before,.take-film::after {display:none!important}
+  .handoff .take {border:1px solid #aaa}
+  .handoff, .handoff * {color:#16263e!important;background:none!important;box-shadow:none!important}
+}
+

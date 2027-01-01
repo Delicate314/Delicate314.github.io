@@ -10,8 +10,18 @@
 }
 .sky,.sky::after,.painting,#sky,.wallpaper { position: absolute; inset: 0 }
 .sky { z-index: -1; pointer-events: none }
+:root[data-starting-scene] .sky .wallpaper:first-of-type { display:none }
 #sky,.wallpaper { width: 100%; height: 100% }
-.wallpaper { object-fit: cover; object-position: 69% 8% }
+/* Each crop has one focus point, shared by the small background and
+   the full image so the coastline stays put when it comes into focus. */
+.wallpaper {
+  --cover-focus:69% 8%;
+  object-fit:cover; object-position:var(--cover-focus);
+  background:var(--mist,none) var(--cover-focus) / cover no-repeat;
+}
+/* Preserve the crop instead of showing the browser's broken-image icon
+   and alt text across the navigation before the controls are available. */
+.wallpaper[data-missing-art] { content:var(--mist) }
 .sky::after {
   content: "";
   background: linear-gradient(#041535c4,#04153555 62px,transparent 136px),
@@ -80,9 +90,9 @@
     padding-block: 245px clamp(112px,15.5svh,164px); align-items: flex-end;
   }
   .home header nav { text-shadow: none }
-  .sky .wallpaper { height: 82%; object-position: 82% top }
-  .sky .wallpaper[data-key=rain-guitar] { object-position: 86% top }
-  .sky .wallpaper[data-key=shutter-blue] { object-position: 86% top }
+  .sky .wallpaper { height: 82%; --cover-focus:82% top }
+  .sky .wallpaper[data-key=rain-guitar] { --cover-focus:86% top }
+  .sky .wallpaper[data-key=shutter-blue] { --cover-focus:86% top }
   .sky #sky { mask-image: radial-gradient(ellipse 47% 31% at 53% 29%,transparent 76%,black) }
   .sky::after { background: linear-gradient(#031739d1,transparent 15%,transparent 33%,#06163585 51%,#07152ce6 73%,#07152c 82%) }
   .intro .eyebrow { font-size: clamp(12px,3.1vw,15px) }
@@ -116,7 +126,7 @@
   .intro p { font-size: clamp(11px,1.65vw,15px); line-height: 1.7 }
   .hero-actions { margin-top: 13px }
   .hero-actions .btn { font-size: 13px; min-height: 35px; padding-inline: 12px; gap: 6px }
-  .sky .wallpaper[data-key] { height: 100%; object-position: 69% 6% }
+  .sky .wallpaper[data-key] { height: 100%; --cover-focus:69% 6% }
   .sky #sky { mask-image: none }
   .sky::after { background: linear-gradient(90deg,#041333b0,#04133373 35%,transparent 62%),linear-gradient(#031122bb,transparent 25%) }
   .cover-tools { bottom: 10px; padding: 5px; gap: 8px; border-radius: 11px }
@@ -128,7 +138,7 @@
 #gallery-view #sky { pointer-events:none; position:absolute; inset:0 }
 #gallery-view #art-motion { background:#041738a8 }
 #gallery-view #art-motion:hover { background:#1e456e }
-.wallpaper[data-key=miku-bay] { object-position:68% 14% }
+.wallpaper[data-key=miku-bay] { --cover-focus:68% 14% }
 .sky:has(#sky[data-scene=sakura-breeze]) #sky,
 .sky:has(#sky[data-scene=miku-bay]) #sky { z-index:1 }
 .hero .cover-tools { gap:9px; padding:9px 10px }
@@ -137,7 +147,7 @@
   .hero .mini { width:52px; height:35px }
 }
 @media (max-width:760px),(max-aspect-ratio:1/1) {
-  .hero .sky .wallpaper[data-key=miku-bay] { object-position:78% top }
+  .hero .sky .wallpaper[data-key=miku-bay] { --cover-focus:78% top }
   .hero .cover-tools { padding:8px; gap:9px }
   .hero .thumbnails { gap:9px }
   .hero .mini { width:clamp(40px,13vw,63px); height:clamp(30px,9vw,42px); border-radius:6px }
@@ -148,7 +158,7 @@
 @media (max-aspect-ratio: 4/5) {
   .hero .sky .wallpaper[data-key=sakura-breeze],
   .hero .sky .wallpaper[data-key=miku-bay] {
-    height:min(74%,128vw); object-position:72% top;
+    height:min(74%,128vw); --cover-focus:72% top;
     mask-image:linear-gradient(#000 83%,transparent 100%);
   }
 }
@@ -221,10 +231,10 @@
     user-select:none; mask-image:linear-gradient(90deg,transparent,#000 22%);
   }
   .chapter-art .wallpaper[data-key],.chapter-art .chapter-live {
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:74% 9%;
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; --cover-focus:74% 9%;
     pointer-events:none;
   }
-  .chapter-art .chapter-live { display:block }
+  .chapter-art .chapter-live { display:block; object-position:var(--cover-focus) }
   .chapter-art #sky { pointer-events:none }
   .chapter::before,.chapter::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:-1 }
   .chapter::before {
@@ -297,8 +307,8 @@
     background:linear-gradient(var(--ink) 60%,#081b38);
   }
   .chapter-art { inset:28px 0 auto; width:100%; height:var(--scene-h); mask-image:linear-gradient(transparent,#000 12%,#000 71%,transparent) }
-  .chapter-art .wallpaper[data-key],.chapter-art .chapter-live { object-position:84% 20% }
-  .chapter-tech .chapter-art :is(.wallpaper[data-key],.chapter-live) { object-position:78% 20% }
+  .chapter-art .wallpaper[data-key],.chapter-art .chapter-live { --cover-focus:84% 20% }
+  .chapter-tech .chapter-art :is(.wallpaper[data-key],.chapter-live) { --cover-focus:78% 20% }
   .chapter::before { background:linear-gradient(#040d2499,transparent 23%),linear-gradient(30deg,#03173880,transparent 40%) }
   .chapter::after { background:linear-gradient(0deg,var(--bg),transparent 12%) }
   .chapter .page-lead { width:100% }
@@ -326,15 +336,42 @@
 }
 @media screen and (min-width:1111px) and (max-width:1699px) {
   .chapter-tech .chapter-art { width:83%; mask-image:linear-gradient(90deg,transparent,#000 25%) }
-  .chapter-tech .chapter-art :is(.wallpaper[data-key],.chapter-live) { object-position:75% 45% }
+  .chapter-tech .chapter-art :is(.wallpaper[data-key],.chapter-live) { --cover-focus:75% 45% }
   .chapter-life .chapter-art { width:85% }
   .chapter-about .chapter-art { width:84%; mask-image:linear-gradient(90deg,transparent,#000 13%) }
   .chapter-about .skills { max-width:355px }
 }
 
+/* Keep the title, resume and header still while each tool starts separately.
+   Loading slots stay unfocusable and give way to the real retry button. */
+@media screen {
+  .chapter-tools:not(:has(.chapter-retry:not([hidden]))) #motion[hidden],
+  .bar .actions #shelf-open[hidden] {
+    display:inline-flex!important; visibility:hidden; pointer-events:none;
+  }
+}
+
+/* Reserve the connection for the entry image. Restore the harbour on
+   cover load, first scroll, print or timeout, whichever comes first. */
+@media screen {
+  :root[data-at-opening] body::before { --harbour-image:none }
+  :root[data-at-opening] .shore { display:none }
+}
+
 /* A mobile cover selection is visible before the full-size illustration arrives. */
 .hero .mini { position:relative; touch-action:manipulation; -webkit-user-select:none; user-select:none }
 .hero .mini img { -webkit-touch-callout:none }
+@media screen and (pointer:coarse),screen and (max-width:760px) {
+  /* The previews stay small enough to leave the art visible. Use the clear
+     space above and below the row for taps. Keep neighbouring targets apart. */
+  .hero .mini { overflow:visible }
+  .hero .mini img { border-radius:inherit }
+  .hero .cover-tools :is(#motion,#view-art) { position:relative; inset:auto; touch-action:manipulation }
+  .hero .mini::before,.hero .cover-tools :is(#motion,#view-art)::before {
+    content:""; position:absolute; inset:min(0px,calc(50% - 22px)) 0;
+  }
+  .hero .mini::before { inset-inline:clamp(-3px,calc(50% - 22px),0px) }
+}
 .hero .mini[data-fetch]::after {
   content:""; position:absolute; inset:auto 4px 4px auto; width:13px; height:13px; border-radius:50%;
   border:2px solid #b2fff3; border-right-color:transparent; background:#081930af;
@@ -434,7 +471,7 @@
 }
 .chapter-tools .chapter-retry[disabled] { opacity:.8 }
 .chapter-tools:has(.chapter-retry:not([hidden])) span { display:none }
-.hero .sky:has(.scene-preview:not([hidden]):not([src])),.chapter-art:has(.wallpaper:first-child[hidden]) {
+.hero .sky:has(.scene-preview:not([hidden]):not([src])),.chapter-art:has(.wallpaper:not(.scene-preview)[hidden]) {
   background:radial-gradient(ellipse at 72% 66%,#5a628a,transparent 62%),linear-gradient(148deg,#073865,#152e55 68%,#07152c);
 }
 /* Home. The circuit and the lake are deliberately part of the links. */
@@ -541,10 +578,10 @@
 .log-card>.log-face { position:relative; display:flex; flex-direction:column; height:100%; border-radius:inherit }
 .log-card:focus-within { border-color:var(--accent) }
 .log-cover { aspect-ratio:1.86; overflow:hidden; position:relative; margin:-1px -1px 0; background:#132542; border-radius:20px 20px 0 0 }
-.log-cover>img, .day-triptych img, .record-covers img {
+.log-cover>img, .log-cover>picture>img, .day-triptych img, .record-covers img {
   object-fit:cover; display:block; width:100%; height:100%; max-width:none
 }
-.log-cover>img,.log-cover>div { transition:transform .65s cubic-bezier(.2,.66,.26,1) }
+.log-cover>img,.log-cover>picture>img,.log-cover>div { transition:transform .65s cubic-bezier(.2,.66,.26,1) }
 .log-cover::after { position:absolute; inset:0; content:""; background:linear-gradient(0deg,#06112426,transparent 50%); pointer-events:none; border-radius:inherit; box-shadow:inset 0 0 0 1px #ffffff0d }
 .day-triptych { display:grid; height:100%; grid-template-columns:1.1fr .82fr 1.1fr; gap:3px; background:var(--panel) }
 .day-triptych img { min-width:0; min-height:0 }
@@ -557,7 +594,7 @@
 [data-entry=not-moon] .log-cover img { object-position:50% 42% }
 [data-entry=booklet] .log-cover { background:linear-gradient(155deg,#245281,#151934) }
 [data-entry=booklet] .log-cover img { object-fit:contain; transform:rotate(-8deg) scale(.84); filter:drop-shadow(0 9px 10px #0108199e) }
-[data-entry=first-chord] .log-cover>img { object-position:50% 46% }
+[data-entry=first-chord] .log-cover img { object-position:50% 46% }
 .log-body { display:flex; flex-direction:column; flex:1; padding:clamp(17px,1.75vw,25px) }
 .log-when { color:var(--aqua); gap:7px; justify-content:space-between; flex-wrap:wrap; font-size:13px; font-weight:600 }
 .log-when small { color:var(--dim); font:500 12px/1.5 var(--mono); letter-spacing:.01em }
@@ -649,7 +686,7 @@
 .feature-posters[data-size="2"],.feature-shelf[data-size="2"] { grid-template-columns:repeat(2,minmax(0,1fr)) }
 .feature-posters[data-size="1"],.feature-shelf[data-size="1"] { grid-template-columns:1fr }
 .feature-posters[data-size="1"] [data-format=poster]>.log-face { min-height:clamp(215px,22vw,286px) }
-.feature-posters[data-size="1"] [data-entry="2026"] .log-cover>img { object-position:50% 29% }
+.feature-posters[data-size="1"] [data-entry="2026"] .log-cover img { object-position:50% 29% }
 .story-list { align-items:stretch }
 @media (max-width:1080px) {
   .story-list { grid-template-columns:repeat(2,minmax(0,1fr)) }
